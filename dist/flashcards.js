@@ -1,4 +1,4 @@
-import {flashcardIllustration} from './flashcard-art.js';
+import {flashcardIllustration} from './flashcard-art.js?v=details-spelling-20261129';
 const LEVELS={starters:'Starters',movers:'Movers',flyers:'Flyers'};
 const normalize=s=>String(s??'').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();
 const fallbackExamples=`

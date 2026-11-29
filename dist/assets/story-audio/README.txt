@@ -1,0 +1,1 @@
+Original educational stories authored for Bông. English and Vietnamese synthetic readings created with gTTS. These are reading aids, not recordings of the historical people or fictional character actors. No visitor API key is used.

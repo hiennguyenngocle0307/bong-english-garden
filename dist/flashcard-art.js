@@ -50,6 +50,26 @@ const paint=()=>P('M51 126Q30 70 84 50Q159 40 168 104Q169 132 139 133Q111 120 10
 const trophy=()=>P('M70 56H130V100Q130 128 100 135Q70 128 70 100Z',yellow,'none')+P('M70 69Q30 61 48 98Q58 114 74 110M130 69Q170 61 152 98Q142 114 126 110','none',yellow,10)+R(93,132,14,25,yellow,2)+R(70,156,60,13,peach,3)+star(100,91,.55);
 function contextual(word){
  switch(word.toLowerCase()){
+ case 'plate':return plate()+P('M58 125q42-35 84 0','none',blue,4);
+ case 'spoon':return `<ellipse cx="100" cy="68" rx="25" ry="34" fill="${blue}"/>`+R(92,91,16,84,purple,8)+P('M88 49q-9 18 0 30','none','#fff',4);
+ case 'kitchen':return R(26,94,147,70,peach,5)+R(22,86,155,15,purple,4)+R(31,42,56,36,green,5)+R(110,42,56,36,blue,5)+R(38,107,50,45,'#fff',5)+R(107,108,51,42,pink,4)+P('M68 84V65q0-17 14-17','none',ink,5)+C(127,126,8,yellow);
+ case 'window':return R(40,40,121,122,purple,7)+R(49,49,103,104,'#e5f5ff',3)+L(101,48,101,152,purple,6)+L(49,100,152,100,purple,6)+P('M44 44 25 75V156L44 132M157 44 177 75V156L157 132',pink,'none')+P('M60 81 81 59M113 139 139 113','none','#fff',5);
+ case 'rabbit':return `<ellipse cx="81" cy="51" rx="13" ry="36" fill="#d1c2e3"/><ellipse cx="119" cy="51" rx="13" ry="36" fill="#d1c2e3"/>`+C(100,114,52,'#ded2eb')+C(80,105,5,ink)+C(122,105,5,ink)+C(100,125,6,pink)+P('M100 131v11m-12-3q12 13 25 0','none',ink,3);
+ case 'bird':return bird();case 'fish':return fish();
+ case 'tail':return G(animal('cat'),-5,-4,1)+P('M135 133q50-40 25-63','none',pink,14)+P('M163 39v20m-10-10 10 10 10-10','none',purple,4);
+ case 'vet':return G(person(blue),-15,6,.95)+R(122,110,48,49,'#fff',7)+L(145,120,145,149,green,6)+L(132,135,158,135,green,6)+P('M67 119q20 32 34 0','none',purple,4);
+ case 'animal':return G(animal('cat'),-4,44,.75)+G(animal('dog'),89,32,.65);
+ case 'shirt':return P('M72 45 93 39 106 39 129 46 161 74 137 99 125 86V167H73V86L62 99 37 75Z',blue,'none')+P('M83 44 100 65 117 44','none','#fff',6)+L(100,67,100,158,purple,3)+[88,111,135].map(y=>C(108,y,2,purple)).join('');
+ case 'shoes':return P('M23 103 57 94 83 123 96 126V155H24Q12 134 23 103',pink,'none')+P('M110 93 145 90 166 118 184 126V151H107Z',purple,'none')+P('M21 151H93m17-4h72M53 112l20-4m-11 14 18-6m53-8 19-3m-10 13 17-4','none','#fff',5);
+ case 'boots':return P('M28 47H77V117L98 129Q113 146 96 164H24Z',yellow,'none')+P('M113 42H156V113L177 131Q192 147 175 161H110Z',pink,'none')+P('M28 60h49m36-5h43M27 156h76m9-3h67','none',purple,6);
+ case 'jacket':case 'coat':return P('M76 39 98 48 120 39 142 56 170 127 146 138 129 97V170H65V97L49 138 26 128 54 57Z',word==='coat'?purple:blue,'none')+P('M77 39 100 76 120 39M100 76V166','none','#fff',5)+R(72,118,19,22,pink,3)+R(109,118,19,22,pink,3);
+ case 'sun':return sun();
+ case 'farm':return G(house(peach),-20,35,.85)+G(tree(),80,20,.65)+P('M20 171h159M32 151v29m31-29v29m31-29v29m31-29v29m31-29v29','none','#a78669',7);
+ case 'sheep':return [C(69,92,27,'#fff'),C(99,76,31,'#fff'),C(130,91,29,'#fff'),C(96,111,33,'#fff')].join('')+L(68,130,66,162,purple,8)+L(123,130,126,162,purple,8)+C(132,112,25,peach)+C(140,107,4,ink)+P('M113 90q-27-8-17 15','none',peach,12);
+ case 'chicken':return C(94,112,46,'#fff')+C(126,78,26,'#fff')+P('M147 75 171 87 146 96Z',yellow,'none')+C(136,73,4,ink)+C(118,49,9,pink)+C(134,48,9,pink)+P('M53 104 30 82 35 126M79 158v17m30-18v18','none',peach,7)+P('M69 107q30-21 46 11','none',blue,4);
+ case 'carrot':return P('M73 70 143 104 69 173Z',peach,'none')+P('M91 78 94 33m20 55 30-39M99 81 68 44','none',green,10)+P('M83 101l17 8m-23 14 13 6','none','#dc9666',4);
+ case 'potato':return P('M43 124Q28 78 80 52Q130 30 156 76Q185 127 139 155Q75 192 43 124',peach,'none')+[C(71,99,3,'#b98b6a'),C(114,74,3,'#b98b6a'),C(129,125,3,'#b98b6a'),C(89,145,3,'#b98b6a')].join('');
+ case 'rain':return cloud()+[61,86,111,136].map(x=>P(`M${x} 126l-10 26`,'none',blue,6)).join('');
  case 'bear':case 'cat':case 'dog':case 'frog':return animal(word.toLowerCase());
  case 'pink':case 'purple':case 'yellow':case 'green':return C(100,107,53,({pink,purple,yellow,green})[word])+C(82,87,9,'#fff')+P('M73 131q27 25 54 0','none','#fff',4);
  case 'mother':case 'aunt':return person(pink)+P('M73 79Q67 41 100 43Q137 41 129 85','none','#8b6352',12)+heart(151,74,.45);

@@ -1,4 +1,4 @@
-// Authored bilingual stories and sourced biographical lessons.
+// Authored bilingual adventures and sourced biography lessons.
 export const storyBooks = [
  {
   "id": "rose-castle",
@@ -64,6 +64,10 @@ export const storyBooks = [
       "model": [
        "May we come through the gate, please? We would like to help.",
        "Cho chúng mình qua cổng nhé? Chúng mình muốn giúp."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Rose gate.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Cổng hoa hồng."
       ]
      },
      {
@@ -75,6 +79,10 @@ export const storyBooks = [
       "model": [
        "First, I will fix the gate. Then I will plant a rose beside it.",
        "Đầu tiên, mình sửa cổng. Sau đó, mình trồng hoa hồng bên cạnh."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Rose gate.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Cổng hoa hồng."
       ]
      },
      {
@@ -86,6 +94,10 @@ export const storyBooks = [
       "model": [
        "We are the rose builders. We can make a welcoming home together.",
        "Chúng mình là đội xây hoa hồng. Cả đội có thể cùng làm một ngôi nhà ấm áp."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Rose gate.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Cổng hoa hồng."
       ]
      }
     ]
@@ -140,6 +152,10 @@ export const storyBooks = [
       "model": [
        "Could you carry this stone to the wall, please? I can show you the plan.",
        "Bạn mang hòn đá này đến tường giúp mình nhé? Mình chỉ bạn bản thiết kế."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Castle walls.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Tường lâu đài."
       ]
      },
      {
@@ -151,6 +167,10 @@ export const storyBooks = [
       "model": [
        "You can carry the stones, and I can count them. We will take turns.",
        "Bạn mang đá, còn mình đếm đá. Chúng mình sẽ thay phiên nhau."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Castle walls.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Tường lâu đài."
       ]
      },
      {
@@ -162,6 +182,10 @@ export const storyBooks = [
       "model": [
        "The plan shows where each wall goes. It helps our team work together.",
        "Bản thiết kế chỉ chỗ của từng bức tường. Nó giúp cả đội phối hợp."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Castle walls.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Tường lâu đài."
       ]
      }
     ]
@@ -216,6 +240,10 @@ export const storyBooks = [
       "model": [
        "Walk past the roses and turn left. The moonlight tower is beside the wall.",
        "Đi qua vườn hồng rồi rẽ trái. Tháp ánh trăng ở cạnh bức tường."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Moonlight tower.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Tháp ánh trăng."
       ]
      },
      {
@@ -227,6 +255,10 @@ export const storyBooks = [
       "model": [
        "I would like to see the garden and the river. The view will be beautiful.",
        "Mình muốn ngắm khu vườn và dòng sông. Phong cảnh sẽ rất đẹp."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Moonlight tower.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Tháp ánh trăng."
       ]
      },
      {
@@ -238,6 +270,10 @@ export const storyBooks = [
       "model": [
        "Let us walk slowly on the stairs and hold the rail. We can enjoy the view at the top.",
        "Mình đi chậm và vịn tay vịn nhé. Lên trên rồi cả đội ngắm cảnh."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Moonlight tower.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Tháp ánh trăng."
       ]
      }
     ]
@@ -292,6 +328,10 @@ export const storyBooks = [
       "model": [
        "I would put a lamp beside my bed so I can read at night.",
        "Mình đặt đèn cạnh giường để đọc sách buổi tối."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Royal bedroom.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Phòng ngủ hoàng gia."
       ]
      },
      {
@@ -303,6 +343,10 @@ export const storyBooks = [
       "model": [
        "I would choose blue and gold. Blue feels calm, and gold looks like sunshine.",
        "Mình chọn xanh và vàng. Xanh dịu mắt còn vàng giống nắng."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Royal bedroom.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Phòng ngủ hoàng gia."
       ]
      },
      {
@@ -314,6 +358,10 @@ export const storyBooks = [
       "model": [
        "Come and see my room! My toy is on the shelf, and my books are beside the lamp.",
        "Đến xem phòng mình nhé! Đồ chơi trên kệ, sách cạnh đèn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Royal bedroom.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Phòng ngủ hoàng gia."
       ]
      }
     ]
@@ -368,6 +416,10 @@ export const storyBooks = [
       "model": [
        "Could you recommend a book about animals? My friend loves learning about turtles.",
        "Bạn gợi ý sách động vật giúp mình nhé? Bạn mình thích tìm hiểu rùa."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Castle library.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Thư viện lâu đài."
       ]
      },
      {
@@ -379,6 +431,10 @@ export const storyBooks = [
       "model": [
        "I will put stories on this shelf and science books on that shelf. Then we can find them easily.",
        "Mình để truyện ở kệ này, sách khoa học ở kệ kia. Như vậy dễ tìm hơn."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Castle library.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Thư viện lâu đài."
       ]
      },
      {
@@ -390,6 +446,10 @@ export const storyBooks = [
       "model": [
        "A story can take me to an enchanted forest. I can imagine helping a lost traveller.",
        "Truyện đưa mình đến khu rừng thần tiên. Mình tưởng tượng giúp một người lạc đường."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Castle library.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Thư viện lâu đài."
       ]
      }
     ]
@@ -444,6 +504,10 @@ export const storyBooks = [
       "model": [
        "May I have a bowl of soup, please? Thank you for cooking for our team.",
        "Cho cháu xin bát súp ạ? Cảm ơn bà nấu cho đội cháu."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Warm castle kitchen.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Bếp ấm trong lâu đài."
       ]
      },
      {
@@ -455,6 +519,10 @@ export const storyBooks = [
       "model": [
        "I will put out bowls and spoons. Each builder needs a place at the table.",
        "Mình bày bát và thìa. Mỗi bạn thợ cần một chỗ ngồi."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Warm castle kitchen.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Bếp ấm trong lâu đài."
       ]
      },
      {
@@ -466,6 +534,10 @@ export const storyBooks = [
       "model": [
        "After we eat, I can carry the empty bowls. Then we can clean the table together.",
        "Ăn xong, mình mang bát không. Sau đó, cả đội cùng lau bàn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Warm castle kitchen.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Bếp ấm trong lâu đài."
       ]
      }
     ]
@@ -520,6 +592,10 @@ export const storyBooks = [
       "model": [
        "Go through the small door and follow the lanterns. The garden path is on your right.",
        "Qua cửa nhỏ rồi theo đèn. Lối vườn ở bên phải bạn."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Lantern garden path.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Lối vườn treo đèn."
       ]
      },
      {
@@ -531,6 +607,10 @@ export const storyBooks = [
       "model": [
        "I can hear birds singing, and I can smell the roses. This path feels peaceful.",
        "Mình nghe chim hót và ngửi hương hồng. Lối đi thật yên bình."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Lantern garden path.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Lối vườn treo đèn."
       ]
      },
      {
@@ -542,6 +622,10 @@ export const storyBooks = [
       "model": [
        "Let us follow the path, Beast. We can look at the flowers from here.",
        "Đi theo lối này nhé, Beast. Đứng đây mình vẫn ngắm được hoa."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Lantern garden path.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Lối vườn treo đèn."
       ]
      }
     ]
@@ -596,6 +680,10 @@ export const storyBooks = [
       "model": [
        "How much water does this seedling need? I want to help it grow.",
        "Cây con này cần bao nhiêu nước? Mình muốn giúp cây lớn."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Glass greenhouse.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Nhà kính."
       ]
      },
      {
@@ -607,6 +695,10 @@ export const storyBooks = [
       "model": [
        "We will check the soil first. Then we will water each plant if it needs water.",
        "Mình kiểm tra đất trước. Sau đó tưới từng cây nếu cây cần nước."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Glass greenhouse.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Nhà kính."
       ]
      },
      {
@@ -618,6 +710,10 @@ export const storyBooks = [
       "model": [
        "Yesterday this corner was empty. Now it has green leaves and a place for seedlings.",
        "Hôm qua góc này trống. Giờ có lá xanh và chỗ cho cây con."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Glass greenhouse.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Nhà kính."
       ]
      }
     ]
@@ -672,6 +768,10 @@ export const storyBooks = [
       "model": [
        "Follow the path to the first sign, then turn right. The fountain is in the middle.",
        "Theo lối đến biển đầu rồi rẽ phải. Đài phun ở giữa."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Rose maze and fountain.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Mê cung hồng và đài phun."
       ]
      },
      {
@@ -683,6 +783,10 @@ export const storyBooks = [
       "model": [
        "I cannot find the exit yet. Could we look at the map together?",
        "Mình chưa tìm được lối ra. Cùng xem bản đồ với mình nhé?"
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Rose maze and fountain.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Mê cung hồng và đài phun."
       ]
      },
      {
@@ -694,6 +798,10 @@ export const storyBooks = [
       "model": [
        "I learned to follow signs and ask for help. Exploring is easier when we listen to each other.",
        "Mình học theo biển và nhờ giúp. Biết lắng nghe nhau thì khám phá dễ hơn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Rose maze and fountain.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Mê cung hồng và đài phun."
       ]
      }
     ]
@@ -748,6 +856,10 @@ export const storyBooks = [
       "model": [
        "Thank you for inviting me to dinner. What are we having this evening?",
        "Cảm ơn bạn mời mình ăn tối. Tối nay chúng mình ăn gì?"
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Grand dining hall.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Phòng ăn lớn."
       ]
      },
      {
@@ -759,6 +871,10 @@ export const storyBooks = [
       "model": [
        "My favourite job was building the library because I love stories. Belle helped me sort the books.",
        "Mình thích xây thư viện nhất vì thích truyện. Belle giúp mình xếp sách."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Grand dining hall.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Phòng ăn lớn."
       ]
      },
      {
@@ -770,6 +886,10 @@ export const storyBooks = [
       "model": [
        "What do you enjoy doing in the garden, Beast? I would love to hear your story.",
        "Bạn thích làm gì trong vườn, Beast? Mình rất muốn nghe bạn kể."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Grand dining hall.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Phòng ăn lớn."
       ]
      }
     ]
@@ -824,6 +944,10 @@ export const storyBooks = [
       "model": [
        "Would you like to dance or sit and listen? Either choice is fine with me.",
        "Bạn muốn khiêu vũ hay ngồi nghe? Chọn cách nào cũng được."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Golden ballroom.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Phòng khiêu vũ vàng."
       ]
      },
      {
@@ -835,6 +959,10 @@ export const storyBooks = [
       "model": [
        "First we cleaned the floor, and then we put up lights. Now the hall is ready for our guests.",
        "Đầu tiên mình lau sàn rồi treo đèn. Giờ sảnh sẵn sàng đón khách."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Golden ballroom.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Phòng khiêu vũ vàng."
       ]
      },
      {
@@ -846,6 +974,10 @@ export const storyBooks = [
       "model": [
        "Thank you for helping us with the lights. Our team turned an empty room into a warm ballroom.",
        "Cảm ơn bạn giúp treo đèn. Cả đội biến phòng trống thành sảnh ấm áp."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Golden ballroom.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Phòng khiêu vũ vàng."
       ]
      }
     ]
@@ -900,6 +1032,10 @@ export const storyBooks = [
       "model": [
        "At first the castle was broken. We built rooms and planted roses. In the end, everyone shared a happy dinner.",
        "Lúc đầu lâu đài bị hỏng. Mình xây phòng, trồng hồng. Cuối cùng, mọi người cùng ăn tối vui vẻ."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Starlight terrace.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Sân thượng ánh sao."
       ]
      },
      {
@@ -911,6 +1047,10 @@ export const storyBooks = [
       "model": [
        "I would show my friend the rose maze. We could follow the signs and find the fountain together.",
        "Mình dẫn bạn xem mê cung hồng. Cả hai theo biển và cùng tìm đài phun."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Starlight terrace.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Sân thượng ánh sao."
       ]
      },
      {
@@ -922,6 +1062,10 @@ export const storyBooks = [
       "model": [
        "I will listen to my friends and ask kind questions. Together we can turn another idea into a story.",
        "Mình sẽ lắng nghe bạn và hỏi tử tế. Cùng nhau, mình biến ý tưởng mới thành câu chuyện."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Starlight terrace.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Sân thượng ánh sao."
       ]
      }
     ]
@@ -993,6 +1137,10 @@ export const storyBooks = [
       "model": [
        "I can sort the ribbons while you draw the outfit. Which colours would you like?",
        "Mình xếp ruy băng trong lúc bạn vẽ trang phục. Bạn muốn màu nào?"
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Dressmaking workshop.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Xưởng may."
       ]
      },
      {
@@ -1004,6 +1152,10 @@ export const storyBooks = [
       "model": [
        "I would make a blue jacket with silver buttons. It would be comfortable for dancing.",
        "Mình làm áo khoác xanh có cúc bạc. Mặc khi nhảy sẽ thoải mái."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Dressmaking workshop.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Xưởng may."
       ]
      },
      {
@@ -1015,6 +1167,10 @@ export const storyBooks = [
       "model": [
        "One friend measures the fabric, another sorts ribbons, and Cinderella draws. They help each other finish.",
        "Một bạn đo vải, một bạn xếp ruy băng, Lọ Lem vẽ. Cả đội giúp nhau làm xong."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Dressmaking workshop.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Xưởng may."
       ]
      }
     ]
@@ -1069,6 +1225,10 @@ export const storyBooks = [
       "model": [
        "When should the carriage be back? I want to help Cinderella keep her promise.",
        "Cỗ xe nên về lúc nào ạ? Cháu muốn giúp Lọ Lem giữ lời."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Moonlit carriage.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Cỗ xe ánh trăng."
       ]
      },
      {
@@ -1080,6 +1240,10 @@ export const storyBooks = [
       "model": [
        "She should check the route and the time. Then she can enjoy the celebration and return safely.",
        "Bạn nên xem đường và giờ. Rồi bạn vui ở lễ hội và về an toàn."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Moonlit carriage.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Cỗ xe ánh trăng."
       ]
      },
      {
@@ -1091,6 +1255,10 @@ export const storyBooks = [
       "model": [
        "A pumpkin turning into a carriage is make-believe. In real life, pumpkins grow on plants.",
        "Bí ngô biến thành xe là tưởng tượng. Ngoài đời, bí ngô mọc trên cây."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Moonlit carriage.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Cỗ xe ánh trăng."
       ]
      }
     ]
@@ -1145,6 +1313,10 @@ export const storyBooks = [
       "model": [
        "We are looking for one small sparkling shoe. Cinderella last saw it near the stairs.",
        "Mình tìm một chiếc giày nhỏ lấp lánh. Lọ Lem thấy lần cuối gần cầu thang."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Dancing pavilion.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Nhà khiêu vũ."
       ]
      },
      {
@@ -1156,6 +1328,10 @@ export const storyBooks = [
       "model": [
        "How did you feel when you joined the celebration? I hope you had a wonderful evening.",
        "Bạn thấy thế nào khi dự lễ hội? Mình mong bạn có buổi tối tuyệt vời."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Dancing pavilion.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Nhà khiêu vũ."
       ]
      },
      {
@@ -1167,6 +1343,10 @@ export const storyBooks = [
       "model": [
        "Cinderella needed an outfit, and her friends helped. She went to the celebration and learned to keep her promise.",
        "Lọ Lem cần trang phục và được các bạn giúp. Cô dự lễ hội rồi học giữ lời hứa."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Dancing pavilion.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Nhà khiêu vũ."
       ]
      }
     ]
@@ -1238,6 +1418,10 @@ export const storyBooks = [
       "model": [
        "May I put another chair beside the table? I would like everyone to have a place.",
        "Mình thêm ghế cạnh bàn được không? Mình muốn ai cũng có chỗ."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Woodland cottage.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Nhà rừng."
       ]
      },
      {
@@ -1249,6 +1433,10 @@ export const storyBooks = [
       "model": [
        "We could show our guest where to put a bag and offer a glass of water.",
        "Mình chỉ chỗ để túi rồi mời khách một cốc nước."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Woodland cottage.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Nhà rừng."
       ]
      },
      {
@@ -1260,6 +1448,10 @@ export const storyBooks = [
       "model": [
        "They ask before moving things and make space for each other. Everyone helps the cottage feel welcoming.",
        "Họ xin phép trước khi chuyển đồ và nhường chỗ. Ai cũng giúp nhà ấm áp."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Woodland cottage.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Nhà rừng."
       ]
      }
     ]
@@ -1314,6 +1506,10 @@ export const storyBooks = [
       "model": [
        "I do not know this berry, so I will not taste it. Let us ask a trusted adult.",
        "Mình không biết quả này nên không nếm. Cùng hỏi người lớn tin cậy nhé."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Apple orchard.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Vườn táo."
       ]
      },
      {
@@ -1325,6 +1521,10 @@ export const storyBooks = [
       "model": [
        "Real apples grow on trees. A sleeping spell inside an apple belongs to a fairy tale.",
        "Táo thật mọc trên cây. Phép ngủ trong táo thuộc về truyện cổ tích."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Apple orchard.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Vườn táo."
       ]
      },
      {
@@ -1336,6 +1536,10 @@ export const storyBooks = [
       "model": [
        "We asked for help because we did not know the plant. Then we chose fruit that our grown-up knew was safe.",
        "Mình hỏi giúp vì chưa biết cây. Sau đó chọn quả người lớn biết an toàn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Apple orchard.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Vườn táo."
       ]
      }
     ]
@@ -1390,6 +1594,10 @@ export const storyBooks = [
       "model": [
        "Would you like some quiet time or a gentle story? We can ask a grown-up what you need.",
        "Bạn muốn yên tĩnh hay nghe truyện nhẹ nhàng? Mình hỏi người lớn xem bạn cần gì."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Friendship picnic garden.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Vườn dã ngoại tình bạn."
       ]
      },
      {
@@ -1401,6 +1609,10 @@ export const storyBooks = [
       "model": [
        "Please join our picnic under the trees. We can share fruit and tell kind stories about our friends.",
        "Mời các bạn dã ngoại dưới cây. Mình cùng ăn quả và kể điều tử tế về bạn."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Friendship picnic garden.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Vườn dã ngoại tình bạn."
       ]
      },
      {
@@ -1412,6 +1624,10 @@ export const storyBooks = [
       "model": [
        "At first Snow White needed a home. Her friends welcomed her and cared for her. In the end, they celebrated their friendship.",
        "Ban đầu Bạch Tuyết cần chỗ ở. Các bạn đón và chăm cô. Cuối cùng, họ mừng tình bạn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Friendship picnic garden.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Vườn dã ngoại tình bạn."
       ]
      }
     ]
@@ -1483,6 +1699,10 @@ export const storyBooks = [
       "model": [
        "Where would you like the staircase to begin? We can connect it to the garden path.",
        "Bạn muốn cầu thang bắt đầu ở đâu? Mình nối nó với lối vườn được."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Open tower staircase.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Cầu thang tháp mở."
       ]
      },
      {
@@ -1494,6 +1714,10 @@ export const storyBooks = [
       "model": [
        "Climbing hair belongs to the fairy tale. Our team will use the staircase instead.",
        "Leo tóc là chuyện cổ tích. Đội mình sẽ đi cầu thang."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Open tower staircase.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Cầu thang tháp mở."
       ]
      },
      {
@@ -1505,6 +1729,10 @@ export const storyBooks = [
       "model": [
        "The tower feels brighter when friends visit. Rapunzel can share her paintings and hear their stories.",
        "Tháp vui hơn khi bạn đến. Rapunzel chia sẻ tranh và nghe chuyện của bạn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Open tower staircase.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Cầu thang tháp mở."
       ]
      }
     ]
@@ -1559,6 +1787,10 @@ export const storyBooks = [
       "model": [
        "I would paint a purple river under a golden moon. It would be my imaginary world.",
        "Mình vẽ dòng sông tím dưới trăng vàng. Đó là thế giới tưởng tượng của mình."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Tower art studio.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Xưởng tranh trên tháp."
       ]
      },
      {
@@ -1570,6 +1802,10 @@ export const storyBooks = [
       "model": [
        "Why did you put a little boat near the lanterns? I would love to hear the story behind it.",
        "Sao bạn vẽ thuyền nhỏ gần đèn lồng? Mình muốn nghe câu chuyện phía sau."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Tower art studio.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Xưởng tranh trên tháp."
       ]
      },
      {
@@ -1581,6 +1817,10 @@ export const storyBooks = [
       "model": [
        "Our pictures do not have to match. Each painting can show a different feeling or idea.",
        "Tranh của mình không cần giống nhau. Mỗi bức thể hiện cảm xúc hoặc ý riêng."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Tower art studio.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Xưởng tranh trên tháp."
       ]
      }
     ]
@@ -1635,6 +1875,10 @@ export const storyBooks = [
       "model": [
        "Let us follow the hanging lanterns to the village. We can walk together and enjoy the colours.",
        "Theo đèn lồng treo đến làng nhé. Mình cùng đi và ngắm sắc màu."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Hanging lantern walkway.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Lối đi đèn lồng treo."
       ]
      },
      {
@@ -1646,6 +1890,10 @@ export const storyBooks = [
       "model": [
        "Rapunzel chose to visit the village with her friends. She brought a painting and shared her own story.",
        "Rapunzel chọn đến làng cùng bạn. Cô mang tranh và kể truyện của riêng mình."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Hanging lantern walkway.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Lối đi đèn lồng treo."
       ]
      },
      {
@@ -1657,6 +1905,10 @@ export const storyBooks = [
       "model": [
        "The next morning, Rapunzel opened her art room. A new friend arrived, and together they painted another adventure.",
        "Sáng hôm sau, Rapunzel mở phòng tranh. Bạn mới đến và cả hai vẽ chuyến phiêu lưu khác."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Hanging lantern walkway.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Lối đi đèn lồng treo."
       ]
      }
     ]
@@ -1728,6 +1980,10 @@ export const storyBooks = [
       "model": [
        "I can draw the flower beds on the map. The gardeners can clear the thorny branches.",
        "Mình vẽ bồn hoa lên bản đồ. Thợ vườn dọn các cành gai."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Waking flower garden.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Vườn hoa thức giấc."
       ]
      },
      {
@@ -1739,6 +1995,10 @@ export const storyBooks = [
       "model": [
        "I am planning a path with yellow flowers and a shady seat. Aurora can rest and enjoy the birds.",
        "Mình làm lối hoa vàng và ghế mát. Aurora có thể nghỉ và ngắm chim."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Waking flower garden.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Vườn hoa thức giấc."
       ]
      },
      {
@@ -1750,6 +2010,10 @@ export const storyBooks = [
       "model": [
        "We make a clear path and plant new flowers. When everyone wakes, the garden will feel welcoming.",
        "Mình dọn lối và trồng hoa mới. Khi mọi người dậy, khu vườn sẽ đón chào."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Waking flower garden.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Vườn hoa thức giấc."
       ]
      }
     ]
@@ -1804,6 +2068,10 @@ export const storyBooks = [
       "model": [
        "She can wash, get dressed and have breakfast. Then she can take a short walk in the garden.",
        "Cô có thể vệ sinh, thay đồ, ăn sáng. Rồi đi dạo ngắn trong vườn."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Morning clock tower.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Tháp đồng hồ buổi sáng."
       ]
      },
      {
@@ -1815,6 +2083,10 @@ export const storyBooks = [
       "model": [
        "What time does breakfast begin in the castle? I would like to help set the table.",
        "Mấy giờ lâu đài ăn sáng ạ? Cháu muốn giúp bày bàn."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Morning clock tower.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Tháp đồng hồ buổi sáng."
       ]
      },
      {
@@ -1826,6 +2098,10 @@ export const storyBooks = [
       "model": [
        "A long sleeping spell is make-believe. In real life, we rest at night and wake up for a new day.",
        "Giấc ngủ phép dài là tưởng tượng. Ngoài đời, mình nghỉ ban đêm rồi dậy đón ngày mới."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Morning clock tower.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Tháp đồng hồ buổi sáng."
       ]
      }
     ]
@@ -1880,6 +2156,10 @@ export const storyBooks = [
       "model": [
        "Welcome back, Aurora! Would you like to visit the flower garden or the new clock tower?",
        "Mừng bạn trở lại, Aurora! Bạn muốn xem vườn hoa hay tháp đồng hồ mới?"
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Aurora’s welcome pavilion.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Nhà đón khách Aurora."
       ]
      },
      {
@@ -1891,6 +2171,10 @@ export const storyBooks = [
       "model": [
        "We cleared a path and built a welcome pavilion. We hoped you would enjoy a peaceful morning here.",
        "Mình dọn lối và xây nhà đón khách. Mình mong bạn có buổi sáng yên bình ở đây."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Aurora’s welcome pavilion.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Nhà đón khách Aurora."
       ]
      },
      {
@@ -1902,6 +2186,10 @@ export const storyBooks = [
       "model": [
        "Aurora chose to become a garden explorer. She invited her friends, and every week they discovered a new flower.",
        "Aurora chọn làm nhà khám phá vườn. Cô mời bạn và mỗi tuần tìm một loài hoa mới."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Aurora’s welcome pavilion.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Nhà đón khách Aurora."
       ]
      }
     ]
@@ -1973,6 +2261,10 @@ export const storyBooks = [
       "model": [
        "What supplies should we check before we leave? I have water, a notebook and a map.",
        "Mình nên kiểm tra đồ gì trước khi đi? Mình có nước, sổ và bản đồ."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Research base camp.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Trại nghiên cứu."
       ]
      },
      {
@@ -1984,6 +2276,10 @@ export const storyBooks = [
       "model": [
        "These dinosaurs lived long before modern humans. Doraemon’s time door is part of our imaginary story.",
        "Những khủng long này sống trước người hiện đại rất lâu. Cửa thời gian là một phần truyện tưởng tượng."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Research base camp.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Trại nghiên cứu."
       ]
      },
      {
@@ -1995,6 +2291,10 @@ export const storyBooks = [
       "model": [
        "I can check the map while you count our supplies. Then we can plan an observation walk.",
        "Mình xem bản đồ còn bạn đếm đồ. Sau đó cả đội lên kế hoạch đi quan sát."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Research base camp.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Trại nghiên cứu."
       ]
      }
     ]
@@ -2049,6 +2349,10 @@ export const storyBooks = [
       "model": [
        "It has a long neck and a long tail. It is reaching towards the leaves by the river.",
        "Nó có cổ và đuôi dài. Nó vươn về phía lá bên sông."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Long-neck observation deck.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Đài quan sát cổ dài."
       ]
      },
      {
@@ -2060,6 +2364,10 @@ export const storyBooks = [
       "model": [
        "It is eating leaves, so it is a plant eater. We can watch quietly from this deck.",
        "Nó ăn lá nên là loài ăn thực vật. Mình quan sát yên lặng từ đài này."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Long-neck observation deck.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Đài quan sát cổ dài."
       ]
      },
      {
@@ -2071,6 +2379,10 @@ export const storyBooks = [
       "model": [
        "I would draw its long neck and write where I saw it. My notes can help me remember the observation.",
        "Mình vẽ cổ dài và ghi chỗ thấy nó. Ghi chép giúp mình nhớ điều đã quan sát."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Long-neck observation deck.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Đài quan sát cổ dài."
       ]
      }
     ]
@@ -2125,6 +2437,10 @@ export const storyBooks = [
       "model": [
        "I want to record the shape and the distance between the prints. Could you help me draw them?",
        "Mình ghi hình dạng và khoảng cách dấu chân. Bạn giúp mình vẽ nhé?"
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Footprint research trail.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Đường nghiên cứu dấu chân."
       ]
      },
      {
@@ -2136,6 +2452,10 @@ export const storyBooks = [
       "model": [
        "The print shows the foot’s shape, but it does not show skin colour. We need other evidence for that.",
        "Dấu in cho thấy hình bàn chân chứ không thấy màu da. Mình cần bằng chứng khác."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Footprint research trail.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Đường nghiên cứu dấu chân."
       ]
      },
      {
@@ -2147,6 +2467,10 @@ export const storyBooks = [
       "model": [
        "First we noticed the prints, then we measured and drew them. We wrote down what we knew and what we did not know.",
        "Đầu tiên mình thấy dấu, rồi đo và vẽ. Cả đội ghi điều đã biết và chưa biết."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Footprint research trail.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Đường nghiên cứu dấu chân."
       ]
      }
     ]
@@ -2201,6 +2525,10 @@ export const storyBooks = [
       "model": [
        "A fossil is a preserved trace of life from long ago. It can help us learn about ancient animals.",
        "Hóa thạch là dấu sự sống xưa được lưu giữ. Nó giúp mình học về động vật cổ."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Fossil learning lab.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Phòng học hóa thạch."
       ]
      },
      {
@@ -2212,6 +2540,10 @@ export const storyBooks = [
       "model": [
        "Where could we find more information about this fossil? We could compare it with a museum guide.",
        "Mình tìm thêm thông tin hóa thạch này ở đâu? Mình so với sách hướng dẫn bảo tàng được."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Fossil learning lab.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Phòng học hóa thạch."
       ]
      },
      {
@@ -2223,6 +2555,10 @@ export const storyBooks = [
       "model": [
        "A researcher records where a fossil was found and what it looks like. Careful notes help others study it.",
        "Nhà nghiên cứu ghi nơi tìm và hình dáng hóa thạch. Ghi chép cẩn thận giúp người khác tìm hiểu."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Fossil learning lab.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Phòng học hóa thạch."
       ]
      }
     ]
@@ -2277,6 +2613,10 @@ export const storyBooks = [
       "model": [
        "Welcome to our dinosaur exhibition! You can see our footprint drawings and our sauropod observation notes.",
        "Chào mừng đến triển lãm khủng long! Mời xem tranh dấu chân và sổ quan sát cổ dài."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Dinosaur discovery museum.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Bảo tàng khám phá khủng long."
       ]
      },
      {
@@ -2288,6 +2628,10 @@ export const storyBooks = [
       "model": [
        "The time door was imaginary, but fossils and dinosaur tracks are real things scientists study.",
        "Cửa thời gian là tưởng tượng, còn hóa thạch và dấu khủng long là thứ nhà khoa học thật nghiên cứu."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Dinosaur discovery museum.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Bảo tàng khám phá khủng long."
       ]
      },
      {
@@ -2299,6 +2643,10 @@ export const storyBooks = [
       "model": [
        "Next time we could ask a new question and compare more evidence. We will change our ideas if the evidence changes.",
        "Lần sau mình hỏi câu mới và so thêm bằng chứng. Bằng chứng đổi thì mình cập nhật ý."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Dinosaur discovery museum.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Bảo tàng khám phá khủng long."
       ]
      }
     ]
@@ -2370,6 +2718,10 @@ export const storyBooks = [
       "model": [
        "I hope we can visit a coral reef. I would like to observe the fish without disturbing them.",
        "Mình mong đến rạn san hô. Mình muốn ngắm cá mà không làm phiền."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Ocean research station.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Trạm nghiên cứu biển."
       ]
      },
      {
@@ -2381,6 +2733,10 @@ export const storyBooks = [
       "model": [
        "What supplies does our ocean station need? I can bring a camera and a waterproof notebook.",
        "Trạm biển cần đồ gì? Mình mang máy ảnh và sổ chống nước được."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Ocean research station.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Trạm nghiên cứu biển."
       ]
      },
      {
@@ -2392,6 +2748,10 @@ export const storyBooks = [
       "model": [
        "We are exploring the ocean to learn about sea life. We will observe carefully and share what we discover.",
        "Mình khám phá biển để học về sinh vật biển. Cả đội quan sát kỹ và chia sẻ khám phá."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Ocean research station.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Trạm nghiên cứu biển."
       ]
      }
     ]
@@ -2446,6 +2806,10 @@ export const storyBooks = [
       "model": [
        "The small fish swim between the corals. The reef gives them places to hide and find food.",
        "Cá nhỏ bơi giữa san hô. Rạn cho chúng chỗ ẩn và tìm thức ăn."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Coral viewing room.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Phòng ngắm san hô."
       ]
      },
      {
@@ -2457,6 +2821,10 @@ export const storyBooks = [
       "model": [
        "We can watch through the window without touching the corals. We want to keep their home healthy.",
        "Mình ngắm qua cửa sổ mà không chạm san hô. Mình muốn giữ nhà chúng khỏe."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Coral viewing room.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Phòng ngắm san hô."
       ]
      },
      {
@@ -2468,6 +2836,10 @@ export const storyBooks = [
       "model": [
        "Corals are animals, even though some look like plants. Together they can form homes for many sea creatures.",
        "San hô là động vật dù có loài giống cây. Chúng cùng tạo nhà cho nhiều sinh vật biển."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Coral viewing room.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Phòng ngắm san hô."
       ]
      }
     ]
@@ -2522,6 +2894,10 @@ export const storyBooks = [
       "model": [
        "A whale is a mammal and needs to breathe air. It comes to the surface to use its blowhole.",
        "Cá voi là động vật có vú và cần hít không khí. Nó lên mặt nước để thở qua lỗ thở."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Whale observation deck.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Đài quan sát cá voi."
       ]
      },
      {
@@ -2533,6 +2909,10 @@ export const storyBooks = [
       "model": [
        "Both live in the sea, but a whale breathes air. Most fish take oxygen from water using gills.",
        "Cả hai sống ở biển, nhưng cá voi hít không khí. Phần lớn cá lấy ôxy trong nước bằng mang."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Whale observation deck.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Đài quan sát cá voi."
       ]
      },
      {
@@ -2544,6 +2924,10 @@ export const storyBooks = [
       "model": [
        "We will watch from a distance and give the whale space. We can draw what we see without chasing it.",
        "Mình nhìn từ xa và để cá voi có không gian. Cả đội vẽ điều thấy mà không đuổi theo."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Whale observation deck.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Đài quan sát cá voi."
       ]
      }
     ]
@@ -2598,6 +2982,10 @@ export const storyBooks = [
       "model": [
        "We can sort the model litter and add bins for visitors. We will leave the turtle nests alone.",
        "Mình phân loại rác mẫu và thêm thùng cho khách. Cả đội không làm phiền tổ rùa."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Turtle beach care station.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Trạm chăm bãi rùa."
       ]
      },
      {
@@ -2609,6 +2997,10 @@ export const storyBooks = [
       "model": [
        "Where should we stand to avoid disturbing the nest? We would like to learn while giving the turtles space.",
        "Mình nên đứng đâu để không làm phiền tổ? Mình muốn học mà vẫn để rùa có không gian."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Turtle beach care station.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Trạm chăm bãi rùa."
       ]
      },
      {
@@ -2620,6 +3012,10 @@ export const storyBooks = [
       "model": [
        "I can use my refillable water bottle and put litter in the right bin. Small habits can help keep the sea cleaner.",
        "Mình dùng bình nước nhiều lần và bỏ rác đúng thùng. Thói quen nhỏ giúp biển sạch hơn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Turtle beach care station.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Trạm chăm bãi rùa."
       ]
      }
     ]
@@ -2674,6 +3070,10 @@ export const storyBooks = [
       "model": [
        "First we watched the coral reef. Then we learned how whales breathe. Finally, we helped care for a turtle beach.",
        "Đầu tiên mình ngắm rạn san hô. Rồi học cá voi thở. Cuối cùng giúp chăm bãi rùa."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Ocean discovery centre.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Trung tâm khám phá biển."
       ]
      },
      {
@@ -2685,6 +3085,10 @@ export const storyBooks = [
       "model": [
        "I would like to study an octopus because I wonder how it uses its arms. We could look for a new science book.",
        "Mình muốn học về bạch tuộc vì tò mò nó dùng tay thế nào. Mình tìm sách khoa học mới được."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Ocean discovery centre.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Trung tâm khám phá biển."
       ]
      },
      {
@@ -2696,6 +3100,10 @@ export const storyBooks = [
       "model": [
        "The friends returned to shore with their drawings. They shared their discoveries and invited visitors to keep the beach clean.",
        "Các bạn về bờ với tranh. Họ chia sẻ khám phá và mời khách giữ bãi biển sạch."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Ocean discovery centre.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Trung tâm khám phá biển."
       ]
      }
     ]
@@ -2767,6 +3175,10 @@ export const storyBooks = [
       "model": [
        "Our rocket is heading towards the Moon. We plan to build a small research base there.",
        "Tên lửa của đội đến Mặt Trăng. Mình định xây căn cứ nghiên cứu nhỏ ở đó."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Mission launch pad.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Bệ phóng nhiệm vụ."
       ]
      },
      {
@@ -2778,6 +3190,10 @@ export const storyBooks = [
       "model": [
        "Could you confirm my launch job? I am checking the mission list before the countdown.",
        "Bạn xác nhận việc phóng của mình nhé? Mình đang xem danh sách trước khi đếm ngược."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Mission launch pad.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Bệ phóng nhiệm vụ."
       ]
      },
      {
@@ -2789,6 +3205,10 @@ export const storyBooks = [
       "model": [
        "Clear roles help the team know what to check. We can share information instead of all doing the same job.",
        "Vai trò rõ giúp đội biết kiểm tra gì. Mình chia sẻ thông tin thay vì cùng làm một việc."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Mission launch pad.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Bệ phóng nhiệm vụ."
       ]
      }
     ]
@@ -2843,6 +3263,10 @@ export const storyBooks = [
       "model": [
        "There is no breathable air on the Moon. Our spacesuits provide the air and protection we need.",
        "Mặt Trăng không có không khí để thở. Đồ vũ trụ cung cấp khí và bảo vệ mình."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Moon living base.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Căn cứ sống trên Mặt Trăng."
       ]
      },
      {
@@ -2854,6 +3278,10 @@ export const storyBooks = [
       "model": [
        "I would add a place to rest and a table for experiments. The room must also have safe air inside.",
        "Mình thêm chỗ nghỉ và bàn thí nghiệm. Phòng cũng phải có không khí an toàn bên trong."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Moon living base.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Căn cứ sống trên Mặt Trăng."
       ]
      },
      {
@@ -2865,6 +3293,10 @@ export const storyBooks = [
       "model": [
        "Let us follow the airlock steps carefully. We will check the doors and listen to mission control.",
        "Mình theo các bước buồng khóa khí cẩn thận nhé. Cả đội kiểm tra cửa và nghe điều khiển."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Moon living base.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Căn cứ sống trên Mặt Trăng."
       ]
      }
     ]
@@ -2919,6 +3351,10 @@ export const storyBooks = [
       "model": [
        "Earth looks blue and white from here. I can imagine its oceans, clouds and the places where people live.",
        "Trái Đất trông xanh và trắng từ đây. Mình hình dung biển, mây và nơi mọi người sống."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Earth observation window.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Cửa sổ quan sát Trái Đất."
       ]
      },
      {
@@ -2930,6 +3366,10 @@ export const storyBooks = [
       "model": [
        "Earth has an atmosphere with air we can breathe. On the Moon, we need special equipment to stay alive.",
        "Trái Đất có khí quyển với khí để thở. Trên Mặt Trăng, mình cần thiết bị đặc biệt để sống."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Earth observation window.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Cửa sổ quan sát Trái Đất."
       ]
      },
      {
@@ -2941,6 +3381,10 @@ export const storyBooks = [
       "model": [
        "Hello, Earth! Seeing our home from far away reminds me to care for its water, air and living things.",
        "Chào Trái Đất! Nhìn nhà từ xa nhắc mình giữ gìn nước, khí và sinh vật."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Earth observation window.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Cửa sổ quan sát Trái Đất."
       ]
      }
     ]
@@ -2995,6 +3439,10 @@ export const storyBooks = [
       "model": [
        "What are Saturn’s rings made of? Through the telescope, they look like bright bands.",
        "Vành đai Sao Thổ gồm gì? Nhìn qua kính, chúng giống những dải sáng."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Planet telescope dome.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Vòm kính thiên văn."
       ]
      },
      {
@@ -3006,6 +3454,10 @@ export const storyBooks = [
       "model": [
        "Saturn is a gas giant, not a rocky world like the Moon. We are learning about it from our telescope.",
        "Sao Thổ là hành tinh khí, không phải thế giới đá như Mặt Trăng. Mình tìm hiểu qua kính."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Planet telescope dome.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Vòm kính thiên văn."
       ]
      },
      {
@@ -3017,6 +3469,10 @@ export const storyBooks = [
       "model": [
        "The Moon has a rocky surface, while Saturn is a gas giant. Both are interesting places to study.",
        "Mặt Trăng có bề mặt đá, còn Sao Thổ là hành tinh khí. Cả hai đều đáng tìm hiểu."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Planet telescope dome.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Vòm kính thiên văn."
       ]
      }
     ]
@@ -3071,6 +3527,10 @@ export const storyBooks = [
       "model": [
        "We learned that the Moon has no breathable air and that Saturn has icy rings. Our team kept careful notes.",
        "Mình học Mặt Trăng không có khí để thở, Sao Thổ có vành băng. Đội ghi chép cẩn thận."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Space discovery observatory.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Đài khám phá vũ trụ."
       ]
      },
      {
@@ -3082,6 +3542,10 @@ export const storyBooks = [
       "model": [
        "I would like to learn about Mars and its rocks. My new question is how scientists look for signs of past water.",
        "Mình muốn học Sao Hỏa và đá của nó. Câu hỏi mới là nhà khoa học tìm dấu nước xưa thế nào."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Space discovery observatory.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Đài khám phá vũ trụ."
       ]
      },
      {
@@ -3093,6 +3557,10 @@ export const storyBooks = [
       "model": [
        "First our team launched a rocket. We built a Moon base and observed Earth and Saturn. Finally, we returned with discoveries to share.",
        "Đầu tiên đội phóng tên lửa. Mình xây căn cứ, ngắm Trái Đất và Sao Thổ. Cuối cùng về chia sẻ khám phá."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Space discovery observatory.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Đài khám phá vũ trụ."
       ]
      }
     ]
@@ -3164,6 +3632,10 @@ export const storyBooks = [
       "model": [
        "Where should we build our shelter? Let us choose a place away from the river edge.",
        "Mình dựng chỗ trú ở đâu? Chọn nơi cách mép sông nhé."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Ice Age research shelter.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Chỗ trú nghiên cứu băng hà."
       ]
      },
      {
@@ -3175,6 +3647,10 @@ export const storyBooks = [
       "model": [
        "I will wear a warm coat, a hat and sturdy boots. I want to stay comfortable while we observe.",
        "Mình mặc áo ấm, đội mũ, đi bốt chắc. Mình muốn thoải mái khi quan sát."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Ice Age research shelter.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Chỗ trú nghiên cứu băng hà."
       ]
      },
      {
@@ -3186,6 +3662,10 @@ export const storyBooks = [
       "model": [
        "The wind is cold, so we need a place to rest and check our supplies. Then we can plan a careful walk.",
        "Gió lạnh nên mình cần chỗ nghỉ và kiểm tra đồ. Rồi mới lên kế hoạch đi cẩn thận."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Ice Age research shelter.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Chỗ trú nghiên cứu băng hà."
       ]
      }
     ]
@@ -3240,6 +3720,10 @@ export const storyBooks = [
       "model": [
        "The large mammoth has long hair and curved tusks. Its calf is walking close beside it.",
        "Ma mút lớn có lông dài và ngà cong. Con nhỏ đi sát bên."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Mammoth observation point.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Điểm ngắm voi ma mút."
       ]
      },
      {
@@ -3251,6 +3735,10 @@ export const storyBooks = [
       "model": [
        "Both have trunks and are related, but the woolly mammoth had a much hairier coat for a cold environment.",
        "Cả hai có vòi và cùng họ, nhưng ma mút có bộ lông dày hơn nhiều trong môi trường lạnh."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Mammoth observation point.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Điểm ngắm voi ma mút."
       ]
      },
      {
@@ -3262,6 +3750,10 @@ export const storyBooks = [
       "model": [
        "We want to give the mammoth family space. Watching from our lookout lets us learn without disturbing them.",
        "Mình muốn gia đình ma mút có không gian. Ngắm từ đài giúp mình học mà không làm phiền."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Mammoth observation point.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Điểm ngắm voi ma mút."
       ]
      }
     ]
@@ -3316,6 +3808,10 @@ export const storyBooks = [
       "model": [
        "T. rex lived millions of years before people. We should put the two pictures far apart on our timeline.",
        "T. rex sống trước con người hàng triệu năm. Mình đặt hai ảnh cách xa trên dòng thời gian."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Ancient timeline museum.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Bảo tàng dòng thời gian."
       ]
      },
      {
@@ -3327,6 +3823,10 @@ export const storyBooks = [
       "model": [
        "On the dinosaur trip, we studied sauropods and ancient tracks. On this trip, we are learning about mammoths and early people.",
        "Chuyến khủng long, mình học cổ dài và dấu cổ. Chuyến này học ma mút và người xưa."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Ancient timeline museum.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Bảo tàng dòng thời gian."
       ]
      },
      {
@@ -3338,6 +3838,10 @@ export const storyBooks = [
       "model": [
        "The imaginary time door lets our characters visit different periods. In real life, scientists use evidence to study the past.",
        "Cửa thời gian tưởng tượng cho nhân vật đến nhiều thời kỳ. Ngoài đời, nhà khoa học dùng bằng chứng học quá khứ."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Ancient timeline museum.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Bảo tàng dòng thời gian."
       ]
      }
     ]
@@ -3392,6 +3896,10 @@ export const storyBooks = [
       "model": [
        "This picture shows a stone tool. It is evidence that can help researchers ask questions about past human life.",
        "Ảnh này là công cụ đá. Nó là bằng chứng giúp nhà nghiên cứu hỏi về đời sống xưa."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Early people learning hut.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Nhà học về người cổ."
       ]
      },
      {
@@ -3403,6 +3911,10 @@ export const storyBooks = [
       "model": [
        "How did people use this object? I would like to compare it with other tools before guessing.",
        "Người xưa dùng vật này thế nào? Mình muốn so với dụng cụ khác trước khi đoán."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Early people learning hut.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Nhà học về người cổ."
       ]
      },
      {
@@ -3414,6 +3926,10 @@ export const storyBooks = [
       "model": [
        "The stone tool is evidence, but my story about its owner is an idea. I should say which parts I know and which parts I imagine.",
        "Công cụ đá là bằng chứng, truyện về chủ nó là ý tưởng. Mình nên nói phần biết và phần tưởng tượng."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Early people learning hut.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Nhà học về người cổ."
       ]
      }
     ]
@@ -3468,6 +3984,10 @@ export const storyBooks = [
       "model": [
        "Whales breathe air in today’s ocean, while woolly mammoths lived in the past. Both are mammals with different ways of life.",
        "Cá voi hít khí ở biển ngày nay, ma mút sống trong quá khứ. Cả hai có vú nhưng cách sống khác."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Explorers’ story festival.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Ngày hội truyện khám phá."
       ]
      },
      {
@@ -3479,6 +3999,10 @@ export const storyBooks = [
       "model": [
        "Thank you for helping me check the map. Exploring with a kind friend makes it easier to ask new questions.",
        "Cảm ơn bạn giúp mình xem bản đồ. Khám phá với bạn tử tế giúp mình dễ hỏi điều mới."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Explorers’ story festival.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Ngày hội truyện khám phá."
       ]
      },
      {
@@ -3490,6 +4014,10 @@ export const storyBooks = [
       "model": [
        "Our team found a lost notebook in a snowy valley. We followed its map, met a new friend and returned it to its owner.",
        "Đội mình tìm thấy sổ thất lạc ở thung lũng tuyết. Mình theo bản đồ, gặp bạn mới rồi trả sổ cho chủ."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Explorers’ story festival.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Ngày hội truyện khám phá."
       ]
      }
     ]
@@ -3561,6 +4089,10 @@ export const storyBooks = [
       "model": [
        "Welcome to our crystal palace! The snowflake sign marks the entrance for our guests.",
        "Chào mừng đến cung điện pha lê! Biển bông tuyết đánh dấu lối cho khách."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Snowflake palace gate.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Cổng cung điện bông tuyết."
       ]
      },
      {
@@ -3572,6 +4104,10 @@ export const storyBooks = [
       "model": [
        "How can I help with the entrance, Elsa? I could design a sign or make room for our visitors.",
        "Mình giúp lối vào thế nào, Elsa? Mình thiết kế biển hoặc tạo chỗ cho khách được."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Snowflake palace gate.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Cổng cung điện bông tuyết."
       ]
      },
      {
@@ -3583,6 +4119,10 @@ export const storyBooks = [
       "model": [
        "Our instant palace is pretend, but snowflakes are real ice crystals. I can enjoy the story and learn a real fact.",
        "Cung điện tức thì là tưởng tượng, nhưng bông tuyết là tinh thể băng thật. Mình vừa thích truyện vừa học điều thật."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Snowflake palace gate.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Cổng cung điện bông tuyết."
       ]
      }
     ]
@@ -3637,6 +4177,10 @@ export const storyBooks = [
       "model": [
        "Our bridge connects the palace entrance to the snowy garden. Guests can follow the clear path across it.",
        "Cầu nối cửa cung điện với vườn tuyết. Khách theo lối rõ qua cầu."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Crystal garden bridge.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Cầu vườn pha lê."
       ]
      },
      {
@@ -3648,6 +4192,10 @@ export const storyBooks = [
       "model": [
        "Let us listen to each plan before choosing. We can share the jobs and check our work together.",
        "Mình nghe từng kế hoạch trước khi chọn. Cả đội chia việc rồi cùng kiểm tra."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Crystal garden bridge.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Cầu vườn pha lê."
       ]
      },
      {
@@ -3659,6 +4207,10 @@ export const storyBooks = [
       "model": [
        "After crossing the bridge, visitors can see the snow garden. I would show them the sparkling trees.",
        "Qua cầu, khách ngắm vườn tuyết. Mình dẫn họ xem cây lấp lánh."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Crystal garden bridge.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Cầu vườn pha lê."
       ]
      }
     ]
@@ -3713,6 +4265,10 @@ export const storyBooks = [
       "model": [
        "When snow gets warm enough, it melts into water. That is different from your magical snowman story.",
        "Khi đủ ấm, tuyết tan thành nước. Điều đó khác truyện người tuyết phép của bạn."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Four seasons library.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Thư viện bốn mùa."
       ]
      },
      {
@@ -3724,6 +4280,10 @@ export const storyBooks = [
       "model": [
        "I enjoy spring because I can see new flowers. I would put a picture of blossoms in our seasons room.",
        "Mình thích xuân vì thấy hoa mới. Mình treo tranh hoa trong phòng bốn mùa."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Four seasons library.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Thư viện bốn mùa."
       ]
      },
      {
@@ -3735,6 +4295,10 @@ export const storyBooks = [
       "model": [
        "One picture could show a snowy mountain, and another could show a sunny beach. Places can have different weather.",
        "Một tranh là núi tuyết, tranh kia là biển nắng. Mỗi nơi có thời tiết khác nhau."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Four seasons library.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Thư viện bốn mùa."
       ]
      }
     ]
@@ -3789,6 +4353,10 @@ export const storyBooks = [
       "model": [
        "Would you like to tell a story or listen with me? You can also take a quiet break when you need one.",
        "Bạn muốn kể hay ngồi nghe với mình? Bạn cũng có thể nghỉ yên tĩnh khi cần."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Northern lights celebration hall.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Sảnh hội cực quang."
       ]
      },
      {
@@ -3800,6 +4368,10 @@ export const storyBooks = [
       "model": [
        "First we made the entrance and bridge. Then we built a seasons library. Finally, we opened a hall for every voice.",
        "Đầu tiên mình làm cổng và cầu. Rồi xây thư viện mùa. Cuối cùng mở sảnh cho mọi tiếng nói."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Northern lights celebration hall.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Sảnh hội cực quang."
       ]
      },
      {
@@ -3811,6 +4383,10 @@ export const storyBooks = [
       "model": [
        "We could make a story festival under the northern lights. Each friend could bring a picture and tell a different adventure.",
        "Mình làm hội truyện dưới cực quang. Mỗi bạn mang tranh và kể chuyến đi khác."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Northern lights celebration hall.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Sảnh hội cực quang."
       ]
      }
     ]
@@ -3882,6 +4458,10 @@ export const storyBooks = [
       "model": [
        "What would your community like in the story house? I would like to listen before drawing my plan.",
        "Cộng đồng bạn muốn gì trong nhà kể chuyện? Mình muốn lắng nghe trước khi vẽ."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Riverside story house.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Nhà kể chuyện bên sông."
       ]
      },
      {
@@ -3893,6 +4473,10 @@ export const storyBooks = [
       "model": [
        "I would add a reading corner and a table for guests. There would be room for different stories and ideas.",
        "Mình thêm góc đọc và bàn đón khách. Có chỗ cho nhiều truyện và ý khác nhau."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Riverside story house.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Nhà kể chuyện bên sông."
       ]
      },
      {
@@ -3904,6 +4488,10 @@ export const storyBooks = [
       "model": [
        "Our adventure uses an animated character in an imagined village. To learn real history, we need reliable sources and people’s own accounts.",
        "Chuyến đi dùng nhân vật hoạt hình trong làng tưởng tượng. Học lịch sử thật cần nguồn đáng tin và lời kể của con người."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Riverside story house.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Nhà kể chuyện bên sông."
       ]
      }
     ]
@@ -3958,6 +4546,10 @@ export const storyBooks = [
       "model": [
        "I can see reeds beside the water and hear birds nearby. I will watch quietly so I do not disturb them.",
        "Mình thấy lau bên nước và nghe chim gần đó. Mình ngắm yên lặng để không làm phiền."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to River observation trail.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Lối quan sát sông."
       ]
      },
      {
@@ -3969,6 +4561,10 @@ export const storyBooks = [
       "model": [
        "Which animals use these plants for shelter? We could observe from the path and look in a nature guide.",
        "Con vật nào dùng cây này làm chỗ trú? Mình quan sát từ lối đi rồi xem sách thiên nhiên."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to River observation trail.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Lối quan sát sông."
       ]
      },
      {
@@ -3980,6 +4576,10 @@ export const storyBooks = [
       "model": [
        "I stayed on the path and left the animals alone. That way I could learn without changing their home.",
        "Mình ở trên lối và để yên các con vật. Nhờ vậy mình học mà không thay đổi nhà chúng."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to River observation trail.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Lối quan sát sông."
       ]
      }
     ]
@@ -4034,6 +4634,10 @@ export const storyBooks = [
       "model": [
        "Would you like to share a story that matters to you? You can choose what you feel comfortable telling.",
        "Bạn muốn kể truyện có ý nghĩa với mình không? Bạn chọn điều thấy thoải mái để kể."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Community story garden.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Vườn chuyện cộng đồng."
       ]
      },
      {
@@ -4045,6 +4649,10 @@ export const storyBooks = [
       "model": [
        "We listened to the community, drew a plan and made a welcoming room. Then we added a trail and a story garden.",
        "Mình nghe cộng đồng, vẽ kế hoạch, làm phòng đón bạn. Rồi thêm lối và vườn kể chuyện."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Community story garden.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Vườn chuyện cộng đồng."
       ]
      },
      {
@@ -4056,6 +4664,10 @@ export const storyBooks = [
       "model": [
        "Two friends met by the river and shared different memories. They listened, asked kind questions and decided to build something together.",
        "Hai bạn gặp bên sông và chia sẻ ký ức khác nhau. Họ lắng nghe, hỏi tử tế và quyết xây một thứ cùng nhau."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Community story garden.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Vườn chuyện cộng đồng."
       ]
      }
     ]
@@ -4133,6 +4745,10 @@ export const storyBooks = [
       "model": [
        "I would like a cosy home with a blue roof and a flower garden. My friends could visit after our adventures.",
        "Mình muốn nhà ấm cúng có mái xanh và vườn hoa. Các bạn đến thăm sau những chuyến đi."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Home foundation.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Nền nhà."
       ]
      },
      {
@@ -4144,6 +4760,10 @@ export const storyBooks = [
       "model": [
        "Could you help me plan the rooms? I would put the reading room next to the garden.",
        "Bạn giúp mình xếp các phòng nhé? Mình đặt phòng đọc cạnh vườn."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Home foundation.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Nền nhà."
       ]
      },
      {
@@ -4155,6 +4775,10 @@ export const storyBooks = [
       "model": [
        "First we draw our ideas, and then we choose where each room goes. After that, we can build the foundation.",
        "Đầu tiên mình vẽ ý rồi chọn chỗ từng phòng. Sau đó có thể làm nền."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Home foundation.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Nền nhà."
       ]
      }
     ]
@@ -4209,6 +4833,10 @@ export const storyBooks = [
       "model": [
        "My bed will be beside the window, with a clear path to the door. I will put a toy on the shelf.",
        "Giường mình cạnh cửa sổ, có lối thoáng ra cửa. Mình đặt đồ chơi trên kệ."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Princess bedroom.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Phòng ngủ công chúa."
       ]
      },
      {
@@ -4220,6 +4848,10 @@ export const storyBooks = [
       "model": [
        "I would choose pink walls and a little star lamp. The room would feel calm and personal.",
        "Mình chọn tường hồng và đèn ngôi sao nhỏ. Phòng sẽ dịu dàng và có nét riêng."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Princess bedroom.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Phòng ngủ công chúa."
       ]
      },
      {
@@ -4231,6 +4863,10 @@ export const storyBooks = [
       "model": [
        "I can put toys in their places and keep the path clear. Then my bedroom will be easier to use.",
        "Mình cất đồ chơi đúng chỗ, giữ lối thoáng. Phòng sẽ dễ sử dụng hơn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Princess bedroom.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Phòng ngủ công chúa."
       ]
      }
     ]
@@ -4285,6 +4921,10 @@ export const storyBooks = [
       "model": [
        "Come and read with me in our new corner. You can choose a story, and I will choose a science book.",
        "Đến đọc với mình ở góc mới nhé. Bạn chọn truyện, mình chọn sách khoa học."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Home reading nook.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Góc đọc trong nhà."
       ]
      },
      {
@@ -4296,6 +4936,10 @@ export const storyBooks = [
       "model": [
        "I will keep my favourite stories on the low shelf. New books can go beside the reading lamp.",
        "Mình để truyện thích ở kệ thấp. Sách mới đặt cạnh đèn đọc."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Home reading nook.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Góc đọc trong nhà."
       ]
      },
      {
@@ -4307,6 +4951,10 @@ export const storyBooks = [
       "model": [
        "A little explorer found a glowing map inside a book. She invited her friends to discover where it would lead.",
        "Nhà khám phá nhỏ thấy bản đồ sáng trong sách. Bạn mời các bạn tìm xem nó dẫn đi đâu."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Home reading nook.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Góc đọc trong nhà."
       ]
      }
     ]
@@ -4361,6 +5009,10 @@ export const storyBooks = [
       "model": [
        "What would you enjoy for our shared meal? Please tell me if there is a food you cannot have.",
        "Bạn thích món gì cho bữa chung? Hãy nói nếu có món bạn không dùng được."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Home kitchen.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Bếp của ngôi nhà."
       ]
      },
      {
@@ -4372,6 +5024,10 @@ export const storyBooks = [
       "model": [
        "I can put out plates and cups. Then I can ask each friend where they would like to sit.",
        "Mình bày đĩa, cốc. Rồi hỏi mỗi bạn muốn ngồi đâu."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Home kitchen.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Bếp của ngôi nhà."
       ]
      },
      {
@@ -4383,6 +5039,10 @@ export const storyBooks = [
       "model": [
        "Our friends came to the kitchen with different ideas. We listened, shared the jobs and enjoyed a meal together.",
        "Bạn đến bếp với ý khác nhau. Mình lắng nghe, chia việc rồi cùng ăn vui."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Home kitchen.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Bếp của ngôi nhà."
       ]
      }
     ]
@@ -4437,6 +5097,10 @@ export const storyBooks = [
       "model": [
        "Come through the entrance and follow the flower path. Our garden seat is beside the little tree.",
        "Qua cửa rồi theo lối hoa nhé. Ghế vườn ở cạnh cây nhỏ."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Dream home garden.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Vườn nhà mơ ước."
       ]
      },
      {
@@ -4448,6 +5112,10 @@ export const storyBooks = [
       "model": [
        "I am proud of the reading nook because my friends can share stories there. I chose its colours myself.",
        "Mình tự hào góc đọc vì bạn có thể kể truyện ở đó. Mình tự chọn màu."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Dream home garden.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Vườn nhà mơ ước."
       ]
      },
      {
@@ -4459,6 +5127,10 @@ export const storyBooks = [
       "model": [
        "We began with a plan and built a bedroom, reading nook and kitchen. Finally, we planted a garden and welcomed our friends.",
        "Mình bắt đầu từ bản vẽ, xây phòng ngủ, góc đọc, bếp. Cuối cùng trồng vườn và đón bạn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Dream home garden.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Vườn nhà mơ ước."
       ]
      }
     ]
@@ -4488,8 +5160,8 @@ export const storyBooks = [
     ],
     "npc": "Marie Curie",
     "story": [
-     "Marie Curie was born in Warsaw and studied in Paris. Her research with Pierre Curie helped identify polonium and radium. She received Nobel Prizes in physics in 1903 and chemistry in 1911.",
-     "Marie Curie sinh ở Warsaw và học ở Paris. Nghiên cứu cùng Pierre Curie giúp xác định polonium, radium. Bà nhận Nobel Vật lý năm 1903 và Hóa học năm 1911."
+     "Marie Curie was born in Warsaw and studied in Paris. Her research with Pierre Curie helped identify polonium and radium. She received Nobel Prizes in physics in 1903 and chemistry in 1911.\n\nHer discoveries needed patient laboratory work, not a single lucky guess. Scientists kept notes and compared results. Marie worked with other researchers, and her story invites us to ask how people know something. A good learner can say, “I do not know yet,” and then choose one small question to explore. We can learn curiosity from this work without trying experiments with radioactive materials.",
+     "Marie Curie sinh ở Warsaw và học ở Paris. Nghiên cứu cùng Pierre Curie giúp xác định polonium, radium. Bà nhận Nobel Vật lý năm 1903 và Hóa học năm 1911.\n\nCác khám phá cần công việc phòng thí nghiệm kiên trì, không phải một lần đoán may. Nhà khoa học ghi chép và so sánh kết quả. Marie làm cùng các nhà nghiên cứu khác. Câu chuyện mời chúng mình hỏi con người biết một điều bằng cách nào. Người ham học có thể nói “Mình chưa biết” rồi chọn câu hỏi nhỏ để tìm hiểu. Con học tinh thần tò mò, không thử nghiệm với chất phóng xạ."
     ],
     "fact": [
      "Their work investigated radioactivity and helped identify polonium and radium.",
@@ -4560,6 +5232,10 @@ export const storyBooks = [
       "model": [
        "We can keep careful notes, ask for help and work step by step. We do not need to pretend we already know the answer.",
        "Mình ghi cẩn thận, nhờ giúp và làm từng bước. Mình không cần giả vờ đã biết đáp án."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -4574,6 +5250,97 @@ export const storyBooks = [
       "label": "Marie Curie · biography source",
       "url": "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/facts/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Curiosity",
+      "Tính tò mò ham học"
+     ],
+     "meaning": [
+      "Curiosity means asking questions and looking carefully for answers.",
+      "Ham học là đặt câu hỏi và tìm lời giải một cách cẩn thận."
+     ],
+     "example": [
+      "If a seed does not grow, ask what it needs. Keep notes instead of guessing.",
+      "Nếu hạt chưa mọc, con hỏi nó cần gì và ghi lại, thay vì đoán."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Which two Nobel fields did Marie Curie receive prizes in?",
+       "Marie Curie nhận Nobel trong hai lĩnh vực nào?"
+      ],
+      "options": [
+       [
+        "Physics and chemistry",
+        "Vật lý và hóa học"
+       ],
+       [
+        "Music and sport",
+        "Âm nhạc và thể thao"
+       ],
+       [
+        "Painting and cooking",
+        "Hội họa và nấu ăn"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Their work investigated radioactivity and helped identify polonium and radium.",
+       "Công trình của họ nghiên cứu phóng xạ và giúp xác định polonium, radium."
+      ]
+     },
+     {
+      "q": [
+       "What does curiosity mean here?",
+       "Ham học ở đây nghĩa là gì?"
+      ],
+      "options": [
+       [
+        "Pretending to know everything",
+        "Giả vờ biết hết"
+       ],
+       [
+        "Asking and checking carefully",
+        "Hỏi và kiểm tra cẩn thận"
+       ],
+       [
+        "Never asking for help",
+        "Không bao giờ nhờ giúp"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Curiosity means asking questions and looking carefully for answers.",
+       "Ham học là đặt câu hỏi và tìm lời giải một cách cẩn thận."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Marie Curie, which action could Bông try to practise curiosity?",
+       "Sau khi đọc về Marie Curie, Bông thử việc nào để tập tính tò mò ham học?"
+      ],
+      "options": [
+       [
+        "If a seed does not grow, ask what it needs. Keep notes instead of guessing.",
+        "Nếu hạt chưa mọc, con hỏi nó cần gì và ghi lại, thay vì đoán."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Curiosity means asking questions and looking carefully for answers. If a seed does not grow, ask what it needs. Keep notes instead of guessing.",
+       "Ham học là đặt câu hỏi và tìm lời giải một cách cẩn thận. Nếu hạt chưa mọc, con hỏi nó cần gì và ghi lại, thay vì đoán."
+      ]
+     }
     ]
    },
    {
@@ -4584,8 +5351,8 @@ export const storyBooks = [
     ],
     "npc": "Thomas Edison",
     "story": [
-     "Thomas Edison grew up in the United States and built a research laboratory. He and his team developed the phonograph and practical electric-light technology. Many people contributed to the history of lighting.",
-     "Thomas Edison lớn lên ở Mỹ và xây phòng nghiên cứu. Ông cùng đội phát triển máy ghi âm và công nghệ đèn điện thực dụng. Nhiều người góp sức trong lịch sử chiếu sáng."
+     "Thomas Edison grew up in the United States and built a research laboratory. He and his team developed the phonograph and practical electric-light technology. Many people contributed to the history of lighting.\n\nAn invention often changes through many versions. In a laboratory, workers can compare materials and write down what each test shows. A result that fails is information, not proof that a learner is bad. Edison was one contributor in a much longer history of invention. Remembering his colleagues helps us see that useful work can combine different skills and many small improvements.",
+     "Thomas Edison lớn lên ở Mỹ và xây phòng nghiên cứu. Ông cùng đội phát triển máy ghi âm và công nghệ đèn điện thực dụng. Nhiều người góp sức trong lịch sử chiếu sáng.\n\nPhát minh thường trải qua nhiều phiên bản. Trong phòng thí nghiệm, cộng sự so vật liệu và ghi điều mỗi lần thử cho thấy. Kết quả chưa thành công là thông tin, không chứng tỏ người học kém. Edison góp phần trong lịch sử phát minh lâu dài. Nhớ tới đồng nghiệp giúp mình thấy công việc có ích kết hợp nhiều kỹ năng và cải tiến nhỏ."
     ],
     "fact": [
      "They tested materials, recorded results and improved designs together.",
@@ -4656,6 +5423,10 @@ export const storyBooks = [
       "model": [
        "This design did not work yet. I can write down what happened and choose one change to test next.",
        "Thiết kế chưa chạy được. Mình ghi điều xảy ra rồi chọn một thay đổi để thử tiếp."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -4670,6 +5441,97 @@ export const storyBooks = [
       "label": "Thomas Edison · biography source",
       "url": "https://www.nps.gov/edis/learn/historyculture/edison-biography.htm"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Perseverance",
+      "Sự kiên trì"
+     ],
+     "meaning": [
+      "Perseverance means trying again with a thoughtful change, and resting when needed.",
+      "Kiên trì là thử lại với thay đổi có suy nghĩ, và nghỉ khi cần."
+     ],
+     "example": [
+      "If a paper bridge falls, change one fold and test again with an adult.",
+      "Nếu cầu giấy đổ, con đổi một nếp gấp rồi thử lại cùng người lớn."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Who helped develop practical electric lighting in Edison’s laboratory?",
+       "Ai giúp phát triển đèn điện thực dụng trong phòng Edison?"
+      ],
+      "options": [
+       [
+        "Only a magic fairy",
+        "Chỉ một bà tiên"
+       ],
+       [
+        "Edison and a team of workers",
+        "Edison và một đội cộng sự"
+       ],
+       [
+        "No one did experiments",
+        "Không ai thử nghiệm"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "They tested materials, recorded results and improved designs together.",
+       "Họ thử vật liệu, ghi kết quả và cùng cải tiến thiết kế."
+      ]
+     },
+     {
+      "q": [
+       "What is a useful response to a test that fails?",
+       "Làm gì có ích khi thử chưa thành công?"
+      ],
+      "options": [
+       [
+        "Hide the result",
+        "Giấu kết quả"
+       ],
+       [
+        "Blame a teammate",
+        "Đổ lỗi cho bạn"
+       ],
+       [
+        "Record it and change one thing",
+        "Ghi lại rồi đổi một điều"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Perseverance means trying again with a thoughtful change, and resting when needed.",
+       "Kiên trì là thử lại với thay đổi có suy nghĩ, và nghỉ khi cần."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Thomas Edison, which action could Bông try to practise perseverance?",
+       "Sau khi đọc về Thomas Edison, Bông thử việc nào để tập sự kiên trì?"
+      ],
+      "options": [
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "If a paper bridge falls, change one fold and test again with an adult.",
+        "Nếu cầu giấy đổ, con đổi một nếp gấp rồi thử lại cùng người lớn."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Perseverance means trying again with a thoughtful change, and resting when needed. If a paper bridge falls, change one fold and test again with an adult.",
+       "Kiên trì là thử lại với thay đổi có suy nghĩ, và nghỉ khi cần. Nếu cầu giấy đổ, con đổi một nếp gấp rồi thử lại cùng người lớn."
+      ]
+     }
     ]
    },
    {
@@ -4680,8 +5542,8 @@ export const storyBooks = [
     ],
     "npc": "Elon Musk",
     "story": [
-     "Elon Musk was born in South Africa. He helped create SpaceX and joined Tesla’s board in 2004. Engineers and many other workers contribute to the vehicles and rockets associated with these companies.",
-     "Elon Musk sinh ở Nam Phi. Ông giúp tạo SpaceX và tham gia hội đồng Tesla năm 2004. Kỹ sư cùng nhiều lao động góp sức làm xe, tên lửa của các công ty này."
+     "Elon Musk was born in South Africa. He helped create SpaceX and joined Tesla’s board in 2004. Engineers and many other workers contribute to the vehicles and rockets associated with these companies.\n\nA rocket needs far more than a drawing or an exciting promise. Many specialists calculate, build, test and check safety. New technology can bring benefits and also raise questions about resources, people and the environment. A famous person can make mistakes. We can study a project, recognise its team and ask for reliable evidence without agreeing with every choice its leader makes.",
+     "Elon Musk sinh ở Nam Phi. Ông giúp tạo SpaceX và tham gia hội đồng Tesla năm 2004. Kỹ sư cùng nhiều lao động góp sức làm xe, tên lửa của các công ty này.\n\nTên lửa cần nhiều hơn bản vẽ hay lời hứa hấp dẫn. Nhiều chuyên gia tính toán, chế tạo, thử và kiểm tra an toàn. Công nghệ mới có ích nhưng cũng đặt câu hỏi về tài nguyên, con người, môi trường. Người nổi tiếng có thể sai. Mình tìm hiểu dự án, ghi nhận cả đội và hỏi bằng chứng đáng tin mà không cần đồng ý mọi lựa chọn của lãnh đạo."
     ],
     "fact": [
      "Engineers, technicians and many other specialists work together and test designs.",
@@ -4752,6 +5614,10 @@ export const storyBooks = [
       "model": [
        "What evidence shows that it works? I would like to hear about the tests and the people who checked the results.",
        "Bằng chứng nào cho thấy nó chạy? Mình muốn nghe về thử nghiệm và người kiểm tra kết quả."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -4766,6 +5632,97 @@ export const storyBooks = [
       "label": "Elon Musk · biography source",
       "url": "https://ir.tesla.com/corporate/elon-musk"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Critical thinking",
+      "Tư duy phản biện"
+     ],
+     "meaning": [
+      "Critical thinking means asking for evidence, even when an idea sounds exciting.",
+      "Phản biện là hỏi bằng chứng, kể cả khi ý tưởng nghe hấp dẫn."
+     ],
+     "example": [
+      "Before believing an amazing robot video, ask who tested it and how.",
+      "Trước khi tin video rô-bốt kỳ diệu, con hỏi ai đã kiểm tra và kiểm tra thế nào."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What do large rocket projects need besides a leader’s ideas?",
+       "Dự án tên lửa lớn cần gì ngoài ý của lãnh đạo?"
+      ],
+      "options": [
+       [
+        "No calculations",
+        "Không cần tính toán"
+       ],
+       [
+        "Only one person",
+        "Chỉ một người"
+       ],
+       [
+        "Teams, testing and evidence",
+        "Đội ngũ, thử nghiệm và bằng chứng"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Engineers, technicians and many other specialists work together and test designs.",
+       "Kỹ sư, kỹ thuật viên và nhiều chuyên gia phối hợp, thử thiết kế."
+      ]
+     },
+     {
+      "q": [
+       "How should we judge an exciting technology claim?",
+       "Đánh giá lời giới thiệu công nghệ hấp dẫn thế nào?"
+      ],
+      "options": [
+       [
+        "Ask for reliable tests and evidence",
+        "Hỏi thử nghiệm và bằng chứng đáng tin"
+       ],
+       [
+        "Believe it because a famous person said it",
+        "Tin vì người nổi tiếng nói"
+       ],
+       [
+        "Ignore everyone who asks questions",
+        "Bỏ qua người đặt câu hỏi"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Critical thinking means asking for evidence, even when an idea sounds exciting.",
+       "Phản biện là hỏi bằng chứng, kể cả khi ý tưởng nghe hấp dẫn."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Elon Musk, which action could Bông try to practise critical thinking?",
+       "Sau khi đọc về Elon Musk, Bông thử việc nào để tập tư duy phản biện?"
+      ],
+      "options": [
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Before believing an amazing robot video, ask who tested it and how.",
+        "Trước khi tin video rô-bốt kỳ diệu, con hỏi ai đã kiểm tra và kiểm tra thế nào."
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Critical thinking means asking for evidence, even when an idea sounds exciting. Before believing an amazing robot video, ask who tested it and how.",
+       "Phản biện là hỏi bằng chứng, kể cả khi ý tưởng nghe hấp dẫn. Trước khi tin video rô-bốt kỳ diệu, con hỏi ai đã kiểm tra và kiểm tra thế nào."
+      ]
+     }
     ]
    },
    {
@@ -4776,8 +5733,8 @@ export const storyBooks = [
     ],
     "npc": "Steve Jobs",
     "story": [
-     "Steve Jobs grew up in California. In 1976 he co-founded Apple with Steve Wozniak and Ronald Wayne. Designers, engineers and other colleagues helped create the company’s products.",
-     "Steve Jobs lớn lên ở California. Năm 1976 ông cùng Steve Wozniak, Ronald Wayne lập Apple. Nhà thiết kế, kỹ sư và đồng nghiệp khác cùng làm sản phẩm."
+     "Steve Jobs grew up in California. In 1976 he co-founded Apple with Steve Wozniak and Ronald Wayne. Designers, engineers and other colleagues helped create the company’s products.\n\nA product can be clever and still be difficult to use. People who design tools need to notice what users can see, reach and understand. Jobs brought product ideas to teams with many different skills. His story gives us a question to practise: does this design help the person using it? Listening to feedback can be more useful than deciding that our first idea must be perfect.",
+     "Steve Jobs lớn lên ở California. Năm 1976 ông cùng Steve Wozniak, Ronald Wayne lập Apple. Nhà thiết kế, kỹ sư và đồng nghiệp khác cùng làm sản phẩm.\n\nSản phẩm có thể thông minh nhưng khó dùng. Người thiết kế cần để ý người dùng nhìn, chạm và hiểu được gì. Jobs mang ý tưởng sản phẩm tới đội có nhiều kỹ năng. Câu chuyện cho mình câu hỏi để tập: thiết kế này giúp người dùng chưa? Nghe phản hồi có ích hơn quyết rằng ý tưởng đầu đã hoàn hảo."
     ],
     "fact": [
      "The team brought together engineering, product ideas and business work.",
@@ -4848,6 +5805,10 @@ export const storyBooks = [
       "model": [
        "I would ask the person to try it and listen to their experience. Then our team could improve the design.",
        "Mình nhờ người dùng thử và nghe trải nghiệm. Sau đó đội mình cải tiến thiết kế."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -4862,6 +5823,97 @@ export const storyBooks = [
       "label": "Steve Jobs · biography source",
       "url": "https://computerhistory.org/apple-timeline/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Empathy",
+      "Sự thấu cảm"
+     ],
+     "meaning": [
+      "Empathy means listening to another person’s experience and needs.",
+      "Thấu cảm là lắng nghe trải nghiệm và nhu cầu của người khác."
+     ],
+     "example": [
+      "Ask a friend whether your game buttons are easy to find, then listen.",
+      "Con hỏi bạn nút trò chơi có dễ tìm không, rồi lắng nghe."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Which statement recognises Apple’s early teamwork?",
+       "Câu nào ghi nhận đội ngũ đầu tiên của Apple?"
+      ],
+      "options": [
+       [
+        "Jobs founded it with Wozniak and Wayne",
+        "Jobs lập công ty cùng Wozniak, Wayne"
+       ],
+       [
+        "Jobs alone made every computer part",
+        "Jobs một mình làm mọi linh kiện"
+       ],
+       [
+        "Computers appeared by magic",
+        "Máy tính xuất hiện nhờ phép"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "The team brought together engineering, product ideas and business work.",
+       "Cả đội kết hợp kỹ thuật, ý tưởng sản phẩm và công việc kinh doanh."
+      ]
+     },
+     {
+      "q": [
+       "Which action shows empathy in design?",
+       "Hành động nào thể hiện thấu cảm khi thiết kế?"
+      ],
+      "options": [
+       [
+        "Ignore a confused user",
+        "Bỏ qua người dùng đang khó hiểu"
+       ],
+       [
+        "Ask a user to try it and listen",
+        "Nhờ dùng thử rồi lắng nghe"
+       ],
+       [
+        "Make every button smaller",
+        "Thu nhỏ mọi nút"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Empathy means listening to another person’s experience and needs.",
+       "Thấu cảm là lắng nghe trải nghiệm và nhu cầu của người khác."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Steve Jobs, which action could Bông try to practise empathy?",
+       "Sau khi đọc về Steve Jobs, Bông thử việc nào để tập sự thấu cảm?"
+      ],
+      "options": [
+       [
+        "Ask a friend whether your game buttons are easy to find, then listen.",
+        "Con hỏi bạn nút trò chơi có dễ tìm không, rồi lắng nghe."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Empathy means listening to another person’s experience and needs. Ask a friend whether your game buttons are easy to find, then listen.",
+       "Thấu cảm là lắng nghe trải nghiệm và nhu cầu của người khác. Con hỏi bạn nút trò chơi có dễ tìm không, rồi lắng nghe."
+      ]
+     }
     ]
    },
    {
@@ -4872,8 +5924,8 @@ export const storyBooks = [
     ],
     "npc": "Bill Gates",
     "story": [
-     "Bill Gates became interested in programming as a student. He and Paul Allen founded Microsoft in 1975. Their early work included software for the Altair computer.",
-     "Bill Gates thích lập trình khi còn đi học. Ông và Paul Allen lập Microsoft năm 1975. Công việc đầu tiên có phần mềm cho máy tính Altair."
+     "Bill Gates became interested in programming as a student. He and Paul Allen founded Microsoft in 1975. Their early work included software for the Altair computer.\n\nSoftware tells a computer how to carry out tasks. Early personal computers needed programs that people could use. Gates and Allen combined interests and skills in their work together. Programs also need checking: a small error can change a result. When we create a story quiz with a friend, we can divide the jobs, test the questions and thank the people who helped.",
+     "Bill Gates thích lập trình khi còn đi học. Ông và Paul Allen lập Microsoft năm 1975. Công việc đầu tiên có phần mềm cho máy tính Altair.\n\nPhần mềm chỉ máy tính cách thực hiện công việc. Máy tính cá nhân thời đầu cần chương trình để con người sử dụng. Gates và Allen kết hợp sở thích, kỹ năng khi làm cùng. Chương trình cần kiểm tra vì lỗi nhỏ có thể đổi kết quả. Làm câu đố truyện với bạn, mình chia việc, thử câu hỏi và cảm ơn người giúp."
     ],
     "fact": [
      "Their early collaboration included Altair BASIC software for a personal computer.",
@@ -4944,6 +5996,10 @@ export const storyBooks = [
       "model": [
        "I would make a friendly story quiz. I would ask my friend to try it and tell me what to improve.",
        "Mình làm câu đố truyện thân thiện. Mình nhờ bạn thử và nói phần cần sửa."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -4958,6 +6014,97 @@ export const storyBooks = [
       "label": "Bill Gates · biography source",
       "url": "https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1975"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Collaboration",
+      "Sự hợp tác"
+     ],
+     "meaning": [
+      "Collaboration means sharing work, listening and recognising everyone’s contribution.",
+      "Hợp tác là chia việc, lắng nghe và ghi nhận đóng góp của mọi người."
+     ],
+     "example": [
+      "One friend writes quiz questions while another checks the instructions.",
+      "Một bạn viết câu đố, bạn khác kiểm tra hướng dẫn."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Who founded Microsoft with Bill Gates?",
+       "Ai cùng Bill Gates lập Microsoft?"
+      ],
+      "options": [
+       [
+        "Isaac Newton",
+        "Isaac Newton"
+       ],
+       [
+        "Paul Allen",
+        "Paul Allen"
+       ],
+       [
+        "Leonardo da Vinci",
+        "Leonardo da Vinci"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Their early collaboration included Altair BASIC software for a personal computer.",
+       "Họ hợp tác sớm với phần mềm Altair BASIC cho máy tính cá nhân."
+      ]
+     },
+     {
+      "q": [
+       "What is a helpful way to make a quiz together?",
+       "Cách nào giúp cùng làm câu đố?"
+      ],
+      "options": [
+       [
+        "Let nobody else speak",
+        "Không cho ai nói"
+       ],
+       [
+        "Take all the credit",
+        "Nhận hết công"
+       ],
+       [
+        "Share jobs and check each other’s work",
+        "Chia việc và kiểm tra cùng nhau"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Collaboration means sharing work, listening and recognising everyone’s contribution.",
+       "Hợp tác là chia việc, lắng nghe và ghi nhận đóng góp của mọi người."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Bill Gates, which action could Bông try to practise collaboration?",
+       "Sau khi đọc về Bill Gates, Bông thử việc nào để tập sự hợp tác?"
+      ],
+      "options": [
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "One friend writes quiz questions while another checks the instructions.",
+        "Một bạn viết câu đố, bạn khác kiểm tra hướng dẫn."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Collaboration means sharing work, listening and recognising everyone’s contribution. One friend writes quiz questions while another checks the instructions.",
+       "Hợp tác là chia việc, lắng nghe và ghi nhận đóng góp của mọi người. Một bạn viết câu đố, bạn khác kiểm tra hướng dẫn."
+      ]
+     }
     ]
    },
    {
@@ -4968,8 +6115,8 @@ export const storyBooks = [
     ],
     "npc": "Albert Einstein",
     "story": [
-     "Albert Einstein asked questions about light, time and motion. He developed theories of relativity. His 1921 Nobel Prize particularly recognised his explanation of the photoelectric effect.",
-     "Albert Einstein hỏi về ánh sáng, thời gian, chuyển động. Ông phát triển thuyết tương đối. Nobel năm 1921 đặc biệt ghi nhận giải thích hiệu ứng quang điện."
+     "Albert Einstein asked questions about light, time and motion. He developed theories of relativity. His 1921 Nobel Prize particularly recognised his explanation of the photoelectric effect.\n\nBig science questions can begin with something familiar, such as light. An explanation must fit evidence, and other researchers can check and challenge it. Einstein’s work reminds us that a useful question may take time to understand. It is fine to start with a small observation. Drawing a picture or comparing two observations can help us explain our question clearly to someone else.",
+     "Albert Einstein hỏi về ánh sáng, thời gian, chuyển động. Ông phát triển thuyết tương đối. Nobel năm 1921 đặc biệt ghi nhận giải thích hiệu ứng quang điện.\n\nCâu hỏi khoa học lớn có thể bắt đầu từ điều quen như ánh sáng. Giải thích phải hợp bằng chứng; người khác được kiểm tra và phản biện. Công trình Einstein nhắc rằng hiểu câu hỏi có ích có thể cần thời gian. Mình bắt đầu bằng quan sát nhỏ cũng được. Vẽ tranh hay so hai quan sát giúp giải thích câu hỏi rõ với người khác."
     ],
     "fact": [
      "Light raised important questions that helped shape Einstein’s physics research.",
@@ -5040,6 +6187,10 @@ export const storyBooks = [
       "model": [
        "I notice that a shadow changes during the day. I could ask why that happens and record observations.",
        "Mình thấy bóng đổi trong ngày. Mình hỏi vì sao rồi ghi điều quan sát."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5054,6 +6205,97 @@ export const storyBooks = [
       "label": "Albert Einstein · biography source",
       "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/facts/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Wonder",
+      "Óc khám phá"
+     ],
+     "meaning": [
+      "Wonder means noticing ordinary things and asking why they happen.",
+      "Óc khám phá là để ý điều bình thường rồi hỏi vì sao nó xảy ra."
+     ],
+     "example": [
+      "Watch how a shadow moves during the day and write one question.",
+      "Con xem bóng đổi trong ngày và viết một câu hỏi."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Which work was especially recognised in Einstein’s Nobel Prize?",
+       "Công trình nào được đặc biệt ghi nhận trong Nobel Einstein?"
+      ],
+      "options": [
+       [
+        "A new cake",
+        "Bánh mới"
+       ],
+       [
+        "A castle plan",
+        "Bản vẽ lâu đài"
+       ],
+       [
+        "The photoelectric effect",
+        "Hiệu ứng quang điện"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Light raised important questions that helped shape Einstein’s physics research.",
+       "Ánh sáng đặt ra câu hỏi quan trọng, góp phần định hình nghiên cứu vật lý của Einstein."
+      ]
+     },
+     {
+      "q": [
+       "Which everyday observation could start an investigation?",
+       "Quan sát hằng ngày nào có thể mở đầu tìm hiểu?"
+      ],
+      "options": [
+       [
+        "A shadow changes during the day",
+        "Bóng thay đổi trong ngày"
+       ],
+       [
+        "A guess that cannot be checked",
+        "Đoán không thể kiểm tra"
+       ],
+       [
+        "A rule that forbids questions",
+        "Luật cấm đặt câu hỏi"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Wonder means noticing ordinary things and asking why they happen.",
+       "Óc khám phá là để ý điều bình thường rồi hỏi vì sao nó xảy ra."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Albert Einstein, which action could Bông try to practise wonder?",
+       "Sau khi đọc về Albert Einstein, Bông thử việc nào để tập óc khám phá?"
+      ],
+      "options": [
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Watch how a shadow moves during the day and write one question.",
+        "Con xem bóng đổi trong ngày và viết một câu hỏi."
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Wonder means noticing ordinary things and asking why they happen. Watch how a shadow moves during the day and write one question.",
+       "Óc khám phá là để ý điều bình thường rồi hỏi vì sao nó xảy ra. Con xem bóng đổi trong ngày và viết một câu hỏi."
+      ]
+     }
     ]
    },
    {
@@ -5064,8 +6306,8 @@ export const storyBooks = [
     ],
     "npc": "Isaac Newton",
     "story": [
-     "Isaac Newton studied mathematics, light and motion in England. His 1687 book explained laws of motion and universal gravitation. An idea becomes useful science through reasoning and evidence, not one surprising story alone.",
-     "Isaac Newton nghiên cứu toán, ánh sáng, chuyển động ở Anh. Sách năm 1687 giải thích các định luật chuyển động và hấp dẫn. Ý tưởng thành khoa học nhờ lập luận, bằng chứng, không chỉ một truyện bất ngờ."
+     "Isaac Newton studied mathematics, light and motion in England. His 1687 book explained laws of motion and universal gravitation. An idea becomes useful science through reasoning and evidence, not one surprising story alone.\n\nWe remember many stories about famous scientists, but a memorable story is not the same as evidence. Newton used mathematics to connect ideas about movement on Earth with movement in the sky. His work developed within a community of thinkers. As learners, we can separate what a source actually says from a guess we added. Asking “How do we know?” is a useful habit.",
+     "Isaac Newton nghiên cứu toán, ánh sáng, chuyển động ở Anh. Sách năm 1687 giải thích các định luật chuyển động và hấp dẫn. Ý tưởng thành khoa học nhờ lập luận, bằng chứng, không chỉ một truyện bất ngờ.\n\nMình nhớ nhiều giai thoại nhà khoa học, nhưng truyện dễ nhớ không giống bằng chứng. Newton dùng toán nối chuyển động trên đất và trên trời. Công trình phát triển trong cộng đồng người suy nghĩ. Khi học, mình tách điều nguồn thật sự nói khỏi phần mình đoán thêm. Hỏi “Mình biết bằng cách nào?” là thói quen có ích."
     ],
     "fact": [
      "Newton developed mathematical explanations connecting motion on Earth and in the sky.",
@@ -5136,6 +6378,10 @@ export const storyBooks = [
       "model": [
        "I can ask what evidence supports it and compare reliable explanations. A memorable story is not the same as a test.",
        "Mình hỏi bằng chứng và so lời giải thích đáng tin. Truyện dễ nhớ không giống thử nghiệm."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5150,6 +6396,97 @@ export const storyBooks = [
       "label": "Isaac Newton · biography source",
       "url": "https://lemelson.mit.edu/resources/sir-isaac-newton"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Careful reasoning",
+      "Suy luận cẩn thận"
+     ],
+     "meaning": [
+      "Careful reasoning means connecting an idea to observations and explaining the steps.",
+      "Suy luận cẩn thận là nối ý tưởng với quan sát và giải thích từng bước."
+     ],
+     "example": [
+      "Explain what you saw before saying why a rolling ball stopped.",
+      "Con nói điều đã thấy trước khi giải thích vì sao bóng lăn dừng lại."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What did Newton’s Principia help explain?",
+       "Sách Principia của Newton giúp giải thích gì?"
+      ],
+      "options": [
+       [
+        "Motion and gravity",
+        "Chuyển động và hấp dẫn"
+       ],
+       [
+        "How to knit hats",
+        "Cách đan mũ"
+       ],
+       [
+        "How to speak every language",
+        "Cách nói mọi ngôn ngữ"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Newton developed mathematical explanations connecting motion on Earth and in the sky.",
+       "Newton phát triển giải thích toán học nối chuyển động trên đất và trên trời."
+      ]
+     },
+     {
+      "q": [
+       "Why is a famous anecdote not enough to prove an idea?",
+       "Vì sao giai thoại nổi tiếng chưa đủ chứng minh ý tưởng?"
+      ],
+      "options": [
+       [
+        "Stories are always false",
+        "Truyện luôn sai"
+       ],
+       [
+        "An idea still needs reasoning and evidence",
+        "Ý tưởng vẫn cần suy luận và bằng chứng"
+       ],
+       [
+        "Only famous people may ask questions",
+        "Chỉ người nổi tiếng được hỏi"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Careful reasoning means connecting an idea to observations and explaining the steps.",
+       "Suy luận cẩn thận là nối ý tưởng với quan sát và giải thích từng bước."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Isaac Newton, which action could Bông try to practise careful reasoning?",
+       "Sau khi đọc về Isaac Newton, Bông thử việc nào để tập suy luận cẩn thận?"
+      ],
+      "options": [
+       [
+        "Explain what you saw before saying why a rolling ball stopped.",
+        "Con nói điều đã thấy trước khi giải thích vì sao bóng lăn dừng lại."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Careful reasoning means connecting an idea to observations and explaining the steps. Explain what you saw before saying why a rolling ball stopped.",
+       "Suy luận cẩn thận là nối ý tưởng với quan sát và giải thích từng bước. Con nói điều đã thấy trước khi giải thích vì sao bóng lăn dừng lại."
+      ]
+     }
     ]
    },
    {
@@ -5160,8 +6497,8 @@ export const storyBooks = [
     ],
     "npc": "Ada Lovelace",
     "story": [
-     "Ada Lovelace studied mathematics and explored Charles Babbage’s proposed Analytical Engine. Her 1843 notes included an algorithm for the machine and ideas about computing beyond arithmetic.",
-     "Ada Lovelace học toán và tìm hiểu máy Analytical Engine do Charles Babbage đề xuất. Ghi chú năm 1843 có thuật toán cho máy và ý về máy tính vượt ngoài số học."
+     "Ada Lovelace studied mathematics and explored Charles Babbage’s proposed Analytical Engine. Her 1843 notes included an algorithm for the machine and ideas about computing beyond arithmetic.\n\nThe Analytical Engine was a proposed machine, not a laptop on Ada’s desk. Her notes explored what such a machine might do with symbols as well as numbers. This distinction matters: imagining a possibility is different from building a working machine. Still, a clear plan can help others think further. Try giving a friend instructions. If a step is unclear, improve the instructions together.",
+     "Ada Lovelace học toán và tìm hiểu máy Analytical Engine do Charles Babbage đề xuất. Ghi chú năm 1843 có thuật toán cho máy và ý về máy tính vượt ngoài số học.\n\nAnalytical Engine là máy được đề xuất, không phải laptop trên bàn Ada. Ghi chú tìm hiểu máy có thể làm gì với ký hiệu ngoài số. Cần phân biệt tưởng tượng khả năng với chế tạo máy hoạt động. Tuy vậy kế hoạch rõ giúp người khác nghĩ tiếp. Con thử chỉ dẫn bạn. Bước nào chưa rõ, cả hai cùng sửa hướng dẫn."
     ],
     "fact": [
      "Her notes considered how a machine might work with more than numbers alone.",
@@ -5232,6 +6569,10 @@ export const storyBooks = [
       "model": [
        "First choose a book, then open the first page, and finally read one paragraph. Clear steps help us follow a plan.",
        "Đầu tiên chọn sách, rồi mở trang đầu, cuối cùng đọc một đoạn. Bước rõ giúp mình theo kế hoạch."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5246,6 +6587,97 @@ export const storyBooks = [
       "label": "Ada Lovelace · biography source",
       "url": "https://www.unesco.org/en/virtual-science-museum/women-science/ada-lovelace"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Imagination with a plan",
+      "Tưởng tượng có kế hoạch"
+     ],
+     "meaning": [
+      "This means imagining a possibility and describing clear steps to explore it.",
+      "Đó là hình dung khả năng rồi nêu các bước rõ để tìm hiểu."
+     ],
+     "example": [
+      "Tell your robot friend how to choose, open and read a book, in order.",
+      "Con chỉ bạn rô-bốt cách chọn, mở và đọc sách theo thứ tự."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What can an algorithm describe?",
+       "Thuật toán có thể mô tả gì?"
+      ],
+      "options": [
+       [
+        "Only a colour",
+        "Chỉ một màu"
+       ],
+       [
+        "A sequence of steps for a task",
+        "Chuỗi bước làm một việc"
+       ],
+       [
+        "A person’s height only",
+        "Chỉ chiều cao một người"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Her notes considered how a machine might work with more than numbers alone.",
+       "Ghi chú của bà xét cách máy có thể làm việc với nhiều thứ hơn chỉ con số."
+      ]
+     },
+     {
+      "q": [
+       "What makes instructions easier to follow?",
+       "Điều gì làm hướng dẫn dễ theo?"
+      ],
+      "options": [
+       [
+        "Missing the first step",
+        "Thiếu bước đầu"
+       ],
+       [
+        "Putting all steps in random order",
+        "Xếp bước lộn xộn"
+       ],
+       [
+        "Clear steps in a useful order",
+        "Các bước rõ theo thứ tự phù hợp"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "This means imagining a possibility and describing clear steps to explore it.",
+       "Đó là hình dung khả năng rồi nêu các bước rõ để tìm hiểu."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Ada Lovelace, which action could Bông try to practise imagination with a plan?",
+       "Sau khi đọc về Ada Lovelace, Bông thử việc nào để tập tưởng tượng có kế hoạch?"
+      ],
+      "options": [
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Tell your robot friend how to choose, open and read a book, in order.",
+        "Con chỉ bạn rô-bốt cách chọn, mở và đọc sách theo thứ tự."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "This means imagining a possibility and describing clear steps to explore it. Tell your robot friend how to choose, open and read a book, in order.",
+       "Đó là hình dung khả năng rồi nêu các bước rõ để tìm hiểu. Con chỉ bạn rô-bốt cách chọn, mở và đọc sách theo thứ tự."
+      ]
+     }
     ]
    },
    {
@@ -5256,8 +6688,8 @@ export const storyBooks = [
     ],
     "npc": "Katherine Johnson",
     "story": [
-     "Katherine Johnson loved mathematics and became a NASA mathematician. Her calculations supported early human spaceflight. John Glenn asked her to check electronic calculations before his 1962 orbital flight.",
-     "Katherine Johnson yêu toán và thành nhà toán học NASA. Tính toán của bà hỗ trợ chuyến bay người vào vũ trụ đầu tiên. John Glenn nhờ bà kiểm tra tính toán máy trước chuyến bay quỹ đạo năm 1962."
+     "Katherine Johnson loved mathematics and became a NASA mathematician. Her calculations supported early human spaceflight. John Glenn asked her to check electronic calculations before his 1962 orbital flight.\n\nA space journey depends on many people on the ground as well as the astronauts. A route must be calculated and checked carefully. Johnson’s mathematical work was part of that shared preparation. Checking work is a strength, not a sign that someone is a poor learner. In our own projects, we can pause, compare the result with the question and ask another person to check a difficult step.",
+     "Katherine Johnson yêu toán và thành nhà toán học NASA. Tính toán của bà hỗ trợ chuyến bay người vào vũ trụ đầu tiên. John Glenn nhờ bà kiểm tra tính toán máy trước chuyến bay quỹ đạo năm 1962.\n\nChuyến đi vũ trụ phụ thuộc nhiều người dưới đất và phi hành gia. Đường bay cần tính và kiểm tra kỹ. Toán học của Johnson góp vào chuẩn bị chung. Kiểm tra bài là điểm mạnh, không chứng tỏ học kém. Trong dự án của mình, con dừng lại, so kết quả với yêu cầu và nhờ người khác kiểm tra bước khó."
     ],
     "fact": [
      "Accurate calculations helped the space team plan and check a spacecraft’s path.",
@@ -5328,6 +6760,10 @@ export const storyBooks = [
       "model": [
        "We can say, let us check it together. We can compare our steps and thank each other for noticing a mistake.",
        "Mình nói cùng kiểm tra nhé. Mình so các bước, cảm ơn nhau khi phát hiện lỗi."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5342,6 +6778,97 @@ export const storyBooks = [
       "label": "Katherine Johnson · biography source",
       "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/who-was-katherine-johnson/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Accuracy",
+      "Sự chính xác"
+     ],
+     "meaning": [
+      "Accuracy means checking details so that the result matches the task.",
+      "Chính xác là kiểm tra chi tiết để kết quả phù hợp việc cần làm."
+     ],
+     "example": [
+      "Recheck the numbers on your pretend rocket route before showing the team.",
+      "Con kiểm tra lại số trên đường bay tên lửa giả trước khi đưa đội."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What work did Katherine Johnson contribute to spaceflight?",
+       "Katherine Johnson đóng góp việc gì cho bay vũ trụ?"
+      ],
+      "options": [
+       [
+        "Painting every rocket",
+        "Sơn mọi tên lửa"
+       ],
+       [
+        "Choosing only the uniforms",
+        "Chỉ chọn đồng phục"
+       ],
+       [
+        "Mathematical flight calculations",
+        "Tính toán toán học cho đường bay"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Accurate calculations helped the space team plan and check a spacecraft’s path.",
+       "Tính toán chính xác giúp đội vũ trụ lập kế hoạch và kiểm tra đường tàu bay."
+      ]
+     },
+     {
+      "q": [
+       "Why might a team ask someone to check calculations?",
+       "Vì sao đội nhờ kiểm tra tính toán?"
+      ],
+      "options": [
+       [
+        "Accuracy matters to the mission",
+        "Chính xác quan trọng với nhiệm vụ"
+       ],
+       [
+        "Checking is always a punishment",
+        "Kiểm tra luôn là phạt"
+       ],
+       [
+        "Numbers never affect a route",
+        "Số không ảnh hưởng đường bay"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Accuracy means checking details so that the result matches the task.",
+       "Chính xác là kiểm tra chi tiết để kết quả phù hợp việc cần làm."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Katherine Johnson, which action could Bông try to practise accuracy?",
+       "Sau khi đọc về Katherine Johnson, Bông thử việc nào để tập sự chính xác?"
+      ],
+      "options": [
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Recheck the numbers on your pretend rocket route before showing the team.",
+        "Con kiểm tra lại số trên đường bay tên lửa giả trước khi đưa đội."
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Accuracy means checking details so that the result matches the task. Recheck the numbers on your pretend rocket route before showing the team.",
+       "Chính xác là kiểm tra chi tiết để kết quả phù hợp việc cần làm. Con kiểm tra lại số trên đường bay tên lửa giả trước khi đưa đội."
+      ]
+     }
     ]
    },
    {
@@ -5352,8 +6879,8 @@ export const storyBooks = [
     ],
     "npc": "Alan Turing",
     "story": [
-     "Alan Turing was a British mathematician. He helped establish ideas about computation and worked with codebreaking teams during the Second World War. His work was part of a wider history of computing.",
-     "Alan Turing là nhà toán học Anh. Ông góp xây ý tưởng về tính toán và làm với các đội giải mã trong Thế chiến Hai. Công việc của ông thuộc lịch sử máy tính rộng lớn."
+     "Alan Turing was a British mathematician. He helped establish ideas about computation and worked with codebreaking teams during the Second World War. His work was part of a wider history of computing.\n\nTuring’s ideas helped people think about what a machine could compute. During the Second World War, codebreaking involved many workers with different skills. It was not the work of one person alone. A difficult puzzle may need a new method, not simply faster guessing. We can practise by finding a pattern, explaining our next step and asking a teammate to check whether the method works.",
+     "Alan Turing là nhà toán học Anh. Ông góp xây ý tưởng về tính toán và làm với các đội giải mã trong Thế chiến Hai. Công việc của ông thuộc lịch sử máy tính rộng lớn.\n\nÝ tưởng Turing giúp suy nghĩ máy có thể tính gì. Trong Thế chiến hai, giải mã cần nhiều người có kỹ năng khác nhau, không phải một người làm hết. Câu đố khó có thể cần phương pháp mới, không chỉ đoán nhanh hơn. Mình tập tìm quy luật, giải thích bước tiếp rồi nhờ bạn kiểm tra phương pháp."
     ],
     "fact": [
      "Step-by-step reasoning helps a team describe and check how a task can be carried out.",
@@ -5424,6 +6951,10 @@ export const storyBooks = [
       "model": [
        "We can let each person explain their idea and examine the evidence. A different way of thinking may help our team.",
        "Mình để mỗi người giải thích rồi xem bằng chứng. Cách nghĩ khác có thể giúp đội."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5438,6 +6969,97 @@ export const storyBooks = [
       "label": "Alan Turing · biography source",
       "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Turing/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Problem solving",
+      "Giải quyết vấn đề"
+     ],
+     "meaning": [
+      "Problem solving means breaking a difficult task into smaller questions.",
+      "Giải quyết vấn đề là chia việc khó thành câu hỏi nhỏ hơn."
+     ],
+     "example": [
+      "Sort your puzzle pieces by colour before trying the whole picture.",
+      "Con xếp mảnh ghép theo màu trước khi ghép cả bức tranh."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What field did Turing help develop foundations for?",
+       "Turing góp xây nền tảng lĩnh vực nào?"
+      ],
+      "options": [
+       [
+        "Computer science",
+        "Khoa học máy tính"
+       ],
+       [
+        "Ice sculpture only",
+        "Chỉ điêu khắc băng"
+       ],
+       [
+        "Flower arranging only",
+        "Chỉ cắm hoa"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Step-by-step reasoning helps a team describe and check how a task can be carried out.",
+       "Lập luận từng bước giúp đội mô tả và kiểm tra cách thực hiện công việc."
+      ]
+     },
+     {
+      "q": [
+       "What can help with a difficult puzzle?",
+       "Điều gì giúp giải câu đố khó?"
+      ],
+      "options": [
+       [
+        "Never changing a method",
+        "Không đổi cách bao giờ"
+       ],
+       [
+        "Break it into smaller steps",
+        "Chia thành bước nhỏ"
+       ],
+       [
+        "Hide the puzzle from the team",
+        "Giấu câu đố với đội"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Problem solving means breaking a difficult task into smaller questions.",
+       "Giải quyết vấn đề là chia việc khó thành câu hỏi nhỏ hơn."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Alan Turing, which action could Bông try to practise problem solving?",
+       "Sau khi đọc về Alan Turing, Bông thử việc nào để tập giải quyết vấn đề?"
+      ],
+      "options": [
+       [
+        "Sort your puzzle pieces by colour before trying the whole picture.",
+        "Con xếp mảnh ghép theo màu trước khi ghép cả bức tranh."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Problem solving means breaking a difficult task into smaller questions. Sort your puzzle pieces by colour before trying the whole picture.",
+       "Giải quyết vấn đề là chia việc khó thành câu hỏi nhỏ hơn. Con xếp mảnh ghép theo màu trước khi ghép cả bức tranh."
+      ]
+     }
     ]
    },
    {
@@ -5448,8 +7070,8 @@ export const storyBooks = [
     ],
     "npc": "Nikola Tesla",
     "story": [
-     "Nikola Tesla was born in Smiljan and later worked in the United States. His inventions contributed to alternating-current motors and power systems. Many researchers and businesses shaped electrical technology.",
-     "Nikola Tesla sinh ở Smiljan, sau làm việc tại Mỹ. Phát minh của ông góp vào động cơ và hệ điện xoay chiều. Nhiều nhà nghiên cứu, doanh nghiệp định hình công nghệ điện."
+     "Nikola Tesla was born in Smiljan and later worked in the United States. His inventions contributed to alternating-current motors and power systems. Many researchers and businesses shaped electrical technology.\n\nElectric systems are built from ideas, materials and the work of many people. Tesla contributed important designs, but invention also involved colleagues and earlier research. A beautiful drawing does not show that a device works. We can appreciate creative thinking while still asking for a clear explanation and a fair test. Children should learn about electricity with safe models and adult guidance.",
+     "Nikola Tesla sinh ở Smiljan, sau làm việc tại Mỹ. Phát minh của ông góp vào động cơ và hệ điện xoay chiều. Nhiều nhà nghiên cứu, doanh nghiệp định hình công nghệ điện.\n\nHệ thống điện hình thành từ ý tưởng, vật liệu và công sức nhiều người. Tesla góp thiết kế quan trọng, cùng đồng nghiệp và nghiên cứu trước. Bản vẽ đẹp chưa chứng tỏ thiết bị chạy. Mình trân trọng sáng tạo và vẫn hỏi giải thích rõ, phép thử công bằng. Trẻ học về điện bằng mô hình an toàn có người lớn hướng dẫn."
     ],
     "fact": [
      "Tesla developed important motor and power-system ideas used with alternating current.",
@@ -5520,6 +7142,10 @@ export const storyBooks = [
       "model": [
        "I could read an illustrated book and ask a teacher questions. I can draw what I learn instead of opening electrical devices.",
        "Mình đọc sách tranh, hỏi thầy cô. Mình vẽ điều học thay vì mở thiết bị điện."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5534,6 +7160,97 @@ export const storyBooks = [
       "label": "Nikola Tesla · biography source",
       "url": "https://teslasciencecenter.org/about-nikola-tesla/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Creative testing",
+      "Sáng tạo và kiểm chứng"
+     ],
+     "meaning": [
+      "Creative testing means suggesting ideas and checking which ones work.",
+      "Đó là đề xuất ý tưởng rồi kiểm tra ý nào hoạt động."
+     ],
+     "example": [
+      "Draw two toy windmill shapes and compare them in a safe classroom activity.",
+      "Con vẽ hai kiểu chong chóng để so trong hoạt động lớp an toàn."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Which technology is associated with Tesla’s work?",
+       "Công nghệ nào gắn với công việc Tesla?"
+      ],
+      "options": [
+       [
+        "Magic flying carpets",
+        "Thảm bay phép"
+       ],
+       [
+        "Alternating-current motors",
+        "Động cơ điện xoay chiều"
+       ],
+       [
+        "Paper crowns only",
+        "Chỉ vương miện giấy"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Tesla developed important motor and power-system ideas used with alternating current.",
+       "Tesla phát triển ý tưởng động cơ và hệ điện quan trọng dùng dòng xoay chiều."
+      ]
+     },
+     {
+      "q": [
+       "What else is needed besides a beautiful invention drawing?",
+       "Ngoài bản vẽ đẹp còn cần gì?"
+      ],
+      "options": [
+       [
+        "A secret name",
+        "Tên bí mật"
+       ],
+       [
+        "A louder promise",
+        "Lời hứa to hơn"
+       ],
+       [
+        "Evidence that the design works",
+        "Bằng chứng thiết kế hoạt động"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Creative testing means suggesting ideas and checking which ones work.",
+       "Đó là đề xuất ý tưởng rồi kiểm tra ý nào hoạt động."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Nikola Tesla, which action could Bông try to practise creative testing?",
+       "Sau khi đọc về Nikola Tesla, Bông thử việc nào để tập sáng tạo và kiểm chứng?"
+      ],
+      "options": [
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Draw two toy windmill shapes and compare them in a safe classroom activity.",
+        "Con vẽ hai kiểu chong chóng để so trong hoạt động lớp an toàn."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Creative testing means suggesting ideas and checking which ones work. Draw two toy windmill shapes and compare them in a safe classroom activity.",
+       "Đó là đề xuất ý tưởng rồi kiểm tra ý nào hoạt động. Con vẽ hai kiểu chong chóng để so trong hoạt động lớp an toàn."
+      ]
+     }
     ]
    },
    {
@@ -5544,8 +7261,8 @@ export const storyBooks = [
     ],
     "npc": "Leonardo da Vinci",
     "story": [
-     "Leonardo da Vinci lived in Renaissance Italy and France. He painted, observed nature and filled notebooks with drawings and questions. Many designs remained ideas rather than completed working inventions.",
-     "Leonardo da Vinci sống ở Ý thời Phục Hưng và Pháp. Ông vẽ tranh, quan sát tự nhiên, ghi đầy hình và câu hỏi. Nhiều thiết kế vẫn là ý tưởng, chưa thành phát minh hoạt động."
+     "Leonardo da Vinci lived in Renaissance Italy and France. He painted, observed nature and filled notebooks with drawings and questions. Many designs remained ideas rather than completed working inventions.\n\nLeonardo filled notebooks with drawings and questions. Looking closely helped him explore both art and nature. Some of his designs were ideas on paper rather than machines that were built and tested. We should label that difference honestly. A notebook does not need perfect pictures. It can hold a question, a sketch and a note about something surprising that we want to study again.",
+     "Leonardo da Vinci sống ở Ý thời Phục Hưng và Pháp. Ông vẽ tranh, quan sát tự nhiên, ghi đầy hình và câu hỏi. Nhiều thiết kế vẫn là ý tưởng, chưa thành phát minh hoạt động.\n\nLeonardo ghi sổ bằng hình vẽ và câu hỏi. Nhìn kỹ giúp tìm hiểu nghệ thuật, thiên nhiên. Một số thiết kế là ý trên giấy, chưa thành máy đã làm và thử. Mình cần ghi rõ khác biệt ấy. Sổ tay không cần hình hoàn hảo, có thể chứa câu hỏi, nét phác và điều bất ngờ muốn xem lại."
     ],
     "fact": [
      "The notebooks preserved observations, designs and ideas that he could explore further.",
@@ -5616,6 +7333,10 @@ export const storyBooks = [
       "model": [
        "I would draw a bird’s wing and ask how its shape helps it fly. My drawing would be an observation, not proof by itself.",
        "Mình vẽ cánh chim, hỏi hình dạng giúp nó bay thế nào. Hình vẽ là quan sát, chưa tự là bằng chứng."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5630,6 +7351,97 @@ export const storyBooks = [
       "label": "Leonardo da Vinci · biography source",
       "url": "https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Observation",
+      "Sự quan sát"
+     ],
+     "meaning": [
+      "Observation means looking closely and recording what is really there.",
+      "Quan sát là nhìn kỹ và ghi điều thật sự có."
+     ],
+     "example": [
+      "Draw the shape of a leaf, then notice a detail you missed.",
+      "Con vẽ hình lá rồi nhận ra chi tiết đã bỏ sót."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What can Leonardo’s notebooks teach a young observer?",
+       "Sổ Leonardo dạy người quan sát nhỏ điều gì?"
+      ],
+      "options": [
+       [
+        "Never draw details",
+        "Không bao giờ vẽ chi tiết"
+       ],
+       [
+        "Every sketch already works",
+        "Bản vẽ nào cũng đã hoạt động"
+       ],
+       [
+        "Record observations and questions",
+        "Ghi điều quan sát và câu hỏi"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "The notebooks preserved observations, designs and ideas that he could explore further.",
+       "Sổ lưu điều quan sát, thiết kế và ý để ông tiếp tục tìm hiểu."
+      ]
+     },
+     {
+      "q": [
+       "What could belong in an observation notebook?",
+       "Sổ quan sát có thể có gì?"
+      ],
+      "options": [
+       [
+        "A sketch and a careful note",
+        "Nét vẽ và ghi chú cẩn thận"
+       ],
+       [
+        "Only perfect answers",
+        "Chỉ đáp án hoàn hảo"
+       ],
+       [
+        "A claim that every drawing already works",
+        "Nói mọi bản vẽ đều chạy được"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Observation means looking closely and recording what is really there.",
+       "Quan sát là nhìn kỹ và ghi điều thật sự có."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Leonardo da Vinci, which action could Bông try to practise observation?",
+       "Sau khi đọc về Leonardo da Vinci, Bông thử việc nào để tập sự quan sát?"
+      ],
+      "options": [
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Draw the shape of a leaf, then notice a detail you missed.",
+        "Con vẽ hình lá rồi nhận ra chi tiết đã bỏ sót."
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Observation means looking closely and recording what is really there. Draw the shape of a leaf, then notice a detail you missed.",
+       "Quan sát là nhìn kỹ và ghi điều thật sự có. Con vẽ hình lá rồi nhận ra chi tiết đã bỏ sót."
+      ]
+     }
     ]
    },
    {
@@ -5640,8 +7452,8 @@ export const storyBooks = [
     ],
     "npc": "Jane Goodall",
     "story": [
-     "Jane Goodall grew up curious about animals. In 1960 she began studying wild chimpanzees at Gombe in what is now Tanzania. Long observation helped her learn about their behaviour.",
-     "Jane Goodall lớn lên tò mò động vật. Năm 1960 bà bắt đầu nghiên cứu tinh tinh hoang dã tại Gombe, nay thuộc Tanzania. Quan sát lâu giúp bà hiểu hành vi chúng."
+     "Jane Goodall grew up curious about animals. In 1960 she began studying wild chimpanzees at Gombe in what is now Tanzania. Long observation helped her learn about their behaviour.\n\nUnderstanding an animal takes time. Goodall recorded what chimpanzees did rather than treating a quick guess as a complete answer. Careful observation can challenge an old idea. Respecting animals also means protecting their habitats and not disturbing them for a photograph. In a park, we can practise by keeping our distance, looking quietly and describing only the behaviour we actually saw.",
+     "Jane Goodall lớn lên tò mò động vật. Năm 1960 bà bắt đầu nghiên cứu tinh tinh hoang dã tại Gombe, nay thuộc Tanzania. Quan sát lâu giúp bà hiểu hành vi chúng.\n\nHiểu con vật cần thời gian. Goodall ghi việc tinh tinh làm thay vì coi đoán nhanh là đáp án đầy đủ. Quan sát kỹ có thể đổi ý cũ. Tôn trọng động vật còn là giữ nơi sống và không quấy rầy để chụp ảnh. Ở công viên, mình giữ khoảng cách, nhìn yên lặng và chỉ tả hành vi đã thấy."
     ],
     "fact": [
      "Repeated observations helped reveal details of chimpanzee behaviour and social life.",
@@ -5712,6 +7524,10 @@ export const storyBooks = [
       "model": [
        "I would keep my distance, stay quiet and avoid feeding it. I could write down what I notice without disturbing its home.",
        "Mình giữ khoảng cách, yên lặng, không cho ăn. Mình ghi điều thấy mà không làm phiền nhà nó."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5726,6 +7542,97 @@ export const storyBooks = [
       "label": "Jane Goodall · biography source",
       "url": "https://janegoodall.org/jgi-timeline/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Patience and respect",
+      "Kiên nhẫn và tôn trọng"
+     ],
+     "meaning": [
+      "This means giving living things space and taking time to understand them.",
+      "Đó là cho sinh vật không gian và dành thời gian hiểu chúng."
+     ],
+     "example": [
+      "Watch a bird quietly from a distance instead of chasing it.",
+      "Con yên lặng nhìn chim từ xa thay vì đuổi theo."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Which animals did Goodall study at Gombe?",
+       "Goodall nghiên cứu con gì ở Gombe?"
+      ],
+      "options": [
+       [
+        "Chimpanzees",
+        "Tinh tinh"
+       ],
+       [
+        "Polar bears",
+        "Gấu Bắc Cực"
+       ],
+       [
+        "Penguins",
+        "Chim cánh cụt"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Repeated observations helped reveal details of chimpanzee behaviour and social life.",
+       "Quan sát lặp lại giúp làm rõ hành vi và đời sống xã hội của tinh tinh."
+      ]
+     },
+     {
+      "q": [
+       "How can we observe a wild bird respectfully?",
+       "Quan sát chim hoang dã tôn trọng thế nào?"
+      ],
+      "options": [
+       [
+        "Chase it for a picture",
+        "Đuổi theo để chụp"
+       ],
+       [
+        "Stay back and watch quietly",
+        "Đứng xa và nhìn yên"
+       ],
+       [
+        "Take it home without asking",
+        "Mang về nhà tùy ý"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "This means giving living things space and taking time to understand them.",
+       "Đó là cho sinh vật không gian và dành thời gian hiểu chúng."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Jane Goodall, which action could Bông try to practise patience and respect?",
+       "Sau khi đọc về Jane Goodall, Bông thử việc nào để tập kiên nhẫn và tôn trọng?"
+      ],
+      "options": [
+       [
+        "Watch a bird quietly from a distance instead of chasing it.",
+        "Con yên lặng nhìn chim từ xa thay vì đuổi theo."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "This means giving living things space and taking time to understand them. Watch a bird quietly from a distance instead of chasing it.",
+       "Đó là cho sinh vật không gian và dành thời gian hiểu chúng. Con yên lặng nhìn chim từ xa thay vì đuổi theo."
+      ]
+     }
     ]
    },
    {
@@ -5736,8 +7643,8 @@ export const storyBooks = [
     ],
     "npc": "Wangari Maathai",
     "story": [
-     "Wangari Maathai was born in Kenya and studied biology. She founded the Green Belt Movement in 1977, supporting tree planting with communities. She received the 2004 Nobel Peace Prize.",
-     "Wangari Maathai sinh ở Kenya, học sinh học. Bà lập Phong trào Vành đai Xanh năm 1977, hỗ trợ cộng đồng trồng cây. Bà nhận Nobel Hòa bình năm 2004."
+     "Wangari Maathai was born in Kenya and studied biology. She founded the Green Belt Movement in 1977, supporting tree planting with communities. She received the 2004 Nobel Peace Prize.\n\nPlanting a tree is a beginning. It also needs the right place and continued care. Maathai’s work linked the environment with the lives of people in local communities. Listening to those people matters. A useful green project is not only a photograph on planting day. Children can help by asking which plants suit their area, sharing care jobs and noticing changes over time.",
+     "Wangari Maathai sinh ở Kenya, học sinh học. Bà lập Phong trào Vành đai Xanh năm 1977, hỗ trợ cộng đồng trồng cây. Bà nhận Nobel Hòa bình năm 2004.\n\nTrồng cây mới là bắt đầu. Cây cần đúng nơi và tiếp tục được chăm. Công việc Maathai nối môi trường với đời sống cộng đồng. Lắng nghe họ rất quan trọng. Dự án xanh có ích không chỉ là ảnh ngày trồng. Trẻ có thể hỏi cây nào hợp vùng, chia việc chăm và theo dõi thay đổi."
     ],
     "fact": [
      "Communities could plant and care for trees while responding to local needs.",
@@ -5808,6 +7715,10 @@ export const storyBooks = [
       "model": [
        "I could ask which plants suit our area and help care for one. A useful project should listen to the people who live there.",
        "Mình hỏi cây nào hợp vùng và giúp chăm một cây. Dự án có ích nên nghe người sống ở đó."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5822,6 +7733,97 @@ export const storyBooks = [
       "label": "Wangari Maathai · biography source",
       "url": "https://www.nobelprize.org/prizes/peace/2004/maathai/facts/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Stewardship",
+      "Trách nhiệm chăm sóc môi trường"
+     ],
+     "meaning": [
+      "Stewardship means caring for a shared place over time.",
+      "Đó là chăm sóc nơi chung trong thời gian dài."
+     ],
+     "example": [
+      "Help choose a suitable plant and remember to care for it after planting.",
+      "Con giúp chọn cây phù hợp và nhớ chăm sau khi trồng."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What activity was central to the Green Belt Movement?",
+       "Hoạt động nào quan trọng với Phong trào Vành đai Xanh?"
+      ],
+      "options": [
+       [
+        "Hiding all seeds",
+        "Giấu mọi hạt"
+       ],
+       [
+        "Community tree planting",
+        "Cộng đồng trồng cây"
+       ],
+       [
+        "Removing every garden",
+        "Bỏ hết vườn"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Communities could plant and care for trees while responding to local needs.",
+       "Cộng đồng trồng, chăm cây và đáp ứng nhu cầu tại nơi mình sống."
+      ]
+     },
+     {
+      "q": [
+       "What should happen after a community plants a tree?",
+       "Sau khi cộng đồng trồng cây cần làm gì?"
+      ],
+      "options": [
+       [
+        "Forget it immediately",
+        "Quên ngay"
+       ],
+       [
+        "Only take a photo",
+        "Chỉ chụp ảnh"
+       ],
+       [
+        "Keep caring for it",
+        "Tiếp tục chăm sóc"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Stewardship means caring for a shared place over time.",
+       "Đó là chăm sóc nơi chung trong thời gian dài."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Wangari Maathai, which action could Bông try to practise stewardship?",
+       "Sau khi đọc về Wangari Maathai, Bông thử việc nào để tập trách nhiệm chăm sóc môi trường?"
+      ],
+      "options": [
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Help choose a suitable plant and remember to care for it after planting.",
+        "Con giúp chọn cây phù hợp và nhớ chăm sau khi trồng."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Stewardship means caring for a shared place over time. Help choose a suitable plant and remember to care for it after planting.",
+       "Đó là chăm sóc nơi chung trong thời gian dài. Con giúp chọn cây phù hợp và nhớ chăm sau khi trồng."
+      ]
+     }
     ]
    },
    {
@@ -5832,8 +7834,8 @@ export const storyBooks = [
     ],
     "npc": "Nelson Mandela",
     "story": [
-     "Nelson Mandela was born in Mvezo, South Africa. He opposed apartheid, an unfair system of racial separation. In 1994 he became the country’s first democratically elected president.",
-     "Nelson Mandela sinh ở Mvezo, Nam Phi. Ông chống apartheid, hệ thống phân biệt và tách biệt chủng tộc bất công. Năm 1994 ông thành tổng thống đầu tiên được bầu dân chủ của nước này."
+     "Nelson Mandela was born in Mvezo, South Africa. He opposed apartheid, an unfair system of racial separation. In 1994 he became the country’s first democratically elected president.\n\nApartheid denied people equal rights because of race. Mandela’s struggle belongs to a wider history of people who worked for change. A fair community needs more than a friendly slogan; its rules and actions must treat people with respect. At school, we can start by listening to a classmate who has been left out and helping make a game that everyone can join fairly.",
+     "Nelson Mandela sinh ở Mvezo, Nam Phi. Ông chống apartheid, hệ thống phân biệt và tách biệt chủng tộc bất công. Năm 1994 ông thành tổng thống đầu tiên được bầu dân chủ của nước này.\n\nApartheid tước quyền bình đẳng vì chủng tộc. Đấu tranh của Mandela thuộc lịch sử rộng hơn của nhiều người cùng đổi thay. Cộng đồng công bằng cần hơn khẩu hiệu thân thiện; luật và hành động phải tôn trọng con người. Ở trường, mình lắng nghe bạn bị bỏ ngoài rồi giúp tạo trò chơi ai cũng được tham gia công bằng."
     ],
     "fact": [
      "Mandela opposed apartheid and worked towards a democratic South Africa.",
@@ -5904,6 +7906,10 @@ export const storyBooks = [
       "model": [
        "Everyone should have a fair chance to join. We can listen to each other and avoid excluding someone because they are different.",
        "Ai cũng nên có cơ hội tham gia công bằng. Mình lắng nghe, không loại bạn vì khác biệt."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -5918,6 +7924,97 @@ export const storyBooks = [
       "label": "Nelson Mandela · biography source",
       "url": "https://www.nelsonmandela.org/learners-biography"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Fairness",
+      "Sự công bằng"
+     ],
+     "meaning": [
+      "Fairness means respecting equal rights and giving people a fair chance.",
+      "Công bằng là tôn trọng quyền bình đẳng và cơ hội công bằng."
+     ],
+     "example": [
+      "Invite a new classmate to join and agree on rules everyone understands.",
+      "Con mời bạn mới tham gia rồi thống nhất luật ai cũng hiểu."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Which value connects to Mandela’s struggle against apartheid?",
+       "Giá trị nào gắn với đấu tranh chống apartheid của Mandela?"
+      ],
+      "options": [
+       [
+        "Excluding people by their skin colour",
+        "Loại người vì màu da"
+       ],
+       [
+        "Only one group having rights",
+        "Chỉ một nhóm có quyền"
+       ],
+       [
+        "Equal rights and fair treatment",
+        "Quyền bình đẳng và đối xử công bằng"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Mandela opposed apartheid and worked towards a democratic South Africa.",
+       "Mandela chống apartheid và hướng tới Nam Phi dân chủ."
+      ]
+     },
+     {
+      "q": [
+       "Which playground rule is fair?",
+       "Luật sân chơi nào công bằng?"
+      ],
+      "options": [
+       [
+        "Everyone gets a fair chance to join",
+        "Ai cũng có cơ hội tham gia"
+       ],
+       [
+        "Only one skin colour may play",
+        "Chỉ một màu da được chơi"
+       ],
+       [
+        "A new child must always be left out",
+        "Luôn loại bạn mới"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Fairness means respecting equal rights and giving people a fair chance.",
+       "Công bằng là tôn trọng quyền bình đẳng và cơ hội công bằng."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Nelson Mandela, which action could Bông try to practise fairness?",
+       "Sau khi đọc về Nelson Mandela, Bông thử việc nào để tập sự công bằng?"
+      ],
+      "options": [
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Invite a new classmate to join and agree on rules everyone understands.",
+        "Con mời bạn mới tham gia rồi thống nhất luật ai cũng hiểu."
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Fairness means respecting equal rights and giving people a fair chance. Invite a new classmate to join and agree on rules everyone understands.",
+       "Công bằng là tôn trọng quyền bình đẳng và cơ hội công bằng. Con mời bạn mới tham gia rồi thống nhất luật ai cũng hiểu."
+      ]
+     }
     ]
    },
    {
@@ -5928,8 +8025,8 @@ export const storyBooks = [
     ],
     "npc": "Helen Keller",
     "story": [
-     "Helen Keller was deafblind. With support from teacher Anne Sullivan and others, she learned ways to communicate and graduated from Radcliffe in 1904. She became a writer and advocate.",
-     "Helen Keller là người vừa điếc vừa mù. Được cô Anne Sullivan và người khác hỗ trợ, bà học cách giao tiếp, tốt nghiệp Radcliffe năm 1904 rồi làm nhà văn, vận động quyền."
+     "Helen Keller was deafblind. With support from teacher Anne Sullivan and others, she learned ways to communicate and graduated from Radcliffe in 1904. She became a writer and advocate.\n\nPeople communicate in different ways. Keller’s education involved accessible methods, practice and support from other people. Her story is about a writer and advocate with her own ideas, not a reason to feel pity. Access helps people share their abilities. When a classmate uses a different way to read or answer, ask what works for them and respect the answer. Different methods can belong in the same classroom.",
+     "Helen Keller là người vừa điếc vừa mù. Được cô Anne Sullivan và người khác hỗ trợ, bà học cách giao tiếp, tốt nghiệp Radcliffe năm 1904 rồi làm nhà văn, vận động quyền.\n\nCon người giao tiếp theo nhiều cách. Keller học bằng phương pháp tiếp cận phù hợp, luyện tập và hỗ trợ. Câu chuyện về nhà văn, người vận động có ý riêng, không phải lý do thương hại. Tiếp cận phù hợp giúp chia sẻ khả năng. Bạn đọc hay trả lời khác cách, mình hỏi cách nào hợp và tôn trọng. Nhiều phương pháp cùng có chỗ trong lớp."
     ],
     "fact": [
      "Anne Sullivan and others supported communication methods that Keller could access.",
@@ -6000,6 +8097,10 @@ export const storyBooks = [
       "model": [
        "Would you like help, and what kind would be useful? I will listen to your answer instead of deciding for you.",
        "Bạn có muốn giúp không, giúp kiểu nào có ích? Mình nghe bạn thay vì quyết thay."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -6014,6 +8115,97 @@ export const storyBooks = [
       "label": "Helen Keller · biography source",
       "url": "https://www.afb.org/helen-keller-biography"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Respectful support",
+      "Sự hỗ trợ tôn trọng"
+     ],
+     "meaning": [
+      "Respectful support means asking what help someone wants instead of deciding for them.",
+      "Đó là hỏi người khác muốn hỗ trợ gì thay vì quyết thay họ."
+     ],
+     "example": [
+      "Ask whether a friend prefers spoken, typed or picture instructions.",
+      "Con hỏi bạn thích hướng dẫn bằng nói, chữ hay tranh."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What helped Keller access learning and communication?",
+       "Điều gì hỗ trợ Keller tiếp cận học tập, giao tiếp?"
+      ],
+      "options": [
+       [
+        "Suitable communication methods and support",
+        "Cách giao tiếp phù hợp và sự hỗ trợ"
+       ],
+       [
+        "Keeping all books away",
+        "Giấu hết sách"
+       ],
+       [
+        "Assuming she could not learn",
+        "Cho rằng bà không thể học"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Anne Sullivan and others supported communication methods that Keller could access.",
+       "Anne Sullivan và người khác hỗ trợ cách giao tiếp Keller có thể tiếp cận."
+      ]
+     },
+     {
+      "q": [
+       "What should we do before helping a classmate?",
+       "Trước khi giúp bạn cùng lớp nên làm gì?"
+      ],
+      "options": [
+       [
+        "Decide everything for them",
+        "Quyết mọi thứ thay bạn"
+       ],
+       [
+        "Ask what help they prefer",
+        "Hỏi bạn thích hỗ trợ gì"
+       ],
+       [
+        "Speak about them without listening",
+        "Nói về bạn mà không nghe"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Respectful support means asking what help someone wants instead of deciding for them.",
+       "Đó là hỏi người khác muốn hỗ trợ gì thay vì quyết thay họ."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Helen Keller, which action could Bông try to practise respectful support?",
+       "Sau khi đọc về Helen Keller, Bông thử việc nào để tập sự hỗ trợ tôn trọng?"
+      ],
+      "options": [
+       [
+        "Ask whether a friend prefers spoken, typed or picture instructions.",
+        "Con hỏi bạn thích hướng dẫn bằng nói, chữ hay tranh."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "Respectful support means asking what help someone wants instead of deciding for them. Ask whether a friend prefers spoken, typed or picture instructions.",
+       "Đó là hỏi người khác muốn hỗ trợ gì thay vì quyết thay họ. Con hỏi bạn thích hướng dẫn bằng nói, chữ hay tranh."
+      ]
+     }
     ]
    },
    {
@@ -6024,8 +8216,8 @@ export const storyBooks = [
     ],
     "npc": "Louis Pasteur",
     "story": [
-     "Louis Pasteur studied chemistry in France. His research connected microbes with fermentation and disease. Work on pasteurization and vaccines involved careful experiments and collaborators.",
-     "Louis Pasteur học hóa ở Pháp. Nghiên cứu của ông nối vi sinh vật với lên men, bệnh. Thanh trùng và vaccine cần thử nghiệm cẩn thận, cộng sự."
+     "Louis Pasteur studied chemistry in France. His research connected microbes with fermentation and disease. Work on pasteurization and vaccines involved careful experiments and collaborators.\n\nMicrobes are too small to see with our eyes alone. Researchers need suitable tools and controlled comparisons to study them. Pasteur’s work was part of a growing field that involved many colleagues. Health claims can affect real lives, so they need reliable checking. Learning this history does not mean making medicine at home. Our task is to ask good questions and use guidance from qualified professionals.",
+     "Louis Pasteur học hóa ở Pháp. Nghiên cứu của ông nối vi sinh vật với lên men, bệnh. Thanh trùng và vaccine cần thử nghiệm cẩn thận, cộng sự.\n\nVi sinh quá nhỏ để mắt thường thấy. Nhà nghiên cứu cần dụng cụ phù hợp, so sánh có kiểm soát. Công việc Pasteur thuộc lĩnh vực phát triển với nhiều cộng sự. Lời khuyên sức khỏe ảnh hưởng đời sống, cần kiểm tra đáng tin. Học lịch sử không có nghĩa tự làm thuốc ở nhà. Mình đặt câu hỏi tốt và theo hướng dẫn chuyên môn."
     ],
     "fact": [
      "Controlled observations helped researchers compare explanations about microbes and their effects.",
@@ -6096,6 +8288,10 @@ export const storyBooks = [
       "model": [
        "Health decisions can affect people’s lives. I can ask a trusted adult and qualified professional rather than copying an experiment.",
        "Quyết định sức khỏe ảnh hưởng đời sống. Mình hỏi người lớn tin cậy và chuyên môn thay vì bắt chước thí nghiệm."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -6110,6 +8306,97 @@ export const storyBooks = [
       "label": "Louis Pasteur · biography source",
       "url": "https://www.pasteur.fr/en/about-us/our-dna/history"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Responsibility",
+      "Tinh thần trách nhiệm"
+     ],
+     "meaning": [
+      "Responsibility means thinking about how our choices affect other people.",
+      "Trách nhiệm là nghĩ lựa chọn của mình ảnh hưởng người khác thế nào."
+     ],
+     "example": [
+      "Ask a trusted adult about a health claim instead of copying an experiment.",
+      "Con hỏi người lớn tin cậy về lời khuyên sức khỏe thay vì bắt chước thí nghiệm."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What did Pasteur help scientists learn about?",
+       "Pasteur giúp giới khoa học hiểu thêm gì?"
+      ],
+      "options": [
+       [
+        "Only castle decorations",
+        "Chỉ đồ trang trí lâu đài"
+       ],
+       [
+        "Microbes and their effects",
+        "Vi sinh vật và tác động"
+       ],
+       [
+        "How to skip experiments",
+        "Cách bỏ qua thử nghiệm"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Controlled observations helped researchers compare explanations about microbes and their effects.",
+       "Quan sát có kiểm soát giúp so sánh cách giải thích về vi sinh và tác động."
+      ]
+     },
+     {
+      "q": [
+       "What is responsible when a health claim surprises us?",
+       "Làm gì có trách nhiệm khi gặp lời khuyên sức khỏe lạ?"
+      ],
+      "options": [
+       [
+        "Try unknown medicine ourselves",
+        "Tự thử thuốc lạ"
+       ],
+       [
+        "Believe every video",
+        "Tin mọi video"
+       ],
+       [
+        "Ask a trusted adult and qualified professional",
+        "Hỏi người lớn tin cậy và người chuyên môn"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Responsibility means thinking about how our choices affect other people.",
+       "Trách nhiệm là nghĩ lựa chọn của mình ảnh hưởng người khác thế nào."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Louis Pasteur, which action could Bông try to practise responsibility?",
+       "Sau khi đọc về Louis Pasteur, Bông thử việc nào để tập tinh thần trách nhiệm?"
+      ],
+      "options": [
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Ask a trusted adult about a health claim instead of copying an experiment.",
+        "Con hỏi người lớn tin cậy về lời khuyên sức khỏe thay vì bắt chước thí nghiệm."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Responsibility means thinking about how our choices affect other people. Ask a trusted adult about a health claim instead of copying an experiment.",
+       "Trách nhiệm là nghĩ lựa chọn của mình ảnh hưởng người khác thế nào. Con hỏi người lớn tin cậy về lời khuyên sức khỏe thay vì bắt chước thí nghiệm."
+      ]
+     }
     ]
    },
    {
@@ -6120,8 +8407,8 @@ export const storyBooks = [
     ],
     "npc": "Alexander Fleming",
     "story": [
-     "Alexander Fleming observed a mould’s effect on bacteria in 1928. Later, Howard Florey, Ernst Chain and their teams helped develop penicillin into a treatment. The three shared the 1945 Nobel Prize.",
-     "Alexander Fleming quan sát tác động nấm mốc lên vi khuẩn năm 1928. Sau đó Howard Florey, Ernst Chain và các đội giúp phát triển penicillin thành thuốc. Ba người chung Nobel năm 1945."
+     "Alexander Fleming observed a mould’s effect on bacteria in 1928. Later, Howard Florey, Ernst Chain and their teams helped develop penicillin into a treatment. The three shared the 1945 Nobel Prize.\n\nAn unexpected observation can start an investigation, but it is not the whole journey. Fleming’s finding needed later research before penicillin became a practical treatment. Florey, Chain and many colleagues contributed to that development. Telling the story honestly means remembering those steps and people. We can practise the same habit when sharing a project: explain the evidence, say what is still uncertain and thank the team.",
+     "Alexander Fleming quan sát tác động nấm mốc lên vi khuẩn năm 1928. Sau đó Howard Florey, Ernst Chain và các đội giúp phát triển penicillin thành thuốc. Ba người chung Nobel năm 1945.\n\nQuan sát bất ngờ mở đầu tìm hiểu, chưa phải cả hành trình. Phát hiện Fleming cần nghiên cứu sau đó trước khi penicillin thành điều trị thực tế. Florey, Chain và nhiều cộng sự góp phát triển. Kể trung thực là nhớ bước và người ấy. Chia sẻ dự án, mình giải thích bằng chứng, nói điều chưa chắc và cảm ơn đội."
     ],
     "fact": [
      "Florey, Chain and many colleagues helped develop and produce a practical treatment.",
@@ -6192,6 +8479,10 @@ export const storyBooks = [
       "model": [
        "A surprising observation can lead to a question. Scientists still need careful tests and teamwork before making strong claims.",
        "Điều bất ngờ dẫn đến câu hỏi. Nhà khoa học vẫn cần thử kỹ và phối hợp trước khi kết luận chắc."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -6206,6 +8497,97 @@ export const storyBooks = [
       "label": "Alexander Fleming · biography source",
       "url": "https://www.nobelprize.org/prizes/medicine/1945/fleming/facts/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Honest teamwork",
+      "Hợp tác trung thực"
+     ],
+     "meaning": [
+      "This means describing what we know and giving credit to the people who helped.",
+      "Đó là nói đúng điều mình biết và ghi nhận người góp sức."
+     ],
+     "example": [
+      "When showing a class project, explain which part each friend helped make.",
+      "Giới thiệu dự án lớp, con nói mỗi bạn đã giúp phần nào."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Who helped turn penicillin research into a practical treatment?",
+       "Ai góp biến nghiên cứu penicillin thành điều trị thực tế?"
+      ],
+      "options": [
+       [
+        "A fictional snowman",
+        "Người tuyết tưởng tượng"
+       ],
+       [
+        "No one after Fleming",
+        "Không ai sau Fleming"
+       ],
+       [
+        "Florey, Chain and research teams",
+        "Florey, Chain cùng các đội nghiên cứu"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "Florey, Chain and many colleagues helped develop and produce a practical treatment.",
+       "Florey, Chain và nhiều đồng nghiệp góp phát triển, sản xuất điều trị thực tế."
+      ]
+     },
+     {
+      "q": [
+       "How can we tell a discovery story honestly?",
+       "Kể chuyện khám phá trung thực thế nào?"
+      ],
+      "options": [
+       [
+        "Recognise later research and teammates",
+        "Ghi nhận nghiên cứu sau và đồng đội"
+       ],
+       [
+        "Say one person did every step",
+        "Nói một người làm hết"
+       ],
+       [
+        "Leave out every uncertain detail",
+        "Giấu mọi điều chưa chắc"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "This means describing what we know and giving credit to the people who helped.",
+       "Đó là nói đúng điều mình biết và ghi nhận người góp sức."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Alexander Fleming, which action could Bông try to practise honest teamwork?",
+       "Sau khi đọc về Alexander Fleming, Bông thử việc nào để tập hợp tác trung thực?"
+      ],
+      "options": [
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "When showing a class project, explain which part each friend helped make.",
+        "Giới thiệu dự án lớp, con nói mỗi bạn đã giúp phần nào."
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "This means describing what we know and giving credit to the people who helped. When showing a class project, explain which part each friend helped make.",
+       "Đó là nói đúng điều mình biết và ghi nhận người góp sức. Giới thiệu dự án lớp, con nói mỗi bạn đã giúp phần nào."
+      ]
+     }
     ]
    },
    {
@@ -6216,8 +8598,8 @@ export const storyBooks = [
     ],
     "npc": "Nguyễn Ngọc Ký",
     "story": [
-     "Nguyễn Ngọc Ký was born in Nam Định, Vietnam. He learned to write with his feet and became a teacher and writer. His autobiography Tôi đi học describes his education.",
-     "Nguyễn Ngọc Ký sinh ở Nam Định, Việt Nam. Thầy học viết bằng chân, trở thành nhà giáo, nhà văn. Tự truyện Tôi đi học kể việc học của thầy."
+     "Nguyễn Ngọc Ký was born in Nam Định, Vietnam. He learned to write with his feet and became a teacher and writer. His autobiography Tôi đi học describes his education.\n\nThere is more than one way to take part in learning. Nguyễn Ngọc Ký found a way to write using his feet and continued his education. His teaching and writing are important parts of his life. A classroom can welcome different tools and ways to respond. We should ask learners what helps them, rather than expecting everyone to copy the same method. Support and access matter alongside practice.",
+     "Nguyễn Ngọc Ký sinh ở Nam Định, Việt Nam. Thầy học viết bằng chân, trở thành nhà giáo, nhà văn. Tự truyện Tôi đi học kể việc học của thầy.\n\nCó nhiều cách tham gia học. Nguyễn Ngọc Ký tìm cách viết bằng chân rồi tiếp tục học. Dạy học, viết văn là phần quan trọng cuộc đời thầy. Lớp có thể đón nhận dụng cụ, cách trả lời khác nhau. Mình hỏi người học cần gì thay vì buộc ai cũng làm một cách. Hỗ trợ và tiếp cận phù hợp quan trọng cùng luyện tập."
     ],
     "fact": [
      "His life shows a learner using a different way to write, with education and support helping him become a teacher.",
@@ -6288,6 +8670,10 @@ export const storyBooks = [
       "model": [
        "We could tell a story by speaking, typing or using pictures. We should ask each classmate which way works for them.",
        "Mình kể bằng nói, gõ hoặc tranh. Mình hỏi từng bạn cách nào phù hợp."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -6302,6 +8688,97 @@ export const storyBooks = [
       "label": "Nguyễn Ngọc Ký · biography source",
       "url": "https://nhandan.vn/thay-giao-nguyen-ngoc-ky-nguoi-viet-chu-bang-chan-qua-doi-post717241.html"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Flexible perseverance",
+      "Kiên trì linh hoạt"
+     ],
+     "meaning": [
+      "This means continuing to learn while finding a method and support that fit you.",
+      "Đó là tiếp tục học bằng cách và sự hỗ trợ phù hợp bản thân."
+     ],
+     "example": [
+      "If handwriting is difficult, ask to try typing or speaking while practising with support.",
+      "Nếu viết tay khó, con xin thử gõ hay nói và luyện với hỗ trợ."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "Which roles did Nguyễn Ngọc Ký have?",
+       "Nguyễn Ngọc Ký làm những công việc nào?"
+      ],
+      "options": [
+       [
+        "Teacher and writer",
+        "Nhà giáo và nhà văn"
+       ],
+       [
+        "Space captain and pirate",
+        "Thuyền trưởng vũ trụ và cướp biển"
+       ],
+       [
+        "Ice king and wizard",
+        "Vua băng và phù thủy"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "His life shows a learner using a different way to write, with education and support helping him become a teacher.",
+       "Cuộc đời thầy cho thấy cách viết khác, cùng giáo dục, hỗ trợ để trở thành nhà giáo."
+      ]
+     },
+     {
+      "q": [
+       "Which classroom activity welcomes different ways of learning?",
+       "Hoạt động nào đón nhận các cách học khác nhau?"
+      ],
+      "options": [
+       [
+        "Only one way to respond",
+        "Chỉ một cách trả lời"
+       ],
+       [
+        "A choice of speaking, typing or pictures",
+        "Cho chọn nói, gõ hoặc tranh"
+       ],
+       [
+        "No help or tools for anyone",
+        "Không ai được hỗ trợ, dụng cụ"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "This means continuing to learn while finding a method and support that fit you.",
+       "Đó là tiếp tục học bằng cách và sự hỗ trợ phù hợp bản thân."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Nguyễn Ngọc Ký, which action could Bông try to practise flexible perseverance?",
+       "Sau khi đọc về Nguyễn Ngọc Ký, Bông thử việc nào để tập kiên trì linh hoạt?"
+      ],
+      "options": [
+       [
+        "If handwriting is difficult, ask to try typing or speaking while practising with support.",
+        "Nếu viết tay khó, con xin thử gõ hay nói và luyện với hỗ trợ."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ],
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ]
+      ],
+      "correct": 0,
+      "why": [
+       "This means continuing to learn while finding a method and support that fit you. If handwriting is difficult, ask to try typing or speaking while practising with support.",
+       "Đó là tiếp tục học bằng cách và sự hỗ trợ phù hợp bản thân. Nếu viết tay khó, con xin thử gõ hay nói và luyện với hỗ trợ."
+      ]
+     }
     ]
    },
    {
@@ -6312,8 +8789,8 @@ export const storyBooks = [
     ],
     "npc": "Sally Ride",
     "story": [
-     "Sally Ride studied physics and joined NASA. In 1983 she became the first American woman to fly in space. Later she helped encourage children to explore science.",
-     "Sally Ride học vật lý rồi gia nhập NASA. Năm 1983 bà thành phụ nữ Mỹ đầu tiên bay vào vũ trụ. Sau đó bà khuyến khích trẻ tìm hiểu khoa học."
+     "Sally Ride studied physics and joined NASA. In 1983 she became the first American woman to fly in space. Later she helped encourage children to explore science.\n\nAn astronaut’s mission begins long before launch. Training and teamwork help people prepare for difficult tasks. Ride was the first American woman in space, not the first woman from every country. Precise words help us tell history fairly. Her later education work encouraged children to explore science. You do not need to know every answer to begin. A thoughtful question and a chance to practise can be a good start.",
+     "Sally Ride học vật lý rồi gia nhập NASA. Năm 1983 bà thành phụ nữ Mỹ đầu tiên bay vào vũ trụ. Sau đó bà khuyến khích trẻ tìm hiểu khoa học.\n\nNhiệm vụ phi hành gia bắt đầu trước phóng rất lâu. Huấn luyện, phối hợp giúp chuẩn bị việc khó. Ride là phụ nữ Mỹ đầu tiên vào vũ trụ, không phải phụ nữ đầu tiên trên toàn thế giới. Từ chính xác giúp kể lịch sử công bằng. Sau này bà khuyến khích trẻ học khoa học. Con không cần biết hết để bắt đầu: câu hỏi có suy nghĩ và cơ hội tập đã là khởi đầu tốt."
     ],
     "fact": [
      "Astronauts train and work with many specialists to prepare and carry out a mission.",
@@ -6384,6 +8861,10 @@ export const storyBooks = [
       "model": [
        "I would ask how astronauts practise working together before launch. I want to learn about the whole team, not only the flight.",
        "Mình hỏi phi hành gia tập phối hợp trước phóng thế nào. Mình muốn hiểu cả đội, không chỉ chuyến bay."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé!"
       ]
      }
     ],
@@ -6398,10 +8879,1191 @@ export const storyBooks = [
       "label": "Sally Ride · biography source",
       "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/who-was-sally-ride/"
      }
+    ],
+    "virtue": {
+     "name": [
+      "Courage with preparation",
+      "Can đảm có chuẩn bị"
+     ],
+     "meaning": [
+      "This means trying a challenge while learning, practising and asking for support.",
+      "Đó là thử thách bản thân đồng thời học, luyện và nhờ hỗ trợ."
+     ],
+     "example": [
+      "Before presenting a science question, practise it with a friend.",
+      "Trước khi trình bày câu khoa học, con tập với bạn."
+     ]
+    },
+    "reading": [
+     {
+      "q": [
+       "What happened on Sally Ride’s 1983 mission?",
+       "Điều gì xảy ra trong nhiệm vụ năm 1983 của Sally Ride?"
+      ],
+      "options": [
+       [
+        "She became the first person on the Moon",
+        "Bà là người đầu tiên lên Mặt Trăng"
+       ],
+       [
+        "She became the first American woman in space",
+        "Bà là phụ nữ Mỹ đầu tiên vào vũ trụ"
+       ],
+       [
+        "She discovered every planet",
+        "Bà phát hiện mọi hành tinh"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "Astronauts train and work with many specialists to prepare and carry out a mission.",
+       "Phi hành gia tập luyện, làm cùng nhiều chuyên gia để chuẩn bị, thực hiện nhiệm vụ."
+      ]
+     },
+     {
+      "q": [
+       "What can help us face a new challenge?",
+       "Điều gì giúp đối diện thử thách mới?"
+      ],
+      "options": [
+       [
+        "Skip all preparation",
+        "Bỏ hết chuẩn bị"
+       ],
+       [
+        "Pretend to know every answer",
+        "Giả vờ biết hết"
+       ],
+       [
+        "Practise and ask for support",
+        "Luyện tập và nhờ hỗ trợ"
+       ]
+      ],
+      "correct": 2,
+      "why": [
+       "This means trying a challenge while learning, practising and asking for support.",
+       "Đó là thử thách bản thân đồng thời học, luyện và nhờ hỗ trợ."
+      ]
+     },
+     {
+      "q": [
+       "After reading about Sally Ride, which action could Bông try to practise courage with preparation?",
+       "Sau khi đọc về Sally Ride, Bông thử việc nào để tập can đảm có chuẩn bị?"
+      ],
+      "options": [
+       [
+        "Decide that fame makes every choice correct",
+        "Cho rằng nổi tiếng làm mọi lựa chọn đúng"
+       ],
+       [
+        "Before presenting a science question, practise it with a friend.",
+        "Trước khi trình bày câu khoa học, con tập với bạn."
+       ],
+       [
+        "Ignore the other people and never check our work",
+        "Bỏ qua người khác và không kiểm tra việc làm"
+       ]
+      ],
+      "correct": 1,
+      "why": [
+       "This means trying a challenge while learning, practising and asking for support. Before presenting a science question, practise it with a friend.",
+       "Đó là thử thách bản thân đồng thời học, luyện và nhờ hỗ trợ. Trước khi trình bày câu khoa học, con tập với bạn."
+      ]
+     }
     ]
    }
   ],
   "realm": "lives",
   "freeOrder": true
+ },
+ {
+  "id": "bong-castle",
+  "title": [
+   "Build Bông’s Royal Castle",
+   "Xây lâu đài riêng của Bông"
+  ],
+  "cast": "Belle · Rapunzel · Ariel · Jasmine · Mulan · Tiana",
+  "art": 0,
+  "colour": "#cc84aa",
+  "intro": [
+   "A royal building team needs your ideas, not copied answers. Build your own castle one room at a time. Each friend brings a different skill.",
+   "Đội xây hoàng gia cần ý của con, không chỉ chép mẫu. Con xây lâu đài riêng từng phòng. Mỗi bạn mang một kỹ năng khác nhau."
+  ],
+  "missions": [
+   {
+    "id": "castle-gate",
+    "title": [
+     "Rose gate and welcome court",
+     "Cổng hoa hồng và sân chào"
+    ],
+    "npc": "Belle",
+    "story": [
+     "The visitors need a clear entrance. Belle offers books about castles, and Bông chooses a symbol for the gate.",
+     "Khách cần lối vào rõ. Belle mang sách lâu đài; Bông chọn biểu tượng cổng."
+    ],
+    "fact": [
+     "A plan helps a team agree before building.",
+     "Bản vẽ giúp cả đội thống nhất trước khi xây."
+    ],
+    "build": [
+     "Rose gate and welcome court",
+     "Cổng hoa hồng và sân chào"
+    ],
+    "quiz": {
+     "q": [
+      "Who should understand the welcome sign?",
+      "Ai cần hiểu biển chào?"
+     ],
+     "options": [
+      [
+       "Only the builder",
+       "Chỉ người xây"
+      ],
+      [
+       "All visitors",
+       "Mọi khách"
+      ],
+      [
+       "Nobody",
+       "Không ai"
+      ]
+     ],
+     "correct": 1
+    },
+    "turns": [
+     {
+      "id": "castle-gate-0",
+      "prompt": [
+       "Describe the symbol you want above your own castle gate.",
+       "Tả biểu tượng con muốn trên cổng lâu đài riêng."
+      ],
+      "model": [
+       "I would put a golden flower above my gate. It would welcome every visitor.",
+       "Mình đặt hoa vàng trên cổng để chào mọi khách."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Rose gate and welcome court.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Cổng hoa hồng và sân chào."
+      ]
+     },
+     {
+      "id": "castle-gate-1",
+      "prompt": [
+       "Ask Belle for a book that could help your castle team.",
+       "Hỏi Belle cuốn sách giúp đội xây."
+      ],
+      "model": [
+       "Could we borrow a book about castle entrances? We want to make a clear plan.",
+       "Mình mượn sách lối vào lâu đài nhé? Đội muốn vẽ rõ."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Rose gate and welcome court.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Cổng hoa hồng và sân chào."
+      ]
+     },
+     {
+      "id": "castle-gate-2",
+      "prompt": [
+       "Welcome your visitors and explain one friendly rule.",
+       "Chào khách và giải thích một luật thân thiện."
+      ],
+      "model": [
+       "Welcome to my castle! Please take turns and help each other in our courtyard.",
+       "Chào lâu đài của mình! Mọi người lần lượt và giúp nhau ở sân."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Rose gate and welcome court.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Cổng hoa hồng và sân chào."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "castle-tower",
+    "title": [
+     "Starlight bedroom tower",
+     "Tháp phòng ngủ ánh sao"
+    ],
+    "npc": "Rapunzel",
+    "story": [
+     "Rapunzel helps paint a bedroom tower. Bông chooses a reading lamp and a comfortable place to rest.",
+     "Rapunzel giúp vẽ tháp phòng ngủ. Bông chọn đèn đọc, nơi nghỉ dễ chịu."
+    ],
+    "fact": [
+     "People need rest as well as activities.",
+     "Con người cần nghỉ bên cạnh hoạt động."
+    ],
+    "build": [
+     "Starlight bedroom tower",
+     "Tháp phòng ngủ ánh sao"
+    ],
+    "quiz": {
+     "q": [
+      "Which plan supports a comfortable bedroom?",
+      "Kế hoạch nào giúp phòng ngủ dễ chịu?"
+     ],
+     "options": [
+      [
+       "A resting place and a reading light",
+       "Nơi nghỉ và đèn đọc"
+      ],
+      [
+       "No place to sleep",
+       "Không chỗ ngủ"
+      ],
+      [
+       "A racing track on the bed",
+       "Đường đua trên giường"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "castle-tower-0",
+      "prompt": [
+       "Tell Rapunzel which colours make your room feel peaceful.",
+       "Nói Rapunzel màu nào làm phòng yên bình."
+      ],
+      "model": [
+       "I would choose soft blue walls and yellow stars. They would make my room feel peaceful.",
+       "Mình chọn tường xanh dịu, sao vàng để phòng yên bình."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Starlight bedroom tower.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Tháp phòng ngủ ánh sao."
+      ]
+     },
+     {
+      "id": "castle-tower-1",
+      "prompt": [
+       "Explain where you would put a lamp and why.",
+       "Giải thích đặt đèn đâu và vì sao."
+      ],
+      "model": [
+       "I would put a lamp beside my reading chair so I can see my book clearly.",
+       "Mình đặt đèn cạnh ghế đọc để nhìn sách rõ."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Starlight bedroom tower.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Tháp phòng ngủ ánh sao."
+      ]
+     },
+     {
+      "id": "castle-tower-2",
+      "prompt": [
+       "Invite a teammate to paint one detail and thank them.",
+       "Mời bạn vẽ chi tiết rồi cảm ơn."
+      ],
+      "model": [
+       "Would you paint a little moon near the window? Thank you for adding your idea.",
+       "Bạn vẽ trăng nhỏ gần cửa nhé? Cảm ơn ý của bạn."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Starlight bedroom tower.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Tháp phòng ngủ ánh sao."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "castle-aquarium",
+    "title": [
+     "Ocean discovery room",
+     "Phòng khám phá đại dương"
+    ],
+    "npc": "Ariel",
+    "story": [
+     "Ariel designs a pretend coral gallery. It has drawings of sea creatures and signs reminding guests to protect real reefs.",
+     "Ariel thiết kế phòng san hô mô hình, có tranh sinh vật và biển bảo vệ rạn thật."
+    ],
+    "fact": [
+     "Real coral reefs are living habitats. We look without breaking or taking coral.",
+     "Rạn san hô thật là nơi sống. Mình ngắm, không bẻ hay lấy san hô."
+    ],
+    "build": [
+     "Ocean discovery room",
+     "Phòng khám phá đại dương"
+    ],
+    "quiz": {
+     "q": [
+      "How can guests respect a real coral reef?",
+      "Khách tôn trọng rạn thật thế nào?"
+     ],
+     "options": [
+      [
+       "Break a piece to keep",
+       "Bẻ một mảnh giữ"
+      ],
+      [
+       "Leave rubbish",
+       "Bỏ rác"
+      ],
+      [
+       "Look without taking coral",
+       "Ngắm không lấy san hô"
+      ]
+     ],
+     "correct": 2
+    },
+    "turns": [
+     {
+      "id": "castle-aquarium-0",
+      "prompt": [
+       "Describe two things in your ocean discovery room.",
+       "Tả hai thứ trong phòng đại dương."
+      ],
+      "model": [
+       "My room has a turtle picture and a model reef. Visitors can learn how sea animals find shelter.",
+       "Phòng có tranh rùa và rạn mô hình; khách học nơi trú của sinh vật biển."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Ocean discovery room.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Phòng khám phá đại dương."
+      ]
+     },
+     {
+      "id": "castle-aquarium-1",
+      "prompt": [
+       "Ask Ariel how visitors can protect a real reef.",
+       "Hỏi Ariel cách khách bảo vệ rạn thật."
+      ],
+      "model": [
+       "How can we visit a real reef carefully? I think we should leave the coral where it grows.",
+       "Mình thăm rạn thật cẩn thận thế nào? Mình nên để san hô nơi nó sống."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Ocean discovery room.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Phòng khám phá đại dương."
+      ]
+     },
+     {
+      "id": "castle-aquarium-2",
+      "prompt": [
+       "Give a short guided tour of your new ocean room.",
+       "Dẫn tham quan ngắn phòng đại dương."
+      ],
+      "model": [
+       "This way, please. Here is our model reef, and this sign explains how to keep the sea clean.",
+       "Mời lối này. Đây rạn mô hình; biển giải thích giữ biển sạch."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Ocean discovery room.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Phòng khám phá đại dương."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "castle-garden",
+    "title": [
+     "Moon garden and fountain",
+     "Vườn trăng và đài phun"
+    ],
+    "npc": "Jasmine",
+    "story": [
+     "Jasmine and Bông plan a moon garden with a wide path, flowers and a fountain. They leave room for everyone to explore.",
+     "Jasmine và Bông vẽ vườn trăng với lối rộng, hoa, đài phun; chừa chỗ cho mọi người khám phá."
+    ],
+    "fact": [
+     "An accessible path helps more people enjoy a place.",
+     "Lối tiếp cận thuận tiện giúp nhiều người tận hưởng nơi chốn."
+    ],
+    "build": [
+     "Moon garden and fountain",
+     "Vườn trăng và đài phun"
+    ],
+    "quiz": {
+     "q": [
+      "Why leave a wide path?",
+      "Vì sao chừa lối rộng?"
+     ],
+     "options": [
+      [
+       "To help everyone move around",
+       "Để mọi người di chuyển"
+      ],
+      [
+       "To stop visitors entering",
+       "Để chặn khách"
+      ],
+      [
+       "To hide all flowers",
+       "Để giấu hoa"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "castle-garden-0",
+      "prompt": [
+       "Explain the route from your gate to the moon fountain.",
+       "Chỉ đường từ cổng tới đài phun trăng."
+      ],
+      "model": [
+       "Walk through the gate and follow the flower path. The moon fountain is beside the big tree.",
+       "Qua cổng, theo đường hoa. Đài phun cạnh cây lớn."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Moon garden and fountain.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Vườn trăng và đài phun."
+      ]
+     },
+     {
+      "id": "castle-garden-1",
+      "prompt": [
+       "Suggest one way to make the garden easier to explore.",
+       "Đề xuất cách để vườn dễ khám phá."
+      ],
+      "model": [
+       "Let us keep the path wide and add a clear sign. More visitors can enjoy the garden.",
+       "Mình giữ lối rộng và biển rõ để nhiều khách tận hưởng vườn."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Moon garden and fountain.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Vườn trăng và đài phun."
+      ]
+     },
+     {
+      "id": "castle-garden-2",
+      "prompt": [
+       "Tell Jasmine what you would notice in the garden at night.",
+       "Nói Jasmine con để ý gì trong vườn ban đêm."
+      ],
+      "model": [
+       "I would look for the moon and listen to the fountain. I would stay with my family on the path.",
+       "Mình ngắm trăng, nghe đài phun, đi cùng nhà trên đường."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Moon garden and fountain.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Vườn trăng và đài phun."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "castle-workshop",
+    "title": [
+     "Teamwork workshop",
+     "Xưởng hợp tác"
+    ],
+    "npc": "Mulan",
+    "story": [
+     "Mulan helps the team organise a safe pretend building workshop. Each helper chooses a job and checks the model together.",
+     "Mulan giúp sắp xưởng xây mô hình an toàn. Mỗi bạn chọn việc rồi cùng kiểm tra."
+    ],
+    "fact": [
+     "Sharing jobs works best when we listen to each person’s needs.",
+     "Chia việc tốt khi nghe nhu cầu mỗi người."
+    ],
+    "build": [
+     "Teamwork workshop",
+     "Xưởng hợp tác"
+    ],
+    "quiz": {
+     "q": [
+      "What should a team do before dividing jobs?",
+      "Trước chia việc đội nên làm gì?"
+     ],
+     "options": [
+      [
+       "Ignore everyone",
+       "Bỏ qua mọi người"
+      ],
+      [
+       "Listen to each person",
+       "Nghe mỗi người"
+      ],
+      [
+       "Choose only the loudest friend",
+       "Chỉ chọn bạn nói to"
+      ]
+     ],
+     "correct": 1
+    },
+    "turns": [
+     {
+      "id": "castle-workshop-0",
+      "prompt": [
+       "Offer Mulan one workshop job you would enjoy doing.",
+       "Đề nghị Mulan việc xưởng con thích."
+      ],
+      "model": [
+       "I would like to draw the castle model. Could someone help me measure the paper pieces?",
+       "Mình muốn vẽ mẫu lâu đài. Ai giúp đo mảnh giấy nhé?"
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Teamwork workshop.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Xưởng hợp tác."
+      ]
+     },
+     {
+      "id": "castle-workshop-1",
+      "prompt": [
+       "Encourage a teammate whose model did not work yet.",
+       "Động viên bạn có mô hình chưa thành công."
+      ],
+      "model": [
+       "We can try another shape together. Your first test helped us see what to change.",
+       "Mình cùng thử hình khác. Lần đầu giúp thấy điều cần đổi."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Teamwork workshop.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Xưởng hợp tác."
+      ]
+     },
+     {
+      "id": "castle-workshop-2",
+      "prompt": [
+       "Explain how your building team can check the finished model.",
+       "Giải thích đội kiểm tra mô hình xong thế nào."
+      ],
+      "model": [
+       "We can compare it with our plan and ask each helper to check one part.",
+       "Mình so với bản vẽ, nhờ mỗi bạn kiểm tra một phần."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Teamwork workshop.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Xưởng hợp tác."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "castle-hall",
+    "title": [
+     "Royal dining hall",
+     "Đại sảnh bữa tối"
+    ],
+    "npc": "Tiana",
+    "story": [
+     "Tiana helps prepare a welcome dinner for Belle, Beast and the whole team. Bông completes the hall by planning seats and listening to guests.",
+     "Tiana giúp chuẩn bị bữa tối chào Belle, Beast, cả đội. Bông hoàn thành sảnh bằng xếp chỗ, nghe khách."
+    ],
+    "fact": [
+     "Guests may have different food needs. Ask before choosing for them.",
+     "Khách có nhu cầu ăn khác nhau. Mình hỏi trước khi chọn thay."
+    ],
+    "build": [
+     "Royal dining hall",
+     "Đại sảnh bữa tối"
+    ],
+    "quiz": {
+     "q": [
+      "How can a host welcome different food needs?",
+      "Chủ nhà đón nhu cầu ăn khác nhau thế nào?"
+     ],
+     "options": [
+      [
+       "Serve only the host’s favourite food",
+       "Chỉ món chủ thích"
+      ],
+      [
+       "Never ask guests",
+       "Không hỏi khách"
+      ],
+      [
+       "Ask guests what suits them",
+       "Hỏi khách món phù hợp"
+      ]
+     ],
+     "correct": 2
+    },
+    "turns": [
+     {
+      "id": "castle-hall-0",
+      "prompt": [
+       "Invite Beast and Belle to dinner in your completed castle.",
+       "Mời Beast và Belle ăn tối trong lâu đài đã xây."
+      ],
+      "model": [
+       "Belle and Beast, would you join our welcome dinner? We saved seats for you and our building team.",
+       "Belle, Beast cùng ăn tối nhé? Mình giữ chỗ cho hai bạn và đội xây."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Royal dining hall.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Đại sảnh bữa tối."
+      ]
+     },
+     {
+      "id": "castle-hall-1",
+      "prompt": [
+       "Ask Tiana for help planning a meal that suits the guests.",
+       "Nhờ Tiana giúp món hợp khách."
+      ],
+      "model": [
+       "Could we ask our guests about their food needs first? Then we can plan a meal together.",
+       "Mình hỏi nhu cầu ăn trước nhé? Rồi cả đội lên bữa ăn."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Royal dining hall.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Đại sảnh bữa tối."
+      ]
+     },
+     {
+      "id": "castle-hall-2",
+      "prompt": [
+       "Give a short thank-you speech about the castle your team built.",
+       "Nói cảm ơn ngắn về lâu đài đội đã xây."
+      ],
+      "model": [
+       "Thank you for building this castle with me. Every room holds a different idea from our team.",
+       "Cảm ơn xây lâu đài với mình. Mỗi phòng giữ ý khác của đội."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Royal dining hall.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Đại sảnh bữa tối."
+      ]
+     }
+    ]
+   }
+  ],
+  "realm": "fairy"
+ },
+ {
+  "id": "bong-town",
+  "title": [
+   "Bông’s Everyday Adventures",
+   "Thế giới Bông · Gõ từ và kể chuyện"
+  ],
+  "cast": "Bunny · Bông and friends",
+  "art": 12,
+  "colour": "#57a999",
+  "intro": [
+   "Six lively places connect words to everyday conversations. Build a scene by speaking, then practise its spelling with pictures, clues and fresh examples.",
+   "Sáu nơi sinh động nối từ với hội thoại hằng ngày. Con xây cảnh bằng nói rồi luyện gõ với tranh, gợi ý và ví dụ mới."
+  ],
+  "missions": [
+   {
+    "id": "town-kitchen",
+    "title": [
+     "The rainbow kitchen",
+     "Bếp cầu vồng"
+    ],
+    "npc": "Bunny",
+    "story": [
+     "We plan a colourful breakfast with fruit, bread and a drink.",
+     "Mình chuẩn bị bữa sáng nhiều màu có quả, bánh, đồ uống."
+    ],
+    "fact": [
+     "Ask about food needs before sharing a snack.",
+     "Hỏi nhu cầu ăn trước khi chia đồ ăn."
+    ],
+    "build": [
+     "The rainbow kitchen",
+     "Bếp cầu vồng"
+    ],
+    "quiz": {
+     "q": [
+      "What should you do before sharing food?",
+      "Trước chia đồ ăn nên làm gì?"
+     ],
+     "options": [
+      [
+       "Ask what your friend can eat",
+       "Hỏi bạn ăn được gì"
+      ],
+      [
+       "Hide every plate",
+       "Giấu mọi đĩa"
+      ],
+      [
+       "Choose for everyone without asking",
+       "Chọn thay hết"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "town-kitchen-0",
+      "prompt": [
+       "Describe a breakfast you would make for your friend.",
+       "Tả bữa sáng con làm cho bạn."
+      ],
+      "model": [
+       "I would make toast with banana slices. What would you like to drink?",
+       "Mình làm bánh nướng với chuối. Bạn muốn uống gì?"
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to The rainbow kitchen.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Bếp cầu vồng."
+      ]
+     },
+     {
+      "id": "town-kitchen-1",
+      "prompt": [
+       "Ask for an ingredient politely in Bông’s kitchen.",
+       "Xin nguyên liệu lịch sự ở bếp Bông."
+      ],
+      "model": [
+       "Could I have two apples, please? I want to make a fruit salad for our team.",
+       "Cho mình hai táo nhé? Mình làm salad quả cho đội."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to The rainbow kitchen.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Bếp cầu vồng."
+      ]
+     },
+     {
+      "id": "town-kitchen-2",
+      "prompt": [
+       "Explain two steps for preparing your pretend snack.",
+       "Nói hai bước chuẩn bị món ăn giả."
+      ],
+      "model": [
+       "First I wash the fruit with help. Then I arrange the pieces on a plate.",
+       "Đầu tiên mình rửa quả với hỗ trợ. Rồi xếp miếng lên đĩa."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to The rainbow kitchen.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Bếp cầu vồng."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "town-school",
+    "title": [
+     "The story school",
+     "Trường kể chuyện"
+    ],
+    "npc": "Bunny",
+    "story": [
+     "At school, friends choose books and make a class story together.",
+     "Ở trường, các bạn chọn sách và cùng làm truyện lớp."
+    ],
+    "fact": [
+     "Classmates can share ideas in different ways.",
+     "Bạn lớp có thể chia ý theo nhiều cách."
+    ],
+    "build": [
+     "The story school",
+     "Trường kể chuyện"
+    ],
+    "quiz": {
+     "q": [
+      "What helps a group story?",
+      "Điều gì giúp truyện nhóm?"
+     ],
+     "options": [
+      [
+       "Only one person may speak",
+       "Chỉ một người nói"
+      ],
+      [
+       "Listen to everyone’s ideas",
+       "Nghe ý mọi người"
+      ],
+      [
+       "Throw away every picture",
+       "Bỏ hết tranh"
+      ]
+     ],
+     "correct": 1
+    },
+    "turns": [
+     {
+      "id": "town-school-0",
+      "prompt": [
+       "Invite a shy classmate to add an idea to your story.",
+       "Mời bạn rụt rè thêm ý cho truyện."
+      ],
+      "model": [
+       "Would you like to choose our story animal? You could tell us or draw your idea.",
+       "Bạn chọn con vật cho truyện nhé? Bạn nói hay vẽ ý cũng được."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to The story school.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Trường kể chuyện."
+      ]
+     },
+     {
+      "id": "town-school-1",
+      "prompt": [
+       "Ask the teacher a question about your new class book.",
+       "Hỏi cô về sách mới của lớp."
+      ],
+      "model": [
+       "Could you explain this story title, please? I want to understand where the adventure starts.",
+       "Cô giải thích tên truyện nhé? Con muốn hiểu chuyến đi bắt đầu đâu."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to The story school.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Trường kể chuyện."
+      ]
+     },
+     {
+      "id": "town-school-2",
+      "prompt": [
+       "Tell your team how you would organise a story corner.",
+       "Kể đội cách sắp góc truyện."
+      ],
+      "model": [
+       "I would put books on a low shelf and cushions beside the window. Everyone could choose a comfortable spot.",
+       "Mình đặt sách kệ thấp, đệm cạnh cửa. Ai cũng chọn chỗ dễ chịu."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to The story school.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Trường kể chuyện."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "town-pets",
+    "title": [
+     "The caring pet clinic",
+     "Phòng khám thú cưng"
+    ],
+    "npc": "Bunny",
+    "story": [
+     "A pretend pet clinic helps friends practise asking a vet for advice.",
+     "Phòng khám giả giúp các bạn tập hỏi bác sĩ thú y."
+    ],
+    "fact": [
+     "A real animal’s health needs a qualified vet and a trusted adult.",
+     "Sức khỏe thú thật cần bác sĩ thú y và người lớn tin cậy."
+    ],
+    "build": [
+     "The caring pet clinic",
+     "Phòng khám thú cưng"
+    ],
+    "quiz": {
+     "q": [
+      "Who should advise about a sick pet?",
+      "Ai tư vấn thú bị bệnh?"
+     ],
+     "options": [
+      [
+       "A random game character only",
+       "Chỉ nhân vật game bất kỳ"
+      ],
+      [
+       "A toy robot only",
+       "Chỉ rô-bốt đồ chơi"
+      ],
+      [
+       "A qualified vet with an adult",
+       "Bác sĩ thú y cùng người lớn"
+      ]
+     ],
+     "correct": 2
+    },
+    "turns": [
+     {
+      "id": "town-pets-0",
+      "prompt": [
+       "Describe your pretend pet and ask a vet for guidance.",
+       "Tả thú giả và nhờ bác sĩ hướng dẫn."
+      ],
+      "model": [
+       "Our pretend puppy is tired today. Could you help us understand what a puppy needs?",
+       "Chó con giả mệt hôm nay. Bác sĩ giúp hiểu chó cần gì nhé?"
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to The caring pet clinic.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Phòng khám thú cưng."
+      ]
+     },
+     {
+      "id": "town-pets-1",
+      "prompt": [
+       "Explain how you would approach an unfamiliar animal.",
+       "Nói cách con đến gần thú chưa quen."
+      ],
+      "model": [
+       "I would ask its owner first and give the animal space. I would not pull its tail.",
+       "Mình hỏi chủ trước, cho thú không gian và không kéo đuôi."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to The caring pet clinic.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Phòng khám thú cưng."
+      ]
+     },
+     {
+      "id": "town-pets-2",
+      "prompt": [
+       "Tell a teammate two ways to care for a pet responsibly.",
+       "Nói hai cách chăm thú có trách nhiệm."
+      ],
+      "model": [
+       "We should learn what our pet needs and ask an adult to help. We can keep its space clean and comfortable.",
+       "Mình học thú cần gì, nhờ người lớn. Mình giữ chỗ nó sạch, dễ chịu."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to The caring pet clinic.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Phòng khám thú cưng."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "town-boutique",
+    "title": [
+     "The creative boutique",
+     "Tiệm thời trang sáng tạo"
+    ],
+    "npc": "Bunny",
+    "story": [
+     "Friends design outfits for different weather and activities.",
+     "Các bạn thiết kế đồ cho thời tiết, hoạt động khác nhau."
+    ],
+    "fact": [
+     "Comfort and the weather can help us choose clothes.",
+     "Thoải mái và thời tiết giúp chọn đồ."
+    ],
+    "build": [
+     "The creative boutique",
+     "Tiệm thời trang sáng tạo"
+    ],
+    "quiz": {
+     "q": [
+      "Which outfit suits a rainy walk?",
+      "Đồ nào hợp đi mưa?"
+     ],
+     "options": [
+      [
+       "A raincoat and suitable boots",
+       "Áo mưa, bốt phù hợp"
+      ],
+      [
+       "Only a paper hat",
+       "Chỉ mũ giấy"
+      ],
+      [
+       "A swimming costume in cold rain",
+       "Đồ bơi giữa mưa lạnh"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "town-boutique-0",
+      "prompt": [
+       "Tell a shopkeeper what you need for a rainy day.",
+       "Nói chủ tiệm con cần gì ngày mưa."
+      ],
+      "model": [
+       "I need a raincoat that fits comfortably. Could I try the blue one with these boots?",
+       "Mình cần áo mưa vừa, dễ chịu. Mình thử xanh với bốt này nhé?"
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to The creative boutique.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Tiệm thời trang sáng tạo."
+      ]
+     },
+     {
+      "id": "town-boutique-1",
+      "prompt": [
+       "Describe an outfit you designed and why you like it.",
+       "Tả đồ con thiết kế, vì sao thích."
+      ],
+      "model": [
+       "My outfit has a purple jacket and star shoes. I like it because I can move easily.",
+       "Đồ có áo tím, giày sao. Mình thích vì dễ cử động."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to The creative boutique.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Tiệm thời trang sáng tạo."
+      ]
+     },
+     {
+      "id": "town-boutique-2",
+      "prompt": [
+       "Help a friend choose clothes without deciding for them.",
+       "Giúp bạn chọn đồ mà không quyết thay."
+      ],
+      "model": [
+       "Which colour do you prefer? We can compare two outfits, and you can choose the one you like.",
+       "Bạn thích màu nào? Mình so hai bộ rồi bạn chọn bộ thích."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to The creative boutique.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Tiệm thời trang sáng tạo."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "town-park",
+    "title": [
+     "The friendship playground",
+     "Công viên tình bạn"
+    ],
+    "npc": "Bunny",
+    "story": [
+     "The team makes a playground with swings, a picnic bench and a quiet corner.",
+     "Đội làm sân chơi có xích đu, ghế picnic, góc yên."
+    ],
+    "fact": [
+     "Taking turns helps friends share equipment.",
+     "Luân phiên giúp chia dụng cụ chơi."
+    ],
+    "build": [
+     "The friendship playground",
+     "Công viên tình bạn"
+    ],
+    "quiz": {
+     "q": [
+      "What helps everyone use one swing?",
+      "Điều gì giúp mọi người dùng một xích đu?"
+     ],
+     "options": [
+      [
+       "Keep it all day",
+       "Giữ cả ngày"
+      ],
+      [
+       "Take turns",
+       "Luân phiên"
+      ],
+      [
+       "Push a waiting friend",
+       "Đẩy bạn đang chờ"
+      ]
+     ],
+     "correct": 1
+    },
+    "turns": [
+     {
+      "id": "town-park-0",
+      "prompt": [
+       "Invite a friend to choose a park activity with you.",
+       "Mời bạn chọn hoạt động công viên."
+      ],
+      "model": [
+       "Would you like to play on the slide or visit the quiet garden? We can choose together.",
+       "Bạn chơi cầu trượt hay thăm vườn yên? Mình cùng chọn."
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to The friendship playground.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Công viên tình bạn."
+      ]
+     },
+     {
+      "id": "town-park-1",
+      "prompt": [
+       "Explain a fair plan for sharing one playground toy.",
+       "Nói kế hoạch công bằng chia một đồ chơi sân."
+      ],
+      "model": [
+       "You can have a turn first, and then it will be my turn. Let us agree on the plan before we begin.",
+       "Bạn trước, rồi mình. Mình thống nhất trước khi chơi."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to The friendship playground.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Công viên tình bạn."
+      ]
+     },
+     {
+      "id": "town-park-2",
+      "prompt": [
+       "Describe a place where a friend could rest in your park.",
+       "Tả nơi bạn nghỉ trong công viên."
+      ],
+      "model": [
+       "There is a shady bench beside the flowers. You can sit there when you need a quiet break.",
+       "Có ghế bóng mát cạnh hoa. Bạn ngồi khi cần nghỉ yên."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to The friendship playground.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Công viên tình bạn."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "town-farm",
+    "title": [
+     "The little learning farm",
+     "Nông trại học hỏi"
+    ],
+    "npc": "Bunny",
+    "story": [
+     "At a pretend farm, Bông notices plants, animals and the changing weather.",
+     "Ở trại giả, Bông để ý cây, con vật và thời tiết đổi."
+    ],
+    "fact": [
+     "Plants need suitable light, water and space; different plants have different needs.",
+     "Cây cần ánh sáng, nước, chỗ phù hợp; mỗi loại có nhu cầu khác."
+    ],
+    "build": [
+     "The little learning farm",
+     "Nông trại học hỏi"
+    ],
+    "quiz": {
+     "q": [
+      "What should you check before watering a plant?",
+      "Trước tưới nên kiểm tra gì?"
+     ],
+     "options": [
+      [
+       "Only the pot colour",
+       "Chỉ màu chậu"
+      ],
+      [
+       "Your shoe size",
+       "Cỡ giày mình"
+      ],
+      [
+       "What that plant needs",
+       "Loại cây ấy cần gì"
+      ]
+     ],
+     "correct": 2
+    },
+    "turns": [
+     {
+      "id": "town-farm-0",
+      "prompt": [
+       "Tell a farmer what you noticed in the vegetable garden.",
+       "Nói nông dân điều con thấy ở vườn rau."
+      ],
+      "model": [
+       "I noticed tiny green leaves beside the carrots. Could you tell me which plant they belong to?",
+       "Mình thấy lá nhỏ cạnh cà rốt. Cho mình biết cây gì nhé?"
+      ],
+      "reply": [
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to The little learning farm.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Nông trại học hỏi."
+      ]
+     },
+     {
+      "id": "town-farm-1",
+      "prompt": [
+       "Ask how to help care for one plant on the farm.",
+       "Hỏi cách giúp chăm một cây trong trại."
+      ],
+      "model": [
+       "How much water does this plant need today? I would like to help without giving it too much.",
+       "Cây cần nước bao nhiêu hôm nay? Mình muốn giúp mà không quá tay."
+      ],
+      "reply": [
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to The little learning farm.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Nông trại học hỏi."
+      ]
+     },
+     {
+      "id": "town-farm-2",
+      "prompt": [
+       "Describe a farm morning using two things you can see or hear.",
+       "Tả sáng nông trại bằng hai điều thấy hoặc nghe."
+      ],
+      "model": [
+       "I can see sunshine on the garden and hear birds near the tree. Our team is ready to check the plants.",
+       "Mình thấy nắng trên vườn, nghe chim gần cây. Đội sẵn kiểm tra cây."
+      ],
+      "reply": [
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to The little learning farm.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Nông trại học hỏi."
+      ]
+     }
+    ]
+   }
+  ],
+  "realm": "bong"
  }
 ];

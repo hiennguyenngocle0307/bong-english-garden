@@ -2,19 +2,32 @@
 
 Webapp học tiếng Anh trên trình duyệt: Everybody Up, Starters, Movers, Flyers, bài tập tương tác, luyện nghe, luyện nói, luyện viết và thế giới công chúa.
 
-Storyverse tại `#story-world` có ba khu riêng: Fairy Tales, Doraemon và Thành phố 20 cuộc đời. Tổng cộng 13 hành trình, 76 nhiệm vụ, 228 câu hỏi luyện nói mới. Cổ tích có lâu đài hoa hồng, Elsa, Pocahontas (nhân vật hoạt hình trong truyện sáng tạo, tách khỏi tiểu sử thật) và ngôi nhà công chúa có thể phối màu. Doraemon có bốn chuyến riêng về khủng long, biển, vũ trụ, Băng Hà.
+Storyverse tại `#story-world` có bốn khu riêng: Fairy Tales, Doraemon, Thành phố 20 cuộc đời và Thế giới Bông. Tổng cộng 15 hành trình, 88 nhiệm vụ, 264 câu hỏi luyện nói mới. Bản đồ dùng ảnh bối cảnh chi tiết trực tiếp trong màn chơi. Lâu đài riêng của Bông có sáu phần xây bằng nhiệm vụ; chọn màu không bỏ qua điều kiện ba bản thu. Cổ tích có lâu đài hoa hồng, Elsa, Pocahontas (nhân vật hoạt hình trong truyện sáng tạo, tách khỏi tiểu sử thật) và ngôi nhà công chúa có thể phối màu. Doraemon có bốn chuyến riêng về khủng long, biển, vũ trụ, Băng Hà.
 
-Thành phố tiểu sử có 20 nhân vật, cho phép chọn người để gặp theo ý bé. Mỗi người có câu chuyện ngắn song ngữ, câu đố, lượt tập phỏng vấn, lời đáp biên soạn và nguồn kiến thức. Nhân vật là mô phỏng học tập, lời đáp không phải lời trích thật. Dữ liệu có Marie Curie, Edison, Musk, Jobs, Gates, Einstein, Newton, Ada Lovelace, Katherine Johnson, Alan Turing, Tesla, Leonardo, Jane Goodall, Wangari Maathai, Mandela, Helen Keller, Pasteur, Fleming, Nguyễn Ngọc Ký và Sally Ride.
+Thành phố tiểu sử có 20 nhân vật, cho phép chọn người để gặp theo ý bé. Mỗi người có bài đọc song ngữ, ảnh chân dung có nguồn/ghi công, ba câu đọc hiểu khác nhau, giải thích đức tính và ví dụ áp dụng hằng ngày, lượt phỏng vấn và nguồn kiến thức. Phần đọc hiểu tự chấm và giải thích để sửa; trả lời đúng ba câu mới sang nhiệm vụ nói. Công trình đã hoàn thành trước đây được giữ. Nhân vật là mô phỏng học tập, lời đáp không phải lời trích thật. Dữ liệu có Marie Curie, Edison, Musk, Jobs, Gates, Einstein, Newton, Ada Lovelace, Katherine Johnson, Alan Turing, Tesla, Leonardo, Jane Goodall, Wangari Maathai, Mandela, Helen Keller, Pasteur, Fleming, Nguyễn Ngọc Ký và Sally Ride.
 
 Giao diện hội thoại nằm trên bản đồ cùng nhân vật kiểu khối. Mẫu câu và ô sửa lời có thể mở khi cần. Mỗi nhiệm vụ cần giải câu đố và chốt 3 bản thu dài 3–120 giây. Nút “Nghe & dùng bản thu” nghe lại rồi chuyển lượt; không nhảy qua lượt chưa hoàn thành. Bản thu rỗng, quá ngắn hoặc im lặng (khi đo được micro) không nhận. Đây là ghi nhận luyện nói, không tự chấm phát âm. AI tùy chọn dùng khóa API của phụ huynh và bản chữ được kiểm tra.
 
-Bé đổi nhân vật trai/gái, phối trang phục, đặt tên bạn có sẵn, tự tạo thêm tối đa 12 bạn với hình dáng và màu riêng. Mỗi khu có đội riêng, tối đa 3 bạn chạy cùng; các bạn tự tạo có thể đồng hành ở cả ba khu. Tiến độ và đồ sở hữu từ phiên bản cũ được giữ khi chuyển dữ liệu.
+Bé đổi nhân vật trai/gái, phối trang phục, đặt tên bạn có sẵn, tự tạo thêm tối đa 12 bạn với hình dáng và màu riêng. Mỗi khu có đội riêng, tối đa 3 bạn chạy cùng; các bạn tự tạo có thể đồng hành ở cả bốn khu. Tiến độ và đồ sở hữu từ phiên bản cũ được giữ khi chuyển dữ liệu.
 
 Bản thu ở IndexedDB của thiết bị; JSON tiến độ không chứa âm thanh. Có nút tải từng bản thu. Công trình đã xây được giữ khi nhập tiến độ sang máy khác; nhiệm vụ đang làm cần bản thu thực trên thiết bị để nhận thưởng.
 
+Âm thanh kể chuyện có 176 MP3 Anh–Việt, cộng 48 MP3 từ luyện gõ, nằm trong `assets/story-audio/`. Đây là giọng đọc tổng hợp nội dung bài học do ứng dụng biên soạn, không phải giọng của các nhân vật thật. Có nghe và tải từng ngôn ngữ; không dùng khóa API của phụ huynh để phát.
+
+Thế giới Bông có sáu cảnh bếp, trường, thú cưng, thời trang, công viên, nông trại; 48 từ không trùng nhau. Gõ sai có đối chiếu từng chữ, gợi ý, rồi thử lại. Lưu từ đã nhớ và câu tự viết, ưu tiên từ chưa nhớ khi mở lại.
+
 Nhạc chỉ phát MP3 có sẵn trong `dist/assets/music/`, không tải trình phát YouTube. Sáu bản không lời của Kevin MacLeod gồm Monkeys Spinning Monkeys, Carefree, Fluffing a Duck, Life of Riley, Pixelland và Sneaky Snitch. Ghi nguồn và CC BY 4.0 ở trình phát và `assets/music/CREDITS.txt`. Nút tải sẵn lưu riêng file MP3 trong Cache Storage, không tạo app-shell hoặc service worker. Nhạc tự tạm dừng khi ghi âm/nghe đề/làm thi. Việc phát tự động phụ thuộc cử chỉ người dùng theo quy định trình duyệt.
 
-Chạy `python build_story_expansion.py` để tái tạo toàn bộ nội dung kể chuyện, bao gồm dữ liệu gốc và phần mở rộng.
+Trình phát có năm ô MP3 cá nhân: Raining Tacos (Parry Gripp), Alone (Alan Walker), Cinderella (bản mẹ chọn), Dance Monkey (Tones and I), và bài Alan Walker khác. Mẹ chọn file MP3 đã có; file chỉ lưu trong IndexedDB `bong-music-files-v1`, không tải lên máy chủ, không vào JSON tiến độ. Dùng tiếp trên thiết bị/trình duyệt đó; có thể xóa và thêm lại. Không phân phối các bản thu thương mại hoặc trích nhạc YouTube trong kho công khai.
+
+Chạy `python authoring/story_upgrade.py` để tái tạo **toàn bộ** nội dung mới (không chạy riêng hai bộ tạo cũ). Sau đó chạy:
+
+```sh
+node --input-type=module -e "import {spellingWords} from './dist/story-learning.js'; import {writeFileSync} from 'node:fs'; writeFileSync('authoring/spelling_words.json', JSON.stringify(spellingWords,null,2))"
+python authoring/build_story_audio.py
+```
+
+Bộ tạo âm thanh dùng gTTS trong môi trường biên soạn, giữ file theo hash nội dung và kiểm tra bằng ffprobe. `authoring/fetch_life_portraits.py` lấy ảnh Wikimedia có thông tin ghi công; ảnh Nguyễn Ngọc Ký là ảnh tư liệu từ Wikipedia tiếng Việt, được ghi riêng là sử dụng hợp lý trong bài học tiểu sử, không gắn giấy phép CC. Nguồn đầy đủ ở `assets/lives/CREDITS.json`.
 
 Địa chỉ GitHub Pages: https://hiennguyenngocle0307.github.io/bong-english-garden/
 

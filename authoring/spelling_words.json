@@ -1,0 +1,290 @@
+[
+  {
+    "id": "kitchen-0",
+    "word": "apple",
+    "meaning": "quả táo",
+    "scene": "kitchen"
+  },
+  {
+    "id": "kitchen-1",
+    "word": "banana",
+    "meaning": "quả chuối",
+    "scene": "kitchen"
+  },
+  {
+    "id": "kitchen-2",
+    "word": "bread",
+    "meaning": "bánh mì",
+    "scene": "kitchen"
+  },
+  {
+    "id": "kitchen-3",
+    "word": "milk",
+    "meaning": "sữa",
+    "scene": "kitchen"
+  },
+  {
+    "id": "kitchen-4",
+    "word": "water",
+    "meaning": "nước",
+    "scene": "kitchen"
+  },
+  {
+    "id": "kitchen-5",
+    "word": "plate",
+    "meaning": "cái đĩa",
+    "scene": "kitchen"
+  },
+  {
+    "id": "kitchen-6",
+    "word": "spoon",
+    "meaning": "cái thìa",
+    "scene": "kitchen"
+  },
+  {
+    "id": "kitchen-7",
+    "word": "kitchen",
+    "meaning": "nhà bếp",
+    "scene": "kitchen"
+  },
+  {
+    "id": "school-0",
+    "word": "book",
+    "meaning": "quyển sách",
+    "scene": "school"
+  },
+  {
+    "id": "school-1",
+    "word": "pencil",
+    "meaning": "bút chì",
+    "scene": "school"
+  },
+  {
+    "id": "school-2",
+    "word": "ruler",
+    "meaning": "thước kẻ",
+    "scene": "school"
+  },
+  {
+    "id": "school-3",
+    "word": "teacher",
+    "meaning": "giáo viên",
+    "scene": "school"
+  },
+  {
+    "id": "school-4",
+    "word": "school",
+    "meaning": "trường học",
+    "scene": "school"
+  },
+  {
+    "id": "school-5",
+    "word": "chair",
+    "meaning": "cái ghế",
+    "scene": "school"
+  },
+  {
+    "id": "school-6",
+    "word": "table",
+    "meaning": "cái bàn",
+    "scene": "school"
+  },
+  {
+    "id": "school-7",
+    "word": "window",
+    "meaning": "cửa sổ",
+    "scene": "school"
+  },
+  {
+    "id": "pets-0",
+    "word": "cat",
+    "meaning": "con mèo",
+    "scene": "pets"
+  },
+  {
+    "id": "pets-1",
+    "word": "dog",
+    "meaning": "con chó",
+    "scene": "pets"
+  },
+  {
+    "id": "pets-2",
+    "word": "rabbit",
+    "meaning": "con thỏ",
+    "scene": "pets"
+  },
+  {
+    "id": "pets-3",
+    "word": "bird",
+    "meaning": "con chim",
+    "scene": "pets"
+  },
+  {
+    "id": "pets-4",
+    "word": "fish",
+    "meaning": "con cá",
+    "scene": "pets"
+  },
+  {
+    "id": "pets-5",
+    "word": "tail",
+    "meaning": "cái đuôi",
+    "scene": "pets"
+  },
+  {
+    "id": "pets-6",
+    "word": "vet",
+    "meaning": "bác sĩ thú y",
+    "scene": "pets"
+  },
+  {
+    "id": "pets-7",
+    "word": "animal",
+    "meaning": "con vật",
+    "scene": "pets"
+  },
+  {
+    "id": "boutique-0",
+    "word": "dress",
+    "meaning": "váy liền",
+    "scene": "boutique"
+  },
+  {
+    "id": "boutique-1",
+    "word": "shirt",
+    "meaning": "áo sơ mi",
+    "scene": "boutique"
+  },
+  {
+    "id": "boutique-2",
+    "word": "skirt",
+    "meaning": "chân váy",
+    "scene": "boutique"
+  },
+  {
+    "id": "boutique-3",
+    "word": "shoes",
+    "meaning": "giày",
+    "scene": "boutique"
+  },
+  {
+    "id": "boutique-4",
+    "word": "boots",
+    "meaning": "bốt",
+    "scene": "boutique"
+  },
+  {
+    "id": "boutique-5",
+    "word": "hat",
+    "meaning": "mũ",
+    "scene": "boutique"
+  },
+  {
+    "id": "boutique-6",
+    "word": "jacket",
+    "meaning": "áo khoác",
+    "scene": "boutique"
+  },
+  {
+    "id": "boutique-7",
+    "word": "coat",
+    "meaning": "áo choàng",
+    "scene": "boutique"
+  },
+  {
+    "id": "park-0",
+    "word": "park",
+    "meaning": "công viên",
+    "scene": "park"
+  },
+  {
+    "id": "park-1",
+    "word": "tree",
+    "meaning": "cây",
+    "scene": "park"
+  },
+  {
+    "id": "park-2",
+    "word": "flower",
+    "meaning": "bông hoa",
+    "scene": "park"
+  },
+  {
+    "id": "park-3",
+    "word": "ball",
+    "meaning": "quả bóng",
+    "scene": "park"
+  },
+  {
+    "id": "park-4",
+    "word": "bike",
+    "meaning": "xe đạp",
+    "scene": "park"
+  },
+  {
+    "id": "park-5",
+    "word": "kite",
+    "meaning": "cái diều",
+    "scene": "park"
+  },
+  {
+    "id": "park-6",
+    "word": "garden",
+    "meaning": "khu vườn",
+    "scene": "park"
+  },
+  {
+    "id": "park-7",
+    "word": "sun",
+    "meaning": "mặt trời",
+    "scene": "park"
+  },
+  {
+    "id": "farm-0",
+    "word": "farm",
+    "meaning": "nông trại",
+    "scene": "farm"
+  },
+  {
+    "id": "farm-1",
+    "word": "cow",
+    "meaning": "con bò",
+    "scene": "farm"
+  },
+  {
+    "id": "farm-2",
+    "word": "sheep",
+    "meaning": "con cừu",
+    "scene": "farm"
+  },
+  {
+    "id": "farm-3",
+    "word": "horse",
+    "meaning": "con ngựa",
+    "scene": "farm"
+  },
+  {
+    "id": "farm-4",
+    "word": "chicken",
+    "meaning": "con gà",
+    "scene": "farm"
+  },
+  {
+    "id": "farm-5",
+    "word": "carrot",
+    "meaning": "cà rốt",
+    "scene": "farm"
+  },
+  {
+    "id": "farm-6",
+    "word": "potato",
+    "meaning": "khoai tây",
+    "scene": "farm"
+  },
+  {
+    "id": "farm-7",
+    "word": "rain",
+    "meaning": "mưa",
+    "scene": "farm"
+  }
+]

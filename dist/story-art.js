@@ -1,35 +1,160 @@
-import {storyHomeArt} from './story-block-art.js?v=realms-mp3-20261129';
-import {storyAppearance,storyCompanions,storyGoods} from './story-state.js?v=realms-mp3-20261129';
-const star=(x,y,s,c='#f8d776')=>`<path d="m${x} ${y-s} ${s*.3} ${s*.65} ${s*.7} ${s*.08}-${s*.5} ${s*.45} ${s*.14} ${s*.75}-${s*.64}-${s*.36}-${s*.64} ${s*.36} ${s*.14}-${s*.75}-${s*.5}-${s*.45} ${s*.7}-${s*.08}z" fill="${c}"/>`;
-export function storyAvatar(s,{item=null,portrait=false,skin='#ffe1c9',noHat=false}={}){
- let a=storyAppearance(s);if(item){a={...a};if(item.slot==='outfit'){a.colour=item.colour;a.outfit=item.shape}else if(item.slot==='hat'||item.slot==='charm')a[item.slot]=item;else a[item.slot]=item.colour}
- const boy=a.gender==='boy',dress=a.outfit==='gown',hat=a.hat,c=a.colour,hair=a.hair;
- const gown=`<path d="M42 96Q60 84 78 96L99 155Q60 176 21 155Z" fill="${c}" stroke="#66517a" stroke-width="1.3"/><path d="M60 101 75 160 59 166 44 160Z" fill="#fff" opacity=".23"/><path d="M34 133q27 16 52 0M30 145q30 18 60 0" fill="none" stroke="#fff0cd" stroke-width="2"/><path d="M44 92h32l-3 20H47Z" fill="${c}"/><path d="m44 95 16 10 16-10" fill="none" stroke="#fff0cd" stroke-width="3"/>`;
- const suit=`<path d="M43 93h34l6 46H37Z" fill="${c}" stroke="#66517a" stroke-width="1.4"/><path d="m52 93 8 18 8-18" fill="#fff1d1"/><path d="m60 112-7 22h14Z" fill="#f4d879"/><path d="M40 137h19v29H41Zm21 0h19l-1 29H61Z" fill="${a.outfit==='explorer'?'#8b7762':a.outfit==='coat'?'#6d7896':'#5c5f84'}"/>${[111,121,131].map(y=>`<circle cx="69" cy="${y}" r="1.8" fill="#f4d476"/>`).join('')}`;
- let headwear=hat.shape==='crown'?`<path d="m40 37-3-18 14 9 9-16 9 16 14-9-3 18Z" fill="${hat.colour}" stroke="#b08b48" stroke-width="1.3"/><ellipse cx="60" cy="31" rx="3.5" ry="4" fill="#f7e9fc"/>`:hat.shape==='bow'?`<path d="M70 32Q95 10 94 34 96 54 74 39 54 49 59 32Z" fill="${hat.colour}"/><circle cx="75" cy="35" r="5" fill="#fae2ee"/>`:hat.shape==='flowers'?`${[37,48,60,72,83].map((x,i)=>`<circle cx="${x}" cy="${i===0||i===4?36:27}" r="7" fill="${i%2?'#fff1ce':hat.colour}"/><circle cx="${x}" cy="${i===0||i===4?36:27}" r="2" fill="#e9c767"/>`).join('')}`:hat.shape==='helmet'?`<ellipse cx="60" cy="62" rx="41" ry="43" fill="#cae8f522" stroke="${hat.colour}" stroke-width="5"/><path d="M33 43q4-14 19-17" stroke="#fff" stroke-width="4" fill="none"/>`:hat.shape==='hat'?`<path d="m35 36 9-20h32l9 20Z" fill="${hat.colour}" stroke="#866c55"/><ellipse cx="60" cy="37" rx="39" ry="7" fill="${hat.colour}"/><path d="M40 29h40" stroke="#a07855" stroke-width="6"/>`:`<path d="M28 37Q31 4 70 16 92 21 88 39Z" fill="${hat.colour}"/><rect x="31" y="34" width="57" height="9" rx="4" fill="${hat.colour}"/>${hat.shape==='winter'?'<circle cx="62" cy="14" r="9" fill="#f8e9e1"/>':star(69,26,7)}`;
- if(noHat)headwear='';
- const charm=a.charm.shape==='book'?'<path d="M88 107 109 110 107 133 86 130Z" fill="#a38ac3" stroke="#684f87"/><path d="m91 112 13 2m-14 4 12 2m-13 4 10 2" stroke="#f8e5bb"/>':a.charm.shape==='wand'||a.charm.shape==='star'?`<path d="m92 125 12-44" stroke="#b799ce" stroke-width="4"/>${star(106,78,12,a.charm.colour)}`:a.charm.shape==='pack'?'<path d="M20 96h15v37H20q-9-15 0-37" fill="#9d8e6c" stroke="#665d47"/><path d="M20 108h13v15H20Z" fill="#c0b289"/>':'';
- return `<svg viewBox="0 0 120 185" class="story-avatar-svg ${portrait?'portrait':''}" aria-hidden="true"><ellipse cx="60" cy="174" rx="36" ry="7" fill="#45576c25"/>${!boy?`<path d="M29 58q-5 26 7 64l23-13 30 12q13-45-2-66Z" fill="${hair}"/>`:''}<g class="story-legs"><path d="M40 155h16v17H40Zm24 0h16v17H64Z" fill="${skin}"/><path d="M38 166h20v8H34q-2-6 4-8Zm26 0h18q7 2 5 8H64Z" fill="${a.shoes}" stroke="#655472" stroke-width="1"/></g>${dress?gown:suit}<path d="m43 96-10 7-9 28q1 7 8 3l13-25m31-13 11 7 10 25q-1 8-8 4l-13-23" fill="${skin}" stroke="#a98478" stroke-width="1"/><path d="m43 94-10 7 11 10 7-12m25-5 12 8-11 10-9-13" fill="${c}"/><rect x="53" y="79" width="15" height="16" rx="6" fill="#f5c9af"/><ellipse cx="60" cy="58" rx="34" ry="35" fill="${hair}"/><ellipse cx="29" cy="65" rx="5" ry="8" fill="#f4ceb8"/><ellipse cx="91" cy="65" rx="5" ry="8" fill="#f4ceb8"/><path d="M31 54q0-25 29-25t29 25v15q-3 26-29 27-26-1-29-27Z" fill="${skin}"/><path d="M29 56q-4-30 31-31 35 1 31 31-16-4-26-17-9 16-36 17" fill="${hair}"/><path d="M31 48q-11 18 2 38l5-32m45-5q14 19 3 36l-4-31" fill="${hair}"/><g class="story-eyes"><ellipse cx="46" cy="65" rx="6" ry="8" fill="#554664"/><ellipse cx="74" cy="65" rx="6" ry="8" fill="#554664"/><circle cx="44" cy="62" r="2.2" fill="#fff"/><circle cx="72" cy="62" r="2.2" fill="#fff"/></g>${boy?'<circle cx="46" cy="65" r="11" fill="none" stroke="#625775" stroke-width="1.5"/><circle cx="74" cy="65" r="11" fill="none" stroke="#625775" stroke-width="1.5"/><path d="M57 64h6" stroke="#625775"/>':''}<ellipse cx="37" cy="77" rx="6" ry="3" fill="#efa7b0"/><ellipse cx="83" cy="77" rx="6" ry="3" fill="#efa7b0"/><path d="M53 81q7 7 14 0" fill="none" stroke="#ab6e7b" stroke-width="2" stroke-linecap="round"/>${headwear}${charm}</svg>`;
+import { scenicMap } from "./story-scenic-art.js?v=details-spelling-20261129";
+import { storyHomeArt } from "./story-block-art.js?v=details-spelling-20261129";
+import { castPortrait } from "./story-cast-art.js?v=details-spelling-20261129";
+import {
+  storyAppearance,
+  storyCompanions,
+  storyGoods,
+} from "./story-state.js?v=details-spelling-20261129";
+const star = (x, y, s, c = "#f8d776") =>
+  `<path d="m${x} ${y - s} ${s * 0.3} ${s * 0.65} ${s * 0.7} ${s * 0.08}-${s * 0.5} ${s * 0.45} ${s * 0.14} ${s * 0.75}-${s * 0.64}-${s * 0.36}-${s * 0.64} ${s * 0.36} ${s * 0.14}-${s * 0.75}-${s * 0.5}-${s * 0.45} ${s * 0.7}-${s * 0.08}z" fill="${c}"/>`;
+export function storyAvatar(
+  s,
+  { item = null, portrait = false, skin = "#ffe1c9", noHat = false } = {},
+) {
+  let a = storyAppearance(s);
+  if (item) {
+    a = { ...a };
+    if (item.slot === "outfit") {
+      a.colour = item.colour;
+      a.outfit = item.shape;
+    } else if (item.slot === "hat" || item.slot === "charm")
+      a[item.slot] = item;
+    else a[item.slot] = item.colour;
+  }
+  const boy = a.gender === "boy",
+    dress = a.outfit === "gown",
+    hat = a.hat,
+    c = a.colour,
+    hair = a.hair;
+  const gown = `<path d="M42 96Q60 84 78 96L99 155Q60 176 21 155Z" fill="${c}" stroke="#66517a" stroke-width="1.3"/><path d="M60 101 75 160 59 166 44 160Z" fill="#fff" opacity=".23"/><path d="M34 133q27 16 52 0M30 145q30 18 60 0" fill="none" stroke="#fff0cd" stroke-width="2"/><path d="M44 92h32l-3 20H47Z" fill="${c}"/><path d="m44 95 16 10 16-10" fill="none" stroke="#fff0cd" stroke-width="3"/>`;
+  const suit = `<path d="M43 93h34l6 46H37Z" fill="${c}" stroke="#66517a" stroke-width="1.4"/><path d="m52 93 8 18 8-18" fill="#fff1d1"/><path d="m60 112-7 22h14Z" fill="#f4d879"/><path d="M40 137h19v29H41Zm21 0h19l-1 29H61Z" fill="${a.outfit === "explorer" ? "#8b7762" : a.outfit === "coat" ? "#6d7896" : "#5c5f84"}"/>${[111, 121, 131].map((y) => `<circle cx="69" cy="${y}" r="1.8" fill="#f4d476"/>`).join("")}`;
+  let headwear =
+    hat.shape === "crown"
+      ? `<path d="m40 37-3-18 14 9 9-16 9 16 14-9-3 18Z" fill="${hat.colour}" stroke="#b08b48" stroke-width="1.3"/><ellipse cx="60" cy="31" rx="3.5" ry="4" fill="#f7e9fc"/>`
+      : hat.shape === "bow"
+        ? `<path d="M70 32Q95 10 94 34 96 54 74 39 54 49 59 32Z" fill="${hat.colour}"/><circle cx="75" cy="35" r="5" fill="#fae2ee"/>`
+        : hat.shape === "flowers"
+          ? `${[37, 48, 60, 72, 83].map((x, i) => `<circle cx="${x}" cy="${i === 0 || i === 4 ? 36 : 27}" r="7" fill="${i % 2 ? "#fff1ce" : hat.colour}"/><circle cx="${x}" cy="${i === 0 || i === 4 ? 36 : 27}" r="2" fill="#e9c767"/>`).join("")}`
+          : hat.shape === "helmet"
+            ? `<ellipse cx="60" cy="62" rx="41" ry="43" fill="#cae8f522" stroke="${hat.colour}" stroke-width="5"/><path d="M33 43q4-14 19-17" stroke="#fff" stroke-width="4" fill="none"/>`
+            : hat.shape === "hat"
+              ? `<path d="m35 36 9-20h32l9 20Z" fill="${hat.colour}" stroke="#866c55"/><ellipse cx="60" cy="37" rx="39" ry="7" fill="${hat.colour}"/><path d="M40 29h40" stroke="#a07855" stroke-width="6"/>`
+              : `<path d="M28 37Q31 4 70 16 92 21 88 39Z" fill="${hat.colour}"/><rect x="31" y="34" width="57" height="9" rx="4" fill="${hat.colour}"/>${hat.shape === "winter" ? '<circle cx="62" cy="14" r="9" fill="#f8e9e1"/>' : star(69, 26, 7)}`;
+  if (noHat) headwear = "";
+  const charm =
+    a.charm.shape === "book"
+      ? '<path d="M88 107 109 110 107 133 86 130Z" fill="#a38ac3" stroke="#684f87"/><path d="m91 112 13 2m-14 4 12 2m-13 4 10 2" stroke="#f8e5bb"/>'
+      : a.charm.shape === "wand" || a.charm.shape === "star"
+        ? `<path d="m92 125 12-44" stroke="#b799ce" stroke-width="4"/>${star(106, 78, 12, a.charm.colour)}`
+        : a.charm.shape === "pack"
+          ? '<path d="M20 96h15v37H20q-9-15 0-37" fill="#9d8e6c" stroke="#665d47"/><path d="M20 108h13v15H20Z" fill="#c0b289"/>'
+          : "";
+  return `<svg viewBox="0 0 120 185" class="story-avatar-svg ${portrait ? "portrait" : ""}" aria-hidden="true"><ellipse cx="60" cy="174" rx="36" ry="7" fill="#45576c25"/>${!boy ? `<path d="M29 58q-5 26 7 64l23-13 30 12q13-45-2-66Z" fill="${hair}"/>` : ""}<g class="story-legs"><path d="M40 155h16v17H40Zm24 0h16v17H64Z" fill="${skin}"/><path d="M38 166h20v8H34q-2-6 4-8Zm26 0h18q7 2 5 8H64Z" fill="${a.shoes}" stroke="#655472" stroke-width="1"/></g>${dress ? gown : suit}<path d="m43 96-10 7-9 28q1 7 8 3l13-25m31-13 11 7 10 25q-1 8-8 4l-13-23" fill="${skin}" stroke="#a98478" stroke-width="1"/><path d="m43 94-10 7 11 10 7-12m25-5 12 8-11 10-9-13" fill="${c}"/><rect x="53" y="79" width="15" height="16" rx="6" fill="#f5c9af"/><ellipse cx="60" cy="58" rx="34" ry="35" fill="${hair}"/><ellipse cx="29" cy="65" rx="5" ry="8" fill="#f4ceb8"/><ellipse cx="91" cy="65" rx="5" ry="8" fill="#f4ceb8"/><path d="M31 54q0-25 29-25t29 25v15q-3 26-29 27-26-1-29-27Z" fill="${skin}"/><path d="M29 56q-4-30 31-31 35 1 31 31-16-4-26-17-9 16-36 17" fill="${hair}"/><path d="M31 48q-11 18 2 38l5-32m45-5q14 19 3 36l-4-31" fill="${hair}"/><g class="story-eyes"><ellipse cx="46" cy="65" rx="6" ry="8" fill="#554664"/><ellipse cx="74" cy="65" rx="6" ry="8" fill="#554664"/><circle cx="44" cy="62" r="2.2" fill="#fff"/><circle cx="72" cy="62" r="2.2" fill="#fff"/></g>${boy ? '<circle cx="46" cy="65" r="11" fill="none" stroke="#625775" stroke-width="1.5"/><circle cx="74" cy="65" r="11" fill="none" stroke="#625775" stroke-width="1.5"/><path d="M57 64h6" stroke="#625775"/>' : ""}<ellipse cx="37" cy="77" rx="6" ry="3" fill="#efa7b0"/><ellipse cx="83" cy="77" rx="6" ry="3" fill="#efa7b0"/><path d="M53 81q7 7 14 0" fill="none" stroke="#ab6e7b" stroke-width="2" stroke-linecap="round"/>${headwear}${charm}</svg>`;
 }
-export function storyCompanionArt(id,custom=[]){
- const c=[...storyCompanions,...custom].find(c=>c.id===id)||storyCompanions[0],f=c.colour;
- if(c.kind==='robot'&&c.id!=='doraemon')return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="140" rx="35" ry="6" fill="#4d62882a"/><path d="M59 13v12" stroke="#62728e" stroke-width="4"/><circle cx="60" cy="10" r="6" fill="#efca69"/><rect x="24" y="26" width="72" height="65" rx="17" fill="${f}" stroke="#56728c" stroke-width="3"/><rect x="34" y="39" width="52" height="37" rx="10" fill="#effbfc"/><circle cx="47" cy="55" r="5" fill="#495775"/><circle cx="73" cy="55" r="5" fill="#495775"/><path d="M50 66q10 9 20 0" stroke="#617187" stroke-width="3" fill="none"/><rect x="35" y="91" width="50" height="35" rx="11" fill="${f}"/><circle cx="60" cy="108" r="9" fill="#f2d083"/><path d="M41 127v11m38-11v11M28 99l-9 17m72-17 9 17" stroke="#7a95aa" stroke-width="10" stroke-linecap="round"/></svg>`;
- if(c.kind==='girl'||c.kind==='boy'){const outfit=c.kind==='boy'?'royal-suit':'rose-gown';const s={profile:{gender:c.kind,name:c.name,equipped:{outfit,hair:c.id==='pocahontas'||c.kind==='boy'?'black-hair':c.id==='elsa'?'honey-hair':'chestnut-hair',hat:c.id==='belle'?'gold-crown':'rose-bow',shoes:'rose-shoes',charm:'no-charm'}}};const g=storyGoods.find(g=>g.id===outfit);return storyAvatar(s,{item:{...g,colour:f},skin:c.id==='pocahontas'?'#c98e65':'#ffe1c9',noHat:c.id==='pocahontas'})}
- const eyes='<ellipse cx="42" cy="52" rx="4" ry="6" fill="#344763"/><ellipse cx="78" cy="52" rx="4" ry="6" fill="#344763"/><circle cx="41" cy="50" r="1.5" fill="#fff"/><circle cx="77" cy="50" r="1.5" fill="#fff"/>';
- if(c.kind==='robot')return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="140" rx="39" ry="6" fill="#52718b25"/><ellipse cx="60" cy="105" rx="34" ry="31" fill="${f}" stroke="#28658d" stroke-width="2"/><ellipse cx="60" cy="108" rx="25" ry="24" fill="#fffefa"/><path d="M43 106h34q0 17-17 17t-17-17" fill="none" stroke="#53758b" stroke-width="2"/><ellipse cx="39" cy="135" rx="18" ry="8" fill="#fff"/><ellipse cx="81" cy="135" rx="18" ry="8" fill="#fff"/><circle cx="60" cy="50" r="45" fill="${f}" stroke="#28658d" stroke-width="2"/><ellipse cx="60" cy="59" rx="36" ry="33" fill="#fffefa"/><ellipse cx="49" cy="27" rx="11" ry="15" fill="#fff" stroke="#4c5b69"/><ellipse cx="71" cy="27" rx="11" ry="15" fill="#fff" stroke="#4c5b69"/><ellipse cx="53" cy="30" rx="3" ry="5" fill="#344763"/><ellipse cx="67" cy="30" rx="3" ry="5" fill="#344763"/><circle cx="60" cy="46" r="7" fill="#e96b72"/><circle cx="58" cy="43" r="2" fill="#fff"/><path d="M60 53v25m-23-9q23 21 46 0M38 54l-18-4m18 12-20 1m22 7-17 8m59-24 18-4M82 62l20 1m-22 7 17 8" stroke="#536778" stroke-width="1.7" fill="none"/><path d="M34 87h52" stroke="#de6769" stroke-width="7"/><circle cx="60" cy="91" r="9" fill="#f5d16e" stroke="#bd9247"/><path d="M55 90h10m-5 4v4" stroke="#896b3d"/><circle cx="26" cy="104" r="10" fill="#fff"/><circle cx="94" cy="104" r="10" fill="#fff"/></svg>`;
- let shape=c.kind==='beast'?`<path d="M27 38 17 12q20-2 27 17m49 9 10-26q-20-2-27 17" fill="#e8d4a4"/><path d="M24 63q-10 26 9 47l27 13 28-13q18-25 7-47Z" fill="#8f654c"/><path d="M28 107h64l15 36H13Z" fill="#577fa9"/><path d="m43 107 17 24 17-24" fill="#f1d47d"/>`:c.kind==='mammoth'?`<ellipse cx="60" cy="101" rx="43" ry="33" fill="${f}"/><path d="M21 107h17v30H21Zm61 0h17v30H82Z" fill="${f}"/><path d="M72 58q7 57-10 69" fill="none" stroke="${f}" stroke-width="20" stroke-linecap="round"/><path d="M39 67q-19 51 8 33m34-33q21 45 8 45" fill="none" stroke="#ffe5b6" stroke-width="6"/>`:c.kind==='cup'?`<path d="M21 30h68v59q-33 29-68 0Z" fill="#fcf4eb" stroke="${f}" stroke-width="4"/><path d="M90 42q33-12 13 29L90 76" fill="none" stroke="${f}" stroke-width="8"/><ellipse cx="55" cy="111" rx="41" ry="9" fill="${f}"/>`:c.kind==='candle'?`<path d="M55 26h13v84H55Z" fill="#fff3c4"/><path d="M39 131h47l-12-21H51Z" fill="${f}"/><path d="M60 3q-20 25 2 31Q80 20 60 3Z" fill="#f8c65c"/><path d="M34 63 17 51m68 12 17-14" stroke="${f}" stroke-width="9"/>`:c.kind==='lizard'?`<path d="M70 98q57 12 27 33-26 17-28-6" fill="none" stroke="${f}" stroke-width="12"/><ellipse cx="55" cy="102" rx="29" ry="24" fill="${f}"/><circle cx="37" cy="35" r="17" fill="${f}"/><circle cx="78" cy="35" r="17" fill="${f}"/>`:c.kind==='fairy'?`<path d="M45 89Q-8 35 17 106l30 14m28-31q53-54 28 17l-30 14" fill="#e2c8f4" stroke="#c4a3df"/><path d="M42 84h36l16 54H25Z" fill="${f}"/>`:`<path d="M24 45 16 6 48 29m25 0 32-23-9 39" fill="${f}"/><ellipse cx="60" cy="105" rx="30" ry="30" fill="${f}"/><path d="M38 108q22 32 44 0" fill="#f7e9dd"/>`;
- if(!['cup','candle','mammoth'].includes(c.kind))shape+=`<ellipse cx="60" cy="58" rx="36" ry="31" fill="${f}"/><ellipse cx="60" cy="71" rx="23" ry="17" fill="#fce5d1"/>`;
- return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="140" rx="39" ry="6" fill="#52718b25"/>${shape}${eyes}<path d="M50 75q10 10 20 0" fill="none" stroke="#9b6c7c" stroke-width="2.5" stroke-linecap="round"/>${c.kind==='fairy'?star(60,20,15):''}</svg>`;
+export function storyCompanionArt(id, custom = []) {
+  const distinctive = castPortrait(id);
+  if (distinctive) return distinctive;
+  const c =
+      [...storyCompanions, ...custom].find((c) => c.id === id) ||
+      storyCompanions[0],
+    f = c.colour;
+  if (c.kind === "robot" && c.id !== "doraemon")
+    return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="140" rx="35" ry="6" fill="#4d62882a"/><path d="M59 13v12" stroke="#62728e" stroke-width="4"/><circle cx="60" cy="10" r="6" fill="#efca69"/><rect x="24" y="26" width="72" height="65" rx="17" fill="${f}" stroke="#56728c" stroke-width="3"/><rect x="34" y="39" width="52" height="37" rx="10" fill="#effbfc"/><circle cx="47" cy="55" r="5" fill="#495775"/><circle cx="73" cy="55" r="5" fill="#495775"/><path d="M50 66q10 9 20 0" stroke="#617187" stroke-width="3" fill="none"/><rect x="35" y="91" width="50" height="35" rx="11" fill="${f}"/><circle cx="60" cy="108" r="9" fill="#f2d083"/><path d="M41 127v11m38-11v11M28 99l-9 17m72-17 9 17" stroke="#7a95aa" stroke-width="10" stroke-linecap="round"/></svg>`;
+  if (c.kind === "girl" || c.kind === "boy") {
+    const outfit = c.kind === "boy" ? "royal-suit" : "rose-gown";
+    const s = {
+      profile: {
+        gender: c.kind,
+        name: c.name,
+        equipped: {
+          outfit,
+          hair:
+            c.id === "pocahontas" || c.kind === "boy"
+              ? "black-hair"
+              : c.id === "elsa"
+                ? "honey-hair"
+                : "chestnut-hair",
+          hat: c.id === "belle" ? "gold-crown" : "rose-bow",
+          shoes: "rose-shoes",
+          charm: "no-charm",
+        },
+      },
+    };
+    const g = storyGoods.find((g) => g.id === outfit);
+    return storyAvatar(s, {
+      item: { ...g, colour: f },
+      skin: c.id === "pocahontas" ? "#c98e65" : "#ffe1c9",
+      noHat: c.id === "pocahontas",
+    });
+  }
+  const eyes =
+    '<ellipse cx="42" cy="52" rx="4" ry="6" fill="#344763"/><ellipse cx="78" cy="52" rx="4" ry="6" fill="#344763"/><circle cx="41" cy="50" r="1.5" fill="#fff"/><circle cx="77" cy="50" r="1.5" fill="#fff"/>';
+  if (c.kind === "robot")
+    return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="140" rx="39" ry="6" fill="#52718b25"/><ellipse cx="60" cy="105" rx="34" ry="31" fill="${f}" stroke="#28658d" stroke-width="2"/><ellipse cx="60" cy="108" rx="25" ry="24" fill="#fffefa"/><path d="M43 106h34q0 17-17 17t-17-17" fill="none" stroke="#53758b" stroke-width="2"/><ellipse cx="39" cy="135" rx="18" ry="8" fill="#fff"/><ellipse cx="81" cy="135" rx="18" ry="8" fill="#fff"/><circle cx="60" cy="50" r="45" fill="${f}" stroke="#28658d" stroke-width="2"/><ellipse cx="60" cy="59" rx="36" ry="33" fill="#fffefa"/><ellipse cx="49" cy="27" rx="11" ry="15" fill="#fff" stroke="#4c5b69"/><ellipse cx="71" cy="27" rx="11" ry="15" fill="#fff" stroke="#4c5b69"/><ellipse cx="53" cy="30" rx="3" ry="5" fill="#344763"/><ellipse cx="67" cy="30" rx="3" ry="5" fill="#344763"/><circle cx="60" cy="46" r="7" fill="#e96b72"/><circle cx="58" cy="43" r="2" fill="#fff"/><path d="M60 53v25m-23-9q23 21 46 0M38 54l-18-4m18 12-20 1m22 7-17 8m59-24 18-4M82 62l20 1m-22 7 17 8" stroke="#536778" stroke-width="1.7" fill="none"/><path d="M34 87h52" stroke="#de6769" stroke-width="7"/><circle cx="60" cy="91" r="9" fill="#f5d16e" stroke="#bd9247"/><path d="M55 90h10m-5 4v4" stroke="#896b3d"/><circle cx="26" cy="104" r="10" fill="#fff"/><circle cx="94" cy="104" r="10" fill="#fff"/></svg>`;
+  let shape =
+    c.kind === "beast"
+      ? `<path d="M27 38 17 12q20-2 27 17m49 9 10-26q-20-2-27 17" fill="#e8d4a4"/><path d="M24 63q-10 26 9 47l27 13 28-13q18-25 7-47Z" fill="#8f654c"/><path d="M28 107h64l15 36H13Z" fill="#577fa9"/><path d="m43 107 17 24 17-24" fill="#f1d47d"/>`
+      : c.kind === "mammoth"
+        ? `<ellipse cx="60" cy="101" rx="43" ry="33" fill="${f}"/><path d="M21 107h17v30H21Zm61 0h17v30H82Z" fill="${f}"/><path d="M72 58q7 57-10 69" fill="none" stroke="${f}" stroke-width="20" stroke-linecap="round"/><path d="M39 67q-19 51 8 33m34-33q21 45 8 45" fill="none" stroke="#ffe5b6" stroke-width="6"/>`
+        : c.kind === "cup"
+          ? `<path d="M21 30h68v59q-33 29-68 0Z" fill="#fcf4eb" stroke="${f}" stroke-width="4"/><path d="M90 42q33-12 13 29L90 76" fill="none" stroke="${f}" stroke-width="8"/><ellipse cx="55" cy="111" rx="41" ry="9" fill="${f}"/>`
+          : c.kind === "candle"
+            ? `<path d="M55 26h13v84H55Z" fill="#fff3c4"/><path d="M39 131h47l-12-21H51Z" fill="${f}"/><path d="M60 3q-20 25 2 31Q80 20 60 3Z" fill="#f8c65c"/><path d="M34 63 17 51m68 12 17-14" stroke="${f}" stroke-width="9"/>`
+            : c.kind === "lizard"
+              ? `<path d="M70 98q57 12 27 33-26 17-28-6" fill="none" stroke="${f}" stroke-width="12"/><ellipse cx="55" cy="102" rx="29" ry="24" fill="${f}"/><circle cx="37" cy="35" r="17" fill="${f}"/><circle cx="78" cy="35" r="17" fill="${f}"/>`
+              : c.kind === "fairy"
+                ? `<path d="M45 89Q-8 35 17 106l30 14m28-31q53-54 28 17l-30 14" fill="#e2c8f4" stroke="#c4a3df"/><path d="M42 84h36l16 54H25Z" fill="${f}"/>`
+                : `<path d="M24 45 16 6 48 29m25 0 32-23-9 39" fill="${f}"/><ellipse cx="60" cy="105" rx="30" ry="30" fill="${f}"/><path d="M38 108q22 32 44 0" fill="#f7e9dd"/>`;
+  if (!["cup", "candle", "mammoth"].includes(c.kind))
+    shape += `<ellipse cx="60" cy="58" rx="36" ry="31" fill="${f}"/><ellipse cx="60" cy="71" rx="23" ry="17" fill="#fce5d1"/>`;
+  return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="140" rx="39" ry="6" fill="#52718b25"/>${shape}${eyes}<path d="M50 75q10 10 20 0" fill="none" stroke="#9b6c7c" stroke-width="2.5" stroke-linecap="round"/>${c.kind === "fairy" ? star(60, 20, 15) : ""}</svg>`;
 }
-export const castlePoints=[[50,83],[50,66],[26,36],[73,49],[46,42],[79,70],[25,78],[12,57],[14,32],[64,63],[51,24],[74,24]];
-export function storyPoints(book){return book.id==='great-lives'?book.missions.map((_,i)=>[12+(i%5)*19,25+Math.floor(i/5)*18]):book.id==='rose-castle'?castlePoints:book.missions.length===3?[[28,69],[67,55],[49,28]]:[[20,69],[38,47],[60,67],[79,40],[52,22]]}
-export function storyMapArt(book,completed,home={}){
- if(book.id==='princess-home')return storyHomeArt(completed,home);
- const castle=book.id==='rose-castle',n=book.missions.filter(m=>completed.includes(m.id)).length,points=storyPoints(book),built=i=>completed.includes(book.missions[i]?.id);
- const tower=(x,y,w,h,colour)=>`<path d="M${x} ${y}h${w}v${h}h-${w}Z" fill="${colour}" stroke="#8a78a0" stroke-width="2"/><path d="m${x-10} ${y} ${w/2+10}-${w*.8} ${w/2+10} ${w*.8}Z" fill="#7b82b6" stroke="#5c6394" stroke-width="2"/><path d="M${x+w*.35} ${y+18}q${w*.15}-12 ${w*.3} 0v24h-${w*.3}Z" fill="#fff0b1" stroke="#b6a087"/>`;
- const g=(i,html)=>`<g opacity="${built(i)?1:.12}" class="${built(i)?'story-built':'story-blueprint'}">${html}</g>`;
- let buildings='';
- if(castle){buildings+=g(1,'<path d="M255 386h500v90H255Z" fill="#dbc5bd" stroke="#9d8c9f" stroke-width="3"/><path d="M255 385h500" stroke="#f9e3cf" stroke-width="18" stroke-dasharray="28 10"/>');buildings+=g(2,tower(210,240,100,229,'#e8d5d5'));buildings+=g(3,tower(692,304,104,165,'#edcfc5'));buildings+=g(4,tower(392,280,150,182,'#f0dccd'));buildings+=g(5,'<path d="M732 443h155v102H732Z" fill="#f1dac1" stroke="#a798a1" stroke-width="2"/><path d="m715 444 94-69 94 69Z" fill="#ae86a6"/><path d="M756 475h35v38h-35Zm61 0h35v38h-35Z" fill="#fff0b9"/>');buildings+=g(0,'<path d="M416 507h169v86H416Z" fill="#ead2bf" stroke="#a798a1" stroke-width="3"/><path d="M464 593v-50q36-39 72 0v50" fill="#8a6b88"/><path d="M464 550h72m-53-21v61m34-61v61" stroke="#f4cf89" stroke-width="5"/><path d="M401 503h199" stroke="#f4ddc5" stroke-width="16" stroke-dasharray="20 8"/>');buildings+=g(6,'<path d="M420 580Q220 600 161 497" fill="none" stroke="#f8e2bd" stroke-width="29"/><path d="M421 580Q220 600 161 497" fill="none" stroke="#dabb9a" stroke-width="2" stroke-dasharray="8 13"/>');buildings+=g(7,'<path d="M55 394h160v108H55Z" fill="#b7e0dc99" stroke="#6d9f9e" stroke-width="4"/><path d="m44 393 90-58 90 58Z" fill="#ceebe5a0" stroke="#6d9f9e" stroke-width="4"/><path d="M98 369v132m38-157v157m38-133v133M55 442h160" stroke="#6d9f9e" stroke-width="3"/>');buildings+=g(8,'<path d="M62 247h165v93H62Z" fill="#70a389"/><path d="M76 260h136v65H88v-52h104v41h-91v-26h76" fill="none" stroke="#b7d5a2" stroke-width="11"/><ellipse cx="146" cy="296" rx="20" ry="10" fill="#b5e8e7"/><path d="M146 296v-21" stroke="#f9f0d8" stroke-width="5"/>');buildings+=g(9,tower(578,366,130,106,'#edcfb1'));buildings+=g(10,tower(440,158,145,148,'#ead7e8')+`<circle cx="513" cy="204" r="19" fill="#f3dc9f" stroke="#ae98b2" stroke-width="4"/>`);buildings+=g(11,tower(677,174,100,128,'#e4dbef')+'<path d="M663 297h129v24H663Z" fill="#f5e2cc"/><path d="M675 271v27m23-27v27m23-27v27m23-27v27m23-27v27" stroke="#f5e2cc" stroke-width="8"/>');}
- else buildings=points.map(([x,y],i)=>g(i,book.id==='great-lives'?`<g transform="translate(${x*10} ${y*6.3}) scale(.65)"><path d="M-65 0h130v-90H-65Z" fill="${['#c4dae9','#e7d9c5','#c0d9cc'][i%3]}" stroke="#7a90aa" stroke-width="3"/><path d="M-80-90 0-130 80-90Z" fill="#7e8fb1"/><path d="M-44-66h24v28h-24Zm64 0h24v28H20Z" fill="#fff0bb"/><path d="M-13 0v-38h26V0" fill="#657796"/></g>`:book.id.includes('world')||book.id==='ice-age'?`<ellipse cx="${x*10}" cy="${y*6.3}" rx="70" ry="22" fill="#a3c7cc55"/><path d="M${x*10-63} ${y*6.3}v-28a63 63 0 0 1 126 0v28Z" fill="${i%2?'#c4dae9':'#e9dfd6'}" stroke="#7a99b2" stroke-width="3"/><path d="M${x*10-20} ${y*6.3}v-32q20-24 40 0v32Z" fill="#6b94ad"/><circle cx="${x*10}" cy="${y*6.3-56}" r="17" fill="#dbf0f1" stroke="#7a99b2" stroke-width="3"/>`:tower(x*10-55,y*6.3-95,110,95,['#eed8cd','#d9c7e4','#dae2c6'][i%3]))).join('');
- return `<svg viewBox="0 0 1000 680" class="story-map-art" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="storysky" x2="0" y2="1"><stop stop-color="${book.id==='space-world'?'#363f74':'#c8d9e1'}"/><stop offset="1" stop-color="${book.id==='space-world'?'#8085af':'#e9d9de'}"/></linearGradient><linearGradient id="storygrass" x2="0" y2="1"><stop stop-color="${book.id==='ocean-world'?'#79c3cc':['ice-age','elsa-palace'].includes(book.id)?'#c5d7df':'#a5c3b0'}"/><stop offset="1" stop-color="${book.id==='ocean-world'?'#4e91ad':book.id==='space-world'?'#9ba6bf':'#cfddc1'}"/></linearGradient></defs><rect width="1000" height="680" fill="url(#storysky)"/><circle cx="839" cy="94" r="47" fill="#fff0d2" opacity=".85"/><path d="M0 274 130 139 251 255 381 169 533 275 719 155 1000 290V680H0Z" fill="#9dabbc" opacity=".4"/><path d="M0 328Q210 190 440 306T1000 284V680H0Z" fill="url(#storygrass)"/><path d="M476 680Q619 591 502 505T${castle?500:520} 276" fill="none" stroke="#f0dfc5" stroke-width="58" opacity=".75"/><path d="M0 580Q190 478 322 561T1000 523" fill="none" stroke="${book.id==='space-world'?'#adb6cb':'#7bafb8'}" stroke-width="32" opacity=".7"/>${[60,940,90,900,333,844].map((x,i)=>`<g transform="translate(${x} ${310+i%3*75})"><rect x="-7" y="-40" width="14" height="100" rx="7" fill="#9b8c83"/><ellipse cy="-60" rx="41" ry="60" fill="${['ice-age','elsa-palace'].includes(book.id)?'#dce6e7':i%2?'#7eac9d':'#8db39c'}"/></g>`).join('')}${buildings}${n>=7?Array.from({length:22},(_,i)=>`<circle cx="${40+i*41}" cy="${600+Math.sin(i)*25}" r="6" fill="${i%2?'#e8a4b6':'#f4d593'}"/>`).join(''):''}${book.id==='space-world'?Array.from({length:15},(_,i)=>star(30+i*65,40+(i*47)%190,4,'#f3ecd3')).join(''):''}</svg>`;
+export const castlePoints = [
+  [50, 83],
+  [50, 66],
+  [26, 36],
+  [73, 49],
+  [46, 42],
+  [79, 70],
+  [25, 78],
+  [12, 57],
+  [14, 32],
+  [64, 63],
+  [51, 24],
+  [74, 24],
+];
+export function storyPoints(book) {
+  return book.id === "great-lives"
+    ? book.missions.map((_, i) => [
+        12 + (i % 5) * 19,
+        25 + Math.floor(i / 5) * 18,
+      ])
+    : book.id === "rose-castle"
+      ? castlePoints
+      : book.missions.length === 6
+        ? [
+            [22, 66],
+            [40, 32],
+            [77, 35],
+            [72, 74],
+            [18, 38],
+            [51, 52],
+          ]
+        : book.missions.length === 3
+          ? [
+              [28, 69],
+              [67, 55],
+              [49, 28],
+            ]
+          : [
+              [20, 69],
+              [38, 47],
+              [60, 67],
+              [79, 40],
+              [52, 22],
+            ];
+}
+export function storyMapArt(book, completed, home = {}) {
+  return scenicMap(book, completed, storyPoints(book));
 }
