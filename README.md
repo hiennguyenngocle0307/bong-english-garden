@@ -16,7 +16,7 @@ Bản thu ở IndexedDB của thiết bị; JSON tiến độ không chứa âm 
 
 Thế giới Bông có sáu cảnh bếp, trường, thú cưng, thời trang, công viên, nông trại; 48 từ không trùng nhau. Gõ sai có đối chiếu từng chữ, gợi ý, rồi thử lại. Lưu từ đã gõ đúng, phần chữ đang gõ và câu tự viết; ưu tiên từ chưa làm xong khi mở lại. Bước nhớ/gõ và bước dùng từ có bố cục riêng. Mỗi từ có tình huống giao tiếp riêng cùng hai mẫu Anh–Việt (48 tình huống, 96 mẫu); các ví dụ hiện sau khi gõ đúng, không phải đáp án bắt buộc cho câu tự viết. Có nghe mẫu/câu tự viết bằng giọng đọc của thiết bị; không tự chấm ngữ pháp hay phát âm. Nộp ô trống không tính một lượt sai.
 
-Nhạc chỉ phát MP3 có sẵn trong `dist/assets/music/`, không tải trình phát YouTube. Sáu bản không lời của Kevin MacLeod gồm Monkeys Spinning Monkeys, Carefree, Fluffing a Duck, Life of Riley, Pixelland và Sneaky Snitch. Ghi nguồn và CC BY 4.0 ở trình phát và `assets/music/CREDITS.txt`. Nút tải sẵn lưu riêng file MP3 trong Cache Storage, không tạo app-shell hoặc service worker. Nhạc tự tạm dừng khi ghi âm/nghe đề/làm thi. Việc phát tự động phụ thuộc cử chỉ người dùng theo quy định trình duyệt.
+Nhạc chỉ phát MP3 có sẵn trong `dist/assets/music/`, không tải trình phát YouTube. Thư viện 30 bản không lời của Kevin MacLeod đã có sẵn trên GitHub Pages; giữ nguyên sáu ID cũ để không mất lựa chọn của gia đình. `authoring/build_music_library.py` lấy tệp từ danh mục nghệ sĩ, kiểm tra định dạng/thời lượng và tạo danh sách nguồn. Ghi nguồn và CC BY 4.0 ở trình phát và `assets/music/CREDITS.txt`. Nút tải sẵn lưu riêng file MP3 trong Cache Storage, không tạo app-shell hoặc service worker. Nhạc tự tạm dừng khi ghi âm/nghe đề/làm thi. Việc phát tự động phụ thuộc cử chỉ người dùng theo quy định trình duyệt.
 
 Trình phát có năm ô MP3 cá nhân: Raining Tacos (Parry Gripp), Alone (Alan Walker), Cinderella (bản mẹ chọn), Dance Monkey (Tones and I), và bài Alan Walker khác. Ngoài năm ô tên bài, mẹ được chọn nhiều MP3 khác vào thư viện riêng, tối đa 30 bài tính cả các ô có file; tìm tên bài bằng tiếng Việt có hoặc không dấu. Thư viện chờ dữ liệu thiết bị trước khi khôi phục bài đang chọn. Thay file đang phát dừng bản cũ, còn thay/xóa thất bại giữ file hợp lệ trước đó. Mẹ chọn file MP3 đã có; file chỉ lưu trong IndexedDB `bong-music-files-v1`, không tải lên máy chủ, không vào JSON tiến độ. Dùng tiếp trên thiết bị/trình duyệt đó; có thể xóa và thêm lại. Không phân phối các bản thu thương mại hoặc trích nhạc YouTube trong kho công khai.
 
@@ -56,3 +56,13 @@ Chạy `npm ci`, sau đó `npm run check` và `node verify_github_pages.mjs`. M�
 ## Nội dung
 
 Giữ nguyên thông tin nguồn trong các bài học và tài liệu. Nội dung luyện tập do khu vườn biên soạn không phải điểm thi hoặc chứng nhận Cambridge/Oxford. Quyền của tài liệu nguồn thuộc chủ sở hữu tương ứng.
+
+### Hai khung đề, PPT tham chiếu và tạo hình nhân vật
+
+Part 2 Nghe và Parts 2, 4, 5 Đọc–Viết tự chuyển sang hai khung khi chọn Part. Bên trái giữ nguyên mọi trang nguồn của Part; bên phải trích đúng vùng câu hỏi từ PDF, cho gõ/chọn đáp án cỡ lớn. Hai khung cuộn riêng, đồng bộ đáp án, A−/A+ có giới hạn 75–175%. “Trọn đề” luôn mở lại đủ bài; đổi bố cục không khởi động lại audio hay đồng hồ thi. `authoring/build_exam_spread.py` tạo tọa độ vùng câu hỏi và ngân hàng từ từ chính PDF nguồn, không lấy khóa đáp án để hiển thị.
+
+Tủ PPT có phần thêm tệp luôn hiện. PPT/PPTX riêng lưu trong IndexedDB `bong-ppt-reference-v1`, ngoài dữ liệu tiến độ và kho công khai. PPTX được đọc chữ/ảnh để tham chiếu từng slide, có tải nguyên bản; hiệu ứng, bố cục và chỉnh sửa đầy đủ dùng PowerPoint. Tệp .ppt cũ lưu/tải nguyên bản. Bộ đọc có giới hạn dung lượng, số slide, thành phần và tổng giải nén; không chạy macro hoặc liên kết ngoài.
+
+Bông có tạo hình anime với màu da, mắt, bốn kiểu tóc và tủ đồ cũ. Đặt lại diện mạo giữ công trình, xu và đồ đã mua. Hai atlas PNG mới cung cấp sáu chân dung công chúa ở Royal Castle và Doraemon, Nobita, Shizuka, Gian, Suneo, dùng chung trong bản đồ/hội thoại/đội. Đúng câu đố sẽ mở màn nhận nhiệm vụ; vẫn cần ba bản ghi âm có bằng chứng tệp, đã nghe và chốt để xây, không suy ra điểm nói từ thời lượng.
+
+Kiểm tra mới: `verify_exam_split.mjs`, `verify_ppt_reference.mjs`, `verify_story_avatar.mjs`. DOM, audio và thiết bị lưu trữ được mô phỏng; không thay thế kiểm tra giao diện trên điện thoại thật.

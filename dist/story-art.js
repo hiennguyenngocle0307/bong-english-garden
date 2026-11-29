@@ -1,16 +1,16 @@
-import { scenicMap } from "./story-scenic-art.js?v=flow-mp3-20261129";
-import { storyHomeArt } from "./story-block-art.js?v=flow-mp3-20261129";
-import { castPortrait } from "./story-cast-art.js?v=flow-mp3-20261129";
+import { scenicMap } from "./story-scenic-art.js?v=desk-castle-20261129";
+import { storyHomeArt } from "./story-block-art.js?v=desk-castle-20261129";
+import { castPortrait } from "./story-cast-art.js?v=desk-castle-20261129";
 import {
   storyAppearance,
   storyCompanions,
   storyGoods,
-} from "./story-state.js?v=flow-mp3-20261129";
+} from "./story-state.js?v=desk-castle-20261129";
 const star = (x, y, s, c = "#f8d776") =>
   `<path d="m${x} ${y - s} ${s * 0.3} ${s * 0.65} ${s * 0.7} ${s * 0.08}-${s * 0.5} ${s * 0.45} ${s * 0.14} ${s * 0.75}-${s * 0.64}-${s * 0.36}-${s * 0.64} ${s * 0.36} ${s * 0.14}-${s * 0.75}-${s * 0.5}-${s * 0.45} ${s * 0.7}-${s * 0.08}z" fill="${c}"/>`;
 export function storyAvatar(
   s,
-  { item = null, portrait = false, skin = "#ffe1c9", noHat = false } = {},
+  { item = null, portrait = false, skin = null, noHat = false } = {},
 ) {
   let a = storyAppearance(s);
   if (item) {
@@ -22,6 +22,7 @@ export function storyAvatar(
       a[item.slot] = item;
     else a[item.slot] = item.colour;
   }
+  skin = skin || a.skin || "#ffe1c9";
   const boy = a.gender === "boy",
     dress = a.outfit === "gown",
     hat = a.hat,
@@ -50,7 +51,16 @@ export function storyAvatar(
         : a.charm.shape === "pack"
           ? '<path d="M20 96h15v37H20q-9-15 0-37" fill="#9d8e6c" stroke="#665d47"/><path d="M20 108h13v15H20Z" fill="#c0b289"/>'
           : "";
-  return `<svg viewBox="0 0 120 185" class="story-avatar-svg ${portrait ? "portrait" : ""}" aria-hidden="true"><ellipse cx="60" cy="174" rx="36" ry="7" fill="#45576c25"/>${!boy ? `<path d="M29 58q-5 26 7 64l23-13 30 12q13-45-2-66Z" fill="${hair}"/>` : ""}<g class="story-legs"><path d="M40 155h16v17H40Zm24 0h16v17H64Z" fill="${skin}"/><path d="M38 166h20v8H34q-2-6 4-8Zm26 0h18q7 2 5 8H64Z" fill="${a.shoes}" stroke="#655472" stroke-width="1"/></g>${dress ? gown : suit}<path d="m43 96-10 7-9 28q1 7 8 3l13-25m31-13 11 7 10 25q-1 8-8 4l-13-23" fill="${skin}" stroke="#a98478" stroke-width="1"/><path d="m43 94-10 7 11 10 7-12m25-5 12 8-11 10-9-13" fill="${c}"/><rect x="53" y="79" width="15" height="16" rx="6" fill="#f5c9af"/><ellipse cx="60" cy="58" rx="34" ry="35" fill="${hair}"/><ellipse cx="29" cy="65" rx="5" ry="8" fill="#f4ceb8"/><ellipse cx="91" cy="65" rx="5" ry="8" fill="#f4ceb8"/><path d="M31 54q0-25 29-25t29 25v15q-3 26-29 27-26-1-29-27Z" fill="${skin}"/><path d="M29 56q-4-30 31-31 35 1 31 31-16-4-26-17-9 16-36 17" fill="${hair}"/><path d="M31 48q-11 18 2 38l5-32m45-5q14 19 3 36l-4-31" fill="${hair}"/><g class="story-eyes"><ellipse cx="46" cy="65" rx="6" ry="8" fill="#554664"/><ellipse cx="74" cy="65" rx="6" ry="8" fill="#554664"/><circle cx="44" cy="62" r="2.2" fill="#fff"/><circle cx="72" cy="62" r="2.2" fill="#fff"/></g>${boy ? '<circle cx="46" cy="65" r="11" fill="none" stroke="#625775" stroke-width="1.5"/><circle cx="74" cy="65" r="11" fill="none" stroke="#625775" stroke-width="1.5"/><path d="M57 64h6" stroke="#625775"/>' : ""}<ellipse cx="37" cy="77" rx="6" ry="3" fill="#efa7b0"/><ellipse cx="83" cy="77" rx="6" ry="3" fill="#efa7b0"/><path d="M53 81q7 7 14 0" fill="none" stroke="#ab6e7b" stroke-width="2" stroke-linecap="round"/>${headwear}${charm}</svg>`;
+  const eyes = a.eyes || "#76577d",
+    style = a.hairstyle || "waves";
+  const back = boy
+    ? `<path d="M28 57Q22 18 62 22q38 0 31 43Z" fill="${hair}"/>`
+    : style === "bob"
+      ? `<path d="M29 53q-9 27 2 46 30 11 60-1 10-29-3-48Z" fill="${hair}"/>`
+      : style === "twintails"
+        ? `<path d="M31 48Q5 54 18 124l17-13 5-53m42-10q28 4 20 78l-20-12-6-56Z" fill="${hair}"/>`
+        : `<path d="M29 53q-15 49-3 77l28-10 37 10q14-42-2-77Z" fill="${hair}"/><path d="M30 74q-3 30 5 48m48-48q10 30-2 49" stroke="#fff" opacity=".13" stroke-width="3" fill="none"/>`;
+  return `<svg viewBox="0 0 120 185" class="story-avatar-svg story-anime-avatar ${portrait ? "portrait" : ""}" aria-hidden="true"><ellipse cx="60" cy="176" rx="36" ry="6" fill="#45576c25"/>${back}<path d="M44 153v18m31-18v18" stroke="${skin}" stroke-width="10"/><path d="M39 169h17v7H34q-2-5 5-7Zm25 0h17q7 1 6 7H64Z" fill="${a.shoes}" stroke="#6f5279" stroke-width="1"/>${dress ? gown : suit}${dress ? `<path d="m43 97 17 9 17-9m-44 40q27 19 54 0" stroke="#fff3cb" stroke-width="1.5" fill="none"/><path d="m42 116-17 39q13 8 19 4l11-47m22 3 17 41-15 5-14-49" fill="#fff" opacity=".16"/>${star(60, 110, 4)}` : ""}<path d="m40 96-10 13-6 25m57-38 10 13 7 24" stroke="${skin}" stroke-width="10" stroke-linecap="round" fill="none"/><path d="m38 94-8 10 10 8 7-13m32-5 11 10-10 8-8-13" fill="${c}" stroke="#fff1d3" stroke-width="1"/><path d="M53 79h14v16l-7 6-7-6Z" fill="${skin}"/><path d="m53 91 7 6 7-6" stroke="#f0cf77" stroke-width="2" fill="none"/><circle cx="60" cy="98" r="2.4" fill="#b697d4"/><ellipse cx="29" cy="64" rx="5" ry="8" fill="${skin}"/><ellipse cx="91" cy="64" rx="5" ry="8" fill="${skin}"/><path d="M30 52Q31 27 60 28 90 28 90 54v13Q88 89 60 94 33 89 30 67Z" fill="${skin}" stroke="#9d71815c" stroke-width=".8"/><path d="M28 55Q20 20 60 23q39 0 33 34-16-5-26-19-10 16-39 17Z" fill="${hair}"/><path d="M31 43q-10 21 3 43l4-30m48-10q12 22-2 41l-3-29" fill="${hair}"/><path d="M37 33q17-10 31-4m7 3 9 8" stroke="#fff" opacity=".25" stroke-width="2" stroke-linecap="round" fill="none"/>${style === "braid" && !boy ? [91, 101, 111, 121, 131].map((y, i) => `<ellipse cx="${85 + (i % 2) * 3}" cy="${y}" rx="7" ry="8" fill="${hair}" stroke="#ffffff35"/>`).join("") : ""}<path d="M36 59q9-5 18 0m12 0q9-5 18 0" stroke="${hair}" stroke-width="1.5" fill="none"/><g class="story-eyes"><ellipse cx="46" cy="67" rx="8" ry="10" fill="#fff"/><ellipse cx="74" cy="67" rx="8" ry="10" fill="#fff"/><ellipse cx="46" cy="68" rx="5.5" ry="8" fill="${eyes}"/><ellipse cx="74" cy="68" rx="5.5" ry="8" fill="${eyes}"/><ellipse cx="46" cy="69" rx="2.5" ry="5" fill="#303349"/><ellipse cx="74" cy="69" rx="2.5" ry="5" fill="#303349"/><path d="M37 64q7-8 17-1m12 0q9-7 17 1" stroke="#47334e" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="44" cy="64" r="2.5" fill="#fff"/><circle cx="72" cy="64" r="2.5" fill="#fff"/><circle cx="48" cy="72" r="1.2" fill="#fff"/><circle cx="76" cy="72" r="1.2" fill="#fff"/></g><ellipse cx="36" cy="77" rx="5" ry="2.5" fill="#ee9fa9" opacity=".55"/><ellipse cx="84" cy="77" rx="5" ry="2.5" fill="#ee9fa9" opacity=".55"/><path d="m59 73-1 3h3" fill="none" stroke="#bb8293" stroke-width=".7"/><path d="M54 82q6 7 12 0Z" fill="#ad5e79"/><path d="M56 82h8" stroke="#fff" stroke-width="1.5"/>${!boy ? '<circle cx="29" cy="76" r="2" fill="#e3bd65"/><circle cx="91" cy="76" r="2" fill="#e3bd65"/>' : ""}${headwear}${charm}</svg>`;
 }
 export function storyCompanionArt(id, custom = []) {
   const distinctive = castPortrait(id);

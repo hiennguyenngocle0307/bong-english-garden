@@ -1,4 +1,4 @@
-import { localMusicTracks } from "./music-library.js?v=flow-mp3-20261129";
+import { localMusicTracks } from "./music-library.js?v=desk-castle-20261129";
 import {
   requestedSongs,
   createMusicFileStore,
@@ -6,7 +6,7 @@ import {
   cleanMusicMetadata,
   newMusicMetadata,
   personalMusicLimit,
-} from "./music-files.js?v=flow-mp3-20261129";
+} from "./music-files.js?v=desk-castle-20261129";
 export const musicTracks = localMusicTracks;
 const aliases = {
   tacos: "carefree",
@@ -106,13 +106,21 @@ export function createAppMusic(ctx) {
     if ($("#app-music-launcher")) return;
     const root = document.createElement("div");
     root.id = "app-music-shell";
-    root.innerHTML = `<button id="app-music-launcher" data-action="music-open" aria-expanded="false"><span>♫</span> Nhạc MP3 của Bông</button><aside id="app-music-panel" hidden aria-label="Nhạc MP3 của Bông"><header><div><small>NHẠC MP3 · THƯ VIỆN & FILE CỦA MẸ</small><h2>Những giai điệu vui</h2></div><button data-action="music-minimize">Thu gọn</button><button data-action="music-close" aria-label="Dừng nhạc và đóng">✕</button></header><label class="app-music-mp3-search">Tìm trong thư viện MP3<input id="app-music-query" maxlength="100" placeholder="Tên bài, ví dụ Carefree" autocomplete="off"></label><div class="app-music-tracks">${musicTracks.map((t) => `<button data-action="music-track" data-track="${t.id}"><span>♫</span><div><b>${e(t.name)}</b><small>${e(t.artist)} · MP3 không lời</small></div></button>`).join("")}</div><div class="app-music-controls"><button data-action="music-toggle" class="primary">Bật nhạc</button><label>Âm lượng<input data-app-volume type="range" min="3" max="45" value="${Math.round(prefs.volume * 100)}"></label><button data-action="music-next" class="secondary">Bài tiếp</button></div><audio id="app-music-audio" preload="none" controls></audio><p id="app-music-status" role="status"></p><div class="app-music-download"><button data-action="music-download">Tải sẵn 6 bài trên thiết bị</button><a id="app-music-file" download>Tải file MP3 bài này</a></div><details class="app-music-credits"><summary>Nghệ sĩ & nguồn nhạc</summary><p>Kevin MacLeod (incompetech.com) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. File MP3 gốc, không chỉnh sửa. Nhạc không lời không có ca từ.</p>${musicTracks.map((t) => `<p><b>${e(t.name)}</b> · <a href="${t.source}" target="_blank" rel="noopener noreferrer">Nguồn nghệ sĩ</a></p>`).join("")}</details><p class="app-music-copy">Phát MP3 trực tiếp trong web. Chạm để mở nhạc; hết bài tự chuyển tiếp. Nhạc tạm dừng khi nghe bài, ghi âm hoặc làm bài thi.</p></aside>`;
+    root.innerHTML = `<button id="app-music-launcher" data-action="music-open" aria-expanded="false"><span>♫</span> Nhạc MP3 của Bông</button><aside id="app-music-panel" hidden aria-label="Nhạc MP3 của Bông"><header><div><small>NHẠC MP3 · THƯ VIỆN & FILE CỦA MẸ</small><h2>Những giai điệu vui</h2></div><button data-action="music-minimize">Thu gọn</button><button data-action="music-close" aria-label="Dừng nhạc và đóng">✕</button></header><label class="app-music-mp3-search">Tìm trong thư viện MP3<input id="app-music-query" maxlength="100" placeholder="Tên bài, ví dụ Carefree" autocomplete="off"></label><div class="app-music-tracks">${musicTracks.map((t) => `<button data-action="music-track" data-track="${t.id}"><span>♫</span><div><b>${e(t.name)}</b><small>${e(t.artist)} · MP3 không lời</small></div></button>`).join("")}</div><div class="app-music-controls"><button data-action="music-toggle" class="primary">Bật nhạc</button><label>Âm lượng<input data-app-volume type="range" min="3" max="45" value="${Math.round(prefs.volume * 100)}"></label><button data-action="music-next" class="secondary">Bài tiếp</button></div><audio id="app-music-audio" preload="none" controls></audio><p id="app-music-status" role="status"></p><div class="app-music-download"><button data-action="music-download">Tải sẵn ${musicTracks.length} bài trên thiết bị</button><a id="app-music-file" download>Tải file MP3 bài này</a></div><details class="app-music-credits"><summary>Nghệ sĩ & nguồn nhạc</summary><p>Kevin MacLeod (incompetech.com) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. File MP3 gốc, không chỉnh sửa. Nhạc không lời không có ca từ.</p>${musicTracks.map((t) => `<p><b>${e(t.name)}</b> · <a href="${t.source}" target="_blank" rel="noopener noreferrer">Nguồn nghệ sĩ</a></p>`).join("")}</details><p class="app-music-copy">Phát MP3 trực tiếp trong web. Chạm để mở nhạc; hết bài tự chuyển tiếp. Nhạc tạm dừng khi nghe bài, ghi âm hoặc làm bài thi.</p></aside>`;
     document.body.append(root);
     panel = $("#app-music-panel");
-    const personalBox = document.createElement("section");
+    const personalBox = document.createElement("details");
     personalBox.className = "app-music-personal";
-    personalBox.innerHTML = `<h3>MP3 gia đình yêu thích</h3><p>Chọn file MP3 mẹ đã có. File chỉ lưu trên thiết bị này, không tải lên GitHub hay gửi AI.</p><div id="app-music-wanted"></div><div id="app-music-personal-list"></div><label>Bài hát của file MP3<select id="app-music-slot"><option value="new">Thêm các bài khác vào thư viện riêng</option>${requestedSongs.map((t) => `<option value="${t.id}">${e(t.name)} · ${e(t.artist)}</option>`).join("")}</select></label><label class="app-music-import-button">＋ Thêm file MP3<input id="app-music-import" type="file" accept=".mp3,audio/mpeg" multiple></label><small>Mẹ có thể chọn nhiều file vào thư viện riêng, tối đa 30 bài trên thiết bị. Với ô tên bài có sẵn, chọn một file để thêm hoặc thay bản cũ. Mỗi file tối đa 30 MB.</small>`;
-    panel.querySelector(".app-music-controls").before(personalBox);
+    personalBox.innerHTML = `<summary>＋ Thêm MP3 mẹ yêu thích · Raining Tacos, Alone…</summary><h3>MP3 gia đình yêu thích</h3><p>Chọn file MP3 mẹ đã có. File chỉ lưu trên thiết bị này, không tải lên GitHub hay gửi AI.</p><div id="app-music-wanted"></div><div id="app-music-personal-list"></div><label>Bài hát của file MP3<select id="app-music-slot"><option value="new">Thêm các bài khác vào thư viện riêng</option>${requestedSongs.map((t) => `<option value="${t.id}">${e(t.name)} · ${e(t.artist)}</option>`).join("")}</select></label><label class="app-music-import-button">＋ Thêm file MP3<input id="app-music-import" type="file" accept=".mp3,audio/mpeg" multiple></label><small>Mẹ có thể chọn nhiều file vào thư viện riêng, tối đa 30 bài trên thiết bị. Với ô tên bài có sẵn, chọn một file để thêm hoặc thay bản cũ. Mỗi file tối đa 30 MB.</small>`;
+    const list = panel.querySelector(".app-music-tracks");
+    list.before(
+      panel.querySelector(".app-music-controls"),
+      panel.querySelector("audio"),
+      panel.querySelector("#app-music-status"),
+    );
+    list.after(personalBox);
+    panel.querySelector(".app-music-copy").textContent =
+      `${musicTracks.length} MP3 không lời đã có sẵn. Bấm vào game để nghe; hết bài tự chuyển tiếp. Nhạc tạm dừng khi học nghe, ghi âm hoặc thi.`;
     $("#app-music-import").onchange = (event) =>
       importFiles([...(event.target.files || [])]);
     personalReady = refreshPersonal();
@@ -409,7 +417,7 @@ export function createAppMusic(ctx) {
     try {
       const cache = await caches.open(cacheName);
       for (const [i, t] of musicTracks.entries()) {
-        notice = `Đang tải sẵn ${i + 1}/6: ${t.name}`;
+        notice = `Đang tải sẵn ${i + 1}/${musicTracks.length}: ${t.name}`;
         update();
         const src = await source(t, true);
         if (src.startsWith("blob:")) URL.revokeObjectURL(src);
@@ -420,7 +428,7 @@ export function createAppMusic(ctx) {
         )
           throw Error("cache");
       }
-      notice = "✓ Đã lưu sẵn 6 bài MP3 trên thiết bị để nghe lại.";
+      notice = `✓ Đã lưu sẵn ${musicTracks.length} bài MP3 trên thiết bị để nghe lại.`;
     } catch {
       notice =
         "Chưa tải đủ nhạc. Con nghe trực tiếp hoặc bấm tải lại khi mạng ổn định.";
@@ -503,6 +511,15 @@ export function createAppMusic(ctx) {
     enter() {},
     leave() {},
     setRoute(base) {
+      if (
+        ["story-world", "princess-world", "princess-salon"].includes(base) &&
+        !playing() &&
+        unlocked &&
+        prefs.enabled &&
+        !document.hidden
+      ) {
+        choose(prefs.track, true);
+      }
       if (["exam-run", "reading", "listening"].includes(base)) {
         hold("Nhạc tạm nghỉ trong bài thi.");
         if (panel) panel.hidden = true;

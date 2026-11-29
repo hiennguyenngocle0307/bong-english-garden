@@ -1,8 +1,8 @@
-import { storyBooks } from "./story-content.js?v=flow-mp3-20261129";
+import { storyBooks } from "./story-content.js?v=desk-castle-20261129";
 import {
   sanitizeLearning,
   readingScore,
-} from "./story-learning.js?v=flow-mp3-20261129";
+} from "./story-learning.js?v=desk-castle-20261129";
 export { storyBooks };
 export const storyMissions = storyBooks.flatMap((b) => b.missions);
 export const storyMission = (id) => storyMissions.find((m) => m.id === id);
@@ -545,6 +545,21 @@ export function sanitizeStoryState(raw = {}) {
     profile: {
       name: safeName(raw.profile?.name, "Bông"),
       gender: raw.profile?.gender === "boy" ? "boy" : "girl",
+      skin: ["#ffe1c9", "#e6b594", "#c58f63", "#8b573d"].includes(
+        raw.profile?.skin,
+      )
+        ? raw.profile.skin
+        : "#ffe1c9",
+      eyes: ["#76577d", "#348994", "#4b6742", "#79513d"].includes(
+        raw.profile?.eyes,
+      )
+        ? raw.profile.eyes
+        : "#76577d",
+      hairstyle: ["waves", "braid", "bob", "twintails"].includes(
+        raw.profile?.hairstyle,
+      )
+        ? raw.profile.hairstyle
+        : "waves",
       equipped: { ...defaults },
     },
   };
@@ -756,6 +771,9 @@ export function storyAppearance(s) {
   );
   return {
     gender: s.profile.gender,
+    skin: s.profile.skin,
+    eyes: s.profile.eyes,
+    hairstyle: s.profile.hairstyle,
     colour: items.outfit.colour,
     outfit: items.outfit.shape,
     hair: items.hair.colour,

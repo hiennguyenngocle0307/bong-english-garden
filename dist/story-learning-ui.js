@@ -1,6 +1,6 @@
-import { lifePortraits } from "./life-portraits.js?v=flow-mp3-20261129";
-import { storyAudio } from "./story-audio.js?v=flow-mp3-20261129";
-import { readingScore } from "./story-learning.js?v=flow-mp3-20261129";
+import { lifePortraits } from "./life-portraits.js?v=desk-castle-20261129";
+import { storyAudio } from "./story-audio.js?v=desk-castle-20261129";
+import { readingScore } from "./story-learning.js?v=desk-castle-20261129";
 const e = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -64,4 +64,4 @@ export function renderLifeLesson(m, state, tab = "story", question = 0) {
     )
     .join("")}</nav>${tab === "story" ? storyAudioPanel(m) : ""}${body}</div>`;
 }
-export { renderSpelling } from "./story-spelling-ui.js?v=flow-mp3-20261129";
+export { renderSpelling } from "./story-spelling-ui.js?v=desk-castle-20261129";

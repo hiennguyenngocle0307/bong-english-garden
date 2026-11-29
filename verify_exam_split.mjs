@@ -1,0 +1,23 @@
+// Source-exact two-pane exams; DOM/audio/viewport measurements simulated.
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {parseHTML} from 'linkedom';import {createExamController} from './dist/exam.js';import {examSpreadCrops} from './dist/exam-spread-data.js';
+const read=async n=>JSON.parse(await fs.readFile('dist/'+n+'.json'));
+const [content,fields,manifest,matching,colours,sections,maps]=await Promise.all(['content','inline-exam-fields','audio-manifest','listening-matching','listening-colours','audio-sections','exam-maps'].map(read));
+const {window}=parseHTML('<html><body><main id="main"></main><dialog id="modal"></dialog></body></html>');Object.assign(globalThis,{window,document:window.document,location:{hash:'#exam-run'}});window.scrollTo=()=>{};window.HTMLElement.prototype.pause=function(){this.paused=true};window.HTMLElement.prototype.play=async function(){this.paused=false};window.HTMLElement.prototype.scrollIntoView=function(){this.scrolled=true};window.HTMLElement.prototype.focus=function(){this.focused=true};window.HTMLElement.prototype.getBoundingClientRect=()=>({width:1000,height:1000,left:0,top:0});document.querySelector('#modal').close=()=>{};
+let draft;const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=createExamController({content:()=>content,fields:()=>fields,manifest:()=>manifest,matching:()=>matching,colours:()=>colours,sections:()=>sections,maps:()=>maps,escapeHTML:e,toast(){},saveDraft:d=>draft=structuredClone(d),getDraft:()=>draft,finish(){}}),act=(a,dataset={})=>app.action(a,{dataset});
+for(const paper of ['v1','v2'])for(const level of ['starters','movers','flyers'])for(const mode of ['listening','reading']){
+ act('exam-start',{level,mode,paper,strict:'true'});const c=content.examSets[paper][level],deadline=draft.deadline,total=all('[data-room-sheet]').length,audio=$('#exam-audio');if(audio){audio.currentTime=53;await audio.play()}
+ for(const part of mode==='listening'?[2]:[2,4,5]){
+  act('exam-part',{part:String(part)});assert.equal($('#exam-room').dataset.view,'split');assert($('#exam-room').classList.contains('room-dual'));assert(!$('#room-answer-dock').hidden);assert.equal(all('[data-room-sheet]').length,total);assert.equal(all('#room-answer-dock .room-answer-card').length,c[mode].find(g=>g.part===part).answers.length);
+  for(const crop of all('#room-answer-dock svg image')){const path=crop.getAttribute('href').split('?')[0];await fs.access('dist/'+path)}
+  assert(all('#room-answer-dock .room-question-crop').length>0);
+  const first=$('#room-answer-dock [data-answer]');if(first){first.value='my answer';first.oninput();for(const input of all(`[data-answer="${first.dataset.answer}"]`))assert.equal(input.value,'my answer','original and answer pane stay synchronized');}else{const b=$('#room-answer-dock [data-action="exam-choice"]');assert(b);act('exam-choice',b.dataset);assert.equal(all(`[data-action="exam-choice"][data-key="${b.dataset.key}"][data-value="${b.dataset.value}"]`).every(x=>x.getAttribute('aria-pressed')==='true'),true);}
+  const dock=$('#room-answer-dock');for(let i=0;i<15;i++)act('exam-scale-up');assert.equal($('#room-scale').textContent,'175%');for(let i=0;i<20;i++)act('exam-scale-down');assert.equal($('#room-scale').textContent,'75%');assert.equal($('#room-answer-dock'),dock,'zoom must preserve focus and DOM');assert.equal(draft.deadline,deadline);if(audio){assert.equal($('#exam-audio'),audio);assert.equal(audio.currentTime,53);assert.equal(audio.paused,false)}
+  act('exam-question',{part:String(part),question:'0'});assert($(`[data-dock-question="${part}-0"]`).scrolled);
+  act('exam-view',{view:'test'});assert(all('[data-room-sheet]').every(s=>!s.hidden));assert($('#room-answer-dock').hidden);act('exam-view',{view:'split'});assert(!$('#room-answer-dock').hidden);
+ }
+ app.leave();
+}
+for(const paper of ['v1','v2']){app.openPractice(`starters~2~${paper}`);assert.equal($('#exam-room').dataset.view,'split');const input=$('#room-answer-dock input');input.value='Beach';input.oninput();act('exam-pause');assert(all('[data-answer],[data-action="exam-choice"]').every(x=>x.disabled));input.value='hidden edit';input.oninput();assert.equal(draft.answers[input.dataset.answer],'Beach');app.leave();}
+assert(Object.keys(examSpreadCrops).length>=140);
+console.log('PASS: 24 target Part/source layouts plus listening practice, source crops, answer synchronization, visible full-paper return, bounded zoom, retained focus/audio/deadline and pause locks. DOM/media simulated.');

@@ -1,5 +1,29 @@
-// Original vector game portraits, with distinct silhouettes and familiar outfits.
+// Painted game portrait atlases, with distinct vector fallbacks for the wider cast.
 export function castPortrait(id) {
+  const explorer = ["doraemon", "nobita", "shizuka", "gian", "suneo"].indexOf(
+    id,
+  );
+  if (explorer >= 0) {
+    const rects = [
+      [0, 95, 470, 625],
+      [460, 0, 390, 724],
+      [875, 0, 390, 724],
+      [1265, 0, 540, 724],
+      [1810, 0, 362, 724],
+    ];
+    return `<svg class="story-cast-portrait story-painted-portrait cast-${id}" viewBox="${rects[explorer].join(" ")}" aria-hidden="true"><image href="assets/story-doraemon-portraits-v2.png" width="2172" height="724"/></svg>`;
+  }
+
+  const royal = [
+    "belle",
+    "rapunzel",
+    "ariel",
+    "jasmine",
+    "mulan",
+    "tiana",
+  ].indexOf(id);
+  if (royal >= 0)
+    return `<svg class="story-cast-portrait story-painted-portrait cast-${id}" viewBox="${(royal % 3) * 512} ${Math.floor(royal / 3) * 512} 512 512" aria-hidden="true"><image href="assets/story-royal-portraits-v2.png" width="1536" height="1024"/></svg>`;
   const eyes = (x = 60, y = 54) =>
     `<ellipse cx="${x - 12}" cy="${y}" rx="4" ry="6" fill="#283a54"/><ellipse cx="${x + 12}" cy="${y}" rx="4" ry="6" fill="#283a54"/><circle cx="${x - 13}" cy="${y - 2}" r="1.4" fill="white"/><circle cx="${x + 11}" cy="${y - 2}" r="1.4" fill="white"/>`;
   let body = "";
