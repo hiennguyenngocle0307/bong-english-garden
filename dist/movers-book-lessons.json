@@ -1,0 +1,1112 @@
+{
+  "units": [
+    {
+      "id": "movers-book-picture-words",
+      "level": "movers",
+      "title": "Từ vựng qua lời mô tả",
+      "english": "A1 Movers · Book lesson 1",
+      "words": [
+        {
+          "en": "panda",
+          "vi": "gấu trúc",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-words-word-0.mp3"
+        },
+        {
+          "en": "helmet",
+          "vi": "mũ bảo hiểm",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-words-word-1.mp3"
+        },
+        {
+          "en": "balcony",
+          "vi": "ban công",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-words-word-2.mp3"
+        },
+        {
+          "en": "dolphin",
+          "vi": "cá heo",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-words-word-3.mp3"
+        }
+      ],
+      "example": "This is black and white and lives in the mountains.",
+      "meaning": "Con vật này có màu đen trắng và sống ở vùng núi.",
+      "rule": "Dùng đặc điểm và nơi sống để chọn danh từ phù hợp.",
+      "question": "Con vật nào phù hợp với lời mô tả?",
+      "options": [
+        "a panda",
+        "a helmet",
+        "a balcony"
+      ],
+      "answer": 0,
+      "explain": "Dùng đặc điểm và nơi sống để chọn danh từ phù hợp.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-picture-words-example.mp3",
+      "shadowLines": [
+        {
+          "en": "This is black and white and lives in the mountains.",
+          "vi": "Con vật này có màu đen trắng và sống ở vùng núi.",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-words-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        43,
+        44
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 43, 44",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-shopping-dialogue",
+      "level": "movers",
+      "title": "Hội thoại đi mua sắm",
+      "english": "A1 Movers · Book lesson 2",
+      "words": [
+        {
+          "en": "buy",
+          "vi": "mua",
+          "audio": "assets/movers-ppt/audio/movers-book-shopping-dialogue-word-0.mp3"
+        },
+        {
+          "en": "present",
+          "vi": "quà tặng",
+          "audio": "assets/movers-ppt/audio/movers-book-shopping-dialogue-word-1.mp3"
+        },
+        {
+          "en": "birthday",
+          "vi": "sinh nhật",
+          "audio": "assets/movers-ppt/audio/movers-book-shopping-dialogue-word-2.mp3"
+        },
+        {
+          "en": "sister",
+          "vi": "chị hoặc em gái",
+          "audio": "assets/movers-ppt/audio/movers-book-shopping-dialogue-word-3.mp3"
+        }
+      ],
+      "example": "What do you need to buy today, Fred?",
+      "meaning": "Hôm nay bạn cần mua gì, Fred?",
+      "rule": "Câu hỏi “What do you need to buy?” hỏi món cần mua. Đọc cả câu trả lời trong sách.",
+      "question": "Fred cần mua gì theo bài?",
+      "options": [
+        "Something for his sister’s birthday.",
+        "A ticket to the cinema.",
+        "A new bike."
+      ],
+      "answer": 0,
+      "explain": "Câu hỏi “What do you need to buy?” hỏi món cần mua. Đọc cả câu trả lời trong sách.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-shopping-dialogue-example.mp3",
+      "shadowLines": [
+        {
+          "en": "What do you need to buy today, Fred?",
+          "vi": "Hôm nay bạn cần mua gì, Fred?",
+          "audio": "assets/movers-ppt/audio/movers-book-shopping-dialogue-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        45,
+        46
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 45, 46",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-soup-story",
+      "level": "movers",
+      "title": "Câu chuyện bát súp",
+      "english": "A1 Movers · Book lesson 3",
+      "words": [
+        {
+          "en": "hospital",
+          "vi": "bệnh viện",
+          "audio": "assets/movers-ppt/audio/movers-book-soup-story-word-0.mp3"
+        },
+        {
+          "en": "cook",
+          "vi": "nấu ăn",
+          "audio": "assets/movers-ppt/audio/movers-book-soup-story-word-1.mp3"
+        },
+        {
+          "en": "vegetables",
+          "vi": "rau củ",
+          "audio": "assets/movers-ppt/audio/movers-book-soup-story-word-2.mp3"
+        },
+        {
+          "en": "bowl",
+          "vi": "bát",
+          "audio": "assets/movers-ppt/audio/movers-book-soup-story-word-3.mp3"
+        }
+      ],
+      "example": "Ask Dad to make your dinner.",
+      "meaning": "Hãy nhờ bố nấu bữa tối cho các con.",
+      "rule": "Đọc câu chuyện trước, rồi dùng ngữ cảnh để điền từ.",
+      "question": "Mẹ đang làm thêm ở đâu?",
+      "options": [
+        "at the hospital",
+        "at the cinema",
+        "at the library"
+      ],
+      "answer": 0,
+      "explain": "Đọc câu chuyện trước, rồi dùng ngữ cảnh để điền từ.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-soup-story-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Ask Dad to make your dinner.",
+          "vi": "Hãy nhờ bố nấu bữa tối cho các con.",
+          "audio": "assets/movers-ppt/audio/movers-book-soup-story-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        47,
+        48
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 47, 48",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-parrots",
+      "level": "movers",
+      "title": "Đọc về những chú vẹt",
+      "english": "A1 Movers · Book lesson 4",
+      "words": [
+        {
+          "en": "parrot",
+          "vi": "vẹt",
+          "audio": "assets/movers-ppt/audio/movers-book-parrots-word-0.mp3"
+        },
+        {
+          "en": "neck",
+          "vi": "cổ",
+          "audio": "assets/movers-ppt/audio/movers-book-parrots-word-1.mp3"
+        },
+        {
+          "en": "fruit",
+          "vi": "trái cây",
+          "audio": "assets/movers-ppt/audio/movers-book-parrots-word-2.mp3"
+        },
+        {
+          "en": "noise",
+          "vi": "tiếng ồn",
+          "audio": "assets/movers-ppt/audio/movers-book-parrots-word-3.mp3"
+        }
+      ],
+      "example": "They have big heads and short necks.",
+      "meaning": "Chúng có đầu to và cổ ngắn.",
+      "rule": "“Good at + động từ -ing” nói điều ai đó làm giỏi.",
+      "question": "Điền từ theo đáp án: They are very good ___ climbing trees.",
+      "options": [
+        "at",
+        "on",
+        "of"
+      ],
+      "answer": 0,
+      "explain": "“Good at + động từ -ing” nói điều ai đó làm giỏi.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-parrots-example.mp3",
+      "shadowLines": [
+        {
+          "en": "They have big heads and short necks.",
+          "vi": "Chúng có đầu to và cổ ngắn.",
+          "audio": "assets/movers-ppt/audio/movers-book-parrots-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        49,
+        50
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 49, 50",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-jungle-rain",
+      "level": "movers",
+      "title": "Cơn mưa trong rừng",
+      "english": "A1 Movers · Book lesson 5",
+      "words": [
+        {
+          "en": "jungle",
+          "vi": "rừng rậm",
+          "audio": "assets/movers-ppt/audio/movers-book-jungle-rain-word-0.mp3"
+        },
+        {
+          "en": "coat",
+          "vi": "áo khoác",
+          "audio": "assets/movers-ppt/audio/movers-book-jungle-rain-word-1.mp3"
+        },
+        {
+          "en": "cloud",
+          "vi": "đám mây",
+          "audio": "assets/movers-ppt/audio/movers-book-jungle-rain-word-2.mp3"
+        },
+        {
+          "en": "leaf",
+          "vi": "lá cây",
+          "audio": "assets/movers-ppt/audio/movers-book-jungle-rain-word-3.mp3"
+        }
+      ],
+      "example": "Take coats with you.",
+      "meaning": "Hãy mang áo khoác theo.",
+      "rule": "Theo dõi thời tiết và thứ tự sự việc trong truyện.",
+      "question": "Mẹ muốn các bạn mang theo gì?",
+      "options": [
+        "coats",
+        "kites",
+        "guitars"
+      ],
+      "answer": 0,
+      "explain": "Theo dõi thời tiết và thứ tự sự việc trong truyện.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-jungle-rain-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Take coats with you.",
+          "vi": "Hãy mang áo khoác theo.",
+          "audio": "assets/movers-ppt/audio/movers-book-jungle-rain-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        51,
+        52,
+        53
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 51, 52, 53",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-picture-writing",
+      "level": "movers",
+      "title": "Viết theo bức tranh",
+      "english": "A1 Movers · Book lesson 6",
+      "words": [
+        {
+          "en": "scarf",
+          "vi": "khăn quàng",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-writing-word-0.mp3"
+        },
+        {
+          "en": "motorbike",
+          "vi": "xe máy",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-writing-word-1.mp3"
+        },
+        {
+          "en": "seat",
+          "vi": "ghế ngồi",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-writing-word-2.mp3"
+        },
+        {
+          "en": "children",
+          "vi": "các bạn nhỏ",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-writing-word-3.mp3"
+        }
+      ],
+      "example": "Who is in the red car?",
+      "meaning": "Ai ở trong chiếc ô tô màu đỏ?",
+      "rule": "Khi viết theo tranh, gọi đúng người hoặc vật và dùng động từ đúng.",
+      "question": "Theo đáp án, ai ở trong ô tô màu đỏ?",
+      "options": [
+        "a boy and a girl",
+        "two nurses",
+        "a farmer"
+      ],
+      "answer": 0,
+      "explain": "Khi viết theo tranh, gọi đúng người hoặc vật và dùng động từ đúng.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-picture-writing-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Who is in the red car?",
+          "vi": "Ai ở trong chiếc ô tô màu đỏ?",
+          "audio": "assets/movers-ppt/audio/movers-book-picture-writing-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        55,
+        56
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 55, 56",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-music-people",
+      "level": "movers",
+      "title": "Nghe và nhận ra từng bạn",
+      "english": "A1 Movers · Book lesson 7",
+      "words": [
+        {
+          "en": "guitar",
+          "vi": "đàn ghi ta",
+          "audio": "assets/movers-ppt/audio/movers-book-music-people-word-0.mp3"
+        },
+        {
+          "en": "piano",
+          "vi": "đàn pi a nô",
+          "audio": "assets/movers-ppt/audio/movers-book-music-people-word-1.mp3"
+        },
+        {
+          "en": "straight",
+          "vi": "thẳng",
+          "audio": "assets/movers-ppt/audio/movers-book-music-people-word-2.mp3"
+        },
+        {
+          "en": "curly",
+          "vi": "xoăn",
+          "audio": "assets/movers-ppt/audio/movers-book-music-people-word-3.mp3"
+        }
+      ],
+      "example": "Who’s the boy with the purple socks on?",
+      "meaning": "Cậu bé đi đôi tất tím là ai?",
+      "rule": "Nghe tên cùng đặc điểm và hành động, rồi nối đúng người.",
+      "question": "Bạn nào đang chơi đàn pi a nô?",
+      "options": [
+        "Mark",
+        "Fred",
+        "Daisy"
+      ],
+      "answer": 0,
+      "explain": "Nghe tên cùng đặc điểm và hành động, rồi nối đúng người.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-music-people-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Who’s the boy with the purple socks on?",
+          "vi": "Cậu bé đi đôi tất tím là ai?",
+          "audio": "assets/movers-ppt/audio/movers-book-music-people-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        29,
+        38
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 29, 38",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-nurse-day",
+      "level": "movers",
+      "title": "Một ngày làm y tá",
+      "english": "A1 Movers · Book lesson 8",
+      "words": [
+        {
+          "en": "nurse",
+          "vi": "y tá",
+          "audio": "assets/movers-ppt/audio/movers-book-nurse-day-word-0.mp3"
+        },
+        {
+          "en": "floor",
+          "vi": "sàn nhà",
+          "audio": "assets/movers-ppt/audio/movers-book-nurse-day-word-1.mp3"
+        },
+        {
+          "en": "dress",
+          "vi": "váy liền",
+          "audio": "assets/movers-ppt/audio/movers-book-nurse-day-word-2.mp3"
+        },
+        {
+          "en": "women",
+          "vi": "những người phụ nữ",
+          "audio": "assets/movers-ppt/audio/movers-book-nurse-day-word-3.mp3"
+        }
+      ],
+      "example": "I washed the floor in the morning.",
+      "meaning": "Bà đã lau sàn vào buổi sáng.",
+      "rule": "Khi kể việc đã làm, chú ý động từ quá khứ như “washed” và “worked”.",
+      "question": "Bà đã làm việc mấy ngày mỗi tuần?",
+      "options": [
+        "four",
+        "six",
+        "seven"
+      ],
+      "answer": 0,
+      "explain": "Khi kể việc đã làm, chú ý động từ quá khứ như “washed” và “worked”.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-nurse-day-example.mp3",
+      "shadowLines": [
+        {
+          "en": "I washed the floor in the morning.",
+          "vi": "Bà đã lau sàn vào buổi sáng.",
+          "audio": "assets/movers-ppt/audio/movers-book-nurse-day-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        30,
+        38,
+        39
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 30, 38, 39",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-family-hobbies",
+      "level": "movers",
+      "title": "Gia đình và sở thích",
+      "english": "A1 Movers · Book lesson 9",
+      "words": [
+        {
+          "en": "brother",
+          "vi": "anh hoặc em trai",
+          "audio": "assets/movers-ppt/audio/movers-book-family-hobbies-word-0.mp3"
+        },
+        {
+          "en": "daughter",
+          "vi": "con gái",
+          "audio": "assets/movers-ppt/audio/movers-book-family-hobbies-word-1.mp3"
+        },
+        {
+          "en": "sister",
+          "vi": "chị hoặc em gái",
+          "audio": "assets/movers-ppt/audio/movers-book-family-hobbies-word-2.mp3"
+        },
+        {
+          "en": "cousin",
+          "vi": "anh chị em họ",
+          "audio": "assets/movers-ppt/audio/movers-book-family-hobbies-word-3.mp3"
+        }
+      ],
+      "example": "He’s building a wall.",
+      "meaning": "Anh ấy đang xây một bức tường.",
+      "rule": "“Is + động từ -ing” tả việc đang diễn ra. Nghe đúng người trong gia đình.",
+      "question": "Ai đang xây một bức tường?",
+      "options": [
+        "her brother",
+        "her daughter",
+        "her uncle"
+      ],
+      "answer": 0,
+      "explain": "“Is + động từ -ing” tả việc đang diễn ra. Nghe đúng người trong gia đình.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-family-hobbies-example.mp3",
+      "shadowLines": [
+        {
+          "en": "He’s building a wall.",
+          "vi": "Anh ấy đang xây một bức tường.",
+          "audio": "assets/movers-ppt/audio/movers-book-family-hobbies-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        31,
+        32,
+        39,
+        40
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 31, 32, 39, 40",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-listen-details",
+      "level": "movers",
+      "title": "Nghe chi tiết và chọn tranh",
+      "english": "A1 Movers · Book lesson 10",
+      "words": [
+        {
+          "en": "salad",
+          "vi": "rau trộn",
+          "audio": "assets/movers-ppt/audio/movers-book-listen-details-word-0.mp3"
+        },
+        {
+          "en": "towel",
+          "vi": "khăn tắm",
+          "audio": "assets/movers-ppt/audio/movers-book-listen-details-word-1.mp3"
+        },
+        {
+          "en": "basement",
+          "vi": "tầng hầm",
+          "audio": "assets/movers-ppt/audio/movers-book-listen-details-word-2.mp3"
+        },
+        {
+          "en": "map",
+          "vi": "bản đồ",
+          "audio": "assets/movers-ppt/audio/movers-book-listen-details-word-3.mp3"
+        }
+      ],
+      "example": "What does Hugo want to eat?",
+      "meaning": "Hugo muốn ăn gì?",
+      "rule": "Người nói có thể nhắc nhiều món. Nghe lựa chọn cuối cùng của nhân vật.",
+      "question": "Hugo muốn ăn món gì?",
+      "options": [
+        "a salad",
+        "noodles",
+        "bread and cheese"
+      ],
+      "answer": 0,
+      "explain": "Người nói có thể nhắc nhiều món. Nghe lựa chọn cuối cùng của nhân vật.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-listen-details-example.mp3",
+      "shadowLines": [
+        {
+          "en": "What does Hugo want to eat?",
+          "vi": "Hugo muốn ăn gì?",
+          "audio": "assets/movers-ppt/audio/movers-book-listen-details-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        33,
+        34,
+        40
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 33, 34, 40",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-island-colours",
+      "level": "movers",
+      "title": "Tô màu và viết chữ",
+      "english": "A1 Movers · Book lesson 11",
+      "words": [
+        {
+          "en": "island",
+          "vi": "hòn đảo",
+          "audio": "assets/movers-ppt/audio/movers-book-island-colours-word-0.mp3"
+        },
+        {
+          "en": "shell",
+          "vi": "vỏ sò",
+          "audio": "assets/movers-ppt/audio/movers-book-island-colours-word-1.mp3"
+        },
+        {
+          "en": "rock",
+          "vi": "tảng đá",
+          "audio": "assets/movers-ppt/audio/movers-book-island-colours-word-2.mp3"
+        },
+        {
+          "en": "sweater",
+          "vi": "áo len",
+          "audio": "assets/movers-ppt/audio/movers-book-island-colours-word-3.mp3"
+        }
+      ],
+      "example": "The one on the rock. Colour it brown.",
+      "meaning": "Chiếc vỏ sò trên tảng đá. Hãy tô nó màu nâu.",
+      "rule": "Nghe cả vị trí, màu và chữ phải viết. Kiểm tra đúng đồ vật trước khi tô.",
+      "question": "Từ nào cần viết lên mảnh giấy?",
+      "options": [
+        "HELLO",
+        "SUNNY",
+        "QUEEN"
+      ],
+      "answer": 0,
+      "explain": "Nghe cả vị trí, màu và chữ phải viết. Kiểm tra đúng đồ vật trước khi tô.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-island-colours-example.mp3",
+      "shadowLines": [
+        {
+          "en": "The one on the rock. Colour it brown.",
+          "vi": "Chiếc vỏ sò trên tảng đá. Hãy tô nó màu nâu.",
+          "audio": "assets/movers-ppt/audio/movers-book-island-colours-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        35,
+        36,
+        40,
+        41
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 35, 36, 40, 41",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-differences",
+      "level": "movers",
+      "title": "Nói về điểm khác nhau",
+      "english": "A1 Movers · Book lesson 12",
+      "words": [
+        {
+          "en": "fish",
+          "vi": "cá",
+          "audio": "assets/movers-ppt/audio/movers-book-differences-word-0.mp3"
+        },
+        {
+          "en": "picture",
+          "vi": "bức tranh",
+          "audio": "assets/movers-ppt/audio/movers-book-differences-word-1.mp3"
+        },
+        {
+          "en": "one",
+          "vi": "một",
+          "audio": "assets/movers-ppt/audio/movers-book-differences-word-2.mp3"
+        },
+        {
+          "en": "two",
+          "vi": "hai",
+          "audio": "assets/movers-ppt/audio/movers-book-differences-word-3.mp3"
+        }
+      ],
+      "example": "Here there is one fish, but here there are two.",
+      "meaning": "Tranh này có một con cá, nhưng tranh kia có hai con.",
+      "rule": "Một vật dùng “there is”, nhiều vật dùng “there are”. Dùng “but” để đối chiếu hai tranh.",
+      "question": "Chọn phần đúng: There ___ two fish.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "answer": 0,
+      "explain": "Một vật dùng “there is”, nhiều vật dùng “there are”. Dùng “but” để đối chiếu hai tranh.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-differences-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Here there is one fish, but here there are two.",
+          "vi": "Tranh này có một con cá, nhưng tranh kia có hai con.",
+          "audio": "assets/movers-ppt/audio/movers-book-differences-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        58,
+        59
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 58, 59",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-windy-story",
+      "level": "movers",
+      "title": "Kể chuyện The Windy Day",
+      "english": "A1 Movers · Book lesson 13",
+      "words": [
+        {
+          "en": "windy",
+          "vi": "có gió",
+          "audio": "assets/movers-ppt/audio/movers-book-windy-story-word-0.mp3"
+        },
+        {
+          "en": "ticket",
+          "vi": "vé",
+          "audio": "assets/movers-ppt/audio/movers-book-windy-story-word-1.mp3"
+        },
+        {
+          "en": "cinema",
+          "vi": "rạp chiếu phim",
+          "audio": "assets/movers-ppt/audio/movers-book-windy-story-word-2.mp3"
+        },
+        {
+          "en": "lose",
+          "vi": "làm mất",
+          "audio": "assets/movers-ppt/audio/movers-book-windy-story-word-3.mp3"
+        }
+      ],
+      "example": "Mum is giving them their tickets.",
+      "meaning": "Mẹ đang đưa vé cho các bạn.",
+      "rule": "Quan sát cả chuỗi tranh. Nói ai đang ở đâu và chuyện gì xảy ra tiếp theo.",
+      "question": "Trong lời giới thiệu, mẹ đưa cho các bạn thứ gì?",
+      "options": [
+        "tickets",
+        "sandwiches",
+        "helmets"
+      ],
+      "answer": 0,
+      "explain": "Quan sát cả chuỗi tranh. Nói ai đang ở đâu và chuyện gì xảy ra tiếp theo.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-windy-story-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Mum is giving them their tickets.",
+          "vi": "Mẹ đang đưa vé cho các bạn.",
+          "audio": "assets/movers-ppt/audio/movers-book-windy-story-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        58,
+        60
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 58, 60",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-odd-one-out",
+      "level": "movers",
+      "title": "Chọn tranh khác nhóm",
+      "english": "A1 Movers · Book lesson 14",
+      "words": [
+        {
+          "en": "book",
+          "vi": "sách",
+          "audio": "assets/movers-ppt/audio/movers-book-odd-one-out-word-0.mp3"
+        },
+        {
+          "en": "eat",
+          "vi": "ăn",
+          "audio": "assets/movers-ppt/audio/movers-book-odd-one-out-word-1.mp3"
+        },
+        {
+          "en": "read",
+          "vi": "đọc",
+          "audio": "assets/movers-ppt/audio/movers-book-odd-one-out-word-2.mp3"
+        },
+        {
+          "en": "different",
+          "vi": "khác nhau",
+          "audio": "assets/movers-ppt/audio/movers-book-odd-one-out-word-3.mp3"
+        }
+      ],
+      "example": "You don’t eat a book. You read it.",
+      "meaning": "Con không ăn một quyển sách. Con đọc nó.",
+      "rule": "Khi chọn tranh khác nhóm, nói thêm lý do. “Because” có nghĩa là “bởi vì”.",
+      "question": "Điền từ: You ___ a book.",
+      "options": [
+        "read",
+        "eat",
+        "drink"
+      ],
+      "answer": 0,
+      "explain": "Khi chọn tranh khác nhóm, nói thêm lý do. “Because” có nghĩa là “bởi vì”.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-odd-one-out-example.mp3",
+      "shadowLines": [
+        {
+          "en": "You don’t eat a book. You read it.",
+          "vi": "Con không ăn một quyển sách. Con đọc nó.",
+          "audio": "assets/movers-ppt/audio/movers-book-odd-one-out-example.mp3"
+        }
+      ],
+      "sourcePaper": "v2",
+      "sourcePages": [
+        58,
+        61
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 2 · PDF 58, 61",
+      "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-people-places",
+      "level": "movers",
+      "title": "Người, nơi chốn và thức ăn",
+      "english": "A1 Movers · Book lesson 15",
+      "words": [
+        {
+          "en": "nurse",
+          "vi": "y tá",
+          "audio": "assets/movers-ppt/audio/movers-book-people-places-word-0.mp3"
+        },
+        {
+          "en": "tea",
+          "vi": "trà",
+          "audio": "assets/movers-ppt/audio/movers-book-people-places-word-1.mp3"
+        },
+        {
+          "en": "city",
+          "vi": "thành phố",
+          "audio": "assets/movers-ppt/audio/movers-book-people-places-word-2.mp3"
+        },
+        {
+          "en": "field",
+          "vi": "cánh đồng",
+          "audio": "assets/movers-ppt/audio/movers-book-people-places-word-3.mp3"
+        }
+      ],
+      "example": "This person helps people who aren’t well in hospital.",
+      "meaning": "Người này giúp những người không khỏe trong bệnh viện.",
+      "rule": "Đọc lời mô tả công việc, nơi chốn hoặc đồ vật trước khi chọn từ.",
+      "question": "Người đó là ai theo bài?",
+      "options": [
+        "a nurse",
+        "a driver",
+        "a farmer"
+      ],
+      "answer": 0,
+      "explain": "Đọc lời mô tả công việc, nơi chốn hoặc đồ vật trước khi chọn từ.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-people-places-example.mp3",
+      "shadowLines": [
+        {
+          "en": "This person helps people who aren’t well in hospital.",
+          "vi": "Người này giúp những người không khỏe trong bệnh viện.",
+          "audio": "assets/movers-ppt/audio/movers-book-people-places-example.mp3"
+        }
+      ],
+      "sourcePaper": "v1",
+      "sourcePages": [
+        43,
+        44
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 1 · PDF 43, 44",
+      "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-pirate-film",
+      "level": "movers",
+      "title": "Trò chuyện về bộ phim",
+      "english": "A1 Movers · Book lesson 16",
+      "words": [
+        {
+          "en": "pirate",
+          "vi": "cướp biển",
+          "audio": "assets/movers-ppt/audio/movers-book-pirate-film-word-0.mp3"
+        },
+        {
+          "en": "film",
+          "vi": "bộ phim",
+          "audio": "assets/movers-ppt/audio/movers-book-pirate-film-word-1.mp3"
+        },
+        {
+          "en": "cinema",
+          "vi": "rạp chiếu phim",
+          "audio": "assets/movers-ppt/audio/movers-book-pirate-film-word-2.mp3"
+        },
+        {
+          "en": "curly",
+          "vi": "xoăn",
+          "audio": "assets/movers-ppt/audio/movers-book-pirate-film-word-3.mp3"
+        }
+      ],
+      "example": "Did you see the film about pirates?",
+      "meaning": "Bạn đã xem bộ phim về cướp biển chưa?",
+      "rule": "Câu hỏi với “Did” hỏi chuyện trong quá khứ. Câu trả lời cần hợp ý câu hỏi.",
+      "question": "Câu trả lời nào có trong đáp án?",
+      "options": [
+        "Yes, it was great.",
+        "Yes, so do I.",
+        "Yes, that’s him."
+      ],
+      "answer": 0,
+      "explain": "Câu hỏi với “Did” hỏi chuyện trong quá khứ. Câu trả lời cần hợp ý câu hỏi.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-pirate-film-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Did you see the film about pirates?",
+          "vi": "Bạn đã xem bộ phim về cướp biển chưa?",
+          "audio": "assets/movers-ppt/audio/movers-book-pirate-film-example.mp3"
+        }
+      ],
+      "sourcePaper": "v1",
+      "sourcePages": [
+        45,
+        46
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 1 · PDF 45, 46",
+      "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-animal-project",
+      "level": "movers",
+      "title": "Bài học về các con vật",
+      "english": "A1 Movers · Book lesson 17",
+      "words": [
+        {
+          "en": "website",
+          "vi": "trang web",
+          "audio": "assets/movers-ppt/audio/movers-book-animal-project-word-0.mp3"
+        },
+        {
+          "en": "frightened",
+          "vi": "sợ hãi",
+          "audio": "assets/movers-ppt/audio/movers-book-animal-project-word-1.mp3"
+        },
+        {
+          "en": "hopping",
+          "vi": "nhảy lò cò",
+          "audio": "assets/movers-ppt/audio/movers-book-animal-project-word-2.mp3"
+        },
+        {
+          "en": "cleverest",
+          "vi": "thông minh nhất",
+          "audio": "assets/movers-ppt/audio/movers-book-animal-project-word-3.mp3"
+        }
+      ],
+      "example": "Jane loves reading about different animals in her school library.",
+      "meaning": "Jane thích đọc về các con vật trong thư viện trường.",
+      "rule": "Đọc cả truyện để chọn tên bao quát nội dung. “Cleverest” là dạng so sánh nhất.",
+      "question": "Các bạn chọn tên nào cho câu chuyện?",
+      "options": [
+        "A lesson about animals",
+        "Jane’s new teacher",
+        "Paul’s favourite bear"
+      ],
+      "answer": 0,
+      "explain": "Đọc cả truyện để chọn tên bao quát nội dung. “Cleverest” là dạng so sánh nhất.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-animal-project-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Jane loves reading about different animals in her school library.",
+          "vi": "Jane thích đọc về các con vật trong thư viện trường.",
+          "audio": "assets/movers-ppt/audio/movers-book-animal-project-example.mp3"
+        }
+      ],
+      "sourcePaper": "v1",
+      "sourcePages": [
+        47,
+        48
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 1 · PDF 47, 48",
+      "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-dolphins",
+      "level": "movers",
+      "title": "Đọc về cá heo",
+      "english": "A1 Movers · Book lesson 18",
+      "words": [
+        {
+          "en": "dolphin",
+          "vi": "cá heo",
+          "audio": "assets/movers-ppt/audio/movers-book-dolphins-word-0.mp3"
+        },
+        {
+          "en": "whale",
+          "vi": "cá voi",
+          "audio": "assets/movers-ppt/audio/movers-book-dolphins-word-1.mp3"
+        },
+        {
+          "en": "teeth",
+          "vi": "răng",
+          "audio": "assets/movers-ppt/audio/movers-book-dolphins-word-2.mp3"
+        },
+        {
+          "en": "water",
+          "vi": "nước",
+          "audio": "assets/movers-ppt/audio/movers-book-dolphins-word-3.mp3"
+        }
+      ],
+      "example": "Dolphins are very clever animals.",
+      "meaning": "Cá heo là những con vật rất thông minh.",
+      "rule": "So sánh hơn dùng tính từ + -er + than. “Quickly” là trạng từ chỉ cách làm.",
+      "question": "Điền từ theo đáp án: They are smaller ___ most whales.",
+      "options": [
+        "than",
+        "then",
+        "that"
+      ],
+      "answer": 0,
+      "explain": "So sánh hơn dùng tính từ + -er + than. “Quickly” là trạng từ chỉ cách làm.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-dolphins-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Dolphins are very clever animals.",
+          "vi": "Cá heo là những con vật rất thông minh.",
+          "audio": "assets/movers-ppt/audio/movers-book-dolphins-example.mp3"
+        }
+      ],
+      "sourcePaper": "v1",
+      "sourcePages": [
+        49,
+        50
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 1 · PDF 49, 50",
+      "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-farm-story",
+      "level": "movers",
+      "title": "Daisy ở nông trại",
+      "english": "A1 Movers · Book lesson 19",
+      "words": [
+        {
+          "en": "farm",
+          "vi": "nông trại",
+          "audio": "assets/movers-ppt/audio/movers-book-farm-story-word-0.mp3"
+        },
+        {
+          "en": "grandparents",
+          "vi": "ông bà",
+          "audio": "assets/movers-ppt/audio/movers-book-farm-story-word-1.mp3"
+        },
+        {
+          "en": "quiet",
+          "vi": "yên tĩnh",
+          "audio": "assets/movers-ppt/audio/movers-book-farm-story-word-2.mp3"
+        },
+        {
+          "en": "farmer",
+          "vi": "nông dân",
+          "audio": "assets/movers-ppt/audio/movers-book-farm-story-word-3.mp3"
+        }
+      ],
+      "example": "I love helping Grandpa with all the animals.",
+      "meaning": "Con thích giúp ông chăm sóc các con vật.",
+      "rule": "Theo dõi điều mỗi người thích và cảm xúc của nhân vật ở cuối truyện.",
+      "question": "Mẹ của Daisy thích nông trại vì nó thế nào?",
+      "options": [
+        "quiet",
+        "noisy",
+        "busy"
+      ],
+      "answer": 0,
+      "explain": "Theo dõi điều mỗi người thích và cảm xúc của nhân vật ở cuối truyện.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-farm-story-example.mp3",
+      "shadowLines": [
+        {
+          "en": "I love helping Grandpa with all the animals.",
+          "vi": "Con thích giúp ông chăm sóc các con vật.",
+          "audio": "assets/movers-ppt/audio/movers-book-farm-story-example.mp3"
+        }
+      ],
+      "sourcePaper": "v1",
+      "sourcePages": [
+        51,
+        52,
+        53
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 1 · PDF 51, 52, 53",
+      "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    },
+    {
+      "id": "movers-book-garden-writing",
+      "level": "movers",
+      "title": "Viết câu về khu vườn",
+      "english": "A1 Movers · Book lesson 20",
+      "words": [
+        {
+          "en": "trousers",
+          "vi": "quần dài",
+          "audio": "assets/movers-ppt/audio/movers-book-garden-writing-word-0.mp3"
+        },
+        {
+          "en": "flower",
+          "vi": "bông hoa",
+          "audio": "assets/movers-ppt/audio/movers-book-garden-writing-word-1.mp3"
+        },
+        {
+          "en": "door",
+          "vi": "cửa",
+          "audio": "assets/movers-ppt/audio/movers-book-garden-writing-word-2.mp3"
+        },
+        {
+          "en": "garden",
+          "vi": "khu vườn",
+          "audio": "assets/movers-ppt/audio/movers-book-garden-writing-word-3.mp3"
+        }
+      ],
+      "example": "Where are the flowers?",
+      "meaning": "Những bông hoa ở đâu?",
+      "rule": "Viết câu có chủ ngữ và động từ, rồi thêm vị trí đúng theo tranh.",
+      "question": "Một vị trí của hoa được đáp án chấp nhận là gì?",
+      "options": [
+        "next to the door",
+        "under the car",
+        "on the roof"
+      ],
+      "answer": 0,
+      "explain": "Viết câu có chủ ngữ và động từ, rồi thêm vị trí đúng theo tranh.",
+      "exampleAudio": "assets/movers-ppt/audio/movers-book-garden-writing-example.mp3",
+      "shadowLines": [
+        {
+          "en": "Where are the flowers?",
+          "vi": "Những bông hoa ở đâu?",
+          "audio": "assets/movers-ppt/audio/movers-book-garden-writing-example.mp3"
+        }
+      ],
+      "sourcePaper": "v1",
+      "sourcePages": [
+        55,
+        56
+      ],
+      "sourceLabel": "Cambridge Sample Papers Volume 1 · PDF 55, 56",
+      "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+      "writingPrompt": "Viết một câu tiếng Anh theo nội dung hoặc tranh trong trang sách này. Mẹ giúp Bông kiểm tra câu có chủ ngữ và động từ."
+    }
+  ]
+}

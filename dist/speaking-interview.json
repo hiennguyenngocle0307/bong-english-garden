@@ -1,0 +1,420 @@
+{
+  "v1": {
+    "starters": {
+      "id": "v1-starters-personal",
+      "part": 4,
+      "notice_vi": "Các câu hỏi tự luyện được biên soạn theo dạng hỏi về bản thân của cấp độ; mẫu là ví dụ, không phải thông tin thật của Bông hoặc đáp án bắt buộc.",
+      "guidance_vi": "Con có thể đáp một từ, một cụm từ hoặc câu ngắn. Dùng tuổi và sở thích thật của mình.",
+      "practiceSeconds": 180,
+      "questions": [
+        {
+          "id": "q1",
+          "en": "What's your favourite colour?",
+          "vi": "Màu con thích nhất là gì?",
+          "frame": "My favourite colour is …",
+          "model": "My favourite colour is blue.",
+          "model_vi": "Ví dụ: màu con thích nhất là xanh dương.",
+          "audio": "assets/personal-speaking/v1-starters-q1.mp3",
+          "modelAudio": "assets/personal-speaking/v1-starters-q1-model.mp3"
+        },
+        {
+          "id": "q2",
+          "en": "What do you like doing?",
+          "vi": "Con thích làm gì?",
+          "frame": "I like …",
+          "model": "I like drawing.",
+          "model_vi": "Ví dụ: con thích vẽ.",
+          "audio": "assets/personal-speaking/v1-starters-q2.mp3",
+          "modelAudio": "assets/personal-speaking/v1-starters-q2-model.mp3"
+        },
+        {
+          "id": "q3",
+          "en": "What's in your classroom?",
+          "vi": "Trong lớp con có gì?",
+          "frame": "There is a …",
+          "model": "There is a board in my classroom.",
+          "model_vi": "Ví dụ: trong lớp con có một cái bảng.",
+          "audio": "assets/personal-speaking/v1-starters-q3.mp3",
+          "modelAudio": "assets/personal-speaking/v1-starters-q3-model.mp3"
+        }
+      ],
+      "audioPack": {
+        "src": "assets/audio-packs/interview-v1-starters-personal-f7f140719bd8158e.bin",
+        "bytes": 98688,
+        "clips": {
+          "assets/personal-speaking/v1-starters-q1.mp3": {
+            "offset": 0,
+            "length": 15936
+          },
+          "assets/personal-speaking/v1-starters-q1-model.mp3": {
+            "offset": 15936,
+            "length": 18624
+          },
+          "assets/personal-speaking/v1-starters-q2.mp3": {
+            "offset": 34560,
+            "length": 14400
+          },
+          "assets/personal-speaking/v1-starters-q2-model.mp3": {
+            "offset": 48960,
+            "length": 13056
+          },
+          "assets/personal-speaking/v1-starters-q3.mp3": {
+            "offset": 62016,
+            "length": 15936
+          },
+          "assets/personal-speaking/v1-starters-q3-model.mp3": {
+            "offset": 77952,
+            "length": 20736
+          }
+        }
+      }
+    },
+    "movers": {
+      "id": "v1-movers-personal",
+      "part": 4,
+      "notice_vi": "Các câu hỏi tự luyện được biên soạn theo dạng hỏi về bản thân của cấp độ; mẫu là ví dụ, không phải thông tin thật của Bông hoặc đáp án bắt buộc.",
+      "guidance_vi": "Con trả lời một câu rõ ý; thêm một chi tiết về người, nơi hoặc thời gian nếu có thể.",
+      "practiceSeconds": 180,
+      "questions": [
+        {
+          "id": "q1",
+          "en": "What do you do after school?",
+          "vi": "Sau giờ học con thường làm gì?",
+          "frame": "After school, I …",
+          "model": "After school, I draw pictures.",
+          "model_vi": "Ví dụ: sau giờ học con vẽ tranh.",
+          "audio": "assets/personal-speaking/v1-movers-q1.mp3",
+          "modelAudio": "assets/personal-speaking/v1-movers-q1-model.mp3"
+        },
+        {
+          "id": "q2",
+          "en": "Who do you play with?",
+          "vi": "Con thường chơi cùng ai?",
+          "frame": "I play with …",
+          "model": "I play with my friends.",
+          "model_vi": "Ví dụ: con chơi với các bạn.",
+          "audio": "assets/personal-speaking/v1-movers-q2.mp3",
+          "modelAudio": "assets/personal-speaking/v1-movers-q2-model.mp3"
+        },
+        {
+          "id": "q3",
+          "en": "What food do you like?",
+          "vi": "Con thích món ăn gì?",
+          "frame": "I like … because …",
+          "model": "I like noodles because they are delicious.",
+          "model_vi": "Ví dụ: con thích mì vì mì ngon.",
+          "audio": "assets/personal-speaking/v1-movers-q3.mp3",
+          "modelAudio": "assets/personal-speaking/v1-movers-q3-model.mp3"
+        }
+      ],
+      "audioPack": {
+        "src": "assets/audio-packs/interview-v1-movers-personal-066e7144f3c54578.bin",
+        "bytes": 106944,
+        "clips": {
+          "assets/personal-speaking/v1-movers-q1.mp3": {
+            "offset": 0,
+            "length": 17664
+          },
+          "assets/personal-speaking/v1-movers-q1-model.mp3": {
+            "offset": 17664,
+            "length": 22464
+          },
+          "assets/personal-speaking/v1-movers-q2.mp3": {
+            "offset": 40128,
+            "length": 11904
+          },
+          "assets/personal-speaking/v1-movers-q2-model.mp3": {
+            "offset": 52032,
+            "length": 15936
+          },
+          "assets/personal-speaking/v1-movers-q3.mp3": {
+            "offset": 67968,
+            "length": 14976
+          },
+          "assets/personal-speaking/v1-movers-q3-model.mp3": {
+            "offset": 82944,
+            "length": 24000
+          }
+        }
+      }
+    },
+    "flyers": {
+      "id": "v1-flyers-personal",
+      "part": 4,
+      "notice_vi": "Các câu hỏi tự luyện được biên soạn theo dạng hỏi về bản thân của cấp độ; mẫu là ví dụ, không phải thông tin thật của Bông hoặc đáp án bắt buộc.",
+      "guidance_vi": "Con trả lời trực tiếp rồi thêm chi tiết hoặc lý do; chú ý động từ khi kể việc đã qua.",
+      "practiceSeconds": 180,
+      "questions": [
+        {
+          "id": "q1",
+          "en": "What do you like doing at the weekend?",
+          "vi": "Cuối tuần con thích làm gì?",
+          "frame": "At the weekend, I enjoy …",
+          "model": "At the weekend, I enjoy drawing pictures for my family.",
+          "model_vi": "Ví dụ: cuối tuần con thích vẽ tranh tặng gia đình.",
+          "audio": "assets/personal-speaking/v1-flyers-q1.mp3",
+          "modelAudio": "assets/personal-speaking/v1-flyers-q1-model.mp3"
+        },
+        {
+          "id": "q2",
+          "en": "Why do you like it?",
+          "vi": "Vì sao con thích hoạt động vừa kể?",
+          "frame": "I like it because …",
+          "model": "I like drawing because I can use lots of colours.",
+          "model_vi": "Ví dụ: con thích vẽ vì được dùng nhiều màu.",
+          "audio": "assets/personal-speaking/v1-flyers-q2.mp3",
+          "modelAudio": "assets/personal-speaking/v1-flyers-q2-model.mp3"
+        },
+        {
+          "id": "q3",
+          "en": "Tell me about your favourite lesson.",
+          "vi": "Con kể về tiết học con thích nhất nhé.",
+          "frame": "My favourite lesson is … . We …",
+          "model": "My favourite lesson is art. We draw and paint. It is fun.",
+          "model_vi": "Ví dụ: tiết con thích nhất là mỹ thuật. Cả lớp vẽ và tô màu. Rất vui.",
+          "audio": "assets/personal-speaking/v1-flyers-q3.mp3",
+          "modelAudio": "assets/personal-speaking/v1-flyers-q3-model.mp3"
+        }
+      ],
+      "audioPack": {
+        "src": "assets/audio-packs/interview-v1-flyers-personal-c677e3195a0d63e5.bin",
+        "bytes": 156480,
+        "clips": {
+          "assets/personal-speaking/v1-flyers-q1.mp3": {
+            "offset": 0,
+            "length": 20736
+          },
+          "assets/personal-speaking/v1-flyers-q1-model.mp3": {
+            "offset": 20736,
+            "length": 33024
+          },
+          "assets/personal-speaking/v1-flyers-q2.mp3": {
+            "offset": 53760,
+            "length": 13440
+          },
+          "assets/personal-speaking/v1-flyers-q2-model.mp3": {
+            "offset": 67200,
+            "length": 28800
+          },
+          "assets/personal-speaking/v1-flyers-q3.mp3": {
+            "offset": 96000,
+            "length": 19776
+          },
+          "assets/personal-speaking/v1-flyers-q3-model.mp3": {
+            "offset": 115776,
+            "length": 40704
+          }
+        }
+      }
+    }
+  },
+  "v2": {
+    "starters": {
+      "id": "v2-starters-personal",
+      "part": 4,
+      "notice_vi": "Các câu hỏi tự luyện được biên soạn theo dạng hỏi về bản thân của cấp độ; mẫu là ví dụ, không phải thông tin thật của Bông hoặc đáp án bắt buộc.",
+      "guidance_vi": "Con có thể đáp một từ, một cụm từ hoặc câu ngắn. Dùng tuổi và sở thích thật của mình.",
+      "practiceSeconds": 180,
+      "questions": [
+        {
+          "id": "q1",
+          "en": "Now, how old are you?",
+          "vi": "Bây giờ con bao nhiêu tuổi?",
+          "frame": "I'm … years old.",
+          "model": "I'm seven years old.",
+          "model_vi": "Ví dụ: con bảy tuổi. Hãy nói đúng tuổi của con nhé.",
+          "audio": "assets/personal-speaking/v2-starters-q1.mp3",
+          "modelAudio": "assets/personal-speaking/v2-starters-q1-model.mp3"
+        },
+        {
+          "id": "q2",
+          "en": "What sport do you play?",
+          "vi": "Con chơi môn thể thao nào?",
+          "frame": "I play …",
+          "model": "I play football.",
+          "model_vi": "Ví dụ: con chơi bóng đá.",
+          "audio": "assets/personal-speaking/v2-starters-q2.mp3",
+          "modelAudio": "assets/personal-speaking/v2-starters-q2-model.mp3"
+        },
+        {
+          "id": "q3",
+          "en": "Who do you play sport with?",
+          "vi": "Con chơi thể thao cùng ai?",
+          "frame": "With my …",
+          "model": "With my friends.",
+          "model_vi": "Ví dụ: cùng các bạn của con.",
+          "audio": "assets/personal-speaking/v2-starters-q3.mp3",
+          "modelAudio": "assets/personal-speaking/v2-starters-q3-model.mp3"
+        }
+      ],
+      "audioPack": {
+        "src": "assets/audio-packs/interview-v2-starters-personal-17d63f7cae8afc77.bin",
+        "bytes": 89088,
+        "clips": {
+          "assets/personal-speaking/v2-starters-q1.mp3": {
+            "offset": 0,
+            "length": 16704
+          },
+          "assets/personal-speaking/v2-starters-q1-model.mp3": {
+            "offset": 16704,
+            "length": 15360
+          },
+          "assets/personal-speaking/v2-starters-q2.mp3": {
+            "offset": 32064,
+            "length": 15744
+          },
+          "assets/personal-speaking/v2-starters-q2-model.mp3": {
+            "offset": 47808,
+            "length": 12096
+          },
+          "assets/personal-speaking/v2-starters-q3.mp3": {
+            "offset": 59904,
+            "length": 15360
+          },
+          "assets/personal-speaking/v2-starters-q3-model.mp3": {
+            "offset": 75264,
+            "length": 13824
+          }
+        }
+      }
+    },
+    "movers": {
+      "id": "v2-movers-personal",
+      "part": 4,
+      "notice_vi": "Các câu hỏi tự luyện được biên soạn theo dạng hỏi về bản thân của cấp độ; mẫu là ví dụ, không phải thông tin thật của Bông hoặc đáp án bắt buộc.",
+      "guidance_vi": "Con trả lời một câu rõ ý; thêm một chi tiết về người, nơi hoặc thời gian nếu có thể.",
+      "practiceSeconds": 180,
+      "questions": [
+        {
+          "id": "q1",
+          "en": "What do you like doing after school?",
+          "vi": "Sau giờ học con thích làm gì?",
+          "frame": "After school, I like …",
+          "model": "After school, I like riding my bike.",
+          "model_vi": "Ví dụ: sau giờ học con thích đạp xe.",
+          "audio": "assets/personal-speaking/v2-movers-q1.mp3",
+          "modelAudio": "assets/personal-speaking/v2-movers-q1-model.mp3"
+        },
+        {
+          "id": "q2",
+          "en": "Where do you do that?",
+          "vi": "Con thường làm việc đó ở đâu?",
+          "frame": "I … in / at …",
+          "model": "I ride my bike in the park.",
+          "model_vi": "Ví dụ: con đạp xe trong công viên.",
+          "audio": "assets/personal-speaking/v2-movers-q2.mp3",
+          "modelAudio": "assets/personal-speaking/v2-movers-q2-model.mp3"
+        },
+        {
+          "id": "q3",
+          "en": "Tell me about a friend you play with.",
+          "vi": "Con kể một chút về người bạn chơi cùng nhé.",
+          "frame": "My friend is … . We …",
+          "model": "My friend is kind. We ride our bikes together.",
+          "model_vi": "Ví dụ: bạn con tốt bụng. Chúng con đạp xe cùng nhau.",
+          "audio": "assets/personal-speaking/v2-movers-q3.mp3",
+          "modelAudio": "assets/personal-speaking/v2-movers-q3-model.mp3"
+        }
+      ],
+      "audioPack": {
+        "src": "assets/audio-packs/interview-v2-movers-personal-c59fac1ace860bd4.bin",
+        "bytes": 130560,
+        "clips": {
+          "assets/personal-speaking/v2-movers-q1.mp3": {
+            "offset": 0,
+            "length": 20544
+          },
+          "assets/personal-speaking/v2-movers-q1-model.mp3": {
+            "offset": 20544,
+            "length": 27264
+          },
+          "assets/personal-speaking/v2-movers-q2.mp3": {
+            "offset": 47808,
+            "length": 13440
+          },
+          "assets/personal-speaking/v2-movers-q2-model.mp3": {
+            "offset": 61248,
+            "length": 16896
+          },
+          "assets/personal-speaking/v2-movers-q3.mp3": {
+            "offset": 78144,
+            "length": 19776
+          },
+          "assets/personal-speaking/v2-movers-q3-model.mp3": {
+            "offset": 97920,
+            "length": 32640
+          }
+        }
+      }
+    },
+    "flyers": {
+      "id": "v2-flyers-personal",
+      "part": 4,
+      "notice_vi": "Các câu hỏi tự luyện được biên soạn theo dạng hỏi về bản thân của cấp độ; mẫu là ví dụ, không phải thông tin thật của Bông hoặc đáp án bắt buộc.",
+      "guidance_vi": "Con trả lời trực tiếp rồi thêm chi tiết hoặc lý do; chú ý động từ khi kể việc đã qua.",
+      "practiceSeconds": 180,
+      "questions": [
+        {
+          "id": "q1",
+          "en": "What did you do last weekend?",
+          "vi": "Cuối tuần trước con đã làm gì?",
+          "frame": "Last weekend, I …",
+          "model": "Last weekend, I went to the park.",
+          "model_vi": "Ví dụ: cuối tuần trước con đến công viên.",
+          "audio": "assets/personal-speaking/v2-flyers-q1.mp3",
+          "modelAudio": "assets/personal-speaking/v2-flyers-q1-model.mp3"
+        },
+        {
+          "id": "q2",
+          "en": "Who did you do that with?",
+          "vi": "Con làm việc đó cùng ai?",
+          "frame": "I … with …",
+          "model": "I went there with my family.",
+          "model_vi": "Ví dụ: con đến đó cùng gia đình.",
+          "audio": "assets/personal-speaking/v2-flyers-q2.mp3",
+          "modelAudio": "assets/personal-speaking/v2-flyers-q2-model.mp3"
+        },
+        {
+          "id": "q3",
+          "en": "Tell me about something you enjoyed and why.",
+          "vi": "Con kể một điều con đã thích và giải thích vì sao nhé.",
+          "frame": "I enjoyed … because …",
+          "model": "I enjoyed riding my bike because the weather was sunny.",
+          "model_vi": "Ví dụ: con thích đạp xe vì trời nắng đẹp.",
+          "audio": "assets/personal-speaking/v2-flyers-q3.mp3",
+          "modelAudio": "assets/personal-speaking/v2-flyers-q3-model.mp3"
+        }
+      ],
+      "audioPack": {
+        "src": "assets/audio-packs/interview-v2-flyers-personal-5db060a6412694ae.bin",
+        "bytes": 132864,
+        "clips": {
+          "assets/personal-speaking/v2-flyers-q1.mp3": {
+            "offset": 0,
+            "length": 19584
+          },
+          "assets/personal-speaking/v2-flyers-q1-model.mp3": {
+            "offset": 19584,
+            "length": 24576
+          },
+          "assets/personal-speaking/v2-flyers-q2.mp3": {
+            "offset": 44160,
+            "length": 14976
+          },
+          "assets/personal-speaking/v2-flyers-q2-model.mp3": {
+            "offset": 59136,
+            "length": 18624
+          },
+          "assets/personal-speaking/v2-flyers-q3.mp3": {
+            "offset": 77760,
+            "length": 24960
+          },
+          "assets/personal-speaking/v2-flyers-q3-model.mp3": {
+            "offset": 102720,
+            "length": 30144
+          }
+        }
+      }
+    }
+  }
+}

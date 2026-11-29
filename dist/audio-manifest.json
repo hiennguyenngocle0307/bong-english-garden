@@ -1,0 +1,104 @@
+{
+  "starters": [
+    {
+      "part": 1,
+      "src": "assets/audio/starters-part-1.mp3",
+      "duration": 350.72
+    },
+    {
+      "part": 2,
+      "src": "assets/audio/starters-part-2.mp3",
+      "duration": 348.84
+    },
+    {
+      "part": 3,
+      "src": "assets/audio/starters-part-3.mp3",
+      "duration": 371.8
+    },
+    {
+      "part": 4,
+      "src": "assets/audio/starters-part-4.mp3",
+      "duration": 425.46
+    }
+  ],
+  "movers": [
+    {
+      "part": 1,
+      "src": "assets/audio/movers-part-1.mp3",
+      "duration": 339.83
+    },
+    {
+      "part": 2,
+      "src": "assets/audio/movers-part-2.mp3",
+      "duration": 324.1
+    },
+    {
+      "part": 3,
+      "src": "assets/audio/movers-part-3.mp3",
+      "duration": 318.75
+    },
+    {
+      "part": 4,
+      "src": "assets/audio/movers-part-4.mp3",
+      "duration": 361.2
+    },
+    {
+      "part": 5,
+      "src": "assets/audio/movers-part-5.mp3",
+      "duration": 492.3
+    }
+  ],
+  "flyers": [
+    {
+      "part": 1,
+      "src": "assets/audio/flyers-part-1.mp3",
+      "duration": 327.76
+    },
+    {
+      "part": 2,
+      "src": "assets/audio/flyers-part-2.mp3",
+      "duration": 287.16
+    },
+    {
+      "part": 3,
+      "src": "assets/audio/flyers-part-3.mp3",
+      "duration": 364.77
+    },
+    {
+      "part": 4,
+      "src": "assets/audio/flyers-part-4.mp3",
+      "duration": 392.88
+    },
+    {
+      "part": 5,
+      "src": "assets/audio/flyers-part-5.mp3",
+      "duration": 463.78
+    }
+  ],
+  "v1": {
+    "starters": [
+      {
+        "part": 1,
+        "fullTest": true,
+        "src": "assets/audio/starters-v1-full.mp3",
+        "duration": 1369.13
+      }
+    ],
+    "movers": [
+      {
+        "part": 1,
+        "fullTest": true,
+        "src": "assets/audio/movers-v1-full.mp3",
+        "duration": 1704.96
+      }
+    ],
+    "flyers": [
+      {
+        "part": 1,
+        "fullTest": true,
+        "src": "assets/audio/flyers-v1-full.mp3",
+        "duration": 1735.03
+      }
+    ]
+  }
+}

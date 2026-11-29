@@ -1,0 +1,245 @@
+{
+  "maps": [
+    {
+      "id": "starters-map-01",
+      "title": "Starters · Bộ luyện 1",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v1",
+          "2": "v1",
+          "3": "v1",
+          "4": "v1"
+        },
+        "reading": {
+          "1": "v1",
+          "2": "v1",
+          "3": "v1",
+          "4": "v1",
+          "5": "v1"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    },
+    {
+      "id": "starters-map-02",
+      "title": "Starters · Bộ luyện 2",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v2",
+          "2": "v2",
+          "3": "v2",
+          "4": "v2"
+        },
+        "reading": {
+          "1": "v2",
+          "2": "v2",
+          "3": "v2",
+          "4": "v2",
+          "5": "v2"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    },
+    {
+      "id": "starters-map-03",
+      "title": "Starters · Bộ luyện 3",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v1",
+          "2": "v2",
+          "3": "v1",
+          "4": "v2"
+        },
+        "reading": {
+          "1": "v1",
+          "2": "v2",
+          "3": "v1",
+          "4": "v2",
+          "5": "v1"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    },
+    {
+      "id": "starters-map-04",
+      "title": "Starters · Bộ luyện 4",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v2",
+          "2": "v1",
+          "3": "v2",
+          "4": "v1"
+        },
+        "reading": {
+          "1": "v2",
+          "2": "v1",
+          "3": "v2",
+          "4": "v1",
+          "5": "v2"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    },
+    {
+      "id": "starters-map-05",
+      "title": "Starters · Bộ luyện 5",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v1",
+          "2": "v1",
+          "3": "v2",
+          "4": "v2"
+        },
+        "reading": {
+          "1": "v1",
+          "2": "v1",
+          "3": "v2",
+          "4": "v2",
+          "5": "v1"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    },
+    {
+      "id": "starters-map-06",
+      "title": "Starters · Bộ luyện 6",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v2",
+          "2": "v2",
+          "3": "v1",
+          "4": "v1"
+        },
+        "reading": {
+          "1": "v2",
+          "2": "v2",
+          "3": "v1",
+          "4": "v1",
+          "5": "v2"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    },
+    {
+      "id": "starters-map-07",
+      "title": "Starters · Bộ luyện 7",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v1",
+          "2": "v1",
+          "3": "v1",
+          "4": "v2"
+        },
+        "reading": {
+          "1": "v2",
+          "2": "v2",
+          "3": "v1",
+          "4": "v1",
+          "5": "v1"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    },
+    {
+      "id": "starters-map-08",
+      "title": "Starters · Bộ luyện 8",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v2",
+          "2": "v2",
+          "3": "v2",
+          "4": "v1"
+        },
+        "reading": {
+          "1": "v1",
+          "2": "v1",
+          "3": "v2",
+          "4": "v2",
+          "5": "v2"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    },
+    {
+      "id": "starters-map-09",
+      "title": "Starters · Bộ luyện 9",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v1",
+          "2": "v2",
+          "3": "v2",
+          "4": "v1"
+        },
+        "reading": {
+          "1": "v2",
+          "2": "v1",
+          "3": "v1",
+          "4": "v2",
+          "5": "v2"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    },
+    {
+      "id": "starters-map-10",
+      "title": "Starters · Bộ luyện 10",
+      "level": "starters",
+      "parts": {
+        "listening": {
+          "1": "v2",
+          "2": "v1",
+          "3": "v1",
+          "4": "v2"
+        },
+        "reading": {
+          "1": "v1",
+          "2": "v2",
+          "3": "v2",
+          "4": "v1",
+          "5": "v1"
+        }
+      },
+      "listeningQuestions": 20,
+      "readingQuestions": 25,
+      "totalQuestions": 45,
+      "sourceKind": "verified-part-combination"
+    }
+  ],
+  "notice_vi": "10 bộ luyện sắp từ các Part của Cambridge Sample Papers Volume 1–2. Mỗi Part giữ cùng đề, audio và đáp án nguồn. Có câu hỏi lặp lại giữa các bộ; đây không phải 10 đề mới của Cambridge hoặc FLYER."
+}

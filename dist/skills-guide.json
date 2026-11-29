@@ -1,0 +1,2580 @@
+{
+  "v1": {
+    "starters": {
+      "levelLabel": "Pre A1 Starters · bước đầu thật nhẹ nhàng",
+      "speaking": [
+        {
+          "id": "scene",
+          "title": "Chỉ tranh và đặt thẻ",
+          "part": 1,
+          "questionAudio": "assets/skill-models/v1-starters-scene-question.mp3",
+          "sourcePages": [
+            26,
+            27
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 26, 27",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Con nghe câu hỏi, chỉ đúng đồ vật. Khi mẹ yêu cầu đặt thẻ, con chọn một thẻ rồi chỉ vị trí con muốn đặt.",
+          "question": "Where is the door? Put the robot on the red chair.",
+          "steps_vi": [
+            "Nhìn toàn bộ bức tranh trước.",
+            "Nghe từ chỉ đồ vật và vị trí: on, under, next to, in front of.",
+            "Chỉ hoặc đặt thẻ theo yêu cầu. Phần này không bắt buộc nói cả câu."
+          ],
+          "frames": [
+            {
+              "en": "Here.",
+              "vi": "Ở đây ạ."
+            },
+            {
+              "en": "On the chair.",
+              "vi": "Trên ghế."
+            }
+          ],
+          "model": [
+            {
+              "en": "Here is the door.",
+              "vi": "Cửa ở đây.",
+              "audio": "assets/skill-models/v1-starters-scene-0.mp3"
+            },
+            {
+              "en": "The robot is on the red chair.",
+              "vi": "Rô-bốt ở trên chiếc ghế đỏ.",
+              "audio": "assets/skill-models/v1-starters-scene-1.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Con có thể chỉ chính xác mà không cần nói câu dài.",
+            "Phân biệt on (trên) và under (dưới).",
+            "Thẻ được đặt là hoạt động của con; vị trí mẫu không phải vật có sẵn trong tranh."
+          ],
+          "placement": true,
+          "audioPack": {
+            "src": "assets/audio-packs/v1-starters-scene-af715ca8df6141d3.bin",
+            "bytes": 65856,
+            "clips": {
+              "assets/skill-models/v1-starters-scene-question.mp3": {
+                "offset": 0,
+                "length": 32256
+              },
+              "assets/skill-models/v1-starters-scene-0.mp3": {
+                "offset": 32256,
+                "length": 12480
+              },
+              "assets/skill-models/v1-starters-scene-1.mp3": {
+                "offset": 44736,
+                "length": 21120
+              }
+            }
+          }
+        },
+        {
+          "id": "questions",
+          "title": "Nói về bức tranh",
+          "part": 2,
+          "questionAudio": "assets/skill-models/v1-starters-questions-question.mp3",
+          "sourcePages": [
+            26
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 26",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Mẹ hỏi về người hoặc đồ vật trong tranh. Con trả lời bằng một từ, cụm từ hoặc câu ngắn đúng ý.",
+          "question": "What's this? What colour is it? Tell me about this man.",
+          "steps_vi": [
+            "Chỉ đúng đồ vật mẹ đang hỏi.",
+            "Nghe từ hỏi: what, what colour, how many, where.",
+            "Trả lời ngắn trước; nếu muốn, con thêm một câu đơn giản."
+          ],
+          "frames": [
+            {
+              "en": "It's a …",
+              "vi": "Đó là một …"
+            },
+            {
+              "en": "It's …",
+              "vi": "Nó có màu … / Nó …"
+            },
+            {
+              "en": "He is …",
+              "vi": "Chú ấy đang …"
+            }
+          ],
+          "model": [
+            {
+              "en": "It's a banana.",
+              "vi": "Đó là một quả chuối.",
+              "audio": "assets/skill-models/v1-starters-questions-0.mp3"
+            },
+            {
+              "en": "It's yellow.",
+              "vi": "Nó màu vàng.",
+              "audio": "assets/skill-models/v1-starters-questions-1.mp3"
+            },
+            {
+              "en": "The man is reading a newspaper.",
+              "vi": "Người đàn ông đang đọc báo.",
+              "audio": "assets/skill-models/v1-starters-questions-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Từ và màu phải đúng đồ vật đang chỉ.",
+            "Một từ đúng cũng là một câu trả lời tốt ở Starters.",
+            "Nếu chưa nghe rõ, nhờ mẹ hỏi lại."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v1-starters-questions-6a1f2fa6610b5d00.bin",
+            "bytes": 81792,
+            "clips": {
+              "assets/skill-models/v1-starters-questions-question.mp3": {
+                "offset": 0,
+                "length": 38976
+              },
+              "assets/skill-models/v1-starters-questions-0.mp3": {
+                "offset": 38976,
+                "length": 10176
+              },
+              "assets/skill-models/v1-starters-questions-1.mp3": {
+                "offset": 49152,
+                "length": 10560
+              },
+              "assets/skill-models/v1-starters-questions-2.mp3": {
+                "offset": 59712,
+                "length": 22080
+              }
+            }
+          }
+        },
+        {
+          "id": "objects",
+          "title": "Hỏi đáp với thẻ đồ vật",
+          "part": 3,
+          "questionAudio": "assets/skill-models/v1-starters-objects-question.mp3",
+          "sourcePages": [
+            27
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 27",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Con gọi tên đồ vật trên thẻ, rồi trả lời một câu hỏi quen thuộc về đồ vật đó.",
+          "question": "What's this? What do you drink for lunch?",
+          "steps_vi": [
+            "Nhìn thẻ mẹ chọn.",
+            "Nói tên đồ vật.",
+            "Câu hỏi về sở thích thì con trả lời theo chính mình."
+          ],
+          "frames": [
+            {
+              "en": "It's a …",
+              "vi": "Đó là một …"
+            },
+            {
+              "en": "I like …",
+              "vi": "Con thích …"
+            },
+            {
+              "en": "I drink …",
+              "vi": "Con uống …"
+            }
+          ],
+          "model": [
+            {
+              "en": "It's a robot.",
+              "vi": "Đó là một rô-bốt.",
+              "audio": "assets/skill-models/v1-starters-objects-0.mp3"
+            },
+            {
+              "en": "It's a carrot.",
+              "vi": "Đó là một củ cà rốt.",
+              "audio": "assets/skill-models/v1-starters-objects-1.mp3"
+            },
+            {
+              "en": "It's orange juice.",
+              "vi": "Đó là nước cam.",
+              "audio": "assets/skill-models/v1-starters-objects-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Nói tên đúng thẻ đang mở.",
+            "Dùng a trước robot, pencil; dùng an trước apple.",
+            "Con có thể thích đồ vật khác với ví dụ."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v1-starters-objects-9fa68226c74019ce.bin",
+            "bytes": 61056,
+            "clips": {
+              "assets/skill-models/v1-starters-objects-question.mp3": {
+                "offset": 0,
+                "length": 25920
+              },
+              "assets/skill-models/v1-starters-objects-0.mp3": {
+                "offset": 25920,
+                "length": 10176
+              },
+              "assets/skill-models/v1-starters-objects-1.mp3": {
+                "offset": 36096,
+                "length": 10560
+              },
+              "assets/skill-models/v1-starters-objects-2.mp3": {
+                "offset": 46656,
+                "length": 14400
+              }
+            }
+          }
+        },
+        {
+          "id": "personal",
+          "title": "Một chút về con",
+          "part": 4,
+          "questionAudio": "assets/skill-models/v1-starters-personal-question.mp3",
+          "sourcePages": [],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · dạng hỏi về bản thân",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Mẹ hỏi về con, gia đình hoặc lớp học. Con trả lời điều đúng với mình; các câu dưới chỉ là ví dụ tưởng tượng.",
+          "question": "What's your favourite colour? What do you like doing? What's in your classroom?",
+          "steps_vi": [
+            "Nghe câu hỏi chậm rãi.",
+            "Chọn một ý thật về con.",
+            "Nói một cụm từ hoặc một câu ngắn."
+          ],
+          "frames": [
+            {
+              "en": "My favourite colour is …",
+              "vi": "Màu con thích nhất là …"
+            },
+            {
+              "en": "I like …",
+              "vi": "Con thích …"
+            },
+            {
+              "en": "There is a …",
+              "vi": "Có một …"
+            }
+          ],
+          "model": [
+            {
+              "en": "My favourite colour is blue.",
+              "vi": "Ví dụ: màu yêu thích của con là xanh dương.",
+              "audio": "assets/skill-models/v1-starters-personal-0.mp3"
+            },
+            {
+              "en": "I like drawing.",
+              "vi": "Ví dụ: con thích vẽ.",
+              "audio": "assets/skill-models/v1-starters-personal-1.mp3"
+            },
+            {
+              "en": "There is a board in my classroom.",
+              "vi": "Ví dụ: trong lớp con có một cái bảng.",
+              "audio": "assets/skill-models/v1-starters-personal-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Đổi màu và sở thích cho đúng với con.",
+            "Không cần học thuộc tuổi hoặc thông tin của bạn khác.",
+            "Con nói chậm và tự nhiên nhé."
+          ],
+          "personal": true,
+          "audioPack": {
+            "src": "assets/audio-packs/v1-starters-personal-50fa626a64f300b4.bin",
+            "bytes": 97536,
+            "clips": {
+              "assets/skill-models/v1-starters-personal-question.mp3": {
+                "offset": 0,
+                "length": 45120
+              },
+              "assets/skill-models/v1-starters-personal-0.mp3": {
+                "offset": 45120,
+                "length": 18624
+              },
+              "assets/skill-models/v1-starters-personal-1.mp3": {
+                "offset": 63744,
+                "length": 13056
+              },
+              "assets/skill-models/v1-starters-personal-2.mp3": {
+                "offset": 76800,
+                "length": 20736
+              }
+            }
+          }
+        }
+      ],
+      "writing": {
+        "id": "writing",
+        "title": "Ghép chữ và viết từ",
+        "part": 3,
+        "questionAudio": "assets/skill-models/v1-starters-writing-question.mp3",
+        "sourcePages": [
+          20
+        ],
+        "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 20",
+        "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+        "prompt_vi": "Nhìn tranh và những chữ cái cho sẵn ở Reading & Writing Part 3. Con viết một từ cho mỗi tranh.",
+        "question": "Look at the pictures and the letters. Write the five words.",
+        "steps_vi": [
+          "Nhìn tranh để đoán từ.",
+          "Dùng đủ các chữ cái đã cho, mỗi chữ đúng số lần xuất hiện.",
+          "Đếm chữ và kiểm tra chính tả."
+        ],
+        "frames": [
+          {
+            "en": "one picture → one word",
+            "vi": "một tranh → một từ"
+          }
+        ],
+        "model": [
+          {
+            "en": "duck",
+            "vi": "con vịt",
+            "audio": "assets/skill-models/v1-starters-writing-0.mp3"
+          },
+          {
+            "en": "mouse",
+            "vi": "con chuột",
+            "audio": "assets/skill-models/v1-starters-writing-1.mp3"
+          },
+          {
+            "en": "hippo",
+            "vi": "con hà mã",
+            "audio": "assets/skill-models/v1-starters-writing-2.mp3"
+          },
+          {
+            "en": "monkey",
+            "vi": "con khỉ",
+            "audio": "assets/skill-models/v1-starters-writing-3.mp3"
+          },
+          {
+            "en": "chicken",
+            "vi": "con gà",
+            "audio": "assets/skill-models/v1-starters-writing-4.mp3"
+          }
+        ],
+        "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+        "check_vi": [
+          "Viết từ; phần này không yêu cầu viết câu dài.",
+          "Không chép nhầm từ ví dụ của sách.",
+          "Đọc lại từng chữ một."
+        ],
+        "answerType": "words",
+        "minWords": 0,
+        "audioPack": {
+          "src": "assets/audio-packs/v1-starters-writing-b10c38f8089ecfa8.bin",
+          "bytes": 75648,
+          "clips": {
+            "assets/skill-models/v1-starters-writing-question.mp3": {
+              "offset": 0,
+              "length": 34176
+            },
+            "assets/skill-models/v1-starters-writing-0.mp3": {
+              "offset": 34176,
+              "length": 6720
+            },
+            "assets/skill-models/v1-starters-writing-1.mp3": {
+              "offset": 40896,
+              "length": 8640
+            },
+            "assets/skill-models/v1-starters-writing-2.mp3": {
+              "offset": 49536,
+              "length": 8064
+            },
+            "assets/skill-models/v1-starters-writing-3.mp3": {
+              "offset": 57600,
+              "length": 9024
+            },
+            "assets/skill-models/v1-starters-writing-4.mp3": {
+              "offset": 66624,
+              "length": 9024
+            }
+          }
+        }
+      },
+      "listeningTips": [
+        "Xem tranh trước khi nghe.",
+        "Nghe tên, màu và vị trí.",
+        "Nghe lượt thứ hai để kiểm tra lại."
+      ],
+      "readingTips": [
+        "Nhìn tranh rồi đọc hết câu.",
+        "Đếm chữ cái khi viết một từ.",
+        "Đọc lại yes/no trước khi nộp."
+      ]
+    },
+    "movers": {
+      "levelLabel": "A1 Movers · nói rõ ý, viết trọn câu",
+      "speaking": [
+        {
+          "id": "differences",
+          "title": "Tìm bốn điểm khác nhau",
+          "part": 1,
+          "questionAudio": "assets/skill-models/v1-movers-differences-question.mp3",
+          "sourcePages": [
+            59
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 59",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Con so sánh hai tranh và nói bốn điểm khác nhau. Mỗi điểm có thể nói bằng một câu đơn giản.",
+          "question": "Look at the two pictures. Tell me four differences.",
+          "steps_vi": [
+            "Nhìn cùng một vị trí ở hai tranh.",
+            "Tìm màu sắc, số lượng, đồ vật hoặc vị trí khác nhau.",
+            "Dùng but để nối hai vế nếu con thấy dễ."
+          ],
+          "frames": [
+            {
+              "en": "In this picture, …, but in that picture, …",
+              "vi": "Ở tranh này …, nhưng ở tranh kia …"
+            },
+            {
+              "en": "There is one … / There are two …",
+              "vi": "Có một … / Có hai …"
+            }
+          ],
+          "model": [
+            {
+              "en": "In this picture it is cloudy, but in that picture it is sunny.",
+              "vi": "Tranh này trời nhiều mây, còn tranh kia trời nắng.",
+              "audio": "assets/skill-models/v1-movers-differences-0.mp3"
+            },
+            {
+              "en": "There is a ball here, but there is a toy boat there.",
+              "vi": "Ở đây có quả bóng, còn ở kia có thuyền đồ chơi.",
+              "audio": "assets/skill-models/v1-movers-differences-1.mp3"
+            },
+            {
+              "en": "The bottles are in front of the rock here, but behind it there.",
+              "vi": "Các chai ở trước tảng đá trong tranh này, nhưng ở sau nó trong tranh kia.",
+              "audio": "assets/skill-models/v1-movers-differences-2.mp3"
+            },
+            {
+              "en": "There are five fish here, but there are four fish there.",
+              "vi": "Ở đây có năm con cá, còn ở kia có bốn con cá.",
+              "audio": "assets/skill-models/v1-movers-differences-3.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "So sánh cùng một chi tiết ở cả hai tranh.",
+            "Dùng is cho một vật, are cho nhiều vật.",
+            "Bông thử tự tìm thêm chi tiết khác với các câu mẫu."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v1-movers-differences-9b6e2237153a5c39.bin",
+            "bytes": 163200,
+            "clips": {
+              "assets/skill-models/v1-movers-differences-question.mp3": {
+                "offset": 0,
+                "length": 32256
+              },
+              "assets/skill-models/v1-movers-differences-0.mp3": {
+                "offset": 32256,
+                "length": 36864
+              },
+              "assets/skill-models/v1-movers-differences-1.mp3": {
+                "offset": 69120,
+                "length": 30720
+              },
+              "assets/skill-models/v1-movers-differences-2.mp3": {
+                "offset": 99840,
+                "length": 33600
+              },
+              "assets/skill-models/v1-movers-differences-3.mp3": {
+                "offset": 133440,
+                "length": 29760
+              }
+            }
+          }
+        },
+        {
+          "id": "story",
+          "title": "Kể chuyện qua bốn tranh",
+          "part": 2,
+          "questionAudio": "assets/skill-models/v1-movers-story-question.mp3",
+          "sourcePages": [
+            60
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 60",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Mẹ giới thiệu tranh đầu tiên. Bông nhìn cả bốn tranh rồi kể tiếp ba tranh còn lại, mỗi tranh một hoặc hai câu đơn giản.",
+          "question": "Look at the four pictures. Now tell me the rest of the story.",
+          "steps_vi": [
+            "Nhìn thứ tự 1, 2, 3, 4 trước khi nói.",
+            "Nói ai đang làm gì ở mỗi tranh.",
+            "Nối ý bằng then hoặc in the end nếu con muốn."
+          ],
+          "frames": [
+            {
+              "en": "First, … Then, …",
+              "vi": "Đầu tiên … Sau đó …"
+            },
+            {
+              "en": "He is … / They are …",
+              "vi": "Bạn ấy đang … / Các bạn đang …"
+            }
+          ],
+          "model": [
+            {
+              "en": "Fred is having dinner with his family.",
+              "vi": "Fred đang ăn tối với gia đình.",
+              "audio": "assets/skill-models/v1-movers-story-0.mp3"
+            },
+            {
+              "en": "He finishes his food quickly, but he is still hungry.",
+              "vi": "Bạn ấy ăn hết rất nhanh nhưng vẫn còn đói.",
+              "audio": "assets/skill-models/v1-movers-story-1.mp3"
+            },
+            {
+              "en": "Then he takes some food from the other boy's plate.",
+              "vi": "Sau đó bạn ấy lấy một ít thức ăn từ đĩa của bạn trai bên cạnh.",
+              "audio": "assets/skill-models/v1-movers-story-2.mp3"
+            },
+            {
+              "en": "The other boy looks at his empty plate. He is surprised.",
+              "vi": "Bạn trai kia nhìn chiếc đĩa trống và ngạc nhiên.",
+              "audio": "assets/skill-models/v1-movers-story-3.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Kể đúng thứ tự tranh.",
+            "Nói đủ hành động chính; không cần kể thật dài.",
+            "Tên nhân vật có sẵn trên tranh."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v1-movers-story-d58b509c30c17715.bin",
+            "bytes": 156480,
+            "clips": {
+              "assets/skill-models/v1-movers-story-question.mp3": {
+                "offset": 0,
+                "length": 36864
+              },
+              "assets/skill-models/v1-movers-story-0.mp3": {
+                "offset": 36864,
+                "length": 23616
+              },
+              "assets/skill-models/v1-movers-story-1.mp3": {
+                "offset": 60480,
+                "length": 33216
+              },
+              "assets/skill-models/v1-movers-story-2.mp3": {
+                "offset": 93696,
+                "length": 27264
+              },
+              "assets/skill-models/v1-movers-story-3.mp3": {
+                "offset": 120960,
+                "length": 35520
+              }
+            }
+          }
+        },
+        {
+          "id": "odd",
+          "title": "Tranh nào khác nhóm?",
+          "part": 3,
+          "questionAudio": "assets/skill-models/v1-movers-odd-question.mp3",
+          "sourcePages": [
+            61
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 61",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Mỗi hàng có bốn tranh. Con chọn một tranh khác nhóm và giải thích lý do. Có thể có hơn một cách giải thích đúng.",
+          "question": "Which picture is different? Why?",
+          "steps_vi": [
+            "Gọi tên hoặc nhìn kỹ cả bốn tranh.",
+            "Tìm ba tranh có một đặc điểm chung.",
+            "Chọn tranh còn lại và nói lý do ngắn."
+          ],
+          "frames": [
+            {
+              "en": "This one is different because …",
+              "vi": "Tranh này khác vì …"
+            },
+            {
+              "en": "These three …, but this one …",
+              "vi": "Ba tranh này …, còn tranh này …"
+            }
+          ],
+          "model": [
+            {
+              "en": "The book is different because the other three are fruit.",
+              "vi": "Quyển sách khác vì ba tranh còn lại là trái cây.",
+              "audio": "assets/skill-models/v1-movers-odd-0.mp3"
+            },
+            {
+              "en": "The woman buying food is different. The other three people are painting.",
+              "vi": "Người phụ nữ mua thức ăn khác. Ba người còn lại đang sơn hoặc vẽ.",
+              "audio": "assets/skill-models/v1-movers-odd-1.mp3"
+            },
+            {
+              "en": "The boy in the pool is different because he is swimming. The other three are washing something.",
+              "vi": "Bạn trong bể bơi khác vì bạn ấy đang bơi. Ba người còn lại đang rửa thứ gì đó.",
+              "audio": "assets/skill-models/v1-movers-odd-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Chọn một lý do nhìn thấy hoặc suy ra rõ từ tranh.",
+            "Có thể dùng because để giải thích.",
+            "Mẹ chấp nhận cách phân nhóm khác nếu con giải thích hợp lý."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v1-movers-odd-a5c83577d3beb8af.bin",
+            "bytes": 143424,
+            "clips": {
+              "assets/skill-models/v1-movers-odd-question.mp3": {
+                "offset": 0,
+                "length": 24576
+              },
+              "assets/skill-models/v1-movers-odd-0.mp3": {
+                "offset": 24576,
+                "length": 28800
+              },
+              "assets/skill-models/v1-movers-odd-1.mp3": {
+                "offset": 53376,
+                "length": 41664
+              },
+              "assets/skill-models/v1-movers-odd-2.mp3": {
+                "offset": 95040,
+                "length": 48384
+              }
+            }
+          }
+        },
+        {
+          "id": "personal",
+          "title": "Trả lời về cuộc sống của con",
+          "part": 4,
+          "questionAudio": "assets/skill-models/v1-movers-personal-question.mp3",
+          "sourcePages": [],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · dạng hỏi về bản thân",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Con nghe câu hỏi và trả lời bằng một câu, rồi thêm một ý nếu có thể. Các ví dụ là thông tin tưởng tượng để con học cách nói.",
+          "question": "What do you do after school? Who do you play with? What food do you like?",
+          "steps_vi": [
+            "Nghe xem mẹ hỏi về việc gì.",
+            "Nói một câu trả lời đúng với bản thân.",
+            "Thêm người, nơi chốn hoặc thời gian nếu con muốn."
+          ],
+          "frames": [
+            {
+              "en": "After school, I …",
+              "vi": "Sau giờ học, con …"
+            },
+            {
+              "en": "I … with my …",
+              "vi": "Con … cùng …"
+            },
+            {
+              "en": "I like … because …",
+              "vi": "Con thích … vì …"
+            }
+          ],
+          "model": [
+            {
+              "en": "After school, I draw pictures.",
+              "vi": "Ví dụ: sau giờ học, con vẽ tranh.",
+              "audio": "assets/skill-models/v1-movers-personal-0.mp3"
+            },
+            {
+              "en": "I play with my friends at the weekend.",
+              "vi": "Ví dụ: con chơi với bạn vào cuối tuần.",
+              "audio": "assets/skill-models/v1-movers-personal-1.mp3"
+            },
+            {
+              "en": "I like noodles because they are delicious.",
+              "vi": "Ví dụ: con thích mì vì mì ngon.",
+              "audio": "assets/skill-models/v1-movers-personal-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Dùng sở thích và sinh hoạt thật của mình.",
+            "Con có thể nhờ mẹ nhắc lại câu hỏi.",
+            "Một câu rõ ý tốt hơn nhiều câu học thuộc."
+          ],
+          "personal": true,
+          "audioPack": {
+            "src": "assets/audio-packs/v1-movers-personal-a66085bf12325b0e.bin",
+            "bytes": 111360,
+            "clips": {
+              "assets/skill-models/v1-movers-personal-question.mp3": {
+                "offset": 0,
+                "length": 43200
+              },
+              "assets/skill-models/v1-movers-personal-0.mp3": {
+                "offset": 43200,
+                "length": 22464
+              },
+              "assets/skill-models/v1-movers-personal-1.mp3": {
+                "offset": 65664,
+                "length": 21696
+              },
+              "assets/skill-models/v1-movers-personal-2.mp3": {
+                "offset": 87360,
+                "length": 24000
+              }
+            }
+          }
+        }
+      ],
+      "writing": {
+        "id": "writing",
+        "title": "Viết hai câu theo tranh",
+        "part": 6,
+        "questionAudio": "assets/skill-models/v1-movers-writing-question.mp3",
+        "sourcePages": [
+          55,
+          56
+        ],
+        "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 55, 56",
+        "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+        "prompt_vi": "Ở cuối Reading & Writing Part 6, con tự viết hai câu khác nhau về bức tranh. Mỗi câu cần nói đúng một điều con nhìn thấy.",
+        "question": "Look at the picture. Write two different sentences about it.",
+        "steps_vi": [
+          "Chọn hai chi tiết khác nhau trong tranh.",
+          "Mỗi câu có người hoặc vật, rồi thêm việc đang làm hoặc vị trí.",
+          "Viết hoa đầu câu, kiểm tra is/are và dấu chấm."
+        ],
+        "frames": [
+          {
+            "en": "The … is …",
+            "vi": "… đang …"
+          },
+          {
+            "en": "There is a … next to …",
+            "vi": "Có một … bên cạnh …"
+          }
+        ],
+        "model": [
+          {
+            "en": "The boy is riding a bike.",
+            "vi": "Bạn trai đang đi xe đạp.",
+            "audio": "assets/skill-models/v1-movers-writing-0.mp3"
+          },
+          {
+            "en": "The woman is holding a hose.",
+            "vi": "Người phụ nữ đang cầm vòi nước.",
+            "audio": "assets/skill-models/v1-movers-writing-1.mp3"
+          }
+        ],
+        "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+        "check_vi": [
+          "Hai câu khác ý và đều đúng với tranh.",
+          "Có chủ ngữ và động từ.",
+          "Không có số từ tối thiểu riêng cho hai câu này trong đề mẫu."
+        ],
+        "answerType": "sentences",
+        "minWords": 0,
+        "audioPack": {
+          "src": "assets/audio-packs/v1-movers-writing-b00ac23f0f540a91.bin",
+          "bytes": 72960,
+          "clips": {
+            "assets/skill-models/v1-movers-writing-question.mp3": {
+              "offset": 0,
+              "length": 35520
+            },
+            "assets/skill-models/v1-movers-writing-0.mp3": {
+              "offset": 35520,
+              "length": 17664
+            },
+            "assets/skill-models/v1-movers-writing-1.mp3": {
+              "offset": 53184,
+              "length": 19776
+            }
+          }
+        }
+      },
+      "listeningTips": [
+        "Nhìn câu hỏi và tranh trước.",
+        "Người nói có thể nhắc nhiều đáp án; nghe ý cuối cùng.",
+        "Kiểm tra tên, số và chính tả ở lượt nghe lại."
+      ],
+      "readingTips": [
+        "Đọc cả câu, không chọn chỉ vì thấy một từ quen.",
+        "Dùng ngữ cảnh để điền từ.",
+        "Viết đủ câu ở phần viết theo tranh."
+      ]
+    },
+    "flyers": {
+      "levelLabel": "A2 Flyers · nối ý và giải thích rõ hơn",
+      "speaking": [
+        {
+          "id": "differences",
+          "title": "Nghe mẹ và nêu điểm khác",
+          "part": 1,
+          "questionAudio": "assets/skill-models/v1-flyers-differences-question.mp3",
+          "sourcePages": [
+            93,
+            94
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 93, 94",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Tranh PDF 93 là tranh của con, PDF 94 là tranh để mẹ hỏi. Mẹ nói một chi tiết ở tranh của mẹ; con nói chi tiết tương ứng trong tranh của con.",
+          "question": "In my picture, the man is pointing at a cloud. What about your picture?",
+          "steps_vi": [
+            "Xem hai tranh cùng mẹ trước.",
+            "Sau đó nhìn tranh của con và nghe từng câu mẹ nói.",
+            "Trả lời bằng In my picture… và nêu điểm khác."
+          ],
+          "frames": [
+            {
+              "en": "In my picture, …",
+              "vi": "Trong tranh của con, …"
+            },
+            {
+              "en": "The … is … / There are …",
+              "vi": "… thì … / Có …"
+            }
+          ],
+          "model": [
+            {
+              "en": "In my picture, the man is pointing at the sun.",
+              "vi": "Trong tranh của con, người đàn ông chỉ vào mặt trời.",
+              "audio": "assets/skill-models/v1-flyers-differences-0.mp3"
+            },
+            {
+              "en": "His shirt has red and white stripes.",
+              "vi": "Áo của chú ấy có sọc đỏ và trắng.",
+              "audio": "assets/skill-models/v1-flyers-differences-1.mp3"
+            },
+            {
+              "en": "There is a cake on the table.",
+              "vi": "Có một chiếc bánh trên bàn.",
+              "audio": "assets/skill-models/v1-flyers-differences-2.mp3"
+            },
+            {
+              "en": "The clock is square.",
+              "vi": "Đồng hồ hình vuông.",
+              "audio": "assets/skill-models/v1-flyers-differences-3.mp3"
+            },
+            {
+              "en": "The woman by the door is holding scissors.",
+              "vi": "Người phụ nữ cạnh cửa đang cầm kéo.",
+              "audio": "assets/skill-models/v1-flyers-differences-4.mp3"
+            },
+            {
+              "en": "The man is carrying a bowl of fruit.",
+              "vi": "Người đàn ông đang bê một bát trái cây.",
+              "audio": "assets/skill-models/v1-flyers-differences-5.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Chỉ trả lời về tranh của con ở PDF 93.",
+            "Nghe hết câu mẹ nói rồi so sánh cùng chi tiết.",
+            "Không cần chép nguyên câu của mẹ."
+          ],
+          "candidatePage": 93,
+          "examinerPage": 94,
+          "audioPack": {
+            "src": "assets/audio-packs/v1-flyers-differences-ea42b6414f77f71f.bin",
+            "bytes": 176064,
+            "clips": {
+              "assets/skill-models/v1-flyers-differences-question.mp3": {
+                "offset": 0,
+                "length": 42816
+              },
+              "assets/skill-models/v1-flyers-differences-0.mp3": {
+                "offset": 42816,
+                "length": 28416
+              },
+              "assets/skill-models/v1-flyers-differences-1.mp3": {
+                "offset": 71232,
+                "length": 24576
+              },
+              "assets/skill-models/v1-flyers-differences-2.mp3": {
+                "offset": 95808,
+                "length": 18624
+              },
+              "assets/skill-models/v1-flyers-differences-3.mp3": {
+                "offset": 114432,
+                "length": 14016
+              },
+              "assets/skill-models/v1-flyers-differences-4.mp3": {
+                "offset": 128448,
+                "length": 24960
+              },
+              "assets/skill-models/v1-flyers-differences-5.mp3": {
+                "offset": 153408,
+                "length": 22656
+              }
+            }
+          }
+        },
+        {
+          "id": "exchange",
+          "title": "Hỏi và đáp để tìm thông tin",
+          "part": 2,
+          "questionAudio": "assets/skill-models/v1-flyers-exchange-question.mp3",
+          "sourcePages": [
+            95
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 95",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Con dùng bảng PDF 95. Trả lời thông tin con có, rồi đặt câu hỏi để tìm những ô có dấu hỏi. Mẹ dùng bảng PDF 96 và đóng vai người còn lại.",
+          "question": "Answer my questions. Then ask me about Sarah’s restaurant.",
+          "steps_vi": [
+            "Đọc các mục có thông tin trên bảng của con.",
+            "Trả lời câu mẹ hỏi; không đoán ô có dấu hỏi.",
+            "Đổi vai: con dùng What, Where, Who, How old để hỏi thông tin còn thiếu."
+          ],
+          "frames": [
+            {
+              "en": "What is the name of …?",
+              "vi": "Tên của … là gì?"
+            },
+            {
+              "en": "Where is …?",
+              "vi": "… ở đâu?"
+            },
+            {
+              "en": "What time does it open?",
+              "vi": "Nó mở lúc mấy giờ?"
+            }
+          ],
+          "model": [
+            {
+              "en": "What is the name of Robert’s favourite restaurant?",
+              "vi": "Tên nhà hàng Robert thích là gì?",
+              "audio": "assets/skill-models/v1-flyers-exchange-0.mp3",
+              "role": "examiner"
+            },
+            {
+              "en": "It is The Black Cat.",
+              "vi": "Đó là The Black Cat.",
+              "audio": "assets/skill-models/v1-flyers-exchange-1.mp3",
+              "role": "child"
+            },
+            {
+              "en": "What does he like eating there?",
+              "vi": "Bạn ấy thích ăn gì ở đó?",
+              "audio": "assets/skill-models/v1-flyers-exchange-2.mp3",
+              "role": "examiner"
+            },
+            {
+              "en": "He likes eating pasta.",
+              "vi": "Bạn ấy thích ăn mì Ý.",
+              "audio": "assets/skill-models/v1-flyers-exchange-3.mp3",
+              "role": "child"
+            },
+            {
+              "en": "What is the name of Sarah’s favourite restaurant?",
+              "vi": "Tên nhà hàng Sarah thích là gì?",
+              "audio": "assets/skill-models/v1-flyers-exchange-4.mp3",
+              "role": "child"
+            },
+            {
+              "en": "It is Rainbows.",
+              "vi": "Đó là Rainbows.",
+              "audio": "assets/skill-models/v1-flyers-exchange-5.mp3",
+              "role": "examiner"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Đọc đúng cột thông tin con có.",
+            "Đặt câu hỏi thay vì đoán câu trả lời bị thiếu.",
+            "Hỏi và đáp luân phiên; mẫu có cả lời mẹ và lời con."
+          ],
+          "supportPages": [
+            96
+          ],
+          "candidatePage": 95,
+          "examinerPage": 96,
+          "audioPack": {
+            "src": "assets/audio-packs/v1-flyers-exchange-1085228b40a62c08.bin",
+            "bytes": 153408,
+            "clips": {
+              "assets/skill-models/v1-flyers-exchange-question.mp3": {
+                "offset": 0,
+                "length": 37824
+              },
+              "assets/skill-models/v1-flyers-exchange-0.mp3": {
+                "offset": 37824,
+                "length": 25536
+              },
+              "assets/skill-models/v1-flyers-exchange-1.mp3": {
+                "offset": 63360,
+                "length": 13824
+              },
+              "assets/skill-models/v1-flyers-exchange-2.mp3": {
+                "offset": 77184,
+                "length": 17664
+              },
+              "assets/skill-models/v1-flyers-exchange-3.mp3": {
+                "offset": 94848,
+                "length": 17856
+              },
+              "assets/skill-models/v1-flyers-exchange-4.mp3": {
+                "offset": 112704,
+                "length": 26880
+              },
+              "assets/skill-models/v1-flyers-exchange-5.mp3": {
+                "offset": 139584,
+                "length": 13824
+              }
+            }
+          }
+        },
+        {
+          "id": "story",
+          "title": "Kể chuyện qua năm tranh",
+          "part": 3,
+          "questionAudio": "assets/skill-models/v1-flyers-story-question.mp3",
+          "sourcePages": [
+            97
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 97",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Đề Flyers có năm tranh. Mẹ kể tranh đầu; con kể tiếp bốn tranh còn lại. Mẫu dưới minh họa cả câu chuyện để con nghe và học cách nối ý.",
+          "question": "Look at the five pictures. Now tell me the rest of the story.",
+          "steps_vi": [
+            "Xem cả năm tranh và tên nhân vật.",
+            "Nói hành động chính và điều thay đổi ở mỗi tranh.",
+            "Dùng first, then, after that, finally để nối ý cho dễ hiểu."
+          ],
+          "frames": [
+            {
+              "en": "At first, … Then, …",
+              "vi": "Lúc đầu … Sau đó …"
+            },
+            {
+              "en": "Because …, …",
+              "vi": "Vì … nên …"
+            },
+            {
+              "en": "In the end, …",
+              "vi": "Cuối cùng …"
+            }
+          ],
+          "model": [
+            {
+              "en": "Nick and Anna are looking out of the window. Their teacher wants them to work.",
+              "vi": "Nick và Anna nhìn ra ngoài cửa sổ. Cô giáo muốn các bạn làm bài.",
+              "audio": "assets/skill-models/v1-flyers-story-0.mp3"
+            },
+            {
+              "en": "The teacher looks outside and sees a cat in a tree.",
+              "vi": "Cô giáo nhìn ra ngoài và thấy một con mèo trên cây.",
+              "audio": "assets/skill-models/v1-flyers-story-1.mp3"
+            },
+            {
+              "en": "She goes outside while the children watch.",
+              "vi": "Cô đi ra ngoài trong khi các bạn nhìn theo.",
+              "audio": "assets/skill-models/v1-flyers-story-2.mp3"
+            },
+            {
+              "en": "Then she climbs the tree and reaches for the cat.",
+              "vi": "Sau đó cô trèo lên cây và với tay tới con mèo.",
+              "audio": "assets/skill-models/v1-flyers-story-3.mp3"
+            },
+            {
+              "en": "Finally, she brings the cat back. The children are happy.",
+              "vi": "Cuối cùng cô mang mèo về. Các bạn rất vui.",
+              "audio": "assets/skill-models/v1-flyers-story-4.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Kể theo đúng thứ tự năm tranh.",
+            "Giữ cách dùng thì nhất quán; mẫu này dùng hiện tại để tả tranh.",
+            "Chấp nhận câu chuyện khác nếu hợp các tranh."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v1-flyers-story-639ba950ae59623e.bin",
+            "bytes": 201792,
+            "clips": {
+              "assets/skill-models/v1-flyers-story-question.mp3": {
+                "offset": 0,
+                "length": 37056
+              },
+              "assets/skill-models/v1-flyers-story-0.mp3": {
+                "offset": 37056,
+                "length": 44160
+              },
+              "assets/skill-models/v1-flyers-story-1.mp3": {
+                "offset": 81216,
+                "length": 30720
+              },
+              "assets/skill-models/v1-flyers-story-2.mp3": {
+                "offset": 111936,
+                "length": 25920
+              },
+              "assets/skill-models/v1-flyers-story-3.mp3": {
+                "offset": 137856,
+                "length": 26496
+              },
+              "assets/skill-models/v1-flyers-story-4.mp3": {
+                "offset": 164352,
+                "length": 37440
+              }
+            }
+          }
+        },
+        {
+          "id": "personal",
+          "title": "Trò chuyện và nói thêm một ý",
+          "part": 4,
+          "questionAudio": "assets/skill-models/v1-flyers-personal-question.mp3",
+          "sourcePages": [],
+          "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · dạng hỏi về bản thân",
+          "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+          "prompt_vi": "Con trả lời câu hỏi về bản thân rồi thêm một chi tiết hoặc lý do. Thông tin mẫu là tưởng tượng; hãy đổi thành điều đúng với con.",
+          "question": "What do you like doing at the weekend? Why do you like it? Tell me about your favourite lesson.",
+          "steps_vi": [
+            "Nghe rõ chủ đề của câu hỏi.",
+            "Trả lời trực tiếp một câu.",
+            "Thêm because, thời gian, người cùng làm hoặc một ví dụ."
+          ],
+          "frames": [
+            {
+              "en": "I enjoy … because …",
+              "vi": "Con thích … vì …"
+            },
+            {
+              "en": "Last weekend, I …",
+              "vi": "Cuối tuần trước, con đã …"
+            },
+            {
+              "en": "My favourite … is …",
+              "vi": "… con thích nhất là …"
+            }
+          ],
+          "model": [
+            {
+              "en": "I enjoy drawing at the weekend because I can make pictures for my family.",
+              "vi": "Ví dụ: con thích vẽ cuối tuần vì có thể vẽ tranh tặng gia đình.",
+              "audio": "assets/skill-models/v1-flyers-personal-0.mp3"
+            },
+            {
+              "en": "My favourite lesson is art. I like using lots of colours.",
+              "vi": "Ví dụ: tiết con thích nhất là mỹ thuật. Con thích dùng nhiều màu.",
+              "audio": "assets/skill-models/v1-flyers-personal-1.mp3"
+            },
+            {
+              "en": "Last weekend, I drew a picture of a garden.",
+              "vi": "Ví dụ: cuối tuần trước con vẽ một khu vườn.",
+              "audio": "assets/skill-models/v1-flyers-personal-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Trả lời đúng chuyện của con.",
+            "Nếu kể việc đã qua, chú ý động từ quá khứ.",
+            "Không cần nói nhanh; con nói rõ ý nhé."
+          ],
+          "personal": true,
+          "audioPack": {
+            "src": "assets/audio-packs/v1-flyers-personal-0099486ea35f6c57.bin",
+            "bytes": 157440,
+            "clips": {
+              "assets/skill-models/v1-flyers-personal-question.mp3": {
+                "offset": 0,
+                "length": 52800
+              },
+              "assets/skill-models/v1-flyers-personal-0.mp3": {
+                "offset": 52800,
+                "length": 39360
+              },
+              "assets/skill-models/v1-flyers-personal-1.mp3": {
+                "offset": 92160,
+                "length": 35904
+              },
+              "assets/skill-models/v1-flyers-personal-2.mp3": {
+                "offset": 128064,
+                "length": 29376
+              }
+            }
+          }
+        }
+      ],
+      "writing": {
+        "id": "writing",
+        "title": "Viết câu chuyện ít nhất 20 từ",
+        "part": 7,
+        "questionAudio": "assets/skill-models/v1-flyers-writing-question.mp3",
+        "sourcePages": [
+          88
+        ],
+        "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · PDF 88",
+        "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+        "prompt_vi": "Đọc & Viết Part 7 yêu cầu viết câu chuyện theo ba tranh, từ 20 từ trở lên. Con viết đủ ý và nối các sự việc theo thứ tự.",
+        "question": "Look at the three pictures. Write a story of 20 or more words.",
+        "steps_vi": [
+          "Nói thầm ai ở đâu và chuyện gì xảy ra trong từng tranh.",
+          "Viết một câu mở đầu, sự việc tiếp theo và kết thúc.",
+          "Đếm từ, kiểm tra viết hoa, dấu chấm và cách dùng thì."
+        ],
+        "frames": [
+          {
+            "en": "One day, …",
+            "vi": "Một ngày nọ …"
+          },
+          {
+            "en": "Then, …",
+            "vi": "Sau đó …"
+          },
+          {
+            "en": "In the end, …",
+            "vi": "Cuối cùng …"
+          }
+        ],
+        "model": [
+          {
+            "en": "An astronaut met a friendly alien on the moon.",
+            "vi": "Một phi hành gia gặp một bạn ngoài hành tinh thân thiện trên mặt trăng.",
+            "audio": "assets/skill-models/v1-flyers-writing-0.mp3"
+          },
+          {
+            "en": "The astronaut was hungry, so the alien invited the astronaut home.",
+            "vi": "Phi hành gia đói nên bạn ngoài hành tinh mời về nhà.",
+            "audio": "assets/skill-models/v1-flyers-writing-1.mp3"
+          },
+          {
+            "en": "They sat at a table and enjoyed some food together.",
+            "vi": "Họ ngồi ở bàn và cùng thưởng thức đồ ăn.",
+            "audio": "assets/skill-models/v1-flyers-writing-2.mp3"
+          }
+        ],
+        "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+        "check_vi": [
+          "Ít nhất 20 từ theo yêu cầu in trong đề.",
+          "Có ý cho cả ba tranh và thứ tự hợp lý.",
+          "Mẫu này dùng quá khứ; con có thể chọn cách khác nếu dùng đúng và nhất quán."
+        ],
+        "answerType": "story",
+        "minWords": 20,
+        "audioPack": {
+          "src": "assets/audio-packs/v1-flyers-writing-32cc3d4f38837087.bin",
+          "bytes": 138432,
+          "clips": {
+            "assets/skill-models/v1-flyers-writing-question.mp3": {
+              "offset": 0,
+              "length": 39360
+            },
+            "assets/skill-models/v1-flyers-writing-0.mp3": {
+              "offset": 39360,
+              "length": 28416
+            },
+            "assets/skill-models/v1-flyers-writing-1.mp3": {
+              "offset": 67776,
+              "length": 40896
+            },
+            "assets/skill-models/v1-flyers-writing-2.mp3": {
+              "offset": 108672,
+              "length": 29760
+            }
+          }
+        }
+      },
+      "listeningTips": [
+        "Đọc kỹ câu hỏi, nhất là tên và chi tiết cần tìm.",
+        "Nghe ý nghĩa cả cuộc hội thoại.",
+        "Kiểm tra chính tả từ nghe được trước khi chuyển phần."
+      ],
+      "readingTips": [
+        "Đọc đoạn văn để hiểu ý chính trước.",
+        "Đối chiếu từ cần điền với ngữ pháp hai bên chỗ trống.",
+        "Ở phần truyện, kiểm tra đủ 20 từ và đủ ba tranh."
+      ]
+    }
+  },
+  "v2": {
+    "starters": {
+      "levelLabel": "Pre A1 Starters · bước đầu thật nhẹ nhàng",
+      "speaking": [
+        {
+          "id": "scene",
+          "title": "Chỉ tranh và đặt thẻ",
+          "part": 1,
+          "questionAudio": "assets/skill-models/v2-starters-scene-question.mp3",
+          "sourcePages": [
+            27,
+            26
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 27, 26",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Con nghe câu hỏi, chỉ đúng đồ vật. Khi mẹ yêu cầu đặt thẻ, con chọn một thẻ rồi chỉ vị trí con muốn đặt.",
+          "question": "Where is the sun? Put the apple in front of the birds.",
+          "steps_vi": [
+            "Nhìn toàn bộ bức tranh trước.",
+            "Nghe từ chỉ đồ vật và vị trí: on, under, next to, in front of.",
+            "Chỉ hoặc đặt thẻ theo yêu cầu. Phần này không bắt buộc nói cả câu."
+          ],
+          "frames": [
+            {
+              "en": "Here.",
+              "vi": "Ở đây ạ."
+            },
+            {
+              "en": "On the chair.",
+              "vi": "Trên ghế."
+            }
+          ],
+          "model": [
+            {
+              "en": "Here is the sun.",
+              "vi": "Mặt trời ở đây.",
+              "audio": "assets/skill-models/v2-starters-scene-0.mp3"
+            },
+            {
+              "en": "The apple is in front of the birds.",
+              "vi": "Quả táo ở phía trước những con chim.",
+              "audio": "assets/skill-models/v2-starters-scene-1.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Con có thể chỉ chính xác mà không cần nói câu dài.",
+            "Phân biệt on (trên) và under (dưới).",
+            "Thẻ được đặt là hoạt động của con; vị trí mẫu không phải vật có sẵn trong tranh."
+          ],
+          "placement": true,
+          "audioPack": {
+            "src": "assets/audio-packs/v2-starters-scene-16e220f31afc908e.bin",
+            "bytes": 67200,
+            "clips": {
+              "assets/skill-models/v2-starters-scene-question.mp3": {
+                "offset": 0,
+                "length": 32256
+              },
+              "assets/skill-models/v2-starters-scene-0.mp3": {
+                "offset": 32256,
+                "length": 13440
+              },
+              "assets/skill-models/v2-starters-scene-1.mp3": {
+                "offset": 45696,
+                "length": 21504
+              }
+            }
+          }
+        },
+        {
+          "id": "questions",
+          "title": "Nói về bức tranh",
+          "part": 2,
+          "questionAudio": "assets/skill-models/v2-starters-questions-question.mp3",
+          "sourcePages": [
+            27
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 27",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Mẹ hỏi về người hoặc đồ vật trong tranh. Con trả lời bằng một từ, cụm từ hoặc câu ngắn đúng ý.",
+          "question": "What's this? What colour is it? Tell me about this man.",
+          "steps_vi": [
+            "Chỉ đúng đồ vật mẹ đang hỏi.",
+            "Nghe từ hỏi: what, what colour, how many, where.",
+            "Trả lời ngắn trước; nếu muốn, con thêm một câu đơn giản."
+          ],
+          "frames": [
+            {
+              "en": "It's a …",
+              "vi": "Đó là một …"
+            },
+            {
+              "en": "It's …",
+              "vi": "Nó có màu … / Nó …"
+            },
+            {
+              "en": "He is …",
+              "vi": "Chú ấy đang …"
+            }
+          ],
+          "model": [
+            {
+              "en": "It's a fish.",
+              "vi": "Đó là một con cá.",
+              "audio": "assets/skill-models/v2-starters-questions-0.mp3"
+            },
+            {
+              "en": "It's pink.",
+              "vi": "Nó màu hồng.",
+              "audio": "assets/skill-models/v2-starters-questions-1.mp3"
+            },
+            {
+              "en": "The man is driving the boat.",
+              "vi": "Người đàn ông đang lái thuyền.",
+              "audio": "assets/skill-models/v2-starters-questions-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Từ và màu phải đúng đồ vật đang chỉ.",
+            "Một từ đúng cũng là một câu trả lời tốt ở Starters.",
+            "Nếu chưa nghe rõ, nhờ mẹ hỏi lại."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v2-starters-questions-0288d7881fbc6dcf.bin",
+            "bytes": 75072,
+            "clips": {
+              "assets/skill-models/v2-starters-questions-question.mp3": {
+                "offset": 0,
+                "length": 38976
+              },
+              "assets/skill-models/v2-starters-questions-0.mp3": {
+                "offset": 38976,
+                "length": 9600
+              },
+              "assets/skill-models/v2-starters-questions-1.mp3": {
+                "offset": 48576,
+                "length": 9216
+              },
+              "assets/skill-models/v2-starters-questions-2.mp3": {
+                "offset": 57792,
+                "length": 17280
+              }
+            }
+          }
+        },
+        {
+          "id": "objects",
+          "title": "Hỏi đáp với thẻ đồ vật",
+          "part": 3,
+          "questionAudio": "assets/skill-models/v2-starters-objects-question.mp3",
+          "sourcePages": [
+            26
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 26",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Con gọi tên đồ vật trên thẻ, rồi trả lời một câu hỏi quen thuộc về đồ vật đó.",
+          "question": "What's this? What's your favourite animal?",
+          "steps_vi": [
+            "Nhìn thẻ mẹ chọn.",
+            "Nói tên đồ vật.",
+            "Câu hỏi về sở thích thì con trả lời theo chính mình."
+          ],
+          "frames": [
+            {
+              "en": "It's a …",
+              "vi": "Đó là một …"
+            },
+            {
+              "en": "I like …",
+              "vi": "Con thích …"
+            },
+            {
+              "en": "I drink …",
+              "vi": "Con uống …"
+            }
+          ],
+          "model": [
+            {
+              "en": "It's an apple.",
+              "vi": "Đó là một quả táo.",
+              "audio": "assets/skill-models/v2-starters-objects-0.mp3"
+            },
+            {
+              "en": "It's a spider.",
+              "vi": "Đó là một con nhện.",
+              "audio": "assets/skill-models/v2-starters-objects-1.mp3"
+            },
+            {
+              "en": "It's a pencil.",
+              "vi": "Đó là một chiếc bút chì.",
+              "audio": "assets/skill-models/v2-starters-objects-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Nói tên đúng thẻ đang mở.",
+            "Dùng a trước robot, pencil; dùng an trước apple.",
+            "Con có thể thích đồ vật khác với ví dụ."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v2-starters-objects-6d16b7c39597fcfc.bin",
+            "bytes": 57024,
+            "clips": {
+              "assets/skill-models/v2-starters-objects-question.mp3": {
+                "offset": 0,
+                "length": 26304
+              },
+              "assets/skill-models/v2-starters-objects-0.mp3": {
+                "offset": 26304,
+                "length": 9600
+              },
+              "assets/skill-models/v2-starters-objects-1.mp3": {
+                "offset": 35904,
+                "length": 10944
+              },
+              "assets/skill-models/v2-starters-objects-2.mp3": {
+                "offset": 46848,
+                "length": 10176
+              }
+            }
+          }
+        },
+        {
+          "id": "personal",
+          "title": "Một chút về con",
+          "part": 4,
+          "questionAudio": "assets/skill-models/v2-starters-personal-question.mp3",
+          "sourcePages": [],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · dạng hỏi về bản thân",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Mẹ hỏi về con, gia đình hoặc lớp học. Con trả lời điều đúng với mình; các câu dưới chỉ là ví dụ tưởng tượng.",
+          "question": "What's your favourite colour? What do you like doing? What's in your classroom?",
+          "steps_vi": [
+            "Nghe câu hỏi chậm rãi.",
+            "Chọn một ý thật về con.",
+            "Nói một cụm từ hoặc một câu ngắn."
+          ],
+          "frames": [
+            {
+              "en": "My favourite colour is …",
+              "vi": "Màu con thích nhất là …"
+            },
+            {
+              "en": "I like …",
+              "vi": "Con thích …"
+            },
+            {
+              "en": "There is a …",
+              "vi": "Có một …"
+            }
+          ],
+          "model": [
+            {
+              "en": "My favourite colour is blue.",
+              "vi": "Ví dụ: màu yêu thích của con là xanh dương.",
+              "audio": "assets/skill-models/v2-starters-personal-0.mp3"
+            },
+            {
+              "en": "I like drawing.",
+              "vi": "Ví dụ: con thích vẽ.",
+              "audio": "assets/skill-models/v2-starters-personal-1.mp3"
+            },
+            {
+              "en": "There is a board in my classroom.",
+              "vi": "Ví dụ: trong lớp con có một cái bảng.",
+              "audio": "assets/skill-models/v2-starters-personal-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Đổi màu và sở thích cho đúng với con.",
+            "Không cần học thuộc tuổi hoặc thông tin của bạn khác.",
+            "Con nói chậm và tự nhiên nhé."
+          ],
+          "personal": true,
+          "audioPack": {
+            "src": "assets/audio-packs/v2-starters-personal-50fa626a64f300b4.bin",
+            "bytes": 97536,
+            "clips": {
+              "assets/skill-models/v2-starters-personal-question.mp3": {
+                "offset": 0,
+                "length": 45120
+              },
+              "assets/skill-models/v2-starters-personal-0.mp3": {
+                "offset": 45120,
+                "length": 18624
+              },
+              "assets/skill-models/v2-starters-personal-1.mp3": {
+                "offset": 63744,
+                "length": 13056
+              },
+              "assets/skill-models/v2-starters-personal-2.mp3": {
+                "offset": 76800,
+                "length": 20736
+              }
+            }
+          }
+        }
+      ],
+      "writing": {
+        "id": "writing",
+        "title": "Ghép chữ và viết từ",
+        "part": 3,
+        "questionAudio": "assets/skill-models/v2-starters-writing-question.mp3",
+        "sourcePages": [
+          20
+        ],
+        "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 20",
+        "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+        "prompt_vi": "Nhìn tranh và những chữ cái cho sẵn ở Reading & Writing Part 3. Con viết một từ cho mỗi tranh.",
+        "question": "Look at the pictures and the letters. Write the five words.",
+        "steps_vi": [
+          "Nhìn tranh để đoán từ.",
+          "Dùng đủ các chữ cái đã cho, mỗi chữ đúng số lần xuất hiện.",
+          "Đếm chữ và kiểm tra chính tả."
+        ],
+        "frames": [
+          {
+            "en": "one picture → one word",
+            "vi": "một tranh → một từ"
+          }
+        ],
+        "model": [
+          {
+            "en": "paper",
+            "vi": "giấy",
+            "audio": "assets/skill-models/v2-starters-writing-0.mp3"
+          },
+          {
+            "en": "ruler",
+            "vi": "thước kẻ",
+            "audio": "assets/skill-models/v2-starters-writing-1.mp3"
+          },
+          {
+            "en": "eraser",
+            "vi": "cục tẩy",
+            "audio": "assets/skill-models/v2-starters-writing-2.mp3"
+          },
+          {
+            "en": "pencil",
+            "vi": "bút chì",
+            "audio": "assets/skill-models/v2-starters-writing-3.mp3"
+          },
+          {
+            "en": "teacher",
+            "vi": "giáo viên",
+            "audio": "assets/skill-models/v2-starters-writing-4.mp3"
+          }
+        ],
+        "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+        "check_vi": [
+          "Viết từ; phần này không yêu cầu viết câu dài.",
+          "Không chép nhầm từ ví dụ của sách.",
+          "Đọc lại từng chữ một."
+        ],
+        "answerType": "words",
+        "minWords": 0,
+        "audioPack": {
+          "src": "assets/audio-packs/v2-starters-writing-26736644f0fab6af.bin",
+          "bytes": 76416,
+          "clips": {
+            "assets/skill-models/v2-starters-writing-question.mp3": {
+              "offset": 0,
+              "length": 34176
+            },
+            "assets/skill-models/v2-starters-writing-0.mp3": {
+              "offset": 34176,
+              "length": 7296
+            },
+            "assets/skill-models/v2-starters-writing-1.mp3": {
+              "offset": 41472,
+              "length": 7680
+            },
+            "assets/skill-models/v2-starters-writing-2.mp3": {
+              "offset": 49152,
+              "length": 9984
+            },
+            "assets/skill-models/v2-starters-writing-3.mp3": {
+              "offset": 59136,
+              "length": 9024
+            },
+            "assets/skill-models/v2-starters-writing-4.mp3": {
+              "offset": 68160,
+              "length": 8256
+            }
+          }
+        }
+      },
+      "listeningTips": [
+        "Xem tranh trước khi nghe.",
+        "Nghe tên, màu và vị trí.",
+        "Nghe lượt thứ hai để kiểm tra lại."
+      ],
+      "readingTips": [
+        "Nhìn tranh rồi đọc hết câu.",
+        "Đếm chữ cái khi viết một từ.",
+        "Đọc lại yes/no trước khi nộp."
+      ]
+    },
+    "movers": {
+      "levelLabel": "A1 Movers · nói rõ ý, viết trọn câu",
+      "speaking": [
+        {
+          "id": "differences",
+          "title": "Tìm bốn điểm khác nhau",
+          "part": 1,
+          "questionAudio": "assets/skill-models/v2-movers-differences-question.mp3",
+          "sourcePages": [
+            59
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 59",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Con so sánh hai tranh và nói bốn điểm khác nhau. Mỗi điểm có thể nói bằng một câu đơn giản.",
+          "question": "Look at the two pictures. Tell me four differences.",
+          "steps_vi": [
+            "Nhìn cùng một vị trí ở hai tranh.",
+            "Tìm màu sắc, số lượng, đồ vật hoặc vị trí khác nhau.",
+            "Dùng but để nối hai vế nếu con thấy dễ."
+          ],
+          "frames": [
+            {
+              "en": "In this picture, …, but in that picture, …",
+              "vi": "Ở tranh này …, nhưng ở tranh kia …"
+            },
+            {
+              "en": "There is one … / There are two …",
+              "vi": "Có một … / Có hai …"
+            }
+          ],
+          "model": [
+            {
+              "en": "There is one fish here, but there are two fish there.",
+              "vi": "Ở đây có một con cá, còn ở kia có hai con cá.",
+              "audio": "assets/skill-models/v2-movers-differences-0.mp3"
+            },
+            {
+              "en": "The towel is pink here, but it is blue there.",
+              "vi": "Khăn ở đây màu hồng, còn ở kia màu xanh.",
+              "audio": "assets/skill-models/v2-movers-differences-1.mp3"
+            },
+            {
+              "en": "The laptop is on the bed here, but it is under the bed there.",
+              "vi": "Máy tính ở trên giường trong tranh này, nhưng ở dưới giường trong tranh kia.",
+              "audio": "assets/skill-models/v2-movers-differences-2.mp3"
+            },
+            {
+              "en": "The girl is wearing socks here, but she is not wearing socks there.",
+              "vi": "Bạn gái ở đây đi tất, còn ở kia không đi tất.",
+              "audio": "assets/skill-models/v2-movers-differences-3.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "So sánh cùng một chi tiết ở cả hai tranh.",
+            "Dùng is cho một vật, are cho nhiều vật.",
+            "Bông thử tự tìm thêm chi tiết khác với các câu mẫu."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v2-movers-differences-777e8446e862c4df.bin",
+            "bytes": 163200,
+            "clips": {
+              "assets/skill-models/v2-movers-differences-question.mp3": {
+                "offset": 0,
+                "length": 32256
+              },
+              "assets/skill-models/v2-movers-differences-0.mp3": {
+                "offset": 32256,
+                "length": 29184
+              },
+              "assets/skill-models/v2-movers-differences-1.mp3": {
+                "offset": 61440,
+                "length": 27840
+              },
+              "assets/skill-models/v2-movers-differences-2.mp3": {
+                "offset": 89280,
+                "length": 34944
+              },
+              "assets/skill-models/v2-movers-differences-3.mp3": {
+                "offset": 124224,
+                "length": 38976
+              }
+            }
+          }
+        },
+        {
+          "id": "story",
+          "title": "Kể chuyện qua bốn tranh",
+          "part": 2,
+          "questionAudio": "assets/skill-models/v2-movers-story-question.mp3",
+          "sourcePages": [
+            60
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 60",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Mẹ giới thiệu tranh đầu tiên. Bông nhìn cả bốn tranh rồi kể tiếp ba tranh còn lại, mỗi tranh một hoặc hai câu đơn giản.",
+          "question": "Look at the four pictures. Now tell me the rest of the story.",
+          "steps_vi": [
+            "Nhìn thứ tự 1, 2, 3, 4 trước khi nói.",
+            "Nói ai đang làm gì ở mỗi tranh.",
+            "Nối ý bằng then hoặc in the end nếu con muốn."
+          ],
+          "frames": [
+            {
+              "en": "First, … Then, …",
+              "vi": "Đầu tiên … Sau đó …"
+            },
+            {
+              "en": "He is … / They are …",
+              "vi": "Bạn ấy đang … / Các bạn đang …"
+            }
+          ],
+          "model": [
+            {
+              "en": "Mum gives Charlie and Jack their cinema tickets.",
+              "vi": "Mẹ đưa vé xem phim cho Charlie và Jack.",
+              "audio": "assets/skill-models/v2-movers-story-0.mp3"
+            },
+            {
+              "en": "The wind blows Charlie's ticket away.",
+              "vi": "Gió thổi bay vé của Charlie.",
+              "audio": "assets/skill-models/v2-movers-story-1.mp3"
+            },
+            {
+              "en": "Charlie cannot find his ticket. He asks Mum for help.",
+              "vi": "Charlie không tìm thấy vé và nhờ mẹ giúp.",
+              "audio": "assets/skill-models/v2-movers-story-2.mp3"
+            },
+            {
+              "en": "Jack has caught the ticket in his hat. Now they are happy.",
+              "vi": "Jack đã hứng được chiếc vé trong mũ. Bây giờ các bạn vui rồi.",
+              "audio": "assets/skill-models/v2-movers-story-3.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Kể đúng thứ tự tranh.",
+            "Nói đủ hành động chính; không cần kể thật dài.",
+            "Tên nhân vật có sẵn trên tranh."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v2-movers-story-21628c71b42758d6.bin",
+            "bytes": 163584,
+            "clips": {
+              "assets/skill-models/v2-movers-story-question.mp3": {
+                "offset": 0,
+                "length": 36864
+              },
+              "assets/skill-models/v2-movers-story-0.mp3": {
+                "offset": 36864,
+                "length": 30336
+              },
+              "assets/skill-models/v2-movers-story-1.mp3": {
+                "offset": 67200,
+                "length": 23040
+              },
+              "assets/skill-models/v2-movers-story-2.mp3": {
+                "offset": 90240,
+                "length": 37824
+              },
+              "assets/skill-models/v2-movers-story-3.mp3": {
+                "offset": 128064,
+                "length": 35520
+              }
+            }
+          }
+        },
+        {
+          "id": "odd",
+          "title": "Tranh nào khác nhóm?",
+          "part": 3,
+          "questionAudio": "assets/skill-models/v2-movers-odd-question.mp3",
+          "sourcePages": [
+            61
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 61",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Mỗi hàng có bốn tranh. Con chọn một tranh khác nhóm và giải thích lý do. Có thể có hơn một cách giải thích đúng.",
+          "question": "Which picture is different? Why?",
+          "steps_vi": [
+            "Gọi tên hoặc nhìn kỹ cả bốn tranh.",
+            "Tìm ba tranh có một đặc điểm chung.",
+            "Chọn tranh còn lại và nói lý do ngắn."
+          ],
+          "frames": [
+            {
+              "en": "This one is different because …",
+              "vi": "Tranh này khác vì …"
+            },
+            {
+              "en": "These three …, but this one …",
+              "vi": "Ba tranh này …, còn tranh này …"
+            }
+          ],
+          "model": [
+            {
+              "en": "The book is different because the other three are fruit.",
+              "vi": "Quyển sách khác vì ba tranh còn lại là trái cây.",
+              "audio": "assets/skill-models/v2-movers-odd-0.mp3"
+            },
+            {
+              "en": "The pasta is different because it is hot. The other food is cold.",
+              "vi": "Mì Ý khác vì nó nóng. Những món còn lại nguội hoặc lạnh.",
+              "audio": "assets/skill-models/v2-movers-odd-1.mp3"
+            },
+            {
+              "en": "The woman with curly hair is different. The other three have straight hair.",
+              "vi": "Người phụ nữ tóc xoăn khác. Ba người còn lại có tóc thẳng.",
+              "audio": "assets/skill-models/v2-movers-odd-2.mp3"
+            },
+            {
+              "en": "The girl is different because she is going up the stairs. The other children are going down.",
+              "vi": "Bạn gái khác vì bạn ấy đang đi lên cầu thang. Các bạn còn lại đang đi xuống.",
+              "audio": "assets/skill-models/v2-movers-odd-3.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Chọn một lý do nhìn thấy hoặc suy ra rõ từ tranh.",
+            "Có thể dùng because để giải thích.",
+            "Mẹ chấp nhận cách phân nhóm khác nếu con giải thích hợp lý."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v2-movers-odd-05ce2e771625c18d.bin",
+            "bytes": 182976,
+            "clips": {
+              "assets/skill-models/v2-movers-odd-question.mp3": {
+                "offset": 0,
+                "length": 24576
+              },
+              "assets/skill-models/v2-movers-odd-0.mp3": {
+                "offset": 24576,
+                "length": 28800
+              },
+              "assets/skill-models/v2-movers-odd-1.mp3": {
+                "offset": 53376,
+                "length": 38976
+              },
+              "assets/skill-models/v2-movers-odd-2.mp3": {
+                "offset": 92352,
+                "length": 40704
+              },
+              "assets/skill-models/v2-movers-odd-3.mp3": {
+                "offset": 133056,
+                "length": 49920
+              }
+            }
+          }
+        },
+        {
+          "id": "personal",
+          "title": "Trả lời về cuộc sống của con",
+          "part": 4,
+          "questionAudio": "assets/skill-models/v2-movers-personal-question.mp3",
+          "sourcePages": [],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · dạng hỏi về bản thân",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Con nghe câu hỏi và trả lời bằng một câu, rồi thêm một ý nếu có thể. Các ví dụ là thông tin tưởng tượng để con học cách nói.",
+          "question": "What do you do after school? Who do you play with? What food do you like?",
+          "steps_vi": [
+            "Nghe xem mẹ hỏi về việc gì.",
+            "Nói một câu trả lời đúng với bản thân.",
+            "Thêm người, nơi chốn hoặc thời gian nếu con muốn."
+          ],
+          "frames": [
+            {
+              "en": "After school, I …",
+              "vi": "Sau giờ học, con …"
+            },
+            {
+              "en": "I … with my …",
+              "vi": "Con … cùng …"
+            },
+            {
+              "en": "I like … because …",
+              "vi": "Con thích … vì …"
+            }
+          ],
+          "model": [
+            {
+              "en": "After school, I draw pictures.",
+              "vi": "Ví dụ: sau giờ học, con vẽ tranh.",
+              "audio": "assets/skill-models/v2-movers-personal-0.mp3"
+            },
+            {
+              "en": "I play with my friends at the weekend.",
+              "vi": "Ví dụ: con chơi với bạn vào cuối tuần.",
+              "audio": "assets/skill-models/v2-movers-personal-1.mp3"
+            },
+            {
+              "en": "I like noodles because they are delicious.",
+              "vi": "Ví dụ: con thích mì vì mì ngon.",
+              "audio": "assets/skill-models/v2-movers-personal-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Dùng sở thích và sinh hoạt thật của mình.",
+            "Con có thể nhờ mẹ nhắc lại câu hỏi.",
+            "Một câu rõ ý tốt hơn nhiều câu học thuộc."
+          ],
+          "personal": true,
+          "audioPack": {
+            "src": "assets/audio-packs/v2-movers-personal-a66085bf12325b0e.bin",
+            "bytes": 111360,
+            "clips": {
+              "assets/skill-models/v2-movers-personal-question.mp3": {
+                "offset": 0,
+                "length": 43200
+              },
+              "assets/skill-models/v2-movers-personal-0.mp3": {
+                "offset": 43200,
+                "length": 22464
+              },
+              "assets/skill-models/v2-movers-personal-1.mp3": {
+                "offset": 65664,
+                "length": 21696
+              },
+              "assets/skill-models/v2-movers-personal-2.mp3": {
+                "offset": 87360,
+                "length": 24000
+              }
+            }
+          }
+        }
+      ],
+      "writing": {
+        "id": "writing",
+        "title": "Viết hai câu theo tranh",
+        "part": 6,
+        "questionAudio": "assets/skill-models/v2-movers-writing-question.mp3",
+        "sourcePages": [
+          55,
+          56
+        ],
+        "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 55, 56",
+        "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+        "prompt_vi": "Ở cuối Reading & Writing Part 6, con tự viết hai câu khác nhau về bức tranh. Mỗi câu cần nói đúng một điều con nhìn thấy.",
+        "question": "Look at the picture. Write two different sentences about it.",
+        "steps_vi": [
+          "Chọn hai chi tiết khác nhau trong tranh.",
+          "Mỗi câu có người hoặc vật, rồi thêm việc đang làm hoặc vị trí.",
+          "Viết hoa đầu câu, kiểm tra is/are và dấu chấm."
+        ],
+        "frames": [
+          {
+            "en": "The … is …",
+            "vi": "… đang …"
+          },
+          {
+            "en": "There is a … next to …",
+            "vi": "Có một … bên cạnh …"
+          }
+        ],
+        "model": [
+          {
+            "en": "The man is feeding the birds.",
+            "vi": "Người đàn ông đang cho chim ăn.",
+            "audio": "assets/skill-models/v2-movers-writing-0.mp3"
+          },
+          {
+            "en": "The girl is eating an ice cream.",
+            "vi": "Bạn gái đang ăn kem.",
+            "audio": "assets/skill-models/v2-movers-writing-1.mp3"
+          }
+        ],
+        "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+        "check_vi": [
+          "Hai câu khác ý và đều đúng với tranh.",
+          "Có chủ ngữ và động từ.",
+          "Không có số từ tối thiểu riêng cho hai câu này trong đề mẫu."
+        ],
+        "answerType": "sentences",
+        "minWords": 0,
+        "audioPack": {
+          "src": "assets/audio-packs/v2-movers-writing-8731a5939ca9ae73.bin",
+          "bytes": 78144,
+          "clips": {
+            "assets/skill-models/v2-movers-writing-question.mp3": {
+              "offset": 0,
+              "length": 35520
+            },
+            "assets/skill-models/v2-movers-writing-0.mp3": {
+              "offset": 35520,
+              "length": 19200
+            },
+            "assets/skill-models/v2-movers-writing-1.mp3": {
+              "offset": 54720,
+              "length": 23424
+            }
+          }
+        }
+      },
+      "listeningTips": [
+        "Nhìn câu hỏi và tranh trước.",
+        "Người nói có thể nhắc nhiều đáp án; nghe ý cuối cùng.",
+        "Kiểm tra tên, số và chính tả ở lượt nghe lại."
+      ],
+      "readingTips": [
+        "Đọc cả câu, không chọn chỉ vì thấy một từ quen.",
+        "Dùng ngữ cảnh để điền từ.",
+        "Viết đủ câu ở phần viết theo tranh."
+      ]
+    },
+    "flyers": {
+      "levelLabel": "A2 Flyers · nối ý và giải thích rõ hơn",
+      "speaking": [
+        {
+          "id": "differences",
+          "title": "Nghe mẹ và nêu điểm khác",
+          "part": 1,
+          "questionAudio": "assets/skill-models/v2-flyers-differences-question.mp3",
+          "sourcePages": [
+            93,
+            94
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 93, 94",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Tranh PDF 93 là tranh của con, PDF 94 là tranh để mẹ hỏi. Mẹ nói một chi tiết ở tranh của mẹ; con nói chi tiết tương ứng trong tranh của con.",
+          "question": "In my picture, the helicopter is on the left. What about your picture?",
+          "steps_vi": [
+            "Xem hai tranh cùng mẹ trước.",
+            "Sau đó nhìn tranh của con và nghe từng câu mẹ nói.",
+            "Trả lời bằng In my picture… và nêu điểm khác."
+          ],
+          "frames": [
+            {
+              "en": "In my picture, …",
+              "vi": "Trong tranh của con, …"
+            },
+            {
+              "en": "The … is … / There are …",
+              "vi": "… thì … / Có …"
+            }
+          ],
+          "model": [
+            {
+              "en": "In my picture, the helicopter is on the right.",
+              "vi": "Trong tranh của con, trực thăng ở bên phải.",
+              "audio": "assets/skill-models/v2-flyers-differences-0.mp3"
+            },
+            {
+              "en": "The man has straight hair.",
+              "vi": "Người đàn ông có tóc thẳng.",
+              "audio": "assets/skill-models/v2-flyers-differences-1.mp3"
+            },
+            {
+              "en": "The woman by the flag is wearing a striped shirt.",
+              "vi": "Người phụ nữ cạnh lá cờ đang mặc áo sọc.",
+              "audio": "assets/skill-models/v2-flyers-differences-2.mp3"
+            },
+            {
+              "en": "The boy has a drum.",
+              "vi": "Bạn trai có một chiếc trống.",
+              "audio": "assets/skill-models/v2-flyers-differences-3.mp3"
+            },
+            {
+              "en": "The woman is holding a book.",
+              "vi": "Người phụ nữ đang cầm một quyển sách.",
+              "audio": "assets/skill-models/v2-flyers-differences-4.mp3"
+            },
+            {
+              "en": "The bottom of the boat is green.",
+              "vi": "Phần dưới của chiếc thuyền màu xanh lá.",
+              "audio": "assets/skill-models/v2-flyers-differences-5.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Chỉ trả lời về tranh của con ở PDF 93.",
+            "Nghe hết câu mẹ nói rồi so sánh cùng chi tiết.",
+            "Không cần chép nguyên câu của mẹ."
+          ],
+          "candidatePage": 93,
+          "examinerPage": 94,
+          "audioPack": {
+            "src": "assets/audio-packs/v2-flyers-differences-e42690df84d544d5.bin",
+            "bytes": 170688,
+            "clips": {
+              "assets/skill-models/v2-flyers-differences-question.mp3": {
+                "offset": 0,
+                "length": 42624
+              },
+              "assets/skill-models/v2-flyers-differences-0.mp3": {
+                "offset": 42624,
+                "length": 28224
+              },
+              "assets/skill-models/v2-flyers-differences-1.mp3": {
+                "offset": 70848,
+                "length": 17856
+              },
+              "assets/skill-models/v2-flyers-differences-2.mp3": {
+                "offset": 88704,
+                "length": 27840
+              },
+              "assets/skill-models/v2-flyers-differences-3.mp3": {
+                "offset": 116544,
+                "length": 14784
+              },
+              "assets/skill-models/v2-flyers-differences-4.mp3": {
+                "offset": 131328,
+                "length": 18816
+              },
+              "assets/skill-models/v2-flyers-differences-5.mp3": {
+                "offset": 150144,
+                "length": 20544
+              }
+            }
+          }
+        },
+        {
+          "id": "exchange",
+          "title": "Hỏi và đáp để tìm thông tin",
+          "part": 2,
+          "questionAudio": "assets/skill-models/v2-flyers-exchange-question.mp3",
+          "sourcePages": [
+            95
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 95",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Con dùng bảng PDF 95. Trả lời thông tin con có, rồi đặt câu hỏi để tìm những ô có dấu hỏi. Mẹ dùng bảng PDF 96 và đóng vai người còn lại.",
+          "question": "Answer my questions. Then ask me about Grace’s castle.",
+          "steps_vi": [
+            "Đọc các mục có thông tin trên bảng của con.",
+            "Trả lời câu mẹ hỏi; không đoán ô có dấu hỏi.",
+            "Đổi vai: con dùng What, Where, Who, How old để hỏi thông tin còn thiếu."
+          ],
+          "frames": [
+            {
+              "en": "What is the name of …?",
+              "vi": "Tên của … là gì?"
+            },
+            {
+              "en": "Where is …?",
+              "vi": "… ở đâu?"
+            },
+            {
+              "en": "How old is …?",
+              "vi": "… bao nhiêu tuổi?"
+            }
+          ],
+          "model": [
+            {
+              "en": "Where is George’s castle?",
+              "vi": "Lâu đài của George ở đâu?",
+              "audio": "assets/skill-models/v2-flyers-exchange-0.mp3",
+              "role": "examiner"
+            },
+            {
+              "en": "It is on a mountain.",
+              "vi": "Nó ở trên núi.",
+              "audio": "assets/skill-models/v2-flyers-exchange-1.mp3",
+              "role": "child"
+            },
+            {
+              "en": "What is its name?",
+              "vi": "Tên của nó là gì?",
+              "audio": "assets/skill-models/v2-flyers-exchange-2.mp3",
+              "role": "examiner"
+            },
+            {
+              "en": "It is Black Castle.",
+              "vi": "Đó là Black Castle.",
+              "audio": "assets/skill-models/v2-flyers-exchange-3.mp3",
+              "role": "child"
+            },
+            {
+              "en": "What is the name of Grace’s castle?",
+              "vi": "Tên lâu đài của Grace là gì?",
+              "audio": "assets/skill-models/v2-flyers-exchange-4.mp3",
+              "role": "child"
+            },
+            {
+              "en": "It is Silver Castle.",
+              "vi": "Đó là Silver Castle.",
+              "audio": "assets/skill-models/v2-flyers-exchange-5.mp3",
+              "role": "examiner"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Đọc đúng cột thông tin con có.",
+            "Đặt câu hỏi thay vì đoán câu trả lời bị thiếu.",
+            "Hỏi và đáp luân phiên; mẫu có cả lời mẹ và lời con."
+          ],
+          "supportPages": [
+            96
+          ],
+          "candidatePage": 95,
+          "examinerPage": 96,
+          "audioPack": {
+            "src": "assets/audio-packs/v2-flyers-exchange-5eb77cf70cfed2cb.bin",
+            "bytes": 132480,
+            "clips": {
+              "assets/skill-models/v2-flyers-exchange-question.mp3": {
+                "offset": 0,
+                "length": 37056
+              },
+              "assets/skill-models/v2-flyers-exchange-0.mp3": {
+                "offset": 37056,
+                "length": 17856
+              },
+              "assets/skill-models/v2-flyers-exchange-1.mp3": {
+                "offset": 54912,
+                "length": 14016
+              },
+              "assets/skill-models/v2-flyers-exchange-2.mp3": {
+                "offset": 68928,
+                "length": 14016
+              },
+              "assets/skill-models/v2-flyers-exchange-3.mp3": {
+                "offset": 82944,
+                "length": 14016
+              },
+              "assets/skill-models/v2-flyers-exchange-4.mp3": {
+                "offset": 96960,
+                "length": 21696
+              },
+              "assets/skill-models/v2-flyers-exchange-5.mp3": {
+                "offset": 118656,
+                "length": 13824
+              }
+            }
+          }
+        },
+        {
+          "id": "story",
+          "title": "Kể chuyện qua năm tranh",
+          "part": 3,
+          "questionAudio": "assets/skill-models/v2-flyers-story-question.mp3",
+          "sourcePages": [
+            97
+          ],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 97",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Đề Flyers có năm tranh. Mẹ kể tranh đầu; con kể tiếp bốn tranh còn lại. Mẫu dưới minh họa cả câu chuyện để con nghe và học cách nối ý.",
+          "question": "Look at the five pictures. Now tell me the rest of the story.",
+          "steps_vi": [
+            "Xem cả năm tranh và tên nhân vật.",
+            "Nói hành động chính và điều thay đổi ở mỗi tranh.",
+            "Dùng first, then, after that, finally để nối ý cho dễ hiểu."
+          ],
+          "frames": [
+            {
+              "en": "At first, … Then, …",
+              "vi": "Lúc đầu … Sau đó …"
+            },
+            {
+              "en": "Because …, …",
+              "vi": "Vì … nên …"
+            },
+            {
+              "en": "In the end, …",
+              "vi": "Cuối cùng …"
+            }
+          ],
+          "model": [
+            {
+              "en": "Paul’s parents are going out. He is staying with Grandma.",
+              "vi": "Bố mẹ Paul đi ra ngoài. Bạn ấy ở với bà.",
+              "audio": "assets/skill-models/v2-flyers-story-0.mp3"
+            },
+            {
+              "en": "First, Paul and Grandma play tennis together.",
+              "vi": "Đầu tiên Paul và bà chơi quần vợt cùng nhau.",
+              "audio": "assets/skill-models/v2-flyers-story-1.mp3"
+            },
+            {
+              "en": "Then Grandma rides a skateboard while Paul walks behind her.",
+              "vi": "Sau đó bà đi ván trượt còn Paul đi bộ phía sau.",
+              "audio": "assets/skill-models/v2-flyers-story-2.mp3"
+            },
+            {
+              "en": "Next, they ride horses on the beach.",
+              "vi": "Tiếp theo hai bà cháu cưỡi ngựa trên bãi biển.",
+              "audio": "assets/skill-models/v2-flyers-story-3.mp3"
+            },
+            {
+              "en": "In the evening, Paul is asleep on the sofa. Grandma is playing a video game when his parents come home.",
+              "vi": "Buổi tối Paul ngủ trên ghế dài. Bà đang chơi trò chơi điện tử khi bố mẹ bạn ấy trở về.",
+              "audio": "assets/skill-models/v2-flyers-story-4.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Kể theo đúng thứ tự năm tranh.",
+            "Giữ cách dùng thì nhất quán; mẫu này dùng hiện tại để tả tranh.",
+            "Chấp nhận câu chuyện khác nếu hợp các tranh."
+          ],
+          "audioPack": {
+            "src": "assets/audio-packs/v2-flyers-story-42b36dc43ff3550a.bin",
+            "bytes": 224640,
+            "clips": {
+              "assets/skill-models/v2-flyers-story-question.mp3": {
+                "offset": 0,
+                "length": 37056
+              },
+              "assets/skill-models/v2-flyers-story-0.mp3": {
+                "offset": 37056,
+                "length": 35520
+              },
+              "assets/skill-models/v2-flyers-story-1.mp3": {
+                "offset": 72576,
+                "length": 30720
+              },
+              "assets/skill-models/v2-flyers-story-2.mp3": {
+                "offset": 103296,
+                "length": 34560
+              },
+              "assets/skill-models/v2-flyers-story-3.mp3": {
+                "offset": 137856,
+                "length": 25344
+              },
+              "assets/skill-models/v2-flyers-story-4.mp3": {
+                "offset": 163200,
+                "length": 61440
+              }
+            }
+          }
+        },
+        {
+          "id": "personal",
+          "title": "Trò chuyện và nói thêm một ý",
+          "part": 4,
+          "questionAudio": "assets/skill-models/v2-flyers-personal-question.mp3",
+          "sourcePages": [],
+          "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · dạng hỏi về bản thân",
+          "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+          "prompt_vi": "Con trả lời câu hỏi về bản thân rồi thêm một chi tiết hoặc lý do. Thông tin mẫu là tưởng tượng; hãy đổi thành điều đúng với con.",
+          "question": "What do you like doing at the weekend? Why do you like it? Tell me about your favourite lesson.",
+          "steps_vi": [
+            "Nghe rõ chủ đề của câu hỏi.",
+            "Trả lời trực tiếp một câu.",
+            "Thêm because, thời gian, người cùng làm hoặc một ví dụ."
+          ],
+          "frames": [
+            {
+              "en": "I enjoy … because …",
+              "vi": "Con thích … vì …"
+            },
+            {
+              "en": "Last weekend, I …",
+              "vi": "Cuối tuần trước, con đã …"
+            },
+            {
+              "en": "My favourite … is …",
+              "vi": "… con thích nhất là …"
+            }
+          ],
+          "model": [
+            {
+              "en": "I enjoy drawing at the weekend because I can make pictures for my family.",
+              "vi": "Ví dụ: con thích vẽ cuối tuần vì có thể vẽ tranh tặng gia đình.",
+              "audio": "assets/skill-models/v2-flyers-personal-0.mp3"
+            },
+            {
+              "en": "My favourite lesson is art. I like using lots of colours.",
+              "vi": "Ví dụ: tiết con thích nhất là mỹ thuật. Con thích dùng nhiều màu.",
+              "audio": "assets/skill-models/v2-flyers-personal-1.mp3"
+            },
+            {
+              "en": "Last weekend, I drew a picture of a garden.",
+              "vi": "Ví dụ: cuối tuần trước con vẽ một khu vườn.",
+              "audio": "assets/skill-models/v2-flyers-personal-2.mp3"
+            }
+          ],
+          "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+          "check_vi": [
+            "Trả lời đúng chuyện của con.",
+            "Nếu kể việc đã qua, chú ý động từ quá khứ.",
+            "Không cần nói nhanh; con nói rõ ý nhé."
+          ],
+          "personal": true,
+          "audioPack": {
+            "src": "assets/audio-packs/v2-flyers-personal-0099486ea35f6c57.bin",
+            "bytes": 157440,
+            "clips": {
+              "assets/skill-models/v2-flyers-personal-question.mp3": {
+                "offset": 0,
+                "length": 52800
+              },
+              "assets/skill-models/v2-flyers-personal-0.mp3": {
+                "offset": 52800,
+                "length": 39360
+              },
+              "assets/skill-models/v2-flyers-personal-1.mp3": {
+                "offset": 92160,
+                "length": 35904
+              },
+              "assets/skill-models/v2-flyers-personal-2.mp3": {
+                "offset": 128064,
+                "length": 29376
+              }
+            }
+          }
+        }
+      ],
+      "writing": {
+        "id": "writing",
+        "title": "Viết câu chuyện ít nhất 20 từ",
+        "part": 7,
+        "questionAudio": "assets/skill-models/v2-flyers-writing-question.mp3",
+        "sourcePages": [
+          88
+        ],
+        "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · PDF 88",
+        "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+        "prompt_vi": "Đọc & Viết Part 7 yêu cầu viết câu chuyện theo ba tranh, từ 20 từ trở lên. Con viết đủ ý và nối các sự việc theo thứ tự.",
+        "question": "Look at the three pictures. Write a story of 20 or more words.",
+        "steps_vi": [
+          "Nói thầm ai ở đâu và chuyện gì xảy ra trong từng tranh.",
+          "Viết một câu mở đầu, sự việc tiếp theo và kết thúc.",
+          "Đếm từ, kiểm tra viết hoa, dấu chấm và cách dùng thì."
+        ],
+        "frames": [
+          {
+            "en": "One day, …",
+            "vi": "Một ngày nọ …"
+          },
+          {
+            "en": "Then, …",
+            "vi": "Sau đó …"
+          },
+          {
+            "en": "In the end, …",
+            "vi": "Cuối cùng …"
+          }
+        ],
+        "model": [
+          {
+            "en": "Two children went to the circus.",
+            "vi": "Hai bạn nhỏ đến rạp xiếc.",
+            "audio": "assets/skill-models/v2-flyers-writing-0.mp3"
+          },
+          {
+            "en": "They watched a clown riding a bicycle.",
+            "vi": "Các bạn xem một chú hề đi xe đạp.",
+            "audio": "assets/skill-models/v2-flyers-writing-1.mp3"
+          },
+          {
+            "en": "Then the girl rode another bicycle in the ring.",
+            "vi": "Sau đó bạn gái đi một chiếc xe đạp khác trong vòng sân khấu.",
+            "audio": "assets/skill-models/v2-flyers-writing-2.mp3"
+          },
+          {
+            "en": "They had a lovely time.",
+            "vi": "Các bạn đã có khoảng thời gian rất vui.",
+            "audio": "assets/skill-models/v2-flyers-writing-3.mp3"
+          }
+        ],
+        "modelLabel": "Mẫu tham khảo do khu vườn biên soạn; con có thể trả lời khác nếu đúng tranh.",
+        "check_vi": [
+          "Ít nhất 20 từ theo yêu cầu in trong đề.",
+          "Có ý cho cả ba tranh và thứ tự hợp lý.",
+          "Mẫu này dùng quá khứ; con có thể chọn cách khác nếu dùng đúng và nhất quán."
+        ],
+        "answerType": "story",
+        "minWords": 20,
+        "audioPack": {
+          "src": "assets/audio-packs/v2-flyers-writing-cabf51f7077deb6f.bin",
+          "bytes": 128832,
+          "clips": {
+            "assets/skill-models/v2-flyers-writing-question.mp3": {
+              "offset": 0,
+              "length": 39360
+            },
+            "assets/skill-models/v2-flyers-writing-0.mp3": {
+              "offset": 39360,
+              "length": 21696
+            },
+            "assets/skill-models/v2-flyers-writing-1.mp3": {
+              "offset": 61056,
+              "length": 23424
+            },
+            "assets/skill-models/v2-flyers-writing-2.mp3": {
+              "offset": 84480,
+              "length": 27456
+            },
+            "assets/skill-models/v2-flyers-writing-3.mp3": {
+              "offset": 111936,
+              "length": 16896
+            }
+          }
+        }
+      },
+      "listeningTips": [
+        "Đọc kỹ câu hỏi, nhất là tên và chi tiết cần tìm.",
+        "Nghe ý nghĩa cả cuộc hội thoại.",
+        "Kiểm tra chính tả từ nghe được trước khi chuyển phần."
+      ],
+      "readingTips": [
+        "Đọc đoạn văn để hiểu ý chính trước.",
+        "Đối chiếu từ cần điền với ngữ pháp hai bên chỗ trống.",
+        "Ở phần truyện, kiểm tra đủ 20 từ và đủ ba tranh."
+      ]
+    }
+  }
+}

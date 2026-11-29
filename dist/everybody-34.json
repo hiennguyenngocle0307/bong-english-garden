@@ -1,0 +1,2738 @@
+{
+  "edition": 2,
+  "scope": "Levels 3–4 · Units 1–8 · Lesson 1 và Lesson 2 · 4 mục từ chọn lọc mỗi bài",
+  "sources": [
+    {
+      "id": "oup-eu2-3",
+      "title": "Oxford Everybody Up 2nd Edition · Level 3 · Syllabus",
+      "url": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf"
+    },
+    {
+      "id": "oup-eu2-4",
+      "title": "Oxford Everybody Up 2nd Edition · Level 4 · Syllabus",
+      "url": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "eu-3-u1-l1",
+      "level": "3",
+      "unit": 1,
+      "lesson": 1,
+      "title_vi": "Món ăn vặt và điều con muốn",
+      "title_en": "Things to Eat · Snacks",
+      "unitTitle": "Things to Eat",
+      "edition": 2,
+      "words": [
+        {
+          "en": "gum",
+          "vi": "kẹo cao su",
+          "emoji": "🍬",
+          "audio": "assets/everybody-audio/eu-3-u1-l1-word-0.mp3"
+        },
+        {
+          "en": "popcorn",
+          "vi": "bắp rang",
+          "emoji": "🍿",
+          "audio": "assets/everybody-audio/eu-3-u1-l1-word-1.mp3"
+        },
+        {
+          "en": "peanuts",
+          "vi": "đậu phộng",
+          "emoji": "🥜",
+          "audio": "assets/everybody-audio/eu-3-u1-l1-word-2.mp3"
+        },
+        {
+          "en": "chocolate",
+          "vi": "sô-cô-la",
+          "emoji": "🍫",
+          "audio": "assets/everybody-audio/eu-3-u1-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "I want some/don’t want any gum.\nHe/She wants some/doesn’t want any gum.\nWhat do you want?\nI want some gum.\nWhat does he/she want?\nHe/She wants some gum.",
+        "vi": "Con muốn một ít / không muốn kẹo cao su.\nBạn ấy muốn một ít / không muốn kẹo cao su.\nCon muốn gì?\nCon muốn một ít kẹo cao su.\nBạn ấy muốn gì?\nBạn ấy muốn một ít kẹo cao su.",
+        "explain_vi": "Dùng some trong câu muốn có thứ gì, any trong câu phủ định. Với he/she, chú ý wants và doesn’t want. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "I want some popcorn.",
+          "vi": "Con muốn một ít bắp rang.",
+          "audio": "assets/everybody-audio/eu-3-u1-l1-model-0.mp3"
+        },
+        {
+          "en": "She doesn’t want any chocolate.",
+          "vi": "Bạn ấy không muốn sô-cô-la.",
+          "audio": "assets/everybody-audio/eu-3-u1-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What do you want?",
+          "cue_vi": "Con muốn gì?",
+          "answer_en": "I want some popcorn.",
+          "answer_vi": "Con muốn một ít bắp rang.",
+          "sourceCue_en": "What do you want?",
+          "sourceAnswer_en": "I want some gum.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u1-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u1-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "What does she want?",
+          "cue_vi": "Bạn ấy muốn gì?",
+          "answer_en": "She wants some chocolate.",
+          "answer_vi": "Bạn ấy muốn một ít sô-cô-la.",
+          "sourceCue_en": "What does he/she want?",
+          "sourceAnswer_en": "He/She wants some gum.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u1-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u1-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 1, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u1-l2",
+      "level": "3",
+      "unit": 1,
+      "lesson": 2,
+      "title_vi": "Mình cần những loại rau nào?",
+      "title_en": "Things to Eat · Vegetables",
+      "unitTitle": "Things to Eat",
+      "edition": 2,
+      "words": [
+        {
+          "en": "carrot",
+          "vi": "cà rốt",
+          "emoji": "🥕",
+          "audio": "assets/everybody-audio/eu-3-u1-l2-word-0.mp3"
+        },
+        {
+          "en": "onion",
+          "vi": "hành tây",
+          "emoji": "🧅",
+          "audio": "assets/everybody-audio/eu-3-u1-l2-word-1.mp3"
+        },
+        {
+          "en": "pepper",
+          "vi": "ớt chuông",
+          "emoji": "🫑",
+          "audio": "assets/everybody-audio/eu-3-u1-l2-word-2.mp3"
+        },
+        {
+          "en": "potato",
+          "vi": "khoai tây",
+          "emoji": "🥔",
+          "audio": "assets/everybody-audio/eu-3-u1-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "Do you need any carrots?\nYes, we do.\nNo, we don’t.\nWhat do they need?\nThey need a carrot/some carrots.",
+        "vi": "Mọi người có cần cà rốt không?\nCó, chúng mình cần.\nKhông, chúng mình không cần.\nHọ cần gì?\nHọ cần một củ / một ít cà rốt.",
+        "explain_vi": "Dùng need khi nói thứ cần có. Danh từ đếm được có thể đi với a hoặc some và dạng số nhiều. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "Do you need any potatoes?",
+          "vi": "Mọi người có cần khoai tây không?",
+          "audio": "assets/everybody-audio/eu-3-u1-l2-model-0.mp3"
+        },
+        {
+          "en": "They need some onions.",
+          "vi": "Họ cần một ít hành tây.",
+          "audio": "assets/everybody-audio/eu-3-u1-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Do you need any carrots?",
+          "cue_vi": "Mọi người có cần cà rốt không?",
+          "answer_en": "Yes, we do.",
+          "answer_vi": "Có, chúng mình cần.",
+          "sourceCue_en": "Do you need any carrots?",
+          "sourceAnswer_en": "Yes, we do.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u1-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u1-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "What do they need?",
+          "cue_vi": "Họ cần gì?",
+          "answer_en": "They need some carrots.",
+          "answer_vi": "Họ cần một ít cà rốt.",
+          "sourceCue_en": "What do they need?",
+          "sourceAnswer_en": "They need a carrot/some carrots.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u1-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u1-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 1, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u2-l1",
+      "level": "3",
+      "unit": 2,
+      "lesson": 1,
+      "title_vi": "Tìm địa điểm quanh thị trấn",
+      "title_en": "Around Town · Places to Go",
+      "unitTitle": "Around Town",
+      "edition": 2,
+      "words": [
+        {
+          "en": "park",
+          "vi": "công viên",
+          "emoji": "🏞️",
+          "audio": "assets/everybody-audio/eu-3-u2-l1-word-0.mp3"
+        },
+        {
+          "en": "movie theater",
+          "vi": "rạp chiếu phim",
+          "emoji": "🎬",
+          "audio": "assets/everybody-audio/eu-3-u2-l1-word-1.mp3"
+        },
+        {
+          "en": "supermarket",
+          "vi": "siêu thị",
+          "emoji": "🛒",
+          "audio": "assets/everybody-audio/eu-3-u2-l1-word-2.mp3"
+        },
+        {
+          "en": "post office",
+          "vi": "bưu điện",
+          "emoji": "📮",
+          "audio": "assets/everybody-audio/eu-3-u2-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "Where’s the park?\nIt’s across from the movie theater.\nIt’s between the school and the movie theater.",
+        "vi": "Công viên ở đâu?\nNó ở đối diện rạp chiếu phim.\nNó ở giữa trường học và rạp chiếu phim.",
+        "explain_vi": "Across from là đối diện; between A and B là ở giữa A và B. Con có thể xếp thẻ địa điểm để tập chỉ đường.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "Where’s the post office?",
+          "vi": "Bưu điện ở đâu?",
+          "audio": "assets/everybody-audio/eu-3-u2-l1-model-0.mp3"
+        },
+        {
+          "en": "It’s across from the park.",
+          "vi": "Nó ở đối diện công viên.",
+          "audio": "assets/everybody-audio/eu-3-u2-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Where’s the park?",
+          "cue_vi": "Công viên ở đâu?",
+          "answer_en": "It’s across from the movie theater.",
+          "answer_vi": "Nó ở đối diện rạp chiếu phim.",
+          "sourceCue_en": "Where’s the park?",
+          "sourceAnswer_en": "It’s across from the movie theater.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u2-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u2-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Where’s the park?",
+          "cue_vi": "Công viên ở đâu?",
+          "answer_en": "It’s between the school and the movie theater.",
+          "answer_vi": "Nó ở giữa trường học và rạp chiếu phim.",
+          "sourceCue_en": "Where’s the park?",
+          "sourceAnswer_en": "It’s between the school and the movie theater.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u2-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u2-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 2, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 4,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u2-l2",
+      "level": "3",
+      "unit": 2,
+      "lesson": 2,
+      "title_vi": "Mọi người đang làm gì?",
+      "title_en": "Around Town · Things to Do",
+      "unitTitle": "Around Town",
+      "edition": 2,
+      "words": [
+        {
+          "en": "shop",
+          "vi": "mua sắm",
+          "emoji": "🛍️",
+          "audio": "assets/everybody-audio/eu-3-u2-l2-word-0.mp3"
+        },
+        {
+          "en": "watch a movie",
+          "vi": "xem phim",
+          "emoji": "🎬",
+          "audio": "assets/everybody-audio/eu-3-u2-l2-word-1.mp3"
+        },
+        {
+          "en": "borrow books",
+          "vi": "mượn sách",
+          "emoji": "📚",
+          "audio": "assets/everybody-audio/eu-3-u2-l2-word-2.mp3"
+        },
+        {
+          "en": "buy groceries",
+          "vi": "mua thực phẩm và đồ dùng thiết yếu",
+          "emoji": "🛒",
+          "audio": "assets/everybody-audio/eu-3-u2-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What’s he/she doing at the department store?\nHe’s/She’s shopping. What are they doing at the department store?\nThey’re shopping.",
+        "vi": "Bạn ấy đang làm gì ở cửa hàng bách hóa?\nBạn ấy đang mua sắm. Họ đang làm gì ở cửa hàng bách hóa?\nHọ đang mua sắm.",
+        "explain_vi": "Dùng hiện tại tiếp diễn khi hỏi ai đang làm gì: is/are + động từ thêm -ing. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "What’s she doing at the department store?",
+          "vi": "Bạn ấy đang làm gì ở cửa hàng bách hóa?",
+          "audio": "assets/everybody-audio/eu-3-u2-l2-model-0.mp3"
+        },
+        {
+          "en": "She’s shopping.",
+          "vi": "Bạn ấy đang mua sắm.",
+          "audio": "assets/everybody-audio/eu-3-u2-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What’s she doing at the department store?",
+          "cue_vi": "Bạn ấy đang làm gì ở cửa hàng bách hóa?",
+          "answer_en": "She’s shopping.",
+          "answer_vi": "Bạn ấy đang mua sắm.",
+          "sourceCue_en": "What’s he/she doing at the department store?",
+          "sourceAnswer_en": "He’s/She’s shopping.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u2-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u2-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "What are they doing at the department store?",
+          "cue_vi": "Họ đang làm gì ở cửa hàng bách hóa?",
+          "answer_en": "They’re shopping.",
+          "answer_vi": "Họ đang mua sắm.",
+          "sourceCue_en": "What are they doing at the department store?",
+          "sourceAnswer_en": "They’re shopping.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u2-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u2-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 2, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 4,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u3-l1",
+      "level": "3",
+      "unit": 3,
+      "lesson": 1,
+      "title_vi": "Ai làm việc ở đâu?",
+      "title_en": "People in Town · Occupations",
+      "unitTitle": "People in Town",
+      "edition": 2,
+      "words": [
+        {
+          "en": "cashier",
+          "vi": "nhân viên thu ngân",
+          "emoji": "🧾",
+          "audio": "assets/everybody-audio/eu-3-u3-l1-word-0.mp3"
+        },
+        {
+          "en": "librarian",
+          "vi": "thủ thư",
+          "emoji": "📚",
+          "audio": "assets/everybody-audio/eu-3-u3-l1-word-1.mp3"
+        },
+        {
+          "en": "postal worker",
+          "vi": "nhân viên bưu điện",
+          "emoji": "📮",
+          "audio": "assets/everybody-audio/eu-3-u3-l1-word-2.mp3"
+        },
+        {
+          "en": "salesperson",
+          "vi": "nhân viên bán hàng",
+          "emoji": "🛍️",
+          "audio": "assets/everybody-audio/eu-3-u3-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "Who works at the supermarket?/\nWhere does the cashier work?\nThe cashier works at the supermarket.",
+        "vi": "Ai làm việc ở siêu thị? /\nNhân viên thu ngân làm việc ở đâu?\nNhân viên thu ngân làm việc ở siêu thị.",
+        "explain_vi": "Câu hỏi Where does dùng với một người. Khi trả lời, động từ works có s. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "Where does the librarian work?",
+          "vi": "Thủ thư làm việc ở đâu?",
+          "audio": "assets/everybody-audio/eu-3-u3-l1-model-0.mp3"
+        },
+        {
+          "en": "The librarian works at the library.",
+          "vi": "Thủ thư làm việc ở thư viện.",
+          "audio": "assets/everybody-audio/eu-3-u3-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Who works at the supermarket?",
+          "cue_vi": "Ai làm việc ở siêu thị?",
+          "answer_en": "The cashier works at the supermarket.",
+          "answer_vi": "Nhân viên thu ngân làm việc ở siêu thị.",
+          "sourceCue_en": "Who works at the supermarket?",
+          "sourceAnswer_en": "The cashier works at the supermarket.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u3-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u3-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Where does the cashier work?",
+          "cue_vi": "Nhân viên thu ngân làm việc ở đâu?",
+          "answer_en": "The cashier works at the supermarket.",
+          "answer_vi": "Nhân viên thu ngân làm việc ở siêu thị.",
+          "sourceCue_en": "Where does the cashier work?",
+          "sourceAnswer_en": "The cashier works at the supermarket.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u3-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u3-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 3, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 4,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u3-l2",
+      "level": "3",
+      "unit": 3,
+      "lesson": 2,
+      "title_vi": "Công việc của mỗi người",
+      "title_en": "People in Town · What People Do",
+      "unitTitle": "People in Town",
+      "edition": 2,
+      "words": [
+        {
+          "en": "make food",
+          "vi": "làm đồ ăn",
+          "emoji": "🧑‍🍳",
+          "audio": "assets/everybody-audio/eu-3-u3-l2-word-0.mp3"
+        },
+        {
+          "en": "sell things",
+          "vi": "bán hàng",
+          "emoji": "🛍️",
+          "audio": "assets/everybody-audio/eu-3-u3-l2-word-1.mp3"
+        },
+        {
+          "en": "help sick animals",
+          "vi": "giúp động vật bị bệnh",
+          "emoji": "🐾",
+          "audio": "assets/everybody-audio/eu-3-u3-l2-word-2.mp3"
+        },
+        {
+          "en": "drive buses",
+          "vi": "lái xe buýt",
+          "emoji": "🚌",
+          "audio": "assets/everybody-audio/eu-3-u3-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What does the cook do?\nThe cook makes food.\nDoes the cook make food/sell things?\nYes, he/she does.\nNo, he/she doesn’t.",
+        "vi": "Đầu bếp làm công việc gì?\nĐầu bếp làm đồ ăn.\nĐầu bếp có làm đồ ăn / bán hàng không?\nCó.\nKhông.",
+        "explain_vi": "Dùng does trong câu hỏi và dạng nguyên của động từ. Câu trả lời khẳng định có makes, sells hoặc helps. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "What does the cook do?",
+          "vi": "Đầu bếp làm công việc gì?",
+          "audio": "assets/everybody-audio/eu-3-u3-l2-model-0.mp3"
+        },
+        {
+          "en": "The cook makes food.",
+          "vi": "Đầu bếp làm đồ ăn.",
+          "audio": "assets/everybody-audio/eu-3-u3-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What does the cook do?",
+          "cue_vi": "Đầu bếp làm công việc gì?",
+          "answer_en": "The cook makes food.",
+          "answer_vi": "Đầu bếp làm đồ ăn.",
+          "sourceCue_en": "What does the cook do?",
+          "sourceAnswer_en": "The cook makes food.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u3-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u3-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Does the cook make food?",
+          "cue_vi": "Đầu bếp có làm đồ ăn không?",
+          "answer_en": "Yes, he does.",
+          "answer_vi": "Có.",
+          "sourceCue_en": "Does the cook make food/sell things?",
+          "sourceAnswer_en": "Yes, he/she does.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u3-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u3-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 3, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 4,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u4-l1",
+      "level": "3",
+      "unit": 4,
+      "lesson": 1,
+      "title_vi": "Cùng gặp gỡ gia đình",
+      "title_en": "Getting Together · Family",
+      "unitTitle": "Getting Together",
+      "edition": 2,
+      "words": [
+        {
+          "en": "parents",
+          "vi": "bố mẹ",
+          "emoji": "👨‍👩‍👧",
+          "audio": "assets/everybody-audio/eu-3-u4-l1-word-0.mp3"
+        },
+        {
+          "en": "grandparents",
+          "vi": "ông bà",
+          "emoji": "👵",
+          "audio": "assets/everybody-audio/eu-3-u4-l1-word-1.mp3"
+        },
+        {
+          "en": "aunt",
+          "vi": "cô, dì, bác gái hoặc thím, mợ",
+          "emoji": "👩",
+          "audio": "assets/everybody-audio/eu-3-u4-l1-word-2.mp3"
+        },
+        {
+          "en": "uncle",
+          "vi": "chú, bác trai, cậu hoặc dượng",
+          "emoji": "👨",
+          "audio": "assets/everybody-audio/eu-3-u4-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "They’re Danny’s parents.\nHe’s/She’s Danny’s cousin.\nWho are they?\nThey’re his/her parents.\nWho’s he/she?\nHe’s his/her uncle. She’s his/her aunt.",
+        "vi": "Đó là bố mẹ của Danny.\nĐó là anh, chị hoặc em họ của Danny.\nHọ là ai?\nĐó là bố mẹ của bạn ấy.\nBạn ấy là ai?\nĐó là chú hoặc bác của bạn ấy. Đó là cô hoặc dì của bạn ấy.",
+        "explain_vi": "Tập chỉ gia đình tưởng tượng trong tranh. His/her nói của bạn trai/bạn gái; câu mẫu không mô tả gia đình thật của Bông. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "They’re Danny’s grandparents.",
+          "vi": "Đó là ông bà của Danny.",
+          "audio": "assets/everybody-audio/eu-3-u4-l1-model-0.mp3"
+        },
+        {
+          "en": "He’s her uncle.",
+          "vi": "Đó là chú hoặc bác của bạn ấy.",
+          "audio": "assets/everybody-audio/eu-3-u4-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Who are they?",
+          "cue_vi": "Họ là ai?",
+          "answer_en": "They’re her parents.",
+          "answer_vi": "Đó là bố mẹ của bạn ấy.",
+          "sourceCue_en": "Who are they?",
+          "sourceAnswer_en": "They’re his/her parents.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u4-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u4-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Who’s she?",
+          "cue_vi": "Bạn ấy là ai?",
+          "answer_en": "She’s her aunt.",
+          "answer_vi": "Đó là cô hoặc dì của bạn ấy.",
+          "sourceCue_en": "Who’s he/she?",
+          "sourceAnswer_en": "She’s his/her aunt.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u4-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u4-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 4, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u4-l2",
+      "level": "3",
+      "unit": 4,
+      "lesson": 2,
+      "title_vi": "Đồ dùng trên bàn là của ai?",
+      "title_en": "Getting Together · Things on the Table",
+      "unitTitle": "Getting Together",
+      "edition": 2,
+      "words": [
+        {
+          "en": "fork",
+          "vi": "nĩa",
+          "emoji": "🍴",
+          "audio": "assets/everybody-audio/eu-3-u4-l2-word-0.mp3"
+        },
+        {
+          "en": "knife",
+          "vi": "dao",
+          "emoji": "🔪",
+          "audio": "assets/everybody-audio/eu-3-u4-l2-word-1.mp3"
+        },
+        {
+          "en": "spoon",
+          "vi": "thìa",
+          "emoji": "🥄",
+          "audio": "assets/everybody-audio/eu-3-u4-l2-word-2.mp3"
+        },
+        {
+          "en": "plate",
+          "vi": "đĩa",
+          "emoji": "🍽️",
+          "audio": "assets/everybody-audio/eu-3-u4-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "This fork is mine.\nWhose fork is that?\nIt’s mine.",
+        "vi": "Chiếc nĩa này là của con.\nChiếc nĩa kia là của ai?\nNó là của con.",
+        "explain_vi": "Whose dùng để hỏi của ai. Mine đứng một mình, không thêm danh từ sau mine.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "This spoon is mine.",
+          "vi": "Chiếc thìa này là của con.",
+          "audio": "assets/everybody-audio/eu-3-u4-l2-model-0.mp3"
+        },
+        {
+          "en": "Whose plate is that?",
+          "vi": "Chiếc đĩa kia là của ai?",
+          "audio": "assets/everybody-audio/eu-3-u4-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Whose fork is that?",
+          "cue_vi": "Chiếc nĩa kia là của ai?",
+          "answer_en": "It’s mine.",
+          "answer_vi": "Nó là của con.",
+          "sourceCue_en": "Whose fork is that?",
+          "sourceAnswer_en": "It’s mine.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u4-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u4-l2-answer-0.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 4, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u5-l1",
+      "level": "3",
+      "unit": 5,
+      "lesson": 1,
+      "title_vi": "So sánh người cao hơn",
+      "title_en": "Fun in the Park · Adjectives",
+      "unitTitle": "Fun in the Park",
+      "edition": 2,
+      "words": [
+        {
+          "en": "tall",
+          "vi": "cao",
+          "emoji": "🦒",
+          "audio": "assets/everybody-audio/eu-3-u5-l1-word-0.mp3"
+        },
+        {
+          "en": "short",
+          "vi": "thấp",
+          "emoji": "🐭",
+          "audio": "assets/everybody-audio/eu-3-u5-l1-word-1.mp3"
+        },
+        {
+          "en": "old",
+          "vi": "lớn tuổi",
+          "emoji": "👴",
+          "audio": "assets/everybody-audio/eu-3-u5-l1-word-2.mp3"
+        },
+        {
+          "en": "young",
+          "vi": "trẻ tuổi",
+          "emoji": "🧒",
+          "audio": "assets/everybody-audio/eu-3-u5-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "The girl is tall.\nThe boy is taller.\nWho’s taller, Danny or Julie?\nDanny is taller.",
+        "vi": "Bạn gái cao.\nBạn trai cao hơn.\nAi cao hơn, Danny hay Julie?\nDanny cao hơn.",
+        "explain_vi": "Thêm -er khi so sánh: tall → taller, young → younger. Con so sánh hai nhân vật tưởng tượng.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "Who’s taller, the girl or the boy?",
+          "vi": "Ai cao hơn, bạn gái hay bạn trai?",
+          "audio": "assets/everybody-audio/eu-3-u5-l1-model-0.mp3"
+        },
+        {
+          "en": "The boy is taller.",
+          "vi": "Bạn trai cao hơn.",
+          "audio": "assets/everybody-audio/eu-3-u5-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Who’s taller, Danny or Julie?",
+          "cue_vi": "Ai cao hơn, Danny hay Julie?",
+          "answer_en": "Danny is taller.",
+          "answer_vi": "Danny cao hơn.",
+          "sourceCue_en": "Who’s taller, Danny or Julie?",
+          "sourceAnswer_en": "Danny is taller.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u5-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u5-l1-answer-0.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 5, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 1,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u5-l2",
+      "level": "3",
+      "unit": 5,
+      "lesson": 2,
+      "title_vi": "Dày, mỏng, sạch và bẩn",
+      "title_en": "Fun in the Park · Adjectives",
+      "unitTitle": "Fun in the Park",
+      "edition": 2,
+      "words": [
+        {
+          "en": "thick",
+          "vi": "dày",
+          "emoji": "📚",
+          "audio": "assets/everybody-audio/eu-3-u5-l2-word-0.mp3"
+        },
+        {
+          "en": "thin",
+          "vi": "mỏng",
+          "emoji": "📄",
+          "audio": "assets/everybody-audio/eu-3-u5-l2-word-1.mp3"
+        },
+        {
+          "en": "clean",
+          "vi": "sạch",
+          "emoji": "✨",
+          "audio": "assets/everybody-audio/eu-3-u5-l2-word-2.mp3"
+        },
+        {
+          "en": "dirty",
+          "vi": "bẩn",
+          "emoji": "🟤",
+          "audio": "assets/everybody-audio/eu-3-u5-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "The red socks are thicker than the blue socks.\nIs the red sweater thicker/thinner than the blue sweater?\nYes, it is.\nNo, it isn’t.",
+        "vi": "Những chiếc tất đỏ dày hơn những chiếc tất xanh.\nÁo len đỏ dày hơn / mỏng hơn áo len xanh phải không?\nĐúng rồi.\nKhông phải.",
+        "explain_vi": "Dùng tính từ so sánh hơn + than. Thick → thicker; thin → thinner; clean → cleaner. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "These socks are thinner than those socks.",
+          "vi": "Những chiếc tất này mỏng hơn những chiếc tất kia.",
+          "audio": "assets/everybody-audio/eu-3-u5-l2-model-0.mp3"
+        },
+        {
+          "en": "The green sweater is cleaner than the red sweater.",
+          "vi": "Áo len xanh sạch hơn áo len đỏ.",
+          "audio": "assets/everybody-audio/eu-3-u5-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Is the red sweater thicker than the blue sweater?",
+          "cue_vi": "Áo len đỏ dày hơn áo len xanh phải không?",
+          "answer_en": "Yes, it is.",
+          "answer_vi": "Đúng vậy.",
+          "sourceCue_en": "Is the red sweater thicker/thinner than the blue sweater?",
+          "sourceAnswer_en": "Yes, it is.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u5-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u5-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Is the red sweater thinner than the blue sweater?",
+          "cue_vi": "Áo len đỏ mỏng hơn áo len xanh phải không?",
+          "answer_en": "No, it isn’t.",
+          "answer_vi": "Không phải.",
+          "sourceCue_en": "Is the red sweater thicker/thinner than the blue sweater?",
+          "sourceAnswer_en": "No, it isn’t.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u5-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u5-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 5, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u6-l1",
+      "level": "3",
+      "unit": 6,
+      "lesson": 1,
+      "title_vi": "Việc nhà trước giờ học",
+      "title_en": "Helping Out · Chores",
+      "unitTitle": "Helping Out",
+      "edition": 2,
+      "words": [
+        {
+          "en": "make my bed",
+          "vi": "dọn giường của con",
+          "emoji": "🛏️",
+          "audio": "assets/everybody-audio/eu-3-u6-l1-word-0.mp3"
+        },
+        {
+          "en": "clean my room",
+          "vi": "dọn phòng của con",
+          "emoji": "🧹",
+          "audio": "assets/everybody-audio/eu-3-u6-l1-word-1.mp3"
+        },
+        {
+          "en": "do laundry",
+          "vi": "giặt đồ",
+          "emoji": "🧺",
+          "audio": "assets/everybody-audio/eu-3-u6-l1-word-2.mp3"
+        },
+        {
+          "en": "walk the dog",
+          "vi": "dắt chó đi dạo",
+          "emoji": "🐕",
+          "audio": "assets/everybody-audio/eu-3-u6-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "I make my bed before school.\nWhen does he/she make his/her bed?\nHe/She makes his/her bed before school.",
+        "vi": "Con dọn giường trước khi đi học.\nBạn ấy dọn giường khi nào?\nBạn ấy dọn giường trước khi đi học.",
+        "explain_vi": "Chú ý đổi my thành his/her khi nói về người khác, và thêm s cho động từ ngôi thứ ba. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "I clean my room before school.",
+          "vi": "Con dọn phòng trước khi đi học.",
+          "audio": "assets/everybody-audio/eu-3-u6-l1-model-0.mp3"
+        },
+        {
+          "en": "She walks the dog after school.",
+          "vi": "Bạn ấy dắt chó đi dạo sau giờ học.",
+          "audio": "assets/everybody-audio/eu-3-u6-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "When does she make her bed?",
+          "cue_vi": "Bạn ấy dọn giường khi nào?",
+          "answer_en": "She makes her bed before school.",
+          "answer_vi": "Bạn ấy dọn giường trước khi đi học.",
+          "sourceCue_en": "When does he/she make his/her bed?",
+          "sourceAnswer_en": "He/She makes his/her bed before school.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u6-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u6-l1-answer-0.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 6, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u6-l2",
+      "level": "3",
+      "unit": 6,
+      "lesson": 2,
+      "title_vi": "Những việc nhà thường làm",
+      "title_en": "Helping Out · Chores",
+      "unitTitle": "Helping Out",
+      "edition": 2,
+      "words": [
+        {
+          "en": "sweep the floor",
+          "vi": "quét sàn nhà",
+          "emoji": "🧹",
+          "audio": "assets/everybody-audio/eu-3-u6-l2-word-0.mp3"
+        },
+        {
+          "en": "take out the garbage",
+          "vi": "mang rác ra ngoài",
+          "emoji": "🗑️",
+          "audio": "assets/everybody-audio/eu-3-u6-l2-word-1.mp3"
+        },
+        {
+          "en": "clean the bathroom",
+          "vi": "dọn phòng tắm",
+          "emoji": "🧽",
+          "audio": "assets/everybody-audio/eu-3-u6-l2-word-2.mp3"
+        },
+        {
+          "en": "wash the car",
+          "vi": "rửa ô tô",
+          "emoji": "🚗",
+          "audio": "assets/everybody-audio/eu-3-u6-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "I always sweep the floor.\nWhat are his/her chores?\nHe/She always sweeps the floor.",
+        "vi": "Con luôn quét sàn nhà.\nViệc nhà của bạn ấy là gì?\nBạn ấy luôn quét sàn nhà.",
+        "explain_vi": "Always thường đứng trước động từ chính. Sweep → sweeps, wash → washes. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "He always takes out the garbage.",
+          "vi": "Bạn ấy luôn mang rác ra ngoài.",
+          "audio": "assets/everybody-audio/eu-3-u6-l2-model-0.mp3"
+        },
+        {
+          "en": "She always washes the car.",
+          "vi": "Bạn ấy luôn rửa ô tô.",
+          "audio": "assets/everybody-audio/eu-3-u6-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What are his chores?",
+          "cue_vi": "Việc nhà của bạn ấy là gì?",
+          "answer_en": "He always sweeps the floor.",
+          "answer_vi": "Bạn ấy luôn quét sàn nhà.",
+          "sourceCue_en": "What are his/her chores?",
+          "sourceAnswer_en": "He/She always sweeps the floor.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u6-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u6-l2-answer-0.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 6, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u7-l1",
+      "level": "3",
+      "unit": 7,
+      "lesson": 1,
+      "title_vi": "Hôm qua bạn ấy ở đâu?",
+      "title_en": "Out and About · Places to Go",
+      "unitTitle": "Out and About",
+      "edition": 2,
+      "words": [
+        {
+          "en": "beach",
+          "vi": "bãi biển",
+          "emoji": "🏖️",
+          "audio": "assets/everybody-audio/eu-3-u7-l1-word-0.mp3"
+        },
+        {
+          "en": "aquarium",
+          "vi": "thủy cung",
+          "emoji": "🐠",
+          "audio": "assets/everybody-audio/eu-3-u7-l1-word-1.mp3"
+        },
+        {
+          "en": "amusement park",
+          "vi": "công viên giải trí",
+          "emoji": "🎡",
+          "audio": "assets/everybody-audio/eu-3-u7-l1-word-2.mp3"
+        },
+        {
+          "en": "museum",
+          "vi": "bảo tàng",
+          "emoji": "🏛️",
+          "audio": "assets/everybody-audio/eu-3-u7-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "Where was he/she yesterday?\nHe/She was at the beach.\nWas he/she at the beach yesterday?\nYes, he/she was.\nNo, he/she wasn’t. He/She was at the aquarium.",
+        "vi": "Hôm qua bạn ấy ở đâu?\nBạn ấy ở bãi biển.\nHôm qua bạn ấy ở bãi biển phải không?\nĐúng vậy.\nKhông, bạn ấy đã ở thủy cung.",
+        "explain_vi": "Was và wasn’t nói vị trí của một người trong quá khứ. Hôm qua dùng yesterday. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "He was at the museum yesterday.",
+          "vi": "Hôm qua bạn ấy ở bảo tàng.",
+          "audio": "assets/everybody-audio/eu-3-u7-l1-model-0.mp3"
+        },
+        {
+          "en": "She wasn’t at the beach.",
+          "vi": "Bạn ấy đã không ở bãi biển.",
+          "audio": "assets/everybody-audio/eu-3-u7-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Where was she yesterday?",
+          "cue_vi": "Hôm qua bạn ấy ở đâu?",
+          "answer_en": "She was at the beach.",
+          "answer_vi": "Bạn ấy ở bãi biển.",
+          "sourceCue_en": "Where was he/she yesterday?",
+          "sourceAnswer_en": "He/She was at the beach.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u7-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u7-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Was she at the beach yesterday?",
+          "cue_vi": "Hôm qua bạn ấy ở bãi biển phải không?",
+          "answer_en": "No, she wasn’t. She was at the aquarium.",
+          "answer_vi": "Không, bạn ấy đã ở thủy cung.",
+          "sourceCue_en": "Was he/she at the beach yesterday?",
+          "sourceAnswer_en": "No, he/she wasn’t. He/She was at the aquarium.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-3-u7-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u7-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 7, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 0,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u7-l2",
+      "level": "3",
+      "unit": 7,
+      "lesson": 2,
+      "title_vi": "Hôm qua họ ở đâu?",
+      "title_en": "Out and About · Places to Go",
+      "unitTitle": "Out and About",
+      "edition": 2,
+      "words": [
+        {
+          "en": "bookstore",
+          "vi": "hiệu sách",
+          "emoji": "📚",
+          "audio": "assets/everybody-audio/eu-3-u7-l2-word-0.mp3"
+        },
+        {
+          "en": "pharmacy",
+          "vi": "hiệu thuốc",
+          "emoji": "💊",
+          "audio": "assets/everybody-audio/eu-3-u7-l2-word-1.mp3"
+        },
+        {
+          "en": "toy store",
+          "vi": "cửa hàng đồ chơi",
+          "emoji": "🧸",
+          "audio": "assets/everybody-audio/eu-3-u7-l2-word-2.mp3"
+        },
+        {
+          "en": "hair salon",
+          "vi": "tiệm làm tóc",
+          "emoji": "💇",
+          "audio": "assets/everybody-audio/eu-3-u7-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "Where were they yesterday?\nThey were at the bookstore.\nWere they at the bookstore yesterday?\nYes, they were.\nNo, they weren’t. They were at the pharmacy.",
+        "vi": "Hôm qua họ ở đâu?\nHọ ở hiệu sách.\nHôm qua họ ở hiệu sách phải không?\nĐúng vậy.\nKhông, họ đã ở hiệu thuốc.",
+        "explain_vi": "They đi với were hoặc weren’t khi nói ở đâu trong quá khứ.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "They were at the toy store yesterday.",
+          "vi": "Hôm qua họ ở cửa hàng đồ chơi.",
+          "audio": "assets/everybody-audio/eu-3-u7-l2-model-0.mp3"
+        },
+        {
+          "en": "They weren’t at the hair salon.",
+          "vi": "Họ đã không ở tiệm làm tóc.",
+          "audio": "assets/everybody-audio/eu-3-u7-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Where were they yesterday?",
+          "cue_vi": "Hôm qua họ ở đâu?",
+          "answer_en": "They were at the bookstore.",
+          "answer_vi": "Họ ở hiệu sách.",
+          "sourceCue_en": "Where were they yesterday?",
+          "sourceAnswer_en": "They were at the bookstore.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u7-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u7-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Were they at the bookstore yesterday?",
+          "cue_vi": "Hôm qua họ ở hiệu sách phải không?",
+          "answer_en": "Yes, they were.",
+          "answer_vi": "Đúng vậy.",
+          "sourceCue_en": "Were they at the bookstore yesterday?",
+          "sourceAnswer_en": "Yes, they were.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u7-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u7-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 7, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 4,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u8-l1",
+      "level": "3",
+      "unit": 8,
+      "lesson": 1,
+      "title_vi": "Đồ dùng trước đó ở đâu?",
+      "title_en": "Things We Use · School Supplies",
+      "unitTitle": "Things We Use",
+      "edition": 2,
+      "words": [
+        {
+          "en": "folder",
+          "vi": "bìa đựng tài liệu",
+          "emoji": "📁",
+          "audio": "assets/everybody-audio/eu-3-u8-l1-word-0.mp3"
+        },
+        {
+          "en": "lunchbox",
+          "vi": "hộp cơm",
+          "emoji": "🍱",
+          "audio": "assets/everybody-audio/eu-3-u8-l1-word-1.mp3"
+        },
+        {
+          "en": "water bottle",
+          "vi": "bình nước",
+          "emoji": "💧",
+          "audio": "assets/everybody-audio/eu-3-u8-l1-word-2.mp3"
+        },
+        {
+          "en": "dictionary",
+          "vi": "từ điển",
+          "emoji": "📖",
+          "audio": "assets/everybody-audio/eu-3-u8-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "Where was the folder?\nIt was on the table.\nWhat was on the table?\nA folder was on the table.",
+        "vi": "Bìa đựng tài liệu đã ở đâu?\nNó đã ở trên bàn.\nVật gì đã ở trên bàn?\nMột bìa đựng tài liệu đã ở trên bàn.",
+        "explain_vi": "Hỏi Where was để tìm vị trí trước đó của một vật; What was để hỏi vật nào ở một chỗ.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "Where was the dictionary?",
+          "vi": "Cuốn từ điển đã ở đâu?",
+          "audio": "assets/everybody-audio/eu-3-u8-l1-model-0.mp3"
+        },
+        {
+          "en": "It was on the table.",
+          "vi": "Nó đã ở trên bàn.",
+          "audio": "assets/everybody-audio/eu-3-u8-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Where was the folder?",
+          "cue_vi": "Bìa đựng tài liệu đã ở đâu?",
+          "answer_en": "It was on the table.",
+          "answer_vi": "Nó đã ở trên bàn.",
+          "sourceCue_en": "Where was the folder?",
+          "sourceAnswer_en": "It was on the table.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u8-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u8-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "What was on the table?",
+          "cue_vi": "Vật gì đã ở trên bàn?",
+          "answer_en": "A folder was on the table.",
+          "answer_vi": "Một bìa đựng tài liệu đã ở trên bàn.",
+          "sourceCue_en": "What was on the table?",
+          "sourceAnswer_en": "A folder was on the table.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u8-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u8-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 8, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 5,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-3-u8-l2",
+      "level": "3",
+      "unit": 8,
+      "lesson": 2,
+      "title_vi": "Trước đó có những vật gì?",
+      "title_en": "Things We Use · Art Supplies",
+      "unitTitle": "Things We Use",
+      "edition": 2,
+      "words": [
+        {
+          "en": "magazine",
+          "vi": "tạp chí",
+          "emoji": "📰",
+          "audio": "assets/everybody-audio/eu-3-u8-l2-word-0.mp3"
+        },
+        {
+          "en": "poster",
+          "vi": "áp phích",
+          "emoji": "🖼️",
+          "audio": "assets/everybody-audio/eu-3-u8-l2-word-1.mp3"
+        },
+        {
+          "en": "pencil sharpener",
+          "vi": "gọt bút chì",
+          "emoji": "✏️",
+          "audio": "assets/everybody-audio/eu-3-u8-l2-word-2.mp3"
+        },
+        {
+          "en": "paintbrush",
+          "vi": "cọ vẽ",
+          "emoji": "🖌️",
+          "audio": "assets/everybody-audio/eu-3-u8-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "There were some/weren’t any magazines on the table.\nWere there any magazines on the table?\nYes, there were./ No, there weren’t.",
+        "vi": "Đã có một số / không có tạp chí nào trên bàn.\nTrước đó có tạp chí trên bàn không?\nCó. / Không.",
+        "explain_vi": "There were some dùng cho khẳng định số nhiều; there weren’t any dùng cho phủ định. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "There were some posters on the table.",
+          "vi": "Đã có vài tấm áp phích trên bàn.",
+          "audio": "assets/everybody-audio/eu-3-u8-l2-model-0.mp3"
+        },
+        {
+          "en": "There weren’t any paintbrushes on the table.",
+          "vi": "Đã không có chiếc cọ vẽ nào trên bàn.",
+          "audio": "assets/everybody-audio/eu-3-u8-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Were there any magazines on the table?",
+          "cue_vi": "Trước đó có tạp chí trên bàn không?",
+          "answer_en": "Yes, there were.",
+          "answer_vi": "Có.",
+          "sourceCue_en": "Were there any magazines on the table?",
+          "sourceAnswer_en": "Yes, there were.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u8-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u8-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Were there any magazines on the table?",
+          "cue_vi": "Trước đó có tạp chí trên bàn không?",
+          "answer_en": "No, there weren’t.",
+          "answer_vi": "Không.",
+          "sourceCue_en": "Were there any magazines on the table?",
+          "sourceAnswer_en": "No, there weren’t.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-3-u8-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-3-u8-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/07/EverybodyUp2ndEd-3-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 3 · Unit 8, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 5,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u1-l1",
+      "level": "4",
+      "unit": 1,
+      "lesson": 1,
+      "title_vi": "Sở thích khi đi dã ngoại",
+      "title_en": "Fun Outdoors · Camping",
+      "unitTitle": "Fun Outdoors",
+      "edition": 2,
+      "words": [
+        {
+          "en": "climb",
+          "vi": "leo trèo",
+          "emoji": "🧗",
+          "audio": "assets/everybody-audio/eu-4-u1-l1-word-0.mp3"
+        },
+        {
+          "en": "hike",
+          "vi": "đi bộ đường dài",
+          "emoji": "🥾",
+          "audio": "assets/everybody-audio/eu-4-u1-l1-word-1.mp3"
+        },
+        {
+          "en": "canoe",
+          "vi": "chèo xuồng",
+          "emoji": "🛶",
+          "audio": "assets/everybody-audio/eu-4-u1-l1-word-2.mp3"
+        },
+        {
+          "en": "fish",
+          "vi": "câu cá",
+          "emoji": "🎣",
+          "audio": "assets/everybody-audio/eu-4-u1-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What does he/she like doing?\nHe/She likes climbing.\nDoes he/she like climbing?\nYes, he/she likes it a lot.\nNo, he/she doesn’t like it at all.",
+        "vi": "Bạn ấy thích làm gì?\nBạn ấy thích leo trèo.\nBạn ấy có thích leo trèo không?\nCó, bạn ấy rất thích.\nKhông, bạn ấy hoàn toàn không thích.",
+        "explain_vi": "Sau like doing dùng động từ thêm -ing: climb → climbing, hike → hiking, canoe → canoeing. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "She likes hiking.",
+          "vi": "Bạn ấy thích đi bộ đường dài.",
+          "audio": "assets/everybody-audio/eu-4-u1-l1-model-0.mp3"
+        },
+        {
+          "en": "He doesn’t like fishing at all.",
+          "vi": "Bạn ấy hoàn toàn không thích câu cá.",
+          "audio": "assets/everybody-audio/eu-4-u1-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What does she like doing?",
+          "cue_vi": "Bạn ấy thích làm gì?",
+          "answer_en": "She likes climbing.",
+          "answer_vi": "Bạn ấy thích leo trèo.",
+          "sourceCue_en": "What does he/she like doing?",
+          "sourceAnswer_en": "He/She likes climbing.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u1-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u1-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Does she like climbing?",
+          "cue_vi": "Bạn ấy có thích leo trèo không?",
+          "answer_en": "Yes, she likes it a lot.",
+          "answer_vi": "Có, bạn ấy rất thích.",
+          "sourceCue_en": "Does he/she like climbing?",
+          "sourceAnswer_en": "Yes, he/she likes it a lot.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u1-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u1-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 1, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 1,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u1-l2",
+      "level": "4",
+      "unit": 1,
+      "lesson": 2,
+      "title_vi": "Bạn ấy giỏi môn nào?",
+      "title_en": "Fun Outdoors · Sports",
+      "unitTitle": "Fun Outdoors",
+      "edition": 2,
+      "words": [
+        {
+          "en": "ski",
+          "vi": "trượt tuyết bằng ván đôi",
+          "emoji": "⛷️",
+          "audio": "assets/everybody-audio/eu-4-u1-l2-word-0.mp3"
+        },
+        {
+          "en": "snowboard",
+          "vi": "trượt tuyết bằng ván đơn",
+          "emoji": "🏂",
+          "audio": "assets/everybody-audio/eu-4-u1-l2-word-1.mp3"
+        },
+        {
+          "en": "ice skate",
+          "vi": "trượt băng",
+          "emoji": "⛸️",
+          "audio": "assets/everybody-audio/eu-4-u1-l2-word-2.mp3"
+        },
+        {
+          "en": "in-line skate",
+          "vi": "trượt patin bánh thẳng hàng",
+          "emoji": "🛼",
+          "audio": "assets/everybody-audio/eu-4-u1-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "He’s/She’s good at skiing.\nHe/She isn’t good at skiing.\nIs he/she good at skiing?\nYes, he’s/she’s very good at it.\nNo, he’s/she’s not very good at it.",
+        "vi": "Bạn ấy giỏi trượt tuyết.\nBạn ấy không giỏi trượt tuyết.\nBạn ấy có giỏi trượt tuyết không?\nCó, bạn ấy rất giỏi.\nKhông, bạn ấy không giỏi lắm.",
+        "explain_vi": "Sau good at dùng động từ thêm -ing. Ski → skiing; ice skate → ice skating. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "She’s good at snowboarding.",
+          "vi": "Bạn ấy giỏi trượt tuyết bằng ván đơn.",
+          "audio": "assets/everybody-audio/eu-4-u1-l2-model-0.mp3"
+        },
+        {
+          "en": "He isn’t good at ice skating.",
+          "vi": "Bạn ấy không giỏi trượt băng.",
+          "audio": "assets/everybody-audio/eu-4-u1-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Is she good at skiing?",
+          "cue_vi": "Bạn ấy có giỏi trượt tuyết không?",
+          "answer_en": "Yes, she’s very good at it.",
+          "answer_vi": "Có, bạn ấy rất giỏi.",
+          "sourceCue_en": "Is he/she good at skiing?",
+          "sourceAnswer_en": "Yes, he’s/she’s very good at it.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u1-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u1-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Is he good at skiing?",
+          "cue_vi": "Bạn ấy có giỏi trượt tuyết không?",
+          "answer_en": "No, he’s not very good at it.",
+          "answer_vi": "Không, bạn ấy không giỏi lắm.",
+          "sourceCue_en": "Is he/she good at skiing?",
+          "sourceAnswer_en": "No, he’s/she’s not very good at it.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u1-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u1-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 1, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 1,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u2-l1",
+      "level": "4",
+      "unit": 2,
+      "lesson": 1,
+      "title_vi": "So sánh các con vật",
+      "title_en": "Land and Sea · Animals and Insects",
+      "unitTitle": "Land and Sea",
+      "edition": 2,
+      "words": [
+        {
+          "en": "hippopotamus",
+          "vi": "hà mã",
+          "emoji": "🦛",
+          "audio": "assets/everybody-audio/eu-4-u2-l1-word-0.mp3"
+        },
+        {
+          "en": "gorilla",
+          "vi": "khỉ đột",
+          "emoji": "🦍",
+          "audio": "assets/everybody-audio/eu-4-u2-l1-word-1.mp3"
+        },
+        {
+          "en": "panda",
+          "vi": "gấu trúc",
+          "emoji": "🐼",
+          "audio": "assets/everybody-audio/eu-4-u2-l1-word-2.mp3"
+        },
+        {
+          "en": "bee",
+          "vi": "ong",
+          "emoji": "🐝",
+          "audio": "assets/everybody-audio/eu-4-u2-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "The hippopotamus is bigger than the panda.\nThe hippopotamus is the biggest.\nWhich one is the smallest?\nThe bee is the smallest.",
+        "vi": "Hà mã lớn hơn gấu trúc.\nHà mã lớn nhất.\nCon nào nhỏ nhất?\nCon ong nhỏ nhất.",
+        "explain_vi": "Bigger than so sánh hai vật; the biggest hoặc the smallest tìm vật nổi bật nhất trong nhóm.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "The gorilla is bigger than the bee.",
+          "vi": "Khỉ đột lớn hơn con ong.",
+          "audio": "assets/everybody-audio/eu-4-u2-l1-model-0.mp3"
+        },
+        {
+          "en": "The bee is the smallest.",
+          "vi": "Con ong nhỏ nhất.",
+          "audio": "assets/everybody-audio/eu-4-u2-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Which one is the smallest?",
+          "cue_vi": "Con nào nhỏ nhất?",
+          "answer_en": "The bee is the smallest.",
+          "answer_vi": "Con ong nhỏ nhất.",
+          "sourceCue_en": "Which one is the smallest?",
+          "sourceAnswer_en": "The bee is the smallest.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-4-u2-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u2-l1-answer-0.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 2, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 3,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u2-l2",
+      "level": "4",
+      "unit": 2,
+      "lesson": 2,
+      "title_vi": "Có dài bằng nhau không?",
+      "title_en": "Land and Sea · Sea Creatures",
+      "unitTitle": "Land and Sea",
+      "edition": 2,
+      "words": [
+        {
+          "en": "eel",
+          "vi": "cá chình",
+          "emoji": "🐟",
+          "audio": "assets/everybody-audio/eu-4-u2-l2-word-0.mp3"
+        },
+        {
+          "en": "seal",
+          "vi": "hải cẩu",
+          "emoji": "🦭",
+          "audio": "assets/everybody-audio/eu-4-u2-l2-word-1.mp3"
+        },
+        {
+          "en": "dolphin",
+          "vi": "cá heo",
+          "emoji": "🐬",
+          "audio": "assets/everybody-audio/eu-4-u2-l2-word-2.mp3"
+        },
+        {
+          "en": "whale",
+          "vi": "cá voi",
+          "emoji": "🐋",
+          "audio": "assets/everybody-audio/eu-4-u2-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "The eel is/isn’t as long as the seal.\nIs the eel as long as the seal?\nYes, it is.\nNo, it isn’t. It’s shorter.",
+        "vi": "Cá chình dài bằng / không dài bằng hải cẩu.\nCá chình dài bằng hải cẩu phải không?\nĐúng vậy.\nKhông, nó ngắn hơn.",
+        "explain_vi": "As long as nghĩa là dài bằng; not as long as là không dài bằng. Shorter là ngắn hơn. Đây là câu luyện so sánh theo mô hình. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "The dolphin isn’t as long as the whale.",
+          "vi": "Cá heo không dài bằng cá voi.",
+          "audio": "assets/everybody-audio/eu-4-u2-l2-model-0.mp3"
+        },
+        {
+          "en": "The eel is shorter than the whale.",
+          "vi": "Cá chình ngắn hơn cá voi.",
+          "audio": "assets/everybody-audio/eu-4-u2-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "Is the eel as long as the seal?",
+          "cue_vi": "Cá chình dài bằng hải cẩu phải không?",
+          "answer_en": "No, it isn’t. It’s shorter.",
+          "answer_vi": "Không, nó ngắn hơn.",
+          "sourceCue_en": "Is the eel as long as the seal?",
+          "sourceAnswer_en": "No, it isn’t. It’s shorter.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-4-u2-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u2-l2-answer-0.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 2, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 3,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u3-l1",
+      "level": "4",
+      "unit": 3,
+      "lesson": 1,
+      "title_vi": "Miêu tả mái tóc và diện mạo",
+      "title_en": "Appearance · What We Look Like",
+      "unitTitle": "Appearance",
+      "edition": 2,
+      "words": [
+        {
+          "en": "short hair",
+          "vi": "tóc ngắn",
+          "emoji": "👨",
+          "audio": "assets/everybody-audio/eu-4-u3-l1-word-0.mp3"
+        },
+        {
+          "en": "long hair",
+          "vi": "tóc dài",
+          "emoji": "👩",
+          "audio": "assets/everybody-audio/eu-4-u3-l1-word-1.mp3"
+        },
+        {
+          "en": "straight hair",
+          "vi": "tóc thẳng",
+          "emoji": "👧",
+          "audio": "assets/everybody-audio/eu-4-u3-l1-word-2.mp3"
+        },
+        {
+          "en": "curly hair",
+          "vi": "tóc xoăn",
+          "emoji": "🧑‍🦱",
+          "audio": "assets/everybody-audio/eu-4-u3-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What does he/she look like?\nHe/She has short, black hair and brown eyes/glasses/a beard.\nWhich one is your brother/sister?\nHe’s/She’s the one with short, straight, black hair and brown eyes/glasses/a beard.",
+        "vi": "Bạn ấy trông như thế nào?\nBạn ấy có tóc đen ngắn và mắt nâu / đeo kính / có râu.\nNgười nào là anh, chị hoặc em của con?\nĐó là người có tóc đen, ngắn, thẳng và mắt nâu / đeo kính / có râu.",
+        "explain_vi": "What does … look like? hỏi về diện mạo. The one with … dùng để nhận ra một người trong nhóm nhân vật tưởng tượng. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "She has long, curly hair and brown eyes.",
+          "vi": "Bạn ấy có tóc dài xoăn và mắt nâu.",
+          "audio": "assets/everybody-audio/eu-4-u3-l1-model-0.mp3"
+        },
+        {
+          "en": "He’s the one with short, straight hair and glasses.",
+          "vi": "Đó là người có tóc ngắn thẳng và đeo kính.",
+          "audio": "assets/everybody-audio/eu-4-u3-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What does he look like?",
+          "cue_vi": "Bạn ấy trông như thế nào?",
+          "answer_en": "He has short, black hair and brown eyes.",
+          "answer_vi": "Bạn ấy có tóc đen ngắn và mắt nâu.",
+          "sourceCue_en": "What does he/she look like?",
+          "sourceAnswer_en": "He/She has short, black hair and brown eyes/glasses/a beard.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u3-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u3-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Which one is your sister?",
+          "cue_vi": "Người nào là chị hoặc em gái của con?",
+          "answer_en": "She’s the one with short, straight, black hair and brown eyes.",
+          "answer_vi": "Đó là người có tóc đen, ngắn, thẳng và mắt nâu.",
+          "sourceCue_en": "Which one is your brother/sister?",
+          "sourceAnswer_en": "He’s/She’s the one with short, straight, black hair and brown eyes/glasses/a beard.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u3-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u3-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 3, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u3-l2",
+      "level": "4",
+      "unit": 3,
+      "lesson": 2,
+      "title_vi": "Miêu tả các món phụ kiện",
+      "title_en": "Appearance · Accessories",
+      "unitTitle": "Appearance",
+      "edition": 2,
+      "words": [
+        {
+          "en": "watch",
+          "vi": "đồng hồ đeo tay",
+          "emoji": "⌚",
+          "audio": "assets/everybody-audio/eu-4-u3-l2-word-0.mp3"
+        },
+        {
+          "en": "necklace",
+          "vi": "vòng cổ",
+          "emoji": "📿",
+          "audio": "assets/everybody-audio/eu-4-u3-l2-word-1.mp3"
+        },
+        {
+          "en": "earrings",
+          "vi": "khuyên tai",
+          "emoji": "💎",
+          "audio": "assets/everybody-audio/eu-4-u3-l2-word-2.mp3"
+        },
+        {
+          "en": "sunglasses",
+          "vi": "kính râm",
+          "emoji": "🕶️",
+          "audio": "assets/everybody-audio/eu-4-u3-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What does the watch/do the earrings look like?\nIt’s/They’re new and black.\nWhich watch/gloves does he/she want to wear?\nHe/She wants to wear the black one/ones.",
+        "vi": "Đồng hồ / đôi khuyên tai trông như thế nào?\nNó / chúng mới và có màu đen.\nBạn ấy muốn đeo đồng hồ / đôi găng tay nào?\nBạn ấy muốn đeo chiếc / đôi màu đen.",
+        "explain_vi": "Dùng it với một chiếc đồng hồ; they với earrings hoặc sunglasses. One thay cho một vật, ones thay cho nhiều vật. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "What do the sunglasses look like?",
+          "vi": "Chiếc kính râm trông như thế nào?",
+          "audio": "assets/everybody-audio/eu-4-u3-l2-model-0.mp3"
+        },
+        {
+          "en": "They’re new and black.",
+          "vi": "Nó mới và có màu đen.",
+          "audio": "assets/everybody-audio/eu-4-u3-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What does the watch look like?",
+          "cue_vi": "Chiếc đồng hồ trông như thế nào?",
+          "answer_en": "It’s new and black.",
+          "answer_vi": "Nó mới và có màu đen.",
+          "sourceCue_en": "What does the watch/do the earrings look like?",
+          "sourceAnswer_en": "It’s/They’re new and black.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u3-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u3-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Which watch does she want to wear?",
+          "cue_vi": "Bạn ấy muốn đeo chiếc đồng hồ nào?",
+          "answer_en": "She wants to wear the black one.",
+          "answer_vi": "Bạn ấy muốn đeo chiếc màu đen.",
+          "sourceCue_en": "Which watch/gloves does he/she want to wear?",
+          "sourceAnswer_en": "He/She wants to wear the black one/ones.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u3-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u3-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 3, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u4-l1",
+      "level": "4",
+      "unit": 4,
+      "lesson": 1,
+      "title_vi": "Môn thể thao đã chơi hôm qua",
+      "title_en": "Last Week · Sports",
+      "unitTitle": "Last Week",
+      "edition": 2,
+      "words": [
+        {
+          "en": "baseball",
+          "vi": "bóng chày",
+          "emoji": "⚾",
+          "audio": "assets/everybody-audio/eu-4-u4-l1-word-0.mp3"
+        },
+        {
+          "en": "basketball",
+          "vi": "bóng rổ",
+          "emoji": "🏀",
+          "audio": "assets/everybody-audio/eu-4-u4-l1-word-1.mp3"
+        },
+        {
+          "en": "volleyball",
+          "vi": "bóng chuyền",
+          "emoji": "🏐",
+          "audio": "assets/everybody-audio/eu-4-u4-l1-word-2.mp3"
+        },
+        {
+          "en": "tennis",
+          "vi": "quần vợt",
+          "emoji": "🎾",
+          "audio": "assets/everybody-audio/eu-4-u4-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "He/She played baseball yesterday.\nWhat did he/she do yesterday?\nHe/She played baseball yesterday.",
+        "vi": "Hôm qua bạn ấy chơi bóng chày.\nHôm qua bạn ấy đã làm gì?\nHôm qua bạn ấy chơi bóng chày.",
+        "explain_vi": "Câu hỏi dùng did và do; câu trả lời dùng played. Yesterday cho biết việc đã xảy ra hôm qua. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "She played volleyball yesterday.",
+          "vi": "Hôm qua bạn ấy chơi bóng chuyền.",
+          "audio": "assets/everybody-audio/eu-4-u4-l1-model-0.mp3"
+        },
+        {
+          "en": "He played tennis yesterday.",
+          "vi": "Hôm qua bạn ấy chơi quần vợt.",
+          "audio": "assets/everybody-audio/eu-4-u4-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What did she do yesterday?",
+          "cue_vi": "Hôm qua bạn ấy đã làm gì?",
+          "answer_en": "She played baseball yesterday.",
+          "answer_vi": "Hôm qua bạn ấy chơi bóng chày.",
+          "sourceCue_en": "What did he/she do yesterday?",
+          "sourceAnswer_en": "He/She played baseball yesterday.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u4-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u4-l1-answer-0.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 4, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 1,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u4-l2",
+      "level": "4",
+      "unit": 4,
+      "lesson": 2,
+      "title_vi": "Cuối tuần trước con đã làm gì?",
+      "title_en": "Last Week · Activities",
+      "unitTitle": "Last Week",
+      "edition": 2,
+      "words": [
+        {
+          "en": "practice the piano",
+          "vi": "tập đàn piano",
+          "emoji": "🎹",
+          "audio": "assets/everybody-audio/eu-4-u4-l2-word-0.mp3"
+        },
+        {
+          "en": "use the computer",
+          "vi": "sử dụng máy tính",
+          "emoji": "💻",
+          "audio": "assets/everybody-audio/eu-4-u4-l2-word-1.mp3"
+        },
+        {
+          "en": "talk on the phone",
+          "vi": "nói chuyện điện thoại",
+          "emoji": "☎️",
+          "audio": "assets/everybody-audio/eu-4-u4-l2-word-2.mp3"
+        },
+        {
+          "en": "help my parents",
+          "vi": "giúp bố mẹ của con",
+          "emoji": "🤝",
+          "audio": "assets/everybody-audio/eu-4-u4-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What did you do last weekend?\nI practiced the piano.\nDid you practice the piano on Monday?\nYes, I did/No, I didn’t.",
+        "vi": "Cuối tuần trước con đã làm gì?\nCon đã tập đàn piano.\nCon đã tập đàn piano vào thứ Hai phải không?\nĐúng vậy. / Không.",
+        "explain_vi": "Practice → practiced, use → used, talk → talked. Các việc và ngày trong câu là tình huống luyện tập, không phải dữ kiện thật về Bông. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "I used the computer last weekend.",
+          "vi": "Trong tình huống mẫu, con đã dùng máy tính cuối tuần trước.",
+          "audio": "assets/everybody-audio/eu-4-u4-l2-model-0.mp3"
+        },
+        {
+          "en": "I talked on the phone on Monday.",
+          "vi": "Trong tình huống mẫu, con đã nói chuyện điện thoại vào thứ Hai.",
+          "audio": "assets/everybody-audio/eu-4-u4-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What did you do last weekend?",
+          "cue_vi": "Cuối tuần trước con đã làm gì?",
+          "answer_en": "I practiced the piano.",
+          "answer_vi": "Trong vai nhân vật, con đã tập đàn piano.",
+          "sourceCue_en": "What did you do last weekend?",
+          "sourceAnswer_en": "I practiced the piano.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-4-u4-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u4-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Did you practice the piano on Monday?",
+          "cue_vi": "Con đã tập đàn piano vào thứ Hai phải không?",
+          "answer_en": "Yes, I did.",
+          "answer_vi": "Đúng vậy.",
+          "sourceCue_en": "Did you practice the piano on Monday?",
+          "sourceAnswer_en": "Yes, I did",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u4-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u4-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 4, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 5,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u5-l1",
+      "level": "4",
+      "unit": 5,
+      "lesson": 1,
+      "title_vi": "Đã ăn gì và uống gì?",
+      "title_en": "A Day Out · Food and Drink",
+      "unitTitle": "A Day Out",
+      "edition": 2,
+      "words": [
+        {
+          "en": "noodles",
+          "vi": "mì",
+          "emoji": "🍜",
+          "audio": "assets/everybody-audio/eu-4-u5-l1-word-0.mp3"
+        },
+        {
+          "en": "curry",
+          "vi": "cà ri",
+          "emoji": "🍛",
+          "audio": "assets/everybody-audio/eu-4-u5-l1-word-1.mp3"
+        },
+        {
+          "en": "lemonade",
+          "vi": "nước chanh",
+          "emoji": "🍋",
+          "audio": "assets/everybody-audio/eu-4-u5-l1-word-2.mp3"
+        },
+        {
+          "en": "tea",
+          "vi": "trà",
+          "emoji": "🍵",
+          "audio": "assets/everybody-audio/eu-4-u5-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "He/She ate noodles.\nHe/She drank lemonade.\nWhat did he/she eat for lunch?\nHe/she ate noodles.\nWhat did he/she drink with lunch?\nHe/She drank lemonade.",
+        "vi": "Bạn ấy đã ăn mì.\nBạn ấy đã uống nước chanh.\nBạn ấy ăn gì vào bữa trưa?\nBạn ấy đã ăn mì.\nBạn ấy uống gì cùng bữa trưa?\nBạn ấy đã uống nước chanh.",
+        "explain_vi": "Eat đổi thành ate, drink đổi thành drank khi kể chuyện đã xảy ra. Câu hỏi với did giữ eat/drink nguyên dạng. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "She ate curry for lunch.",
+          "vi": "Bạn ấy đã ăn cà ri vào bữa trưa.",
+          "audio": "assets/everybody-audio/eu-4-u5-l1-model-0.mp3"
+        },
+        {
+          "en": "He drank tea with lunch.",
+          "vi": "Bạn ấy đã uống trà cùng bữa trưa.",
+          "audio": "assets/everybody-audio/eu-4-u5-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What did he eat for lunch?",
+          "cue_vi": "Bạn ấy ăn gì vào bữa trưa?",
+          "answer_en": "He ate noodles.",
+          "answer_vi": "Bạn ấy đã ăn mì.",
+          "sourceCue_en": "What did he/she eat for lunch?",
+          "sourceAnswer_en": "He/she ate noodles.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u5-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u5-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "What did she drink with lunch?",
+          "cue_vi": "Bạn ấy uống gì cùng bữa trưa?",
+          "answer_en": "She drank lemonade.",
+          "answer_vi": "Bạn ấy đã uống nước chanh.",
+          "sourceCue_en": "What did he/she drink with lunch?",
+          "sourceAnswer_en": "He/She drank lemonade.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u5-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u5-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 5, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u5-l2",
+      "level": "4",
+      "unit": 5,
+      "lesson": 2,
+      "title_vi": "Những hoạt động trong ngày đi chơi",
+      "title_en": "A Day Out · Things to Do",
+      "unitTitle": "A Day Out",
+      "edition": 2,
+      "words": [
+        {
+          "en": "go bowling",
+          "vi": "chơi bowling",
+          "emoji": "🎳",
+          "audio": "assets/everybody-audio/eu-4-u5-l2-word-0.mp3"
+        },
+        {
+          "en": "take a picture",
+          "vi": "chụp ảnh",
+          "emoji": "📸",
+          "audio": "assets/everybody-audio/eu-4-u5-l2-word-1.mp3"
+        },
+        {
+          "en": "see a parade",
+          "vi": "xem diễu hành",
+          "emoji": "🥁",
+          "audio": "assets/everybody-audio/eu-4-u5-l2-word-2.mp3"
+        },
+        {
+          "en": "have a picnic",
+          "vi": "đi dã ngoại ăn ngoài trời",
+          "emoji": "🧺",
+          "audio": "assets/everybody-audio/eu-4-u5-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What did he/she do yesterday?\nHe/She went bowling.\nWhen did he/she go bowling?\nHe/She went bowling yesterday.",
+        "vi": "Hôm qua bạn ấy đã làm gì?\nBạn ấy đã chơi bowling.\nBạn ấy đã chơi bowling khi nào?\nBạn ấy đã chơi bowling hôm qua.",
+        "explain_vi": "Go → went, take → took, see → saw, have → had. When hỏi thời điểm đã xảy ra. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "She took a picture yesterday.",
+          "vi": "Hôm qua bạn ấy đã chụp ảnh.",
+          "audio": "assets/everybody-audio/eu-4-u5-l2-model-0.mp3"
+        },
+        {
+          "en": "He had a picnic yesterday.",
+          "vi": "Hôm qua bạn ấy đã đi dã ngoại.",
+          "audio": "assets/everybody-audio/eu-4-u5-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What did she do yesterday?",
+          "cue_vi": "Hôm qua bạn ấy đã làm gì?",
+          "answer_en": "She went bowling.",
+          "answer_vi": "Bạn ấy đã chơi bowling.",
+          "sourceCue_en": "What did he/she do yesterday?",
+          "sourceAnswer_en": "He/She went bowling.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u5-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u5-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "When did he go bowling?",
+          "cue_vi": "Bạn ấy đã chơi bowling khi nào?",
+          "answer_en": "He went bowling yesterday.",
+          "answer_vi": "Bạn ấy đã chơi bowling hôm qua.",
+          "sourceCue_en": "When did he/she go bowling?",
+          "sourceAnswer_en": "He/She went bowling yesterday.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u5-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u5-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 5, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 0,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u6-l1",
+      "level": "4",
+      "unit": 6,
+      "lesson": 1,
+      "title_vi": "Sở thích sáng tạo lúc rảnh",
+      "title_en": "Being Creative · The Arts",
+      "unitTitle": "Being Creative",
+      "edition": 2,
+      "words": [
+        {
+          "en": "sing songs",
+          "vi": "hát các bài hát",
+          "emoji": "🎤",
+          "audio": "assets/everybody-audio/eu-4-u6-l1-word-0.mp3"
+        },
+        {
+          "en": "make movies",
+          "vi": "làm phim",
+          "emoji": "🎬",
+          "audio": "assets/everybody-audio/eu-4-u6-l1-word-1.mp3"
+        },
+        {
+          "en": "write stories",
+          "vi": "viết truyện",
+          "emoji": "✍️",
+          "audio": "assets/everybody-audio/eu-4-u6-l1-word-2.mp3"
+        },
+        {
+          "en": "paint pictures",
+          "vi": "vẽ tranh bằng màu",
+          "emoji": "🎨",
+          "audio": "assets/everybody-audio/eu-4-u6-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What does he/she like to do in his/her free time?\nHe/She likes to sing songs.\nDoes he/she like to sing songs in his/her free time? Yes, he/she does. No, he/she doesn’t.\nHe/She likes to make movies.",
+        "vi": "Bạn ấy thích làm gì lúc rảnh?\nBạn ấy thích hát.\nBạn ấy có thích hát lúc rảnh không? Có. Không.\nBạn ấy thích làm phim.",
+        "explain_vi": "Mẫu bài dùng likes to + động từ nguyên dạng để nói sở thích lúc rảnh. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "She likes to write stories in her free time.",
+          "vi": "Bạn ấy thích viết truyện khi rảnh.",
+          "audio": "assets/everybody-audio/eu-4-u6-l1-model-0.mp3"
+        },
+        {
+          "en": "He likes to paint pictures.",
+          "vi": "Bạn ấy thích vẽ tranh bằng màu.",
+          "audio": "assets/everybody-audio/eu-4-u6-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What does she like to do in her free time?",
+          "cue_vi": "Bạn ấy thích làm gì lúc rảnh?",
+          "answer_en": "She likes to sing songs.",
+          "answer_vi": "Bạn ấy thích hát.",
+          "sourceCue_en": "What does he/she like to do in his/her free time?",
+          "sourceAnswer_en": "He/She likes to sing songs.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u6-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u6-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Does she like to sing songs in her free time?",
+          "cue_vi": "Bạn ấy có thích hát lúc rảnh không?",
+          "answer_en": "No, she doesn’t. She likes to make movies.",
+          "answer_vi": "Không, bạn ấy thích làm phim.",
+          "sourceCue_en": "Does he/she like to sing songs in his/her free time?",
+          "sourceAnswer_en": "No, he/she doesn’t.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u6-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u6-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 6, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 5,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u6-l2",
+      "level": "4",
+      "unit": 6,
+      "lesson": 2,
+      "title_vi": "Làm món quà cho ai đó",
+      "title_en": "Being Creative · Making Things",
+      "unitTitle": "Being Creative",
+      "edition": 2,
+      "words": [
+        {
+          "en": "cook dinner",
+          "vi": "nấu bữa tối",
+          "emoji": "🍲",
+          "audio": "assets/everybody-audio/eu-4-u6-l2-word-0.mp3"
+        },
+        {
+          "en": "bake cookies",
+          "vi": "nướng bánh quy",
+          "emoji": "🍪",
+          "audio": "assets/everybody-audio/eu-4-u6-l2-word-1.mp3"
+        },
+        {
+          "en": "make jewelry",
+          "vi": "làm đồ trang sức",
+          "emoji": "📿",
+          "audio": "assets/everybody-audio/eu-4-u6-l2-word-2.mp3"
+        },
+        {
+          "en": "make a card",
+          "vi": "làm thiệp",
+          "emoji": "💌",
+          "audio": "assets/everybody-audio/eu-4-u6-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "He/She cooked dinner for him/her/them.\nWhat did he/she cook for him/her/them?\nHe/She cooked dinner for him/her/them.",
+        "vi": "Bạn ấy đã nấu bữa tối cho cậu ấy / cô ấy / họ.\nBạn ấy đã nấu gì cho cậu ấy / cô ấy / họ?\nBạn ấy đã nấu bữa tối cho cậu ấy / cô ấy / họ.",
+        "explain_vi": "Dùng for + him/her/them khi nói đã làm thứ gì cho ai. Make có quá khứ made. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "He baked cookies for them.",
+          "vi": "Bạn ấy đã nướng bánh quy cho họ.",
+          "audio": "assets/everybody-audio/eu-4-u6-l2-model-0.mp3"
+        },
+        {
+          "en": "She made a card for him.",
+          "vi": "Bạn ấy đã làm một tấm thiệp cho cậu ấy.",
+          "audio": "assets/everybody-audio/eu-4-u6-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What did he cook for them?",
+          "cue_vi": "Bạn ấy đã nấu gì cho họ?",
+          "answer_en": "He cooked dinner for them.",
+          "answer_vi": "Bạn ấy đã nấu bữa tối cho họ.",
+          "sourceCue_en": "What did he/she cook for him/her/them?",
+          "sourceAnswer_en": "He/She cooked dinner for him/her/them.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u6-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u6-l2-answer-0.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 6, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 2,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u7-l1",
+      "level": "4",
+      "unit": 7,
+      "lesson": 1,
+      "title_vi": "Nghề nghiệp khi lớn lên",
+      "title_en": "Things to Be · Careers",
+      "unitTitle": "Things to Be",
+      "edition": 2,
+      "words": [
+        {
+          "en": "actor",
+          "vi": "diễn viên",
+          "emoji": "🎭",
+          "audio": "assets/everybody-audio/eu-4-u7-l1-word-0.mp3"
+        },
+        {
+          "en": "artist",
+          "vi": "họa sĩ hoặc nghệ sĩ mỹ thuật",
+          "emoji": "🎨",
+          "audio": "assets/everybody-audio/eu-4-u7-l1-word-1.mp3"
+        },
+        {
+          "en": "musician",
+          "vi": "nhạc sĩ hoặc người chơi nhạc",
+          "emoji": "🎼",
+          "audio": "assets/everybody-audio/eu-4-u7-l1-word-2.mp3"
+        },
+        {
+          "en": "scientist",
+          "vi": "nhà khoa học",
+          "emoji": "🔬",
+          "audio": "assets/everybody-audio/eu-4-u7-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What do you want to be when you grow up?\nI want to be an actor.\nWhat does he/she want to be when he/she grows up?\nHe/She wants to be an actor.",
+        "vi": "Con muốn làm nghề gì khi lớn lên?\nCon muốn trở thành diễn viên.\nBạn ấy muốn làm nghề gì khi lớn lên?\nBạn ấy muốn trở thành diễn viên.",
+        "explain_vi": "Dùng want to be + nghề nghiệp. Với he/she, dùng wants. Con có thể đóng vai, rồi đổi theo ước mơ của mình. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "I want to be a scientist.",
+          "vi": "Trong vai nhân vật, con muốn trở thành nhà khoa học.",
+          "audio": "assets/everybody-audio/eu-4-u7-l1-model-0.mp3"
+        },
+        {
+          "en": "She wants to be an artist.",
+          "vi": "Bạn ấy muốn trở thành họa sĩ.",
+          "audio": "assets/everybody-audio/eu-4-u7-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What do you want to be when you grow up?",
+          "cue_vi": "Con muốn làm nghề gì khi lớn lên?",
+          "answer_en": "I want to be an actor.",
+          "answer_vi": "Trong vai nhân vật, con muốn trở thành diễn viên.",
+          "sourceCue_en": "What do you want to be when you grow up?",
+          "sourceAnswer_en": "I want to be an actor.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-4-u7-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u7-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "What does she want to be when she grows up?",
+          "cue_vi": "Bạn ấy muốn làm nghề gì khi lớn lên?",
+          "answer_en": "She wants to be an actor.",
+          "answer_vi": "Bạn ấy muốn trở thành diễn viên.",
+          "sourceCue_en": "What does he/she want to be when he/she grows up?",
+          "sourceAnswer_en": "He/She wants to be an actor.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u7-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u7-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 7, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 4,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u7-l2",
+      "level": "4",
+      "unit": 7,
+      "lesson": 2,
+      "title_vi": "Những điều muốn làm trong tương lai",
+      "title_en": "Things to Be · The Future",
+      "unitTitle": "Things to Be",
+      "edition": 2,
+      "words": [
+        {
+          "en": "go to space",
+          "vi": "đi vào không gian",
+          "emoji": "🚀",
+          "audio": "assets/everybody-audio/eu-4-u7-l2-word-0.mp3"
+        },
+        {
+          "en": "fly a helicopter",
+          "vi": "lái trực thăng",
+          "emoji": "🚁",
+          "audio": "assets/everybody-audio/eu-4-u7-l2-word-1.mp3"
+        },
+        {
+          "en": "work with animals",
+          "vi": "làm việc với động vật",
+          "emoji": "🐾",
+          "audio": "assets/everybody-audio/eu-4-u7-l2-word-2.mp3"
+        },
+        {
+          "en": "travel the world",
+          "vi": "đi khắp thế giới",
+          "emoji": "🌍",
+          "audio": "assets/everybody-audio/eu-4-u7-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What do you want to do when you’re older?\nI want to go to space.\nWhat does he/she want to do when he’s/she’s older?\nHe/She wants to go to space.",
+        "vi": "Con muốn làm gì khi lớn hơn?\nCon muốn đi vào không gian.\nBạn ấy muốn làm gì khi lớn hơn?\nBạn ấy muốn đi vào không gian.",
+        "explain_vi": "Dùng want to + hoạt động và when … older để nói điều muốn làm trong tương lai; đây không phải dự đoán chắc chắn. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "I want to work with animals when I’m older.",
+          "vi": "Trong vai nhân vật, con muốn làm việc với động vật khi lớn hơn.",
+          "audio": "assets/everybody-audio/eu-4-u7-l2-model-0.mp3"
+        },
+        {
+          "en": "He wants to travel the world when he’s older.",
+          "vi": "Bạn ấy muốn đi khắp thế giới khi lớn hơn.",
+          "audio": "assets/everybody-audio/eu-4-u7-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What do you want to do when you’re older?",
+          "cue_vi": "Con muốn làm gì khi lớn hơn?",
+          "answer_en": "I want to go to space.",
+          "answer_vi": "Trong vai nhân vật, con muốn đi vào không gian.",
+          "sourceCue_en": "What do you want to do when you’re older?",
+          "sourceAnswer_en": "I want to go to space.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-4-u7-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u7-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "What does he want to do when he’s older?",
+          "cue_vi": "Bạn ấy muốn làm gì khi lớn hơn?",
+          "answer_en": "He wants to go to space.",
+          "answer_vi": "Bạn ấy muốn đi vào không gian.",
+          "sourceCue_en": "What does he/she want to do when he’s/she’s older?",
+          "sourceAnswer_en": "He/She wants to go to space.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u7-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u7-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 7, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 0,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u8-l1",
+      "level": "4",
+      "unit": 8,
+      "lesson": 1,
+      "title_vi": "Kế hoạch trong kỳ nghỉ",
+      "title_en": "On Vacation · Activities",
+      "unitTitle": "On Vacation",
+      "edition": 2,
+      "words": [
+        {
+          "en": "take a boat ride",
+          "vi": "đi thuyền",
+          "emoji": "⛵",
+          "audio": "assets/everybody-audio/eu-4-u8-l1-word-0.mp3"
+        },
+        {
+          "en": "see a show",
+          "vi": "xem một buổi biểu diễn",
+          "emoji": "🎟️",
+          "audio": "assets/everybody-audio/eu-4-u8-l1-word-1.mp3"
+        },
+        {
+          "en": "go on a bus tour",
+          "vi": "đi tham quan bằng xe buýt",
+          "emoji": "🚌",
+          "audio": "assets/everybody-audio/eu-4-u8-l1-word-2.mp3"
+        },
+        {
+          "en": "ride a horse",
+          "vi": "cưỡi ngựa",
+          "emoji": "🐎",
+          "audio": "assets/everybody-audio/eu-4-u8-l1-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What’s he/she going to do on vacation? He’s/She’s going to take a boat ride.\nWhen is he/she going to take a boat ride? He’s/She’s going to take a boat ride tomorrow.",
+        "vi": "Bạn ấy dự định làm gì trong kỳ nghỉ? Bạn ấy dự định đi thuyền.\nBạn ấy dự định đi thuyền khi nào? Bạn ấy dự định đi thuyền ngày mai.",
+        "explain_vi": "Be going to + động từ nguyên dạng nói kế hoạch. Tomorrow chỉ ngày mai; câu mẫu là kế hoạch của nhân vật tưởng tượng. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "She’s going to see a show tomorrow.",
+          "vi": "Ngày mai bạn ấy dự định xem một buổi biểu diễn.",
+          "audio": "assets/everybody-audio/eu-4-u8-l1-model-0.mp3"
+        },
+        {
+          "en": "He’s going to ride a horse tomorrow.",
+          "vi": "Ngày mai bạn ấy dự định cưỡi ngựa.",
+          "audio": "assets/everybody-audio/eu-4-u8-l1-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What’s she going to do on vacation?",
+          "cue_vi": "Bạn ấy dự định làm gì trong kỳ nghỉ?",
+          "answer_en": "She’s going to take a boat ride.",
+          "answer_vi": "Bạn ấy dự định đi thuyền.",
+          "sourceCue_en": "What’s he/she going to do on vacation?",
+          "sourceAnswer_en": "He’s/She’s going to take a boat ride.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u8-l1-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u8-l1-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "When is he going to take a boat ride?",
+          "cue_vi": "Bạn ấy dự định đi thuyền khi nào?",
+          "answer_en": "He’s going to take a boat ride tomorrow.",
+          "answer_vi": "Bạn ấy dự định đi thuyền ngày mai.",
+          "sourceCue_en": "When is he/she going to take a boat ride?",
+          "sourceAnswer_en": "He’s/She’s going to take a boat ride tomorrow.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u8-l1-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u8-l1-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 8, Lesson 1 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 0,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    },
+    {
+      "id": "eu-4-u8-l2",
+      "level": "4",
+      "unit": 8,
+      "lesson": 2,
+      "title_vi": "Mang gì theo chuyến đi?",
+      "title_en": "On Vacation · Things for a Trip",
+      "unitTitle": "On Vacation",
+      "edition": 2,
+      "words": [
+        {
+          "en": "swimsuit",
+          "vi": "đồ bơi",
+          "emoji": "🩱",
+          "audio": "assets/everybody-audio/eu-4-u8-l2-word-0.mp3"
+        },
+        {
+          "en": "towel",
+          "vi": "khăn tắm",
+          "emoji": "🧺",
+          "audio": "assets/everybody-audio/eu-4-u8-l2-word-1.mp3"
+        },
+        {
+          "en": "money",
+          "vi": "tiền",
+          "emoji": "💰",
+          "audio": "assets/everybody-audio/eu-4-u8-l2-word-2.mp3"
+        },
+        {
+          "en": "tent",
+          "vi": "lều",
+          "emoji": "⛺",
+          "audio": "assets/everybody-audio/eu-4-u8-l2-word-3.mp3"
+        }
+      ],
+      "pattern": {
+        "en": "What’s he/she going to take with him/her? He’s/She’s going to take a swimsuit.\nAre they going to take swimsuits with them?\nYes, they are./No, they aren’t.",
+        "vi": "Bạn ấy dự định mang theo gì? Bạn ấy dự định mang theo đồ bơi.\nHọ có dự định mang đồ bơi theo không?\nCó. / Không.",
+        "explain_vi": "Take … with him/her/them nghĩa là mang theo. Đổi is thành are khi chủ ngữ là they. Dấu / trong syllabus gộp nhiều lựa chọn; phần nghe đã tách thành câu hoàn chỉnh, không đọc dấu gạch chéo.",
+        "sourceExact": true
+      },
+      "models": [
+        {
+          "en": "She’s going to take a towel with her.",
+          "vi": "Bạn ấy dự định mang theo một chiếc khăn tắm.",
+          "audio": "assets/everybody-audio/eu-4-u8-l2-model-0.mp3"
+        },
+        {
+          "en": "They’re going to take tents with them.",
+          "vi": "Họ dự định mang theo những chiếc lều.",
+          "audio": "assets/everybody-audio/eu-4-u8-l2-model-1.mp3"
+        }
+      ],
+      "reflex": [
+        {
+          "kind": "qa",
+          "cue_en": "What’s she going to take with her?",
+          "cue_vi": "Bạn ấy dự định mang theo gì?",
+          "answer_en": "She’s going to take a swimsuit.",
+          "answer_vi": "Bạn ấy dự định mang theo đồ bơi.",
+          "sourceCue_en": "What’s he/she going to take with him/her?",
+          "sourceAnswer_en": "He’s/She’s going to take a swimsuit.",
+          "sourceVariant": true,
+          "cue_audio": "assets/everybody-audio/eu-4-u8-l2-cue-0.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u8-l2-answer-0.mp3"
+        },
+        {
+          "kind": "qa",
+          "cue_en": "Are they going to take swimsuits with them?",
+          "cue_vi": "Họ có dự định mang theo đồ bơi không?",
+          "answer_en": "Yes, they are.",
+          "answer_vi": "Có.",
+          "sourceCue_en": "Are they going to take swimsuits with them?",
+          "sourceAnswer_en": "Yes, they are.",
+          "sourceVariant": false,
+          "cue_audio": "assets/everybody-audio/eu-4-u8-l2-cue-1.mp3",
+          "answer_audio": "assets/everybody-audio/eu-4-u8-l2-answer-1.mp3"
+        }
+      ],
+      "question_vi": "Bông nghe từ rồi chọn đúng thẻ. Sau đó, con nghe câu hỏi, thử trả lời và đối chiếu với câu mẫu nhé.",
+      "sourceUrl": "https://www.oup.es/wp-content/uploads/2024/10/EverybodyUp2ndEd-4-tabcont.pdf",
+      "sourcePage": 1,
+      "sourceLabel": "Oxford Everybody Up 2nd Edition · Level 4 · Unit 8, Lesson 2 · syllabus PDF 1",
+      "artAtlas": "upper",
+      "art": 0,
+      "writingPrompt_vi": "Con chọn từ trong bài và viết một câu đúng theo mẫu. Tình huống có thể là tưởng tượng; với câu về bản thân, con đổi chi tiết cho đúng với mình.",
+      "modelLabel": "Câu luyện tập do khu vườn biên soạn; tình huống là đóng vai, không phải thông tin cá nhân của Bông."
+    }
+  ]
+}

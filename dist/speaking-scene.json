@@ -1,0 +1,742 @@
+{
+  "v1": {
+    "image": "assets/speaking-v1/page-26.jpg",
+    "sourcePage": 26,
+    "cardsPage": 27,
+    "sceneSize": {
+      "width": 1323,
+      "height": 935
+    },
+    "coordinateSystem": "normalized-top-left-rectangle-on-scene-image",
+    "dropAnchor": "card-center",
+    "sourceRender": {
+      "pdfClip": [
+        36,
+        50,
+        555,
+        785
+      ],
+      "rotation": 90,
+      "scale": 1.8
+    },
+    "cards": [
+      {
+        "id": "robot",
+        "en": "robot",
+        "vi": "rô-bốt",
+        "image": "assets/speaking-cards-v1/robot.webp",
+        "sourcePage": 27,
+        "sourceCardNumber": 1,
+        "sourceClip": [
+          68.784,
+          43.516,
+          243.446,
+          218.178
+        ]
+      },
+      {
+        "id": "crocodile",
+        "en": "crocodile",
+        "vi": "cá sấu",
+        "image": "assets/speaking-cards-v1/crocodile.webp",
+        "sourcePage": 27,
+        "sourceCardNumber": 2,
+        "sourceClip": [
+          337.733,
+          44.362,
+          512.395,
+          219.024
+        ]
+      },
+      {
+        "id": "carrot",
+        "en": "carrot",
+        "vi": "cà rốt",
+        "image": "assets/speaking-cards-v1/carrot.webp",
+        "sourcePage": 27,
+        "sourceCardNumber": 3,
+        "sourceClip": [
+          68.967,
+          233.401,
+          243.629,
+          408.063
+        ]
+      },
+      {
+        "id": "tshirt",
+        "en": "T-shirt",
+        "vi": "áo phông",
+        "image": "assets/speaking-cards-v1/tshirt.webp",
+        "sourcePage": 27,
+        "sourceCardNumber": 4,
+        "sourceClip": [
+          338.174,
+          232.886,
+          512.836,
+          407.548
+        ]
+      },
+      {
+        "id": "juice",
+        "en": "orange juice",
+        "vi": "nước cam",
+        "image": "assets/speaking-cards-v1/juice.webp",
+        "sourcePage": 27,
+        "sourceCardNumber": 5,
+        "sourceClip": [
+          68.922,
+          422.243,
+          243.998,
+          598.009
+        ]
+      },
+      {
+        "id": "frog",
+        "en": "frog",
+        "vi": "ếch",
+        "image": "assets/speaking-cards-v1/frog.webp",
+        "sourcePage": 27,
+        "sourceCardNumber": 6,
+        "sourceClip": [
+          338.415,
+          422.924,
+          513.077,
+          597.586
+        ]
+      },
+      {
+        "id": "pen",
+        "en": "pen",
+        "vi": "bút mực",
+        "image": "assets/speaking-cards-v1/pen.webp",
+        "sourcePage": 27,
+        "sourceCardNumber": 7,
+        "sourceClip": [
+          68.783,
+          612.125,
+          243.445,
+          786.788
+        ]
+      },
+      {
+        "id": "cap",
+        "en": "cap",
+        "vi": "mũ lưỡi trai",
+        "image": "assets/speaking-cards-v1/cap.webp",
+        "sourcePage": 27,
+        "sourceCardNumber": 8,
+        "sourceClip": [
+          337.558,
+          611.656,
+          512.22,
+          786.318
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "id": "point-door",
+        "kind": "point",
+        "en": "Where is the door?",
+        "vi": "Cửa ra vào ở đâu?",
+        "audio": "assets/speaking-scene-audio/v1-point-door.mp3",
+        "target": {
+          "x": 0.6,
+          "y": 0.035,
+          "w": 0.225,
+          "h": 0.55
+        },
+        "targetLabel": "door"
+      },
+      {
+        "id": "place-robot-chair",
+        "kind": "place",
+        "en": "Put the robot on the red chair.",
+        "vi": "Đặt rô-bốt lên chiếc ghế màu đỏ.",
+        "audio": "assets/speaking-scene-audio/v1-place-robot-chair.mp3",
+        "target": {
+          "x": 0.635,
+          "y": 0.705,
+          "w": 0.145,
+          "h": 0.105
+        },
+        "targetLabel": "red chair seat",
+        "cardId": "robot"
+      },
+      {
+        "id": "point-clock",
+        "kind": "point",
+        "en": "Point to the clock.",
+        "vi": "Chỉ vào chiếc đồng hồ.",
+        "audio": "assets/speaking-scene-audio/v1-point-clock.mp3",
+        "target": {
+          "x": 0.496,
+          "y": 0.035,
+          "w": 0.086,
+          "h": 0.126
+        },
+        "targetLabel": "clock"
+      },
+      {
+        "id": "place-carrot-table",
+        "kind": "place",
+        "en": "Put the carrot on the table.",
+        "vi": "Đặt củ cà rốt lên bàn.",
+        "audio": "assets/speaking-scene-audio/v1-place-carrot-table.mp3",
+        "target": {
+          "x": 0.3,
+          "y": 0.555,
+          "w": 0.315,
+          "h": 0.18
+        },
+        "targetLabel": "table surface",
+        "cardId": "carrot"
+      },
+      {
+        "id": "place-frog-under-table",
+        "kind": "place",
+        "en": "Put the frog under the table.",
+        "vi": "Đặt con ếch ở dưới bàn.",
+        "audio": "assets/speaking-scene-audio/v1-place-frog-under-table.mp3",
+        "target": {
+          "x": 0.365,
+          "y": 0.785,
+          "w": 0.185,
+          "h": 0.155
+        },
+        "targetLabel": "floor below table",
+        "cardId": "frog"
+      },
+      {
+        "id": "point-bananas",
+        "kind": "point",
+        "en": "Where are the bananas?",
+        "vi": "Những quả chuối ở đâu?",
+        "audio": "assets/speaking-scene-audio/v1-point-bananas.mp3",
+        "target": {
+          "x": 0.476,
+          "y": 0.625,
+          "w": 0.092,
+          "h": 0.1
+        },
+        "targetLabel": "bananas on plate"
+      },
+      {
+        "id": "place-crocodile-under-chair",
+        "kind": "place",
+        "en": "Put the crocodile under the red chair.",
+        "vi": "Đặt con cá sấu ở dưới chiếc ghế màu đỏ.",
+        "audio": "assets/speaking-scene-audio/v1-place-crocodile-under-chair.mp3",
+        "target": {
+          "x": 0.656,
+          "y": 0.821,
+          "w": 0.1,
+          "h": 0.12
+        },
+        "targetLabel": "floor below red chair",
+        "cardId": "crocodile"
+      },
+      {
+        "id": "place-juice-milk",
+        "kind": "place",
+        "en": "Put the orange juice on the table, next to the milk.",
+        "vi": "Đặt nước cam lên bàn, bên cạnh chai sữa.",
+        "audio": "assets/speaking-scene-audio/v1-place-juice-milk.mp3",
+        "target": {
+          "x": 0.32,
+          "y": 0.558,
+          "w": 0.095,
+          "h": 0.15
+        },
+        "targetLabel": "table to left of milk bottle",
+        "cardId": "juice"
+      },
+      {
+        "id": "point-window",
+        "kind": "point",
+        "en": "Point to the window.",
+        "vi": "Chỉ vào cửa sổ.",
+        "audio": "assets/speaking-scene-audio/v1-point-window.mp3",
+        "target": {
+          "x": 0.884,
+          "y": 0.035,
+          "w": 0.11,
+          "h": 0.45
+        },
+        "targetLabel": "window at right"
+      },
+      {
+        "id": "place-cap-toybox",
+        "kind": "place",
+        "en": "Put the cap next to the toy box.",
+        "vi": "Đặt chiếc mũ lưỡi trai bên cạnh hộp đồ chơi.",
+        "audio": "assets/speaking-scene-audio/v1-place-cap-toybox.mp3",
+        "target": {
+          "x": 0.8,
+          "y": 0.785,
+          "w": 0.09,
+          "h": 0.12
+        },
+        "targetLabel": "floor to left of toy box",
+        "cardId": "cap"
+      },
+      {
+        "id": "place-pen-clock",
+        "kind": "place",
+        "en": "Put the pen below the clock.",
+        "vi": "Đặt bút mực ở phía dưới đồng hồ.",
+        "audio": "assets/speaking-scene-audio/v1-place-pen-clock.mp3",
+        "target": {
+          "x": 0.5,
+          "y": 0.18,
+          "w": 0.085,
+          "h": 0.135
+        },
+        "targetLabel": "wall below clock",
+        "cardId": "pen"
+      },
+      {
+        "id": "place-tshirt-window",
+        "kind": "place",
+        "en": "Put the T-shirt next to the window.",
+        "vi": "Đặt áo phông ở bên cạnh cửa sổ.",
+        "audio": "assets/speaking-scene-audio/v1-place-tshirt-window.mp3",
+        "target": {
+          "x": 0.823,
+          "y": 0.31,
+          "w": 0.06,
+          "h": 0.175
+        },
+        "targetLabel": "wall to left of window",
+        "cardId": "tshirt"
+      }
+    ],
+    "sourcePdf": "assets/cambridge-sample-volume1.pdf",
+    "sourceLabel": "Cambridge Sample Papers Volume 1 (2018) · Starters Speaking · PDF 26 (scene), 27 (cards)",
+    "notice_vi": "Tranh và thẻ được trích từ sách mẫu của mẹ. Các lượt chỉ và đặt thẻ này do khu vườn biên soạn để luyện thêm, không phải đáp án hay điểm thi Cambridge.",
+    "audioPack": {
+      "src": "assets/audio-packs/scene-v1-8ff0003733d2ba1a.bin",
+      "bytes": 223296,
+      "clips": {
+        "assets/speaking-scene-audio/v1-point-door.mp3": {
+          "offset": 0,
+          "length": 13440
+        },
+        "assets/speaking-scene-audio/v1-place-robot-chair.mp3": {
+          "offset": 13440,
+          "length": 19584
+        },
+        "assets/speaking-scene-audio/v1-point-clock.mp3": {
+          "offset": 33024,
+          "length": 11904
+        },
+        "assets/speaking-scene-audio/v1-place-carrot-table.mp3": {
+          "offset": 44928,
+          "length": 18240
+        },
+        "assets/speaking-scene-audio/v1-place-frog-under-table.mp3": {
+          "offset": 63168,
+          "length": 17664
+        },
+        "assets/speaking-scene-audio/v1-point-bananas.mp3": {
+          "offset": 80832,
+          "length": 14400
+        },
+        "assets/speaking-scene-audio/v1-place-crocodile-under-chair.mp3": {
+          "offset": 95232,
+          "length": 21696
+        },
+        "assets/speaking-scene-audio/v1-place-juice-milk.mp3": {
+          "offset": 116928,
+          "length": 31680
+        },
+        "assets/speaking-scene-audio/v1-point-window.mp3": {
+          "offset": 148608,
+          "length": 13824
+        },
+        "assets/speaking-scene-audio/v1-place-cap-toybox.mp3": {
+          "offset": 162432,
+          "length": 21504
+        },
+        "assets/speaking-scene-audio/v1-place-pen-clock.mp3": {
+          "offset": 183936,
+          "length": 17280
+        },
+        "assets/speaking-scene-audio/v1-place-tshirt-window.mp3": {
+          "offset": 201216,
+          "length": 22080
+        }
+      }
+    }
+  },
+  "v2": {
+    "image": "assets/speaking-v2/page-27.jpg",
+    "sourcePage": 27,
+    "cardsPage": 26,
+    "sceneSize": {
+      "width": 1323,
+      "height": 935
+    },
+    "coordinateSystem": "normalized-top-left-rectangle-on-scene-image",
+    "dropAnchor": "card-center",
+    "sourceRender": {
+      "pdfClip": [
+        36,
+        50,
+        555,
+        785
+      ],
+      "rotation": 90,
+      "scale": 1.8
+    },
+    "cards": [
+      {
+        "id": "apple",
+        "en": "apple",
+        "vi": "quả táo",
+        "image": "assets/speaking-cards-v2/apple.webp",
+        "sourcePage": 26,
+        "sourceCardNumber": 1,
+        "sourceClip": [
+          90.0,
+          48.0,
+          268.8,
+          226.5
+        ]
+      },
+      {
+        "id": "pencil",
+        "en": "pencil",
+        "vi": "bút chì",
+        "image": "assets/speaking-cards-v2/pencil.webp",
+        "sourcePage": 26,
+        "sourceCardNumber": 2,
+        "sourceClip": [
+          313.5,
+          48.0,
+          492.4,
+          226.5
+        ]
+      },
+      {
+        "id": "kite",
+        "en": "kite",
+        "vi": "diều",
+        "image": "assets/speaking-cards-v2/kite.webp",
+        "sourcePage": 26,
+        "sourceCardNumber": 3,
+        "sourceClip": [
+          90.0,
+          232.8,
+          268.8,
+          411.5
+        ]
+      },
+      {
+        "id": "spider",
+        "en": "spider",
+        "vi": "nhện",
+        "image": "assets/speaking-cards-v2/spider.webp",
+        "sourcePage": 26,
+        "sourceCardNumber": 4,
+        "sourceClip": [
+          313.5,
+          232.8,
+          492.4,
+          411.5
+        ]
+      },
+      {
+        "id": "chocolate",
+        "en": "chocolate",
+        "vi": "sô-cô-la",
+        "image": "assets/speaking-cards-v2/chocolate.webp",
+        "sourcePage": 26,
+        "sourceCardNumber": 5,
+        "sourceClip": [
+          90.0,
+          417.5,
+          268.8,
+          596.2
+        ]
+      },
+      {
+        "id": "milk",
+        "en": "milk",
+        "vi": "sữa",
+        "image": "assets/speaking-cards-v2/milk.webp",
+        "sourcePage": 26,
+        "sourceCardNumber": 6,
+        "sourceClip": [
+          313.5,
+          417.5,
+          492.4,
+          596.2
+        ]
+      },
+      {
+        "id": "ruler",
+        "en": "ruler",
+        "vi": "thước kẻ",
+        "image": "assets/speaking-cards-v2/ruler.webp",
+        "sourcePage": 26,
+        "sourceCardNumber": 7,
+        "sourceClip": [
+          90.0,
+          602.1,
+          268.8,
+          780.9
+        ]
+      },
+      {
+        "id": "cupboard",
+        "en": "cupboard",
+        "vi": "tủ đựng đồ",
+        "image": "assets/speaking-cards-v2/cupboard.webp",
+        "sourcePage": 26,
+        "sourceCardNumber": 8,
+        "sourceClip": [
+          313.5,
+          602.1,
+          492.4,
+          780.9
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "id": "point-sun",
+        "kind": "point",
+        "en": "Where is the sun?",
+        "vi": "Mặt trời ở đâu?",
+        "audio": "assets/speaking-scene-audio/v2-point-sun.mp3",
+        "target": {
+          "x": 0.8,
+          "y": 0.061,
+          "w": 0.06,
+          "h": 0.062
+        },
+        "targetLabel": "sun"
+      },
+      {
+        "id": "place-apple-birds",
+        "kind": "place",
+        "en": "Put the apple in front of the birds.",
+        "vi": "Đặt quả táo ở phía trước những con chim.",
+        "audio": "assets/speaking-scene-audio/v2-place-apple-birds.mp3",
+        "target": {
+          "x": 0.85,
+          "y": 0.615,
+          "w": 0.132,
+          "h": 0.108
+        },
+        "targetLabel": "water in front of bird rock",
+        "cardId": "apple"
+      },
+      {
+        "id": "point-birds",
+        "kind": "point",
+        "en": "Point to the two birds.",
+        "vi": "Chỉ vào hai con chim.",
+        "audio": "assets/speaking-scene-audio/v2-point-birds.mp3",
+        "target": {
+          "x": 0.88,
+          "y": 0.46,
+          "w": 0.105,
+          "h": 0.115
+        },
+        "targetLabel": "two birds on rock"
+      },
+      {
+        "id": "place-pencil-boat",
+        "kind": "place",
+        "en": "Put the pencil on the boat.",
+        "vi": "Đặt bút chì lên thuyền.",
+        "audio": "assets/speaking-scene-audio/v2-place-pencil-boat.mp3",
+        "target": {
+          "x": 0.12,
+          "y": 0.43,
+          "w": 0.55,
+          "h": 0.215
+        },
+        "targetLabel": "boat deck, windows and hull",
+        "cardId": "pencil"
+      },
+      {
+        "id": "place-kite-above-boat",
+        "kind": "place",
+        "en": "Put the kite above the boat.",
+        "vi": "Đặt chiếc diều ở phía trên thuyền.",
+        "audio": "assets/speaking-scene-audio/v2-place-kite-above-boat.mp3",
+        "target": {
+          "x": 0.16,
+          "y": 0.12,
+          "w": 0.115,
+          "h": 0.11
+        },
+        "targetLabel": "clear sky above left side of boat",
+        "cardId": "kite"
+      },
+      {
+        "id": "point-trees",
+        "kind": "point",
+        "en": "Where are the trees?",
+        "vi": "Những cái cây ở đâu?",
+        "audio": "assets/speaking-scene-audio/v2-point-trees.mp3",
+        "target": {
+          "x": 0.292,
+          "y": 0.075,
+          "w": 0.235,
+          "h": 0.3
+        },
+        "targetLabel": "two palm trees"
+      },
+      {
+        "id": "place-spider-car",
+        "kind": "place",
+        "en": "Put the spider under the car.",
+        "vi": "Đặt con nhện ở dưới ô tô.",
+        "audio": "assets/speaking-scene-audio/v2-place-spider-car.mp3",
+        "target": {
+          "x": 0.84,
+          "y": 0.36,
+          "w": 0.122,
+          "h": 0.073
+        },
+        "targetLabel": "sand just below car",
+        "cardId": "spider"
+      },
+      {
+        "id": "place-chocolate-girl",
+        "kind": "place",
+        "en": "Put the chocolate next to the girl in the water.",
+        "vi": "Đặt sô-cô-la bên cạnh bạn gái ở dưới nước.",
+        "audio": "assets/speaking-scene-audio/v2-place-chocolate-girl.mp3",
+        "target": {
+          "x": 0.171,
+          "y": 0.7,
+          "w": 0.08,
+          "h": 0.12
+        },
+        "targetLabel": "water to right of waving girl",
+        "cardId": "chocolate"
+      },
+      {
+        "id": "point-car",
+        "kind": "point",
+        "en": "Point to the car.",
+        "vi": "Chỉ vào ô tô.",
+        "audio": "assets/speaking-scene-audio/v2-point-car.mp3",
+        "target": {
+          "x": 0.807,
+          "y": 0.225,
+          "w": 0.165,
+          "h": 0.15
+        },
+        "targetLabel": "car at right"
+      },
+      {
+        "id": "place-milk-below-boat",
+        "kind": "place",
+        "en": "Put the milk below the boat.",
+        "vi": "Đặt sữa ở phía dưới thuyền.",
+        "audio": "assets/speaking-scene-audio/v2-place-milk-below-boat.mp3",
+        "target": {
+          "x": 0.435,
+          "y": 0.748,
+          "w": 0.13,
+          "h": 0.08
+        },
+        "targetLabel": "water immediately below boat",
+        "cardId": "milk"
+      },
+      {
+        "id": "place-ruler-trees",
+        "kind": "place",
+        "en": "Put the ruler between the trees.",
+        "vi": "Đặt thước kẻ ở giữa hai cái cây.",
+        "audio": "assets/speaking-scene-audio/v2-place-ruler-trees.mp3",
+        "target": {
+          "x": 0.372,
+          "y": 0.22,
+          "w": 0.07,
+          "h": 0.13
+        },
+        "targetLabel": "space between palm tree trunks",
+        "cardId": "ruler"
+      },
+      {
+        "id": "place-cupboard-hat",
+        "kind": "place",
+        "en": "Put the cupboard next to the hat.",
+        "vi": "Đặt chiếc tủ bên cạnh chiếc mũ.",
+        "audio": "assets/speaking-scene-audio/v2-place-cupboard-hat.mp3",
+        "target": {
+          "x": 0.45,
+          "y": 0.835,
+          "w": 0.09,
+          "h": 0.1
+        },
+        "targetLabel": "water to left of floating hat",
+        "cardId": "cupboard"
+      }
+    ],
+    "sourcePdf": "assets/cambridge-sample-volume2.pdf",
+    "sourceLabel": "Cambridge Sample Papers Volume 2 (2018) · Starters Speaking · PDF 27 (scene), 26 (cards)",
+    "notice_vi": "Tranh và thẻ được trích từ sách mẫu của mẹ. Các lượt chỉ và đặt thẻ này do khu vườn biên soạn để luyện thêm, không phải đáp án hay điểm thi Cambridge.",
+    "audioPack": {
+      "src": "assets/audio-packs/scene-v2-f5c7d16bcb23744a.bin",
+      "bytes": 207936,
+      "clips": {
+        "assets/speaking-scene-audio/v2-point-sun.mp3": {
+          "offset": 0,
+          "length": 12864
+        },
+        "assets/speaking-scene-audio/v2-place-apple-birds.mp3": {
+          "offset": 12864,
+          "length": 20160
+        },
+        "assets/speaking-scene-audio/v2-point-birds.mp3": {
+          "offset": 33024,
+          "length": 16704
+        },
+        "assets/speaking-scene-audio/v2-place-pencil-boat.mp3": {
+          "offset": 49728,
+          "length": 16704
+        },
+        "assets/speaking-scene-audio/v2-place-kite-above-boat.mp3": {
+          "offset": 66432,
+          "length": 16704
+        },
+        "assets/speaking-scene-audio/v2-point-trees.mp3": {
+          "offset": 83136,
+          "length": 13440
+        },
+        "assets/speaking-scene-audio/v2-place-spider-car.mp3": {
+          "offset": 96576,
+          "length": 19200
+        },
+        "assets/speaking-scene-audio/v2-place-chocolate-girl.mp3": {
+          "offset": 115776,
+          "length": 24576
+        },
+        "assets/speaking-scene-audio/v2-point-car.mp3": {
+          "offset": 140352,
+          "length": 12864
+        },
+        "assets/speaking-scene-audio/v2-place-milk-below-boat.mp3": {
+          "offset": 153216,
+          "length": 17280
+        },
+        "assets/speaking-scene-audio/v2-place-ruler-trees.mp3": {
+          "offset": 170496,
+          "length": 19200
+        },
+        "assets/speaking-scene-audio/v2-place-cupboard-hat.mp3": {
+          "offset": 189696,
+          "length": 18240
+        }
+      }
+    }
+  }
+}

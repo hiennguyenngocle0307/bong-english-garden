@@ -1,0 +1,1140 @@
+{
+  "v1": {
+    "starters": {
+      "page": 5,
+      "image": "assets/exam-v1/page-5.jpg",
+      "imageWidth": 953,
+      "imageHeight": 1348,
+      "names": [
+        {
+          "id": "name-0",
+          "name": "Lucy",
+          "key": "1-0",
+          "x": 0.573455,
+          "y": 0.17462,
+          "w": 0.057772,
+          "h": 0.030156,
+          "anchor": {
+            "x": 0.602341,
+            "y": 0.203589
+          }
+        },
+        {
+          "id": "name-1",
+          "name": "Jill",
+          "key": "1-1",
+          "x": 0.47047,
+          "y": 0.82037,
+          "w": 0.039874,
+          "h": 0.030156,
+          "anchor": {
+            "x": 0.490407,
+            "y": 0.821558
+          }
+        },
+        {
+          "id": "name-2",
+          "name": "Dan",
+          "key": "1-2",
+          "x": 0.758195,
+          "y": 0.82037,
+          "w": 0.05255,
+          "h": 0.030156,
+          "anchor": {
+            "x": 0.78447,
+            "y": 0.821558
+          }
+        },
+        {
+          "id": "name-3",
+          "name": "Ann",
+          "key": "1-3",
+          "x": 0.381309,
+          "y": 0.17462,
+          "w": 0.051939,
+          "h": 0.030156,
+          "anchor": {
+            "x": 0.407279,
+            "y": 0.203589
+          }
+        },
+        {
+          "id": "name-4",
+          "name": "Nick",
+          "key": "1-4",
+          "x": 0.756194,
+          "y": 0.17462,
+          "w": 0.054573,
+          "h": 0.030156,
+          "anchor": {
+            "x": 0.783481,
+            "y": 0.203589
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "person-0",
+          "value": "Lucy: girl behind tree",
+          "label_vi": "Bạn gái đứng sau thân cây",
+          "target": {
+            "x": 0.664218,
+            "y": 0.399852,
+            "w": 0.078699,
+            "h": 0.077151
+          },
+          "anchor": {
+            "x": 0.697796,
+            "y": 0.419139
+          }
+        },
+        {
+          "id": "person-1",
+          "value": "Jill: girl feeding ducks",
+          "label_vi": "Bạn gái đang cho vịt ăn",
+          "target": {
+            "x": 0.516264,
+            "y": 0.494065,
+            "w": 0.129066,
+            "h": 0.210682
+          },
+          "anchor": {
+            "x": 0.567681,
+            "y": 0.527448
+          }
+        },
+        {
+          "id": "person-2",
+          "value": "Dan: boy with kite",
+          "label_vi": "Bạn trai áo đỏ đang chơi diều",
+          "target": {
+            "x": 0.333683,
+            "y": 0.416172,
+            "w": 0.151102,
+            "h": 0.139466
+          },
+          "anchor": {
+            "x": 0.408185,
+            "y": 0.47997
+          }
+        },
+        {
+          "id": "person-3",
+          "value": "Ann: girl reading",
+          "label_vi": "Bạn gái đang ngồi đọc sách",
+          "target": {
+            "x": 0.228751,
+            "y": 0.331602,
+            "w": 0.082896,
+            "h": 0.109792
+          },
+          "anchor": {
+            "x": 0.263379,
+            "y": 0.356825
+          }
+        },
+        {
+          "id": "person-4",
+          "value": "Nick: boy on bike",
+          "label_vi": "Bạn trai đang đi xe đạp",
+          "target": {
+            "x": 0.427072,
+            "y": 0.303412,
+            "w": 0.0766,
+            "h": 0.103116
+          },
+          "anchor": {
+            "x": 0.464848,
+            "y": 0.325668
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "1-0",
+          "nameId": "name-0",
+          "personId": "person-0",
+          "value": "Lucy: girl behind tree"
+        },
+        {
+          "key": "1-1",
+          "nameId": "name-1",
+          "personId": "person-1",
+          "value": "Jill: girl feeding ducks"
+        },
+        {
+          "key": "1-2",
+          "nameId": "name-2",
+          "personId": "person-2",
+          "value": "Dan: boy with kite"
+        },
+        {
+          "key": "1-3",
+          "nameId": "name-3",
+          "personId": "person-3",
+          "value": "Ann: girl reading"
+        },
+        {
+          "key": "1-4",
+          "nameId": "name-4",
+          "personId": "person-4",
+          "value": "Nick: boy on bike"
+        }
+      ],
+      "sourceKeyPage": 11,
+      "excludedNames": [
+        "Sue",
+        "Pat"
+      ],
+      "coordinateSystem": "normalized-original-page",
+      "note_vi": "Chọn tên rồi chọn người để nối một đường thẳng. Đường ví dụ in sẵn không được chấm lại. Không dùng bút vẽ tự do cho phần này."
+    },
+    "movers": {
+      "page": 29,
+      "image": "assets/exam-v1/page-29.jpg",
+      "imageWidth": 953,
+      "imageHeight": 1348,
+      "names": [
+        {
+          "id": "name-0",
+          "name": "Nick",
+          "key": "1-0",
+          "x": 0.584885,
+          "y": 0.188926,
+          "w": 0.053585,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.611678,
+            "y": 0.215533
+          }
+        },
+        {
+          "id": "name-1",
+          "name": "Ben",
+          "key": "1-1",
+          "x": 0.195607,
+          "y": 0.188926,
+          "w": 0.048435,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.219824,
+            "y": 0.215533
+          }
+        },
+        {
+          "id": "name-2",
+          "name": "Paul",
+          "key": "1-2",
+          "x": 0.482758,
+          "y": 0.892741,
+          "w": 0.053628,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.509572,
+            "y": 0.893929
+          }
+        },
+        {
+          "id": "name-3",
+          "name": "Mary",
+          "key": "1-3",
+          "x": 0.766763,
+          "y": 0.892741,
+          "w": 0.061323,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.797425,
+            "y": 0.893929
+          }
+        },
+        {
+          "id": "name-4",
+          "name": "Jane",
+          "key": "1-4",
+          "x": 0.195597,
+          "y": 0.892741,
+          "w": 0.056784,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.223989,
+            "y": 0.893929
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "person-0",
+          "value": "Nick: boy carrying cake, not walking carefully",
+          "label_vi": "Bạn trai áo đỏ đang cầm bánh sinh nhật",
+          "target": {
+            "x": 0.134313,
+            "y": 0.571217,
+            "w": 0.161595,
+            "h": 0.252226
+          },
+          "anchor": {
+            "x": 0.197272,
+            "y": 0.617211
+          }
+        },
+        {
+          "id": "person-1",
+          "value": "Ben: on mat, playing with toy truck",
+          "label_vi": "Bạn trai ngồi trên thảm chơi xe tải đồ chơi",
+          "target": {
+            "x": 0.534103,
+            "y": 0.704006,
+            "w": 0.210913,
+            "h": 0.163205
+          },
+          "anchor": {
+            "x": 0.619098,
+            "y": 0.755193
+          }
+        },
+        {
+          "id": "person-2",
+          "value": "Paul: man carrying sandwiches",
+          "label_vi": "Người đàn ông đang bê khay bánh mì kẹp",
+          "target": {
+            "x": 0.767051,
+            "y": 0.413947,
+            "w": 0.12382,
+            "h": 0.218101
+          },
+          "anchor": {
+            "x": 0.818468,
+            "y": 0.471068
+          }
+        },
+        {
+          "id": "person-3",
+          "value": "Mary: woman cleaning table",
+          "label_vi": "Người phụ nữ đang lau bàn",
+          "target": {
+            "x": 0.578174,
+            "y": 0.465134,
+            "w": 0.16999,
+            "h": 0.162463
+          },
+          "anchor": {
+            "x": 0.645331,
+            "y": 0.512611
+          }
+        },
+        {
+          "id": "person-4",
+          "value": "Jane: woman climbing tree, putting lamps on it",
+          "label_vi": "Người phụ nữ trèo cây để treo đèn",
+          "target": {
+            "x": 0.206716,
+            "y": 0.258902,
+            "w": 0.149003,
+            "h": 0.155786
+          },
+          "anchor": {
+            "x": 0.267576,
+            "y": 0.304896
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "1-0",
+          "nameId": "name-0",
+          "personId": "person-0",
+          "value": "Nick: boy carrying cake, not walking carefully"
+        },
+        {
+          "key": "1-1",
+          "nameId": "name-1",
+          "personId": "person-1",
+          "value": "Ben: on mat, playing with toy truck"
+        },
+        {
+          "key": "1-2",
+          "nameId": "name-2",
+          "personId": "person-2",
+          "value": "Paul: man carrying sandwiches"
+        },
+        {
+          "key": "1-3",
+          "nameId": "name-3",
+          "personId": "person-3",
+          "value": "Mary: woman cleaning table"
+        },
+        {
+          "key": "1-4",
+          "nameId": "name-4",
+          "personId": "person-4",
+          "value": "Jane: woman climbing tree, putting lamps on it"
+        }
+      ],
+      "sourceKeyPage": 37,
+      "excludedNames": [
+        "Sally",
+        "Kim"
+      ],
+      "coordinateSystem": "normalized-original-page",
+      "note_vi": "Chọn tên rồi chọn người để nối một đường thẳng. Đường ví dụ in sẵn không được chấm lại. Không dùng bút vẽ tự do cho phần này."
+    },
+    "flyers": {
+      "page": 63,
+      "image": "assets/exam-v1/page-63.jpg",
+      "imageWidth": 953,
+      "imageHeight": 1348,
+      "names": [
+        {
+          "id": "name-0",
+          "name": "Richard",
+          "key": "1-0",
+          "x": 0.786565,
+          "y": 0.896417,
+          "w": 0.083409,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.82827,
+            "y": 0.897605
+          }
+        },
+        {
+          "id": "name-1",
+          "name": "Sally",
+          "key": "1-1",
+          "x": 0.142245,
+          "y": 0.174225,
+          "w": 0.058265,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.171378,
+            "y": 0.200832
+          }
+        },
+        {
+          "id": "name-2",
+          "name": "David",
+          "key": "1-2",
+          "x": 0.367416,
+          "y": 0.896417,
+          "w": 0.067438,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.401135,
+            "y": 0.897605
+          }
+        },
+        {
+          "id": "name-3",
+          "name": "Sarah",
+          "key": "1-3",
+          "x": 0.577131,
+          "y": 0.896417,
+          "w": 0.067158,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.61071,
+            "y": 0.897605
+          }
+        },
+        {
+          "id": "name-4",
+          "name": "Harry",
+          "key": "1-4",
+          "x": 0.473362,
+          "y": 0.174225,
+          "w": 0.066991,
+          "h": 0.027795,
+          "anchor": {
+            "x": 0.506858,
+            "y": 0.200832
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "person-0",
+          "value": "Richard: striped sweater, holding bottle",
+          "label_vi": "Bạn trai áo sọc đang cầm chai nước",
+          "target": {
+            "x": 0.26128,
+            "y": 0.524481,
+            "w": 0.137461,
+            "h": 0.198071
+          },
+          "anchor": {
+            "x": 0.296957,
+            "y": 0.55638
+          }
+        },
+        {
+          "id": "person-1",
+          "value": "Sally: laughing on bike",
+          "label_vi": "Bạn gái đang đạp xe và cười",
+          "target": {
+            "x": 0.705142,
+            "y": 0.603858,
+            "w": 0.16999,
+            "h": 0.218101
+          },
+          "anchor": {
+            "x": 0.778594,
+            "y": 0.660979
+          }
+        },
+        {
+          "id": "person-2",
+          "value": "David: red belt, toy helicopter",
+          "label_vi": "Bạn trai thắt lưng đỏ chơi trực thăng đồ chơi",
+          "target": {
+            "x": 0.759706,
+            "y": 0.252226,
+            "w": 0.064008,
+            "h": 0.124629
+          },
+          "anchor": {
+            "x": 0.795383,
+            "y": 0.280415
+          }
+        },
+        {
+          "id": "person-3",
+          "value": "Sarah: with puppy, behind woman feeding swans",
+          "label_vi": "Bạn gái ở cạnh cún con, phía sau người cho thiên nga ăn",
+          "target": {
+            "x": 0.158447,
+            "y": 0.324184,
+            "w": 0.134313,
+            "h": 0.105341
+          },
+          "anchor": {
+            "x": 0.217209,
+            "y": 0.354599
+          }
+        },
+        {
+          "id": "person-4",
+          "value": "Harry: waving arms, looking angry",
+          "label_vi": "Bạn trai đang vung tay, trông tức giận",
+          "target": {
+            "x": 0.439664,
+            "y": 0.458457,
+            "w": 0.140609,
+            "h": 0.194362
+          },
+          "anchor": {
+            "x": 0.517314,
+            "y": 0.5
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "1-0",
+          "nameId": "name-0",
+          "personId": "person-0",
+          "value": "Richard: striped sweater, holding bottle"
+        },
+        {
+          "key": "1-1",
+          "nameId": "name-1",
+          "personId": "person-1",
+          "value": "Sally: laughing on bike"
+        },
+        {
+          "key": "1-2",
+          "nameId": "name-2",
+          "personId": "person-2",
+          "value": "David: red belt, toy helicopter"
+        },
+        {
+          "key": "1-3",
+          "nameId": "name-3",
+          "personId": "person-3",
+          "value": "Sarah: with puppy, behind woman feeding swans"
+        },
+        {
+          "key": "1-4",
+          "nameId": "name-4",
+          "personId": "person-4",
+          "value": "Harry: waving arms, looking angry"
+        }
+      ],
+      "sourceKeyPage": 70,
+      "excludedNames": [
+        "Jane",
+        "William"
+      ],
+      "coordinateSystem": "normalized-original-page",
+      "note_vi": "Chọn tên rồi chọn người để nối một đường thẳng. Đường ví dụ in sẵn không được chấm lại. Không dùng bút vẽ tự do cho phần này."
+    }
+  },
+  "v2": {
+    "starters": {
+      "page": 5,
+      "image": "assets/exam/page-5.jpg",
+      "imageWidth": 953,
+      "imageHeight": 1348,
+      "names": [
+        {
+          "id": "name-0",
+          "name": "Grace",
+          "key": "1-0",
+          "x": 0.479859,
+          "y": 0.776999,
+          "w": 0.066914,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.513316,
+            "y": 0.778187
+          }
+        },
+        {
+          "id": "name-1",
+          "name": "Alice",
+          "key": "1-1",
+          "x": 0.165302,
+          "y": 0.169421,
+          "w": 0.057779,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.194191,
+            "y": 0.196732
+          }
+        },
+        {
+          "id": "name-2",
+          "name": "Bill",
+          "key": "1-2",
+          "x": 0.767009,
+          "y": 0.776999,
+          "w": 0.042255,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.788136,
+            "y": 0.778187
+          }
+        },
+        {
+          "id": "name-3",
+          "name": "Matt",
+          "key": "1-3",
+          "x": 0.799465,
+          "y": 0.169438,
+          "w": 0.056945,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.827937,
+            "y": 0.196749
+          }
+        },
+        {
+          "id": "name-4",
+          "name": "Kim",
+          "key": "1-4",
+          "x": 0.594418,
+          "y": 0.169438,
+          "w": 0.048244,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.61854,
+            "y": 0.196749
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "person-0",
+          "value": "Grace: girl with red racket",
+          "label_vi": "Bạn gái đang cầm vợt đỏ",
+          "target": {
+            "x": 0.391396,
+            "y": 0.601632,
+            "w": 0.157398,
+            "h": 0.156528
+          },
+          "anchor": {
+            "x": 0.500525,
+            "y": 0.630564
+          }
+        },
+        {
+          "id": "person-1",
+          "value": "Alice: girl on a chair",
+          "label_vi": "Bạn gái áo vàng đang ngồi trên ghế",
+          "target": {
+            "x": 0.441763,
+            "y": 0.354599,
+            "w": 0.095488,
+            "h": 0.10089
+          },
+          "anchor": {
+            "x": 0.498426,
+            "y": 0.373887
+          }
+        },
+        {
+          "id": "person-2",
+          "value": "Bill: boy in grey shorts",
+          "label_vi": "Bạn trai quần đùi xám đứng cạnh xe đạp",
+          "target": {
+            "x": 0.627492,
+            "y": 0.377596,
+            "w": 0.098636,
+            "h": 0.123145
+          },
+          "anchor": {
+            "x": 0.681007,
+            "y": 0.401335
+          }
+        },
+        {
+          "id": "person-3",
+          "value": "Matt: boy holding bread",
+          "label_vi": "Bạn trai đang cầm bánh mì",
+          "target": {
+            "x": 0.682057,
+            "y": 0.617211,
+            "w": 0.13851,
+            "h": 0.14095
+          },
+          "anchor": {
+            "x": 0.750262,
+            "y": 0.646142
+          }
+        },
+        {
+          "id": "person-4",
+          "value": "Kim: girl in pink shirt",
+          "label_vi": "Bạn gái đang mặc áo hồng",
+          "target": {
+            "x": 0.254984,
+            "y": 0.339021,
+            "w": 0.068206,
+            "h": 0.071217
+          },
+          "anchor": {
+            "x": 0.285414,
+            "y": 0.35905
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "1-0",
+          "nameId": "name-0",
+          "personId": "person-0",
+          "value": "Grace: girl with red racket"
+        },
+        {
+          "key": "1-1",
+          "nameId": "name-1",
+          "personId": "person-1",
+          "value": "Alice: girl on a chair"
+        },
+        {
+          "key": "1-2",
+          "nameId": "name-2",
+          "personId": "person-2",
+          "value": "Bill: boy in grey shorts"
+        },
+        {
+          "key": "1-3",
+          "nameId": "name-3",
+          "personId": "person-3",
+          "value": "Matt: boy holding bread"
+        },
+        {
+          "key": "1-4",
+          "nameId": "name-4",
+          "personId": "person-4",
+          "value": "Kim: girl in pink shirt"
+        }
+      ],
+      "sourceKeyPage": 11,
+      "excludedNames": [
+        "Tom",
+        "Nick"
+      ],
+      "coordinateSystem": "normalized-original-page",
+      "note_vi": "Chọn tên rồi chọn người để nối một đường thẳng. Đường ví dụ in sẵn không được chấm lại. Không dùng bút vẽ tự do cho phần này."
+    },
+    "movers": {
+      "page": 29,
+      "image": "assets/exam/page-29.jpg",
+      "imageWidth": 953,
+      "imageHeight": 1348,
+      "names": [
+        {
+          "id": "name-0",
+          "name": "Fred",
+          "key": "1-0",
+          "x": 0.206658,
+          "y": 0.874947,
+          "w": 0.054737,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.234026,
+            "y": 0.876135
+          }
+        },
+        {
+          "id": "name-1",
+          "name": "Vicky",
+          "key": "1-1",
+          "x": 0.753645,
+          "y": 0.874947,
+          "w": 0.063462,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.785376,
+            "y": 0.876135
+          }
+        },
+        {
+          "id": "name-2",
+          "name": "Jane",
+          "key": "1-2",
+          "x": 0.797045,
+          "y": 0.186434,
+          "w": 0.056793,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.825441,
+            "y": 0.213745
+          }
+        },
+        {
+          "id": "name-3",
+          "name": "Mark",
+          "key": "1-3",
+          "x": 0.161308,
+          "y": 0.186434,
+          "w": 0.060527,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.191572,
+            "y": 0.213745
+          }
+        },
+        {
+          "id": "name-4",
+          "name": "Daisy",
+          "key": "1-4",
+          "x": 0.478049,
+          "y": 0.874947,
+          "w": 0.064965,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.510532,
+            "y": 0.876135
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "person-0",
+          "value": "Fred: purple socks, playing guitar",
+          "label_vi": "Bạn trai tất tím đang chơi đàn ghi-ta",
+          "target": {
+            "x": 0.517314,
+            "y": 0.341246,
+            "w": 0.099685,
+            "h": 0.212908
+          },
+          "anchor": {
+            "x": 0.558237,
+            "y": 0.374629
+          }
+        },
+        {
+          "id": "person-1",
+          "value": "Vicky: laughing, next to bag",
+          "label_vi": "Người phụ nữ đang cười, đứng cạnh túi xách",
+          "target": {
+            "x": 0.632739,
+            "y": 0.52003,
+            "w": 0.128017,
+            "h": 0.275223
+          },
+          "anchor": {
+            "x": 0.700944,
+            "y": 0.562315
+          }
+        },
+        {
+          "id": "person-2",
+          "value": "Jane: long straight hair, writing",
+          "label_vi": "Bạn gái tóc dài thẳng đang viết",
+          "target": {
+            "x": 0.424974,
+            "y": 0.653561,
+            "w": 0.152151,
+            "h": 0.18546
+          },
+          "anchor": {
+            "x": 0.484785,
+            "y": 0.692136
+          }
+        },
+        {
+          "id": "person-3",
+          "value": "Mark: playing piano",
+          "label_vi": "Bạn trai đang chơi đàn piano",
+          "target": {
+            "x": 0.190976,
+            "y": 0.330861,
+            "w": 0.089192,
+            "h": 0.095697
+          },
+          "anchor": {
+            "x": 0.238195,
+            "y": 0.360534
+          }
+        },
+        {
+          "id": "person-4",
+          "value": "Daisy: hat, dancing",
+          "label_vi": "Bạn gái đội mũ đang nhảy múa",
+          "target": {
+            "x": 0.626443,
+            "y": 0.31454,
+            "w": 0.101784,
+            "h": 0.163205
+          },
+          "anchor": {
+            "x": 0.674711,
+            "y": 0.341246
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "1-0",
+          "nameId": "name-0",
+          "personId": "person-0",
+          "value": "Fred: purple socks, playing guitar"
+        },
+        {
+          "key": "1-1",
+          "nameId": "name-1",
+          "personId": "person-1",
+          "value": "Vicky: laughing, next to bag"
+        },
+        {
+          "key": "1-2",
+          "nameId": "name-2",
+          "personId": "person-2",
+          "value": "Jane: long straight hair, writing"
+        },
+        {
+          "key": "1-3",
+          "nameId": "name-3",
+          "personId": "person-3",
+          "value": "Mark: playing piano"
+        },
+        {
+          "key": "1-4",
+          "nameId": "name-4",
+          "personId": "person-4",
+          "value": "Daisy: hat, dancing"
+        }
+      ],
+      "sourceKeyPage": 37,
+      "excludedNames": [
+        "Clare",
+        "Peter"
+      ],
+      "coordinateSystem": "normalized-original-page",
+      "note_vi": "Chọn tên rồi chọn người để nối một đường thẳng. Đường ví dụ in sẵn không được chấm lại. Không dùng bút vẽ tự do cho phần này."
+    },
+    "flyers": {
+      "page": 63,
+      "image": "assets/exam/page-63.jpg",
+      "imageWidth": 953,
+      "imageHeight": 1348,
+      "names": [
+        {
+          "id": "name-0",
+          "name": "Emma",
+          "key": "1-0",
+          "x": 0.639613,
+          "y": 0.165383,
+          "w": 0.071166,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.675196,
+            "y": 0.192694
+          }
+        },
+        {
+          "id": "name-1",
+          "name": "William",
+          "key": "1-1",
+          "x": 0.228744,
+          "y": 0.862382,
+          "w": 0.083518,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.270503,
+            "y": 0.863569
+          }
+        },
+        {
+          "id": "name-2",
+          "name": "Oliver",
+          "key": "1-2",
+          "x": 0.744496,
+          "y": 0.862382,
+          "w": 0.068018,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.778505,
+            "y": 0.863569
+          }
+        },
+        {
+          "id": "name-3",
+          "name": "Daisy",
+          "key": "1-3",
+          "x": 0.499948,
+          "y": 0.862382,
+          "w": 0.065012,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.532454,
+            "y": 0.863569
+          }
+        },
+        {
+          "id": "name-4",
+          "name": "Jack",
+          "key": "1-4",
+          "x": 0.821527,
+          "y": 0.165383,
+          "w": 0.05482,
+          "h": 0.028499,
+          "anchor": {
+            "x": 0.848937,
+            "y": 0.192694
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "person-0",
+          "value": "Emma: pink skirt, playing volleyball",
+          "label_vi": "Bạn gái váy hồng đang chơi bóng chuyền",
+          "target": {
+            "x": 0.517314,
+            "y": 0.434718,
+            "w": 0.139559,
+            "h": 0.182493
+          },
+          "anchor": {
+            "x": 0.577125,
+            "y": 0.473294
+          }
+        },
+        {
+          "id": "person-1",
+          "value": "William: angry man pointing to ball",
+          "label_vi": "Người đàn ông tức giận đang chỉ vào quả bóng",
+          "target": {
+            "x": 0.305352,
+            "y": 0.494807,
+            "w": 0.205666,
+            "h": 0.174332
+          },
+          "anchor": {
+            "x": 0.356768,
+            "y": 0.528932
+          }
+        },
+        {
+          "id": "person-2",
+          "value": "Oliver: pushing other boy into sea",
+          "label_vi": "Bạn trai đang đẩy bạn khác xuống biển",
+          "target": {
+            "x": 0.29276,
+            "y": 0.301929,
+            "w": 0.086044,
+            "h": 0.080119
+          },
+          "anchor": {
+            "x": 0.322141,
+            "y": 0.326409
+          }
+        },
+        {
+          "id": "person-3",
+          "value": "Daisy: hat, holding fishing net",
+          "label_vi": "Bạn gái đội mũ đang cầm vợt bắt cá",
+          "target": {
+            "x": 0.807975,
+            "y": 0.55638,
+            "w": 0.082896,
+            "h": 0.198813
+          },
+          "anchor": {
+            "x": 0.84575,
+            "y": 0.603858
+          }
+        },
+        {
+          "id": "person-4",
+          "value": "Jack: blue shorts, holding shell",
+          "label_vi": "Bạn trai quần đùi xanh đang cầm vỏ sò",
+          "target": {
+            "x": 0.689402,
+            "y": 0.555638,
+            "w": 0.10703,
+            "h": 0.21365
+          },
+          "anchor": {
+            "x": 0.740818,
+            "y": 0.601632
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "1-0",
+          "nameId": "name-0",
+          "personId": "person-0",
+          "value": "Emma: pink skirt, playing volleyball"
+        },
+        {
+          "key": "1-1",
+          "nameId": "name-1",
+          "personId": "person-1",
+          "value": "William: angry man pointing to ball"
+        },
+        {
+          "key": "1-2",
+          "nameId": "name-2",
+          "personId": "person-2",
+          "value": "Oliver: pushing other boy into sea"
+        },
+        {
+          "key": "1-3",
+          "nameId": "name-3",
+          "personId": "person-3",
+          "value": "Daisy: hat, holding fishing net"
+        },
+        {
+          "key": "1-4",
+          "nameId": "name-4",
+          "personId": "person-4",
+          "value": "Jack: blue shorts, holding shell"
+        }
+      ],
+      "sourceKeyPage": 70,
+      "excludedNames": [
+        "David",
+        "Sophia"
+      ],
+      "coordinateSystem": "normalized-original-page",
+      "note_vi": "Chọn tên rồi chọn người để nối một đường thẳng. Đường ví dụ in sẵn không được chấm lại. Không dùng bút vẽ tự do cho phần này."
+    }
+  }
+}

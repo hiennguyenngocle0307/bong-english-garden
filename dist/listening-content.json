@@ -1,0 +1,5934 @@
+{
+  "v1": {
+    "starters": {
+      "parts": {
+        "1": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Hello. This is the Cambridge English Starters Listening sample test."
+            },
+            {
+              "speaker": "R",
+              "text": "Look at the picture. Listen and look. There is one example."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Here’s a photo of me and my friends in the park, Miss Box."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh yes! Who’s that? The boy with the cats."
+            },
+            {
+              "speaker": "Mch",
+              "text": "His name’s Pat. He’s holding one cat in his arms! Pat loves animals."
+            },
+            {
+              "speaker": "F",
+              "text": "That’s good."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the line? This is an example. Now you listen and draw lines."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "F",
+              "text": "There’s a girl here, too. She’s behind the pear tree!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes. She’s funny. Her name’s Lucy."
+            },
+            {
+              "speaker": "F",
+              "text": "And what’s Lucy doing behind that tree?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Sorry! I don’t know. Playing a game?"
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "Mch",
+              "text": "And there’s Jill. She’s got some bread in her hand."
+            },
+            {
+              "speaker": "F",
+              "text": "Is she giving it to the ducks?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes! Jill loves ducks."
+            },
+            {
+              "speaker": "F",
+              "text": "Me too!"
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "F",
+              "text": "That’s a great kite!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes, that’s Dan’s kite."
+            },
+            {
+              "speaker": "F",
+              "text": "Is Dan the boy in the red T-shirt?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes, that’s right."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "F",
+              "text": "One person is reading. What’s her name?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "The girl with the book?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes."
+            },
+            {
+              "speaker": "Mch",
+              "text": "That’s my friend Ann. Reading is Ann’s favourite hobby."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "F",
+              "text": "And what’s that boy’s name? The boy on the bike."
+            },
+            {
+              "speaker": "Mch",
+              "text": "That’s Nick. Nick’s in my class at school."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh! He’s got a nice bike!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "I know! It’s new. He loves it."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 1 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 1."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Here’s a photo of me and my friends in the park, ",
+              "after": " Box.",
+              "answer": "Miss",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "Yes. She’s funny. Her name’s ",
+              "after": ".",
+              "answer": "Lucy",
+              "message": 9
+            },
+            {
+              "id": "2",
+              "before": "Is she giving it to the ",
+              "after": "?",
+              "answer": "ducks",
+              "message": 14
+            },
+            {
+              "id": "3",
+              "before": "One person is ",
+              "after": ". What’s her name?",
+              "answer": "reading",
+              "message": 23
+            },
+            {
+              "id": "4",
+              "before": "That’s Nick. Nick’s in my class at ",
+              "after": ".",
+              "answer": "school",
+              "message": 29
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "Lucy",
+              "right": "girl behind tree"
+            },
+            {
+              "id": "1",
+              "left": "Jill",
+              "right": "girl feeding ducks"
+            },
+            {
+              "id": "2",
+              "left": "Dan",
+              "right": "boy with kite"
+            },
+            {
+              "id": "3",
+              "left": "Ann",
+              "right": "girl reading"
+            },
+            {
+              "id": "4",
+              "left": "Nick",
+              "right": "boy on bike"
+            }
+          ]
+        },
+        "2": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the picture. Listen and write a name or a number. There are two examples."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Hello. I’m new in class."
+            },
+            {
+              "speaker": "M",
+              "text": "What’s your name, please?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Kim."
+            },
+            {
+              "speaker": "M",
+              "text": "Is that K-I-M?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. Kim."
+            },
+            {
+              "speaker": "M",
+              "text": "How old are you, Kim?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "I’m 8 today."
+            },
+            {
+              "speaker": "M",
+              "text": "8 today? Happy birthday!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Thank you."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the answers? Now you listen and write a name or a number."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "M",
+              "text": "What’s your family name, please?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s Wall. W-A-L-L."
+            },
+            {
+              "speaker": "M",
+              "text": "Wall? (ha, ha) That’s my name, too."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Is it?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes."
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "M",
+              "text": "Where do you live, Kim?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "In Sun Street."
+            },
+            {
+              "speaker": "M",
+              "text": "Sun Street?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. S-U-N. It’s behind the zoo."
+            },
+            {
+              "speaker": "M",
+              "text": "Oh yes."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "M",
+              "text": "What number’s your house?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s 15."
+            },
+            {
+              "speaker": "M",
+              "text": "15. Oh, is it that house with the big garden?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, it is. And it’s got a pink door!"
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "M",
+              "text": "What have you got in your bag?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Apples for my horse. I go to see him with my friend."
+            },
+            {
+              "speaker": "M",
+              "text": "What’s your horse’s name?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Tiger. That’s T-I-G-E-R."
+            },
+            {
+              "speaker": "M",
+              "text": "Tiger?!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, it’s a funny name for a horse but I like it."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "M",
+              "text": "How old is your horse?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "He’s seven."
+            },
+            {
+              "speaker": "M",
+              "text": "Seven?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. And he can run and jump."
+            },
+            {
+              "speaker": "M",
+              "text": "Great!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 2 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 2."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Hello. I’m new in ",
+              "after": ".",
+              "answer": "class",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "",
+              "after": "? (ha, ha) That’s my name, too.",
+              "answer": "Wall",
+              "message": 14
+            },
+            {
+              "id": "2",
+              "before": "15. Oh, is it that house with the big ",
+              "after": "?",
+              "answer": "garden",
+              "message": 26
+            },
+            {
+              "id": "3",
+              "before": "Apples for my horse. I go to see him with my ",
+              "after": ".",
+              "answer": "friend",
+              "message": 30
+            },
+            {
+              "id": "4",
+              "before": "Yes. And he can run and ",
+              "after": ".",
+              "answer": "jump",
+              "message": 39
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "class",
+              "right": "Hello. I’m new in _____ ."
+            },
+            {
+              "id": "1",
+              "left": "Wall",
+              "right": "_____ ? (ha, ha) That’s my name, too."
+            },
+            {
+              "id": "2",
+              "left": "garden",
+              "right": "15. Oh, is it that house with the big _____ ?"
+            },
+            {
+              "id": "3",
+              "left": "friend",
+              "right": "Apples for my horse. I go to see him with my _____ ."
+            },
+            {
+              "id": "4",
+              "left": "jump",
+              "right": "Yes. And he can run and _____ ."
+            }
+          ]
+        },
+        "3": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the pictures. Now listen and look. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "What animal has Alex got in his bedroom?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Mum, Alex has got an animal in his bedroom."
+            },
+            {
+              "speaker": "F",
+              "text": "What is it? A fish?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "No, a lizard. Can I have one?"
+            },
+            {
+              "speaker": "F",
+              "text": "OK. But please don’t ask for a snake!"
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the tick? Now you listen and tick the box."
+            },
+            {
+              "speaker": "R",
+              "text": "One.  Which picture are May and Sam looking at?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "This picture’s nice, Sam. Who’s in it?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Mum, my grandpa and my cousin, Tom."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Where’s your dad and your grandma?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "They’re not in this picture, May."
+            },
+            {
+              "speaker": "R",
+              "text": "Two.  What are Mrs Good’s class doing this afternoon?"
+            },
+            {
+              "speaker": "M",
+              "text": "Where are your class this afternoon, Mrs Good? At their swimming lesson?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, they’re in the playground."
+            },
+            {
+              "speaker": "M",
+              "text": "Are they playing football?"
+            },
+            {
+              "speaker": "F",
+              "text": "Not today. They’re taking photos for our class book."
+            },
+            {
+              "speaker": "R",
+              "text": "Three.  What is Mum’s favourite fruit?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Mum, can we have this coconut?"
+            },
+            {
+              "speaker": "F",
+              "text": "Well, they’re very nice but I can’t open them."
+            },
+            {
+              "speaker": "Mch",
+              "text": "What about these oranges?"
+            },
+            {
+              "speaker": "F",
+              "text": "OK. They’re my favourites. And let’s have this pineapple too."
+            },
+            {
+              "speaker": "R",
+              "text": "Four.  Which dog is Anna’s?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Is that your dog, Anna?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "No, my dog’s dirty."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Is it young?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. My brother’s dog is that old one."
+            },
+            {
+              "speaker": "R",
+              "text": "Five.  What is Lucy wearing?"
+            },
+            {
+              "speaker": "F",
+              "text": "(shouting up the stairs) Lucy, your skirt’s on the bed."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Thanks, Mum but I don’t want it. I’m wearing my jeans."
+            },
+            {
+              "speaker": "F",
+              "text": "And your new T-shirt?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. It’s great!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 3 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 3."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Mum, Alex has got an animal in his ",
+              "after": ".",
+              "answer": "bedroom",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "Mum, my grandpa and my ",
+              "after": ", Tom.",
+              "answer": "cousin",
+              "message": 9
+            },
+            {
+              "id": "2",
+              "before": "Are they playing ",
+              "after": "?",
+              "answer": "football",
+              "message": 15
+            },
+            {
+              "id": "3",
+              "before": "What about these ",
+              "after": "?",
+              "answer": "oranges",
+              "message": 20
+            },
+            {
+              "id": "4",
+              "before": "Thanks, Mum but I don’t want it. I’m wearing my ",
+              "after": ".",
+              "answer": "jeans",
+              "message": 29
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "bedroom",
+              "right": "Mum, Alex has got an animal in his _____ ."
+            },
+            {
+              "id": "1",
+              "left": "cousin",
+              "right": "Mum, my grandpa and my _____ , Tom."
+            },
+            {
+              "id": "2",
+              "left": "football",
+              "right": "Are they playing _____ ?"
+            },
+            {
+              "id": "3",
+              "left": "oranges",
+              "right": "What about these _____ ?"
+            },
+            {
+              "id": "4",
+              "left": "jeans",
+              "right": "Thanks, Mum but I don’t want it. I’m wearing my _____ ."
+            }
+          ]
+        },
+        "4": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the picture. Listen and look. There is one example."
+            },
+            {
+              "speaker": "M",
+              "text": "Look! It’s the girl’s birthday today."
+            },
+            {
+              "speaker": "Fch",
+              "text": "I can see lots of balloons! I’ve got my pencils here. Can I colour one?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes! A balloon is next to the photo of the family. Colour that one, please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. What colour?"
+            },
+            {
+              "speaker": "M",
+              "text": "Make the balloon next to the photo, red."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the red balloon next to the photo? This is an example. Now you listen and colour."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "M",
+              "text": "Colour the balloon in the small boy’s hand now."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Sorry? The balloon in the boy’s hand?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. Have you got a yellow pencil?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, I have."
+            },
+            {
+              "speaker": "M",
+              "text": "Great! Colour it with that pencil, then."
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "M",
+              "text": "And can you see a balloon between the boxes?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes!"
+            },
+            {
+              "speaker": "M",
+              "text": "Well done! Colour that balloon now, please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "What colour for the balloon between the boxes?"
+            },
+            {
+              "speaker": "M",
+              "text": "Would you like to colour it pink?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes!"
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "M",
+              "text": "Now colour the balloon under the table."
+            },
+            {
+              "speaker": "Fch",
+              "text": "The balloon under the table? OK!"
+            },
+            {
+              "speaker": "M",
+              "text": "You can choose the colour!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Green! I love that colour!"
+            },
+            {
+              "speaker": "M",
+              "text": "Me too!"
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "M",
+              "text": "There’s a balloon on the chair. Find that one, please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "I can see it."
+            },
+            {
+              "speaker": "M",
+              "text": "Good. Make that balloon brown."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK! I’m colouring that balloon, the one on the chair, now."
+            },
+            {
+              "speaker": "M",
+              "text": "Great!"
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "Fch",
+              "text": "And which balloon can I colour now?"
+            },
+            {
+              "speaker": "M",
+              "text": "The one behind the cat. Colour that balloon!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I make it orange?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. Thank you!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 4 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of the Starters Listening test."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Look! It’s the girl’s ",
+              "after": " today.",
+              "answer": "birthday",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "Colour the balloon in the small boy’s ",
+              "after": " now.",
+              "answer": "hand",
+              "message": 8
+            },
+            {
+              "id": "2",
+              "before": "What colour for the balloon ",
+              "after": " the boxes?",
+              "answer": "between",
+              "message": 17
+            },
+            {
+              "id": "3",
+              "before": "You can ",
+              "after": " the colour!",
+              "answer": "choose",
+              "message": 23
+            },
+            {
+              "id": "4",
+              "before": "The one ",
+              "after": " the cat. Colour that balloon!",
+              "answer": "behind",
+              "message": 34
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "birthday",
+              "right": "Look! It’s the girl’s _____  today."
+            },
+            {
+              "id": "1",
+              "left": "hand",
+              "right": "Colour the balloon in the small boy’s _____  now."
+            },
+            {
+              "id": "2",
+              "left": "between",
+              "right": "What colour for the balloon _____  the boxes?"
+            },
+            {
+              "id": "3",
+              "left": "choose",
+              "right": "You can _____  the colour!"
+            },
+            {
+              "id": "4",
+              "left": "behind",
+              "right": "The one _____  the cat. Colour that balloon!"
+            }
+          ]
+        }
+      }
+    },
+    "movers": {
+      "parts": {
+        "1": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Hello. This is the Cambridge English Movers Listening sample test."
+            },
+            {
+              "speaker": "R",
+              "text": "Now look at the picture. Listen and look. There is one example."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Look, Grandpa. My friend’s family are in the garden."
+            },
+            {
+              "speaker": "M",
+              "text": "What’s your friend’s name?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s Sally. Can you see her? She’s got glasses."
+            },
+            {
+              "speaker": "M",
+              "text": "Is she opening a present?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "That’s right. It’s her birthday today."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the line? This is an example. Now you listen and draw lines."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "M",
+              "text": "That boy’s carrying the birthday cake. It’s very big."
+            },
+            {
+              "speaker": "Fch",
+              "text": "That’s Nick."
+            },
+            {
+              "speaker": "M",
+              "text": "He’s not walking very carefully with it."
+            },
+            {
+              "speaker": "Fch",
+              "text": "I know. Oh dear!"
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "M",
+              "text": "Is that boy your friend’s brother?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Which boy?"
+            },
+            {
+              "speaker": "M",
+              "text": "He’s sitting on the mat."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Oh, yes. And he’s playing with a toy truck."
+            },
+            {
+              "speaker": "M",
+              "text": "That’s right."
+            },
+            {
+              "speaker": "Fch",
+              "text": "That boy’s name’s Ben. He’s Sally’s cousin."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "M",
+              "text": "I know that man. Look at his hat."
+            },
+            {
+              "speaker": "Fch",
+              "text": "You mean the man with the sandwiches?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. He’s called Paul."
+            },
+            {
+              "speaker": "Fch",
+              "text": "He’s got lots."
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. People get hungry at parties."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "M",
+              "text": "And is that your friend’s mum?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "The woman who’s cleaning the table?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes."
+            },
+            {
+              "speaker": "Fch",
+              "text": "That’s right. Her name’s Mary."
+            },
+            {
+              "speaker": "M",
+              "text": "That table’s very dirty."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. That’s because it’s always outside."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "M",
+              "text": "Look at that woman!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Where?"
+            },
+            {
+              "speaker": "M",
+              "text": "She’s putting something in the tree."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Oh, that’s Aunt Jane. She’s putting some lamps there for this evening."
+            },
+            {
+              "speaker": "M",
+              "text": "What a nice party!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 1 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 1."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Look, Grandpa. My friend’s family are in the ",
+              "after": ".",
+              "answer": "garden",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "That’s right. It’s her ",
+              "after": " today.",
+              "answer": "birthday",
+              "message": 6
+            },
+            {
+              "id": "2",
+              "before": "Oh, yes. And he’s playing with a toy ",
+              "after": ".",
+              "answer": "truck",
+              "message": 17
+            },
+            {
+              "id": "3",
+              "before": "The woman who’s cleaning the ",
+              "after": "?",
+              "answer": "table",
+              "message": 28
+            },
+            {
+              "id": "4",
+              "before": "Oh, that’s Aunt Jane. She’s putting some lamps there for this ",
+              "after": ".",
+              "answer": "evening",
+              "message": 37
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "Nick",
+              "right": "boy carrying cake, not walking carefully"
+            },
+            {
+              "id": "1",
+              "left": "Ben",
+              "right": "on mat, playing with toy truck"
+            },
+            {
+              "id": "2",
+              "left": "Paul",
+              "right": "man carrying sandwiches"
+            },
+            {
+              "id": "3",
+              "left": "Mary",
+              "right": "woman cleaning table"
+            },
+            {
+              "id": "4",
+              "left": "Jane",
+              "right": "woman climbing tree, putting lamps on it"
+            }
+          ]
+        },
+        "2": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "F",
+              "text": "Come quickly, children. The train’s waiting to take us to the zoo."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Great, Mrs White. It’s exciting going to the zoo."
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. And I love going by train."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Me too."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the answer? Now you listen and write."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Is the zoo called ‘Jungle’ something?"
+            },
+            {
+              "speaker": "F",
+              "text": "That’s right. It’s Jungle Hill."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Jungle what?"
+            },
+            {
+              "speaker": "F",
+              "text": "Hill. That’s H-I-double L."
+            },
+            {
+              "speaker": "Mch",
+              "text": "OK."
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Are there hundreds of different animals at the zoo?"
+            },
+            {
+              "speaker": "F",
+              "text": "Not so many. It says in this book there are 89 different kinds of animals."
+            },
+            {
+              "speaker": "Mch",
+              "text": "89?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. And they all have to have food every day."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Are there tigers?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Can we give food to them?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, we can’t. But we can give food to the parrots."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Great. I love parrots. They’re very funny."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Where can we buy food for them?"
+            },
+            {
+              "speaker": "F",
+              "text": "At the zoo store."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Where’s that?"
+            },
+            {
+              "speaker": "F",
+              "text": "Next to the café."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Next to the café? OK. I’d like to go and do that."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Can we eat at the zoo?"
+            },
+            {
+              "speaker": "F",
+              "text": "You’ve got your lunch with you, I think."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes, my mom gave it to me."
+            },
+            {
+              "speaker": "F",
+              "text": "Well, you can eat that at the zoo and then in the evening, on the train, we can buy burgers and lemonade."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Burgers and lemonade. Great! My favourites."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 2 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 2."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Come quickly, children. The train’s waiting to ",
+              "after": " us to the zoo.",
+              "answer": "take",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "That’s right. It’s Jungle ",
+              "after": ".",
+              "answer": "Hill",
+              "message": 8
+            },
+            {
+              "id": "2",
+              "before": "Yes. And they all have to have food ",
+              "after": " day.",
+              "answer": "every",
+              "message": 16
+            },
+            {
+              "id": "3",
+              "before": "",
+              "after": " to the café? OK. I’d like to go and do that.",
+              "answer": "Next",
+              "message": 28
+            },
+            {
+              "id": "4",
+              "before": "Burgers and lemonade. Great! My ",
+              "after": ".",
+              "answer": "favourites",
+              "message": 34
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "take",
+              "right": "Come quickly, children. The train’s waiting to _____  us to the zoo."
+            },
+            {
+              "id": "1",
+              "left": "Hill",
+              "right": "That’s right. It’s Jungle _____ ."
+            },
+            {
+              "id": "2",
+              "left": "every",
+              "right": "Yes. And they all have to have food _____  day."
+            },
+            {
+              "id": "3",
+              "left": "Next",
+              "right": "_____  to the café? OK. I’d like to go and do that."
+            },
+            {
+              "id": "4",
+              "left": "favourites",
+              "right": "Burgers and lemonade. Great! My _____ ."
+            }
+          ]
+        },
+        "3": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "Mrs Castle is telling Sally about the people in her family and about their different hobbies. Which is each person’s favourite hobby?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Hello, Mrs Castle."
+            },
+            {
+              "speaker": "F",
+              "text": "Hello Sally … Oh I’m tired. I went to see my parents today. They never stop talking! They told me all about their new sailing boat! They love going to different places in it. It’s their favourite hobby!"
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the letter H? Now you listen and write a letter in each box."
+            },
+            {
+              "speaker": "Fch",
+              "text": "What does your son like doing, Mrs Castle? He’s in my class at school, I think."
+            },
+            {
+              "speaker": "F",
+              "text": "That’s right! He loves movies … but not watching them on TV … At the cinema. He often goes with his friends. He likes funny films most. Do you?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Not always …"
+            },
+            {
+              "speaker": "F",
+              "text": "I’ve got a daughter too."
+            },
+            {
+              "speaker": "Fch",
+              "text": "I didn’t know that!"
+            },
+            {
+              "speaker": "F",
+              "text": "Well, she’s three years older than you. We bought her some new skates for her birthday. She’s really good, but she enjoys cooking most of all!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Wow!"
+            },
+            {
+              "speaker": "F",
+              "text": "My uncle enjoys being outside more than inside! He catches me a fish for dinner every weekend! That’s his favourite hobby. He lives near a river now. He moved there last year."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Wow!"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. He likes it there. It’s easier for him to get to his favourite place really quickly now."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Have you got any brothers or sisters?"
+            },
+            {
+              "speaker": "F",
+              "text": "I’ve got a brother."
+            },
+            {
+              "speaker": "Fch",
+              "text": "What’s his favourite hobby? Walking in the mountains? I know you do that sometimes …"
+            },
+            {
+              "speaker": "F",
+              "text": "No. He loves dancing. He’s got lots of great music at home. He goes to classes on Saturday evenings, too!"
+            },
+            {
+              "speaker": "F",
+              "text": "I’ve got a cousin, too. I really like him. He makes me laugh. He loves sport."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Does he?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. He can swim really well … on his back or his front. He goes to the pool in Hall Road. Do you go there sometimes?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, I do."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 3 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 3."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Hello Sally … Oh I’m tired. I went to see my parents today. They never stop talking! They told me all about their new sailing boat! They love going to different places in it. It’s their favourite ",
+              "after": "!",
+              "answer": "hobby",
+              "message": 3
+            },
+            {
+              "id": "1",
+              "before": "That’s right! He loves movies … but not watching them on TV … At the cinema. He often goes with his friends. He likes funny films ",
+              "after": ". Do you?",
+              "answer": "most",
+              "message": 6
+            },
+            {
+              "id": "2",
+              "before": "My uncle enjoys being outside more than inside! He catches me a fish for dinner every weekend! That’s his favourite hobby. He lives near a river now. He moved there last ",
+              "after": ".",
+              "answer": "year",
+              "message": 12
+            },
+            {
+              "id": "3",
+              "before": "What’s his favourite hobby? Walking in the mountains? I know you do that ",
+              "after": " …",
+              "answer": "sometimes",
+              "message": 17
+            },
+            {
+              "id": "4",
+              "before": "Yes. He can swim really well … on his back or his front. He goes to the pool in Hall ",
+              "after": ". Do you go there sometimes?",
+              "answer": "Road",
+              "message": 21
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "hobby",
+              "right": "Hello Sally … Oh I’m tired. I went to see my parents today. They never stop talking! They told me all about their new sailing boat! They love going to different places in it. It’s their favourite _____ !"
+            },
+            {
+              "id": "1",
+              "left": "most",
+              "right": "That’s right! He loves movies … but not watching them on TV … At the cinema. He often goes with his friends. He likes funny films _____ . Do you?"
+            },
+            {
+              "id": "2",
+              "left": "year",
+              "right": "My uncle enjoys being outside more than inside! He catches me a fish for dinner every weekend! That’s his favourite hobby. He lives near a river now. He moved there last _____ ."
+            },
+            {
+              "id": "3",
+              "left": "sometimes",
+              "right": "What’s his favourite hobby? Walking in the mountains? I know you do that _____  …"
+            },
+            {
+              "id": "4",
+              "left": "Road",
+              "right": "Yes. He can swim really well … on his back or his front. He goes to the pool in Hall _____ . Do you go there sometimes?"
+            }
+          ]
+        },
+        "4": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the pictures. Listen and look. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "What is the DVD about?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Dad, come and watch this DVD with me."
+            },
+            {
+              "speaker": "M",
+              "text": "What’s it about?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s a story about the sea."
+            },
+            {
+              "speaker": "M",
+              "text": "What – sharks and fish and things?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "No, it’s about a boy and some dolphins."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the tick? Now you listen and tick the box."
+            },
+            {
+              "speaker": "R",
+              "text": "One.  Who is Vicky’s piano teacher?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Oh, look. There’s my piano teacher."
+            },
+            {
+              "speaker": "Mch",
+              "text": "The man with the moustache?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. And he’s very thin."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Is he nice?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. Very."
+            },
+            {
+              "speaker": "R",
+              "text": "Two.  What clothes does Nick want to wear at school today?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Mum, we can go to school in funny clothes today. You know, like a pirate or something."
+            },
+            {
+              "speaker": "F",
+              "text": "Great. What do you want to wear, Nick?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "I want to wear those clown clothes from my birthday."
+            },
+            {
+              "speaker": "F",
+              "text": "They’re dirty. I know. Get your dad’s white coat and you can be a doctor."
+            },
+            {
+              "speaker": "Mch",
+              "text": "OK. (reluctantly)"
+            },
+            {
+              "speaker": "R",
+              "text": "Three.  Where did Peter find the shell?"
+            },
+            {
+              "speaker": "F",
+              "text": "This shell’s beautiful, Peter. You can find lots of beautiful shells on the beach."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yeah, and sometimes you find them near waterfalls."
+            },
+            {
+              "speaker": "F",
+              "text": "That’s right."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yeah. But I found this one in a different place. In a big forest. Isn’t that great?"
+            },
+            {
+              "speaker": "F",
+              "text": "Wow, I am surprised."
+            },
+            {
+              "speaker": "R",
+              "text": "Four.  What is Daisy doing now?"
+            },
+            {
+              "speaker": "F",
+              "text": "Is Daisy getting dressed? We must go."
+            },
+            {
+              "speaker": "M",
+              "text": "She’s eating her breakfast."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh, that’s good."
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. I woke her up when you were in the bathroom."
+            },
+            {
+              "speaker": "R",
+              "text": "Five.  What sport did Anna get a cup for?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Mum, Anna got a cup today for sport."
+            },
+            {
+              "speaker": "F",
+              "text": "Did she? She’s very good at skating. Was it for that?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "No it was for table tennis."
+            },
+            {
+              "speaker": "F",
+              "text": "That’s great."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. And her sister got one for the long jump, too."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 4 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 4."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Dad, come and ",
+              "after": " this DVD with me.",
+              "answer": "watch",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "The man with the ",
+              "after": "?",
+              "answer": "moustache",
+              "message": 10
+            },
+            {
+              "id": "2",
+              "before": "They’re dirty. I know. Get your dad’s white coat and you can be a ",
+              "after": ".",
+              "answer": "doctor",
+              "message": 18
+            },
+            {
+              "id": "3",
+              "before": "She’s eating her ",
+              "after": ".",
+              "answer": "breakfast",
+              "message": 28
+            },
+            {
+              "id": "4",
+              "before": "Yes. And her sister got one for the long ",
+              "after": ", too.",
+              "answer": "jump",
+              "message": 36
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "watch",
+              "right": "Dad, come and _____  this DVD with me."
+            },
+            {
+              "id": "1",
+              "left": "moustache",
+              "right": "The man with the _____ ?"
+            },
+            {
+              "id": "2",
+              "left": "doctor",
+              "right": "They’re dirty. I know. Get your dad’s white coat and you can be a _____ ."
+            },
+            {
+              "id": "3",
+              "left": "breakfast",
+              "right": "She’s eating her _____ ."
+            },
+            {
+              "id": "4",
+              "left": "jump",
+              "right": "Yes. And her sister got one for the long _____ , too."
+            }
+          ]
+        },
+        "5": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the picture. Listen and look. There is one example."
+            },
+            {
+              "speaker": "M",
+              "text": "Can you colour this mountain picture now?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes! Those children went for a swim in the lake, I think."
+            },
+            {
+              "speaker": "M",
+              "text": "That’s right. The girl’s got a wet towel in her hand. Colour that please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK."
+            },
+            {
+              "speaker": "M",
+              "text": "Make it orange."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the orange towel? This is an example. Now you listen and colour and write."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "M",
+              "text": "Now, I’d like you to colour the rock. Can you see it?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. It’s on the ground."
+            },
+            {
+              "speaker": "M",
+              "text": "That’s right. Colour it with your blue pencil, please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK! … I can see a lizard on it!"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes! Me too!"
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I colour a cloud now?"
+            },
+            {
+              "speaker": "M",
+              "text": "All right. Colour the cloud that’s got the sun behind it."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I colour it pink?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. That’s a very good idea."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Great!"
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "Fch",
+              "text": "I love the panda! The girl looks really surprised to see it!"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, she does! I’d like you to colour a leaf now."
+            },
+            {
+              "speaker": "Fch",
+              "text": "The one in the panda’s mouth?"
+            },
+            {
+              "speaker": "M",
+              "text": "No. Colour the one at the top of the picture. It’s on the tree. Make it red."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I do some writing too?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. I’d like you to write the word ‘Windy’!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Where? On the kite?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes please! Kites like that kind of weather!"
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "M",
+              "text": "And now, colour the boy’s sweater."
+            },
+            {
+              "speaker": "Fch",
+              "text": "All right. Can I colour it yellow?"
+            },
+            {
+              "speaker": "M",
+              "text": "That’s a nice colour but I’d like you to make it brown, please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Oh! OK."
+            },
+            {
+              "speaker": "M",
+              "text": "Thank you! Well done!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 5 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of the Movers Listening test."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Can you colour this mountain ",
+              "after": " now?",
+              "answer": "picture",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "Yes. It’s on the ",
+              "after": ".",
+              "answer": "ground",
+              "message": 9
+            },
+            {
+              "id": "2",
+              "before": "Yes. That’s a very good ",
+              "after": ".",
+              "answer": "idea",
+              "message": 17
+            },
+            {
+              "id": "3",
+              "before": "Can I do some ",
+              "after": " too?",
+              "answer": "writing",
+              "message": 26
+            },
+            {
+              "id": "4",
+              "before": "That’s a nice colour but I’d like you to make it ",
+              "after": ", please.",
+              "answer": "brown",
+              "message": 33
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "picture",
+              "right": "Can you colour this mountain _____  now?"
+            },
+            {
+              "id": "1",
+              "left": "ground",
+              "right": "Yes. It’s on the _____ ."
+            },
+            {
+              "id": "2",
+              "left": "idea",
+              "right": "Yes. That’s a very good _____ ."
+            },
+            {
+              "id": "3",
+              "left": "writing",
+              "right": "Can I do some _____  too?"
+            },
+            {
+              "id": "4",
+              "left": "brown",
+              "right": "That’s a nice colour but I’d like you to make it _____ , please."
+            }
+          ]
+        }
+      }
+    },
+    "flyers": {
+      "parts": {
+        "1": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Hello. This is the Cambridge English Flyers Listening sample test."
+            },
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "Fch",
+              "text": "I took this photo by the lake last Saturday, Grandma."
+            },
+            {
+              "speaker": "F",
+              "text": "It looks lovely. Do you know any of these people?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, I do. The man who’s reading the newspaper is William."
+            },
+            {
+              "speaker": "F",
+              "text": "He’s wearing a nice hat."
+            },
+            {
+              "speaker": "Fch",
+              "text": "He is, isn’t he? Grandpa knows him, I think!"
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the line?  This is an example. Now you listen and draw lines."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Look at that boy!"
+            },
+            {
+              "speaker": "F",
+              "text": "The one with the striped sweater?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. That’s Richard. His dad teaches me geography."
+            },
+            {
+              "speaker": "F",
+              "text": "At your school?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. I think he’s drinking lemonade. He’s always thirsty."
+            },
+            {
+              "speaker": "F",
+              "text": "Who’s that girl on the bike?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "The one with the short blonde hair?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, not her. The one who’s laughing."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Oh, that’s Sally. She’s my best friend."
+            },
+            {
+              "speaker": "F",
+              "text": "That’s nice."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, we often do our math homework together."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Do you know my cousin David?"
+            },
+            {
+              "speaker": "F",
+              "text": "Is he in the photo too?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. Look at his red belt."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh, I see. Is that his toy helicopter?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, it’s new. It’s excellent. He loves it."
+            },
+            {
+              "speaker": "F",
+              "text": "Do you know the woman who’s giving bread to the swans?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "No, but I know the other woman behind her."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh, do you? What’s her name?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s Sarah. She’s got a puppy with her, look. She works at Mom’s office."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can you see the boy who’s waving his arms?"
+            },
+            {
+              "speaker": "F",
+              "text": "Oh yes, he looks very angry."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, he does. That’s Harry. The other boy’s taken his volleyball away!"
+            },
+            {
+              "speaker": "F",
+              "text": "Oh dear."
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s OK. They’re brothers!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 1 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 1."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "I took this photo by the lake last Saturday, ",
+              "after": ".",
+              "answer": "Grandma",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "Yes. That’s Richard. His dad teaches me ",
+              "after": ".",
+              "answer": "geography",
+              "message": 10
+            },
+            {
+              "id": "2",
+              "before": "Yes, we often do our math homework ",
+              "after": ".",
+              "answer": "together",
+              "message": 18
+            },
+            {
+              "id": "3",
+              "before": "Do you know the woman who’s giving bread to the ",
+              "after": "?",
+              "answer": "swans",
+              "message": 24
+            },
+            {
+              "id": "4",
+              "before": "It’s OK. They’re ",
+              "after": "!",
+              "answer": "brothers",
+              "message": 32
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "Richard",
+              "right": "striped sweater, holding bottle"
+            },
+            {
+              "id": "1",
+              "left": "Sally",
+              "right": "laughing on bike"
+            },
+            {
+              "id": "2",
+              "left": "David",
+              "right": "red belt, toy helicopter"
+            },
+            {
+              "id": "3",
+              "left": "Sarah",
+              "right": "with puppy, behind woman feeding swans"
+            },
+            {
+              "id": "4",
+              "left": "Harry",
+              "right": "waving arms, looking angry"
+            }
+          ]
+        },
+        "2": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "M",
+              "text": "Now, listen, boys and girls, I want to tell you about an interesting club here at school."
+            },
+            {
+              "speaker": "Mch",
+              "text": "What is the club?"
+            },
+            {
+              "speaker": "M",
+              "text": "It’s called The Space Club. It’s at 6.30 on Tuesday evenings."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh, I think I’d like to come to that."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the answer?  Now you listen and write."
+            },
+            {
+              "speaker": "Mch",
+              "text": "What do people do at this club?"
+            },
+            {
+              "speaker": "M",
+              "text": "Well, they can learn about the stars, and they can make new friends, too."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh … that sounds great!"
+            },
+            {
+              "speaker": "M",
+              "text": "And sometimes they go out when it’s dark. They look at the moon when there are no clouds in the sky."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Do people have to bring anything to the club meetings? Pens and paper?"
+            },
+            {
+              "speaker": "M",
+              "text": "No, but it’s a good idea to bring a torch. It’ll be dark outside and they must be careful when they go out."
+            },
+            {
+              "speaker": "Mch",
+              "text": "And what happens if it’s a cloudy night and you can’t see anything? Do the children watch TV programmes?"
+            },
+            {
+              "speaker": "M",
+              "text": "No Michael. But the club has some very interesting DVDs. So we watch those on nights like that."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh good! I’ll enjoy that!"
+            },
+            {
+              "speaker": "M",
+              "text": "And a friend of mine from the university sometimes comes to talk about space in the future. His name’s Mr Bailey."
+            },
+            {
+              "speaker": "Mch",
+              "text": "How do you spell his surname?"
+            },
+            {
+              "speaker": "M",
+              "text": "B-A-I-L-E-Y. He’s very famous! He’s written lots of books."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 2 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 2."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Now, listen, boys and girls, I want to tell you about an interesting club here at ",
+              "after": ".",
+              "answer": "school",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "What do people do at this ",
+              "after": "?",
+              "answer": "club",
+              "message": 6
+            },
+            {
+              "id": "2",
+              "before": "Do people have to bring anything to the club meetings? Pens and ",
+              "after": "?",
+              "answer": "paper",
+              "message": 10
+            },
+            {
+              "id": "3",
+              "before": "No Michael. But the club has some very interesting DVDs. So we watch those on ",
+              "after": " like that.",
+              "answer": "nights",
+              "message": 13
+            },
+            {
+              "id": "4",
+              "before": "B-A-I-L-E-Y. He’s very famous! He’s written lots of ",
+              "after": ".",
+              "answer": "books",
+              "message": 17
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "school",
+              "right": "Now, listen, boys and girls, I want to tell you about an interesting club here at _____ ."
+            },
+            {
+              "id": "1",
+              "left": "club",
+              "right": "What do people do at this _____ ?"
+            },
+            {
+              "id": "2",
+              "left": "paper",
+              "right": "Do people have to bring anything to the club meetings? Pens and _____ ?"
+            },
+            {
+              "id": "3",
+              "left": "nights",
+              "right": "No Michael. But the club has some very interesting DVDs. So we watch those on _____  like that."
+            },
+            {
+              "id": "4",
+              "left": "books",
+              "right": "B-A-I-L-E-Y. He’s very famous! He’s written lots of _____ ."
+            }
+          ]
+        },
+        "3": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "Where did Uncle Robert get each of these things?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "You’ve got some lovely things in this room, Uncle Robert. Where did you get that painting?"
+            },
+            {
+              "speaker": "M",
+              "text": "The one of the mountain? Well, in my job, I have to go to lots of different places. I found it in a market that I visited last year. It wasn’t expensive. I was quite surprised."
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s so beautiful!"
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the letter E?  Now you listen and write a letter in each box."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Those gloves look very warm, Uncle Robert. Who gave you those?"
+            },
+            {
+              "speaker": "M",
+              "text": "I can’t remember but I got them when I had to visit a factory. Someone gave them to me when I left. I don’t wear them because they’re too small."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I have them?"
+            },
+            {
+              "speaker": "M",
+              "text": "Sure!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "And wow! That fan looks like a rainbow! When did you buy that?"
+            },
+            {
+              "speaker": "M",
+              "text": "When I was working in a castle. The building was six hundred years old! You could buy all kinds of things there. I might give it to your grandmother."
+            },
+            {
+              "speaker": "Fch",
+              "text": "What’s your favourite thing here?"
+            },
+            {
+              "speaker": "M",
+              "text": "Well, I heard some really great music at a theatre I travelled to. Later, at the airport, I found a shop that sold drums. They were just like the ones a man played in the concert."
+            },
+            {
+              "speaker": "Fch",
+              "text": "So you bought them!"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. I love them but your aunt says they’re too noisy!"
+            },
+            {
+              "speaker": "M",
+              "text": "And this is a birthday present for your mother. I had a meeting in a nice town in the middle of a forest last week. There’s a little store there full of interesting things! It’s made of glass! Be careful with it."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Don’t worry! Mum loves swans! I’m sure she’ll like it."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Why haven’t you opened this box of chocolates? Are they a present, too?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes! I was waiting for you to arrive! I had some in my favourite café in London. They tasted so good! These are the same. They’re for you. I got them from the hotel where I stayed last night."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Wow! Thanks!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 3 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 3."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "You’ve got some lovely things in this room, Uncle Robert. Where did you get that ",
+              "after": "?",
+              "answer": "painting",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "I can’t remember but I got them when I had to visit a factory. Someone gave them to me when I left. I don’t wear them because they’re too ",
+              "after": ".",
+              "answer": "small",
+              "message": 7
+            },
+            {
+              "id": "2",
+              "before": "What’s your favourite thing ",
+              "after": "?",
+              "answer": "here",
+              "message": 12
+            },
+            {
+              "id": "3",
+              "before": "And this is a birthday present for your mother. I had a meeting in a nice town in the middle of a forest last week. There’s a little store there full of interesting things! It’s made of glass! Be ",
+              "after": " with it.",
+              "answer": "careful",
+              "message": 16
+            },
+            {
+              "id": "4",
+              "before": "Yes! I was waiting for you to arrive! I had some in my favourite café in London. They tasted so good! These are the same. They’re for you. I got them from the hotel where I stayed last ",
+              "after": ".",
+              "answer": "night",
+              "message": 19
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "painting",
+              "right": "You’ve got some lovely things in this room, Uncle Robert. Where did you get that _____ ?"
+            },
+            {
+              "id": "1",
+              "left": "small",
+              "right": "I can’t remember but I got them when I had to visit a factory. Someone gave them to me when I left. I don’t wear them because they’re too _____ ."
+            },
+            {
+              "id": "2",
+              "left": "here",
+              "right": "What’s your favourite thing _____ ?"
+            },
+            {
+              "id": "3",
+              "left": "careful",
+              "right": "And this is a birthday present for your mother. I had a meeting in a nice town in the middle of a forest last week. There’s a little store there full of interesting things! It’s made of glass! Be _____  with it."
+            },
+            {
+              "id": "4",
+              "left": "night",
+              "right": "Yes! I was waiting for you to arrive! I had some in my favourite café in London. They tasted so good! These are the same. They’re for you. I got them from the hotel where I stayed last _____ ."
+            }
+          ]
+        },
+        "4": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "What was Grandma’s favourite job?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "You’ve had many different jobs, haven’t you, Grandma?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes, Jack. I was a secretary for many years but I didn’t like it much."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Weren’t you a nurse too?"
+            },
+            {
+              "speaker": "F",
+              "text": "That was only for a short time when I was very young."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Did you like doing that?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes, but I think I enjoyed working in the chemist’s in my village most of all."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the tick? Now you listen and tick the box."
+            },
+            {
+              "speaker": "R",
+              "text": "One.  Which museum is Jack’s grandma going to work in?"
+            },
+            {
+              "speaker": "F",
+              "text": "I’ve got a new job now, Jack. In a museum. I’m going to start today!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "So where is this museum? Is it the one next to my school?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, not that one."
+            },
+            {
+              "speaker": "Mch",
+              "text": "I know! Is it that big one opposite the hospital?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, it’s the one in the park."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Wow! My class is going to visit that museum next month!"
+            },
+            {
+              "speaker": "R",
+              "text": "Two.  What does Jack enjoy doing most in museums?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "I enjoy visiting museums."
+            },
+            {
+              "speaker": "F",
+              "text": "That’s good. Do you like drawing the things that you can see there?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes, but I like finding out about different things most of all. There’s always something interesting to read."
+            },
+            {
+              "speaker": "F",
+              "text": "I agree."
+            },
+            {
+              "speaker": "Mch",
+              "text": "I’d like to pick things up and hold them too, but you can’t do that in every museum, can you?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, that’s right, Jack."
+            },
+            {
+              "speaker": "R",
+              "text": "Three. What is the most interesting thing in the museum?"
+            },
+            {
+              "speaker": "F",
+              "text": "It’s a very exciting museum. You can learn a lot about history there."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Are there any dinosaurs?"
+            },
+            {
+              "speaker": "F",
+              "text": "No. The most interesting thing in the museum is a boat that sailed all round the world 400 years ago."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Wow! What else?"
+            },
+            {
+              "speaker": "F",
+              "text": "Well, there are a lot of old gold and silver things. Some of them are 1,000 years old!"
+            },
+            {
+              "speaker": "R",
+              "text": "Four.  What is Jack’s grandma going to do in the museum?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "But what are you going to do there? Are you going to work in the shop there?"
+            },
+            {
+              "speaker": "F",
+              "text": "No. I wanted to sell food to people who are visiting."
+            },
+            {
+              "speaker": "Mch",
+              "text": "That’s a nice job."
+            },
+            {
+              "speaker": "F",
+              "text": "Yes, but they asked me to do something different … I’m going to show children who visit the museum interesting things and explain the history to them."
+            },
+            {
+              "speaker": "Mch",
+              "text": "That’s excellent. You’re very clever, Grandma!"
+            },
+            {
+              "speaker": "R",
+              "text": "Five.  How will Jack’s grandma get to work?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Are you going to take the bus to the museum every day?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, it’s sometimes too slow."
+            },
+            {
+              "speaker": "Mch",
+              "text": "What about a taxi? That’s very quick."
+            },
+            {
+              "speaker": "F",
+              "text": "Yes, but it’s too expensive."
+            },
+            {
+              "speaker": "Mch",
+              "text": "So what will you do?"
+            },
+            {
+              "speaker": "F",
+              "text": "I’ll take the train. That’s the best way to get there."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 4 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 4."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "You’ve had many different jobs, haven’t you, ",
+              "after": "?",
+              "answer": "Grandma",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "So where is this museum? Is it the one next to my ",
+              "after": "?",
+              "answer": "school",
+              "message": 11
+            },
+            {
+              "id": "2",
+              "before": "I’d like to pick things up and hold them too, but you can’t do that in every ",
+              "after": ", can you?",
+              "answer": "museum",
+              "message": 21
+            },
+            {
+              "id": "3",
+              "before": "No. I wanted to sell food to people who are ",
+              "after": ".",
+              "answer": "visiting",
+              "message": 31
+            },
+            {
+              "id": "4",
+              "before": "I’ll take the train. That’s the ",
+              "after": " way to get there.",
+              "answer": "best",
+              "message": 41
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "Grandma",
+              "right": "You’ve had many different jobs, haven’t you, _____ ?"
+            },
+            {
+              "id": "1",
+              "left": "school",
+              "right": "So where is this museum? Is it the one next to my _____ ?"
+            },
+            {
+              "id": "2",
+              "left": "museum",
+              "right": "I’d like to pick things up and hold them too, but you can’t do that in every _____ , can you?"
+            },
+            {
+              "id": "3",
+              "left": "visiting",
+              "right": "No. I wanted to sell food to people who are _____ ."
+            },
+            {
+              "id": "4",
+              "left": "best",
+              "right": "I’ll take the train. That’s the _____  way to get there."
+            }
+          ]
+        },
+        "5": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look at the picture. There is one example."
+            },
+            {
+              "speaker": "Fch",
+              "text": "I went to a city like this on vacation last year. There were lots of high buildings next to the river there, too!"
+            },
+            {
+              "speaker": "M",
+              "text": "Oh! Well, would you like to colour some of this picture?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Sure! There’s a man on a seat. Can I colour his newspaper?"
+            },
+            {
+              "speaker": "M",
+              "text": "All right. Make it pink!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Fine!"
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the pink newspaper? This is an example. Now you listen and colour and write."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "Fch",
+              "text": "What else would you like me to colour?"
+            },
+            {
+              "speaker": "M",
+              "text": "How about a suitcase? You could colour one of those."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Which one? The one on the ground by the entrance to the building?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. How about making that blue?"
+            },
+            {
+              "speaker": "M",
+              "text": "Good idea! Use that colour."
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "M",
+              "text": "I’d like you to write something here too, please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. I hope it’s not a long word!"
+            },
+            {
+              "speaker": "M",
+              "text": "Don’t worry! Write a name on the front of the boat for me."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. What do you want me to call it?"
+            },
+            {
+              "speaker": "M",
+              "text": "‘Sunny’ … like the weather!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "That’s an excellent name. OK!"
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I do some more colouring? I’m quite good at that."
+            },
+            {
+              "speaker": "M",
+              "text": "Of course! The boy who’s looking over the bridge has got a backpack on his back."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes … Do you want me to colour that, then?"
+            },
+            {
+              "speaker": "M",
+              "text": "Only its pocket, nothing else. Make it orange. I love that colour."
+            },
+            {
+              "speaker": "Fch",
+              "text": "So do I. All right! I can do that."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "M",
+              "text": "I’d like you to write something else now. We need a name for the hotel, too."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. That’s a good idea."
+            },
+            {
+              "speaker": "M",
+              "text": "Well, there’s a board above its double doors. Can you see it? It’s got plants on it. Write it there."
+            },
+            {
+              "speaker": "Fch",
+              "text": "All right."
+            },
+            {
+              "speaker": "M",
+              "text": "We’ll call it ‘Star’ hotel – lots of famous people stay there!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK! That sounds good. I’ll write that now."
+            },
+            {
+              "speaker": "M",
+              "text": "Thank you."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "M",
+              "text": "And perhaps you should colour one of the flags before we finish."
+            },
+            {
+              "speaker": "Fch",
+              "text": "The one at the back of the boat?"
+            },
+            {
+              "speaker": "M",
+              "text": "I don’t think so. Colour the one in the park, by the path, please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "What colour?"
+            },
+            {
+              "speaker": "M",
+              "text": "You’ve got a yellow pencil, I think. Use that one!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. There! I’ve finished."
+            },
+            {
+              "speaker": "M",
+              "text": "Great!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 5 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of the Flyers Listening test."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "I went to a city like this on vacation last year. There were lots of high buildings next to the ",
+              "after": " there, too!",
+              "answer": "river",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "Which one? The one on the ground by the entrance to the ",
+              "after": "?",
+              "answer": "building",
+              "message": 10
+            },
+            {
+              "id": "2",
+              "before": "OK. What do you want me to ",
+              "after": " it?",
+              "answer": "call",
+              "message": 18
+            },
+            {
+              "id": "3",
+              "before": "I’d like you to write something else now. We need a name for the ",
+              "after": ", too.",
+              "answer": "hotel",
+              "message": 28
+            },
+            {
+              "id": "4",
+              "before": "OK. There! I’ve ",
+              "after": ".",
+              "answer": "finished",
+              "message": 41
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "river",
+              "right": "I went to a city like this on vacation last year. There were lots of high buildings next to the _____  there, too!"
+            },
+            {
+              "id": "1",
+              "left": "building",
+              "right": "Which one? The one on the ground by the entrance to the _____ ?"
+            },
+            {
+              "id": "2",
+              "left": "call",
+              "right": "OK. What do you want me to _____  it?"
+            },
+            {
+              "id": "3",
+              "left": "hotel",
+              "right": "I’d like you to write something else now. We need a name for the _____ , too."
+            },
+            {
+              "id": "4",
+              "left": "finished",
+              "right": "OK. There! I’ve _____ ."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "v2": {
+    "starters": {
+      "parts": {
+        "1": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Hello. This is the Cambridge Starters Listening test."
+            },
+            {
+              "speaker": "R",
+              "text": "Now look at the picture. Listen and look. There is one example."
+            },
+            {
+              "speaker": "M",
+              "text": "Hi! This is the park next to our house."
+            },
+            {
+              "speaker": "F",
+              "text": "Wow! And do you know these children?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. There’s Tom. He’s flying his kite."
+            },
+            {
+              "speaker": "F",
+              "text": "But Tom’s kite is in the tree now!"
+            },
+            {
+              "speaker": "M",
+              "text": "That’s right!"
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the line? This is an example. Now you listen and draw lines."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "M",
+              "text": "Who’s that? The girl with the red tennis racket?"
+            },
+            {
+              "speaker": "F",
+              "text": "That’s Grace, I like her long hair."
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. I like Grace’s hair too."
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "M",
+              "text": "And can you see Alice?"
+            },
+            {
+              "speaker": "F",
+              "text": "Sorry? Alice?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. She’s the girl with the tablet."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh! The girl on the chair?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, she’s playing a game on it."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "F",
+              "text": "What’s that boy’s name?"
+            },
+            {
+              "speaker": "M",
+              "text": "The boy in the grey shorts? That’s Bill."
+            },
+            {
+              "speaker": "F",
+              "text": "And is that Bill’s bike?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. It’s cool."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "F",
+              "text": "Who’s that boy? He’s holding some bread."
+            },
+            {
+              "speaker": "M",
+              "text": "That’s Matt. The bread is for the birds."
+            },
+            {
+              "speaker": "F",
+              "text": "Does Matt like coming to the park?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. He loves it."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "F",
+              "text": "And who’s that girl? She’s running …"
+            },
+            {
+              "speaker": "M",
+              "text": "The girl in the pink T-shirt? That’s Kim."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh."
+            },
+            {
+              "speaker": "M",
+              "text": "Kim likes playing here too."
+            },
+            {
+              "speaker": "F",
+              "text": "Well, it’s a really fantastic park!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 1 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 1."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Hi! This is the park ",
+              "after": " to our house.",
+              "answer": "next",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "Who’s that? The girl with the red tennis ",
+              "after": "?",
+              "answer": "racket",
+              "message": 9
+            },
+            {
+              "id": "2",
+              "before": "Oh! The girl on the ",
+              "after": "?",
+              "answer": "chair",
+              "message": 16
+            },
+            {
+              "id": "3",
+              "before": "That’s Matt. The bread is for the ",
+              "after": ".",
+              "answer": "birds",
+              "message": 25
+            },
+            {
+              "id": "4",
+              "before": "Well, it’s a really ",
+              "after": " park!",
+              "answer": "fantastic",
+              "message": 33
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "Grace",
+              "right": "girl with red racket"
+            },
+            {
+              "id": "1",
+              "left": "Alice",
+              "right": "girl on a chair"
+            },
+            {
+              "id": "2",
+              "left": "Bill",
+              "right": "boy in grey shorts"
+            },
+            {
+              "id": "3",
+              "left": "Matt",
+              "right": "boy holding bread"
+            },
+            {
+              "id": "4",
+              "left": "Kim",
+              "right": "girl in pink shirt"
+            }
+          ]
+        },
+        "2": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the picture. Listen and write a name or a number. There are two examples."
+            },
+            {
+              "speaker": "M",
+              "text": "Who’s this girl?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "She’s my friend, Pat."
+            },
+            {
+              "speaker": "M",
+              "text": "Sorry, what’s her name?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s Pat. You spell that, P-A-T."
+            },
+            {
+              "speaker": "M",
+              "text": "How old is she?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "She’s nine now."
+            },
+            {
+              "speaker": "M",
+              "text": "Nine?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. It’s her birthday today."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the answers? Now you listen and write a name or a number."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Pat’s cousins are at her house today."
+            },
+            {
+              "speaker": "M",
+              "text": "That’s good! How many cousins has she got?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "She’s got twelve."
+            },
+            {
+              "speaker": "M",
+              "text": "Pardon! How many?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Twelve."
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "Fch",
+              "text": "I like playing with Pat."
+            },
+            {
+              "speaker": "M",
+              "text": "What’s her favourite game?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "The name of her favourite game is ‘DUCK’!"
+            },
+            {
+              "speaker": "M",
+              "text": "Duck? Do you spell that D-U-C-K?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, it’s a very funny game."
+            },
+            {
+              "speaker": "M",
+              "text": "Oh!"
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "M",
+              "text": "And where does Pat like going?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "She likes going to the beach."
+            },
+            {
+              "speaker": "M",
+              "text": "Which one?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "She likes going to Shell Beach. You spell that S-H-E-L-L."
+            },
+            {
+              "speaker": "M",
+              "text": "Shell Beach! Oh … I know! It’s beautiful there."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Pat likes reading, too."
+            },
+            {
+              "speaker": "M",
+              "text": "Does she? How many books has she got?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "She’s got twenty books in her cupboard."
+            },
+            {
+              "speaker": "M",
+              "text": "Twenty! Wow!"
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Pat’s reading her favourite book. It’s about a really funny teacher."
+            },
+            {
+              "speaker": "M",
+              "text": "Oh! What’s the teacher’s name?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "His name is Mr Lorry. You spell that L-O-R-R-Y."
+            },
+            {
+              "speaker": "M",
+              "text": "Mr Lorry? What a funny name!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 2 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 2."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "It’s Pat. You ",
+              "after": " that, P-A-T.",
+              "answer": "spell",
+              "message": 4
+            },
+            {
+              "id": "1",
+              "before": "I like ",
+              "after": " with Pat.",
+              "answer": "playing",
+              "message": 17
+            },
+            {
+              "id": "2",
+              "before": "And where ",
+              "after": " Pat like going?",
+              "answer": "does",
+              "message": 24
+            },
+            {
+              "id": "3",
+              "before": "Pat likes ",
+              "after": ", too.",
+              "answer": "reading",
+              "message": 30
+            },
+            {
+              "id": "4",
+              "before": "His name is Mr ",
+              "after": ". You spell that L-O-R-R-Y.",
+              "answer": "Lorry",
+              "message": 37
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "spell",
+              "right": "It’s Pat. You _____  that, P-A-T."
+            },
+            {
+              "id": "1",
+              "left": "playing",
+              "right": "I like _____  with Pat."
+            },
+            {
+              "id": "2",
+              "left": "does",
+              "right": "And where _____  Pat like going?"
+            },
+            {
+              "id": "3",
+              "left": "reading",
+              "right": "Pat likes _____ , too."
+            },
+            {
+              "id": "4",
+              "left": "Lorry",
+              "right": "His name is Mr _____ . You spell that L-O-R-R-Y."
+            }
+          ]
+        },
+        "3": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the pictures. Now listen and look. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "Where is Lucy now?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Where’s Lucy? She isn’t in the living room."
+            },
+            {
+              "speaker": "Mch",
+              "text": "I know. She’s in the kitchen with Mum."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Oh, OK. Thanks. Where are you going Mark?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "I want my hat. It’s in my bedroom."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the tick? Now you listen and tick the box."
+            },
+            {
+              "speaker": "R",
+              "text": "One.  Who is Dad talking to on the phone?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Who’s Dad talking to, Mum?"
+            },
+            {
+              "speaker": "F",
+              "text": "He’s phoning Grandpa about dinner."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Can Alex, my friend from school, have dinner with us?"
+            },
+            {
+              "speaker": "F",
+              "text": "Not today."
+            },
+            {
+              "speaker": "R",
+              "text": "Two.  What is the crocodile doing?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "I love the crocodile in this story. It’s funny. It doesn’t like swimming."
+            },
+            {
+              "speaker": "Mch",
+              "text": "So what’s it doing? Eating?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Not now. It’s playing a guitar! Look!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh yes!"
+            },
+            {
+              "speaker": "R",
+              "text": "Three.  Where are Hugo’s pens?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "I can’t find my pens, Grandma. They aren’t on my desk."
+            },
+            {
+              "speaker": "F",
+              "text": "Are those yours, Hugo? The pens under the lamp?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "No, they’re Sue’s. Oh – mine are there, next to the TV. I can see them now."
+            },
+            {
+              "speaker": "F",
+              "text": "Good!"
+            },
+            {
+              "speaker": "R",
+              "text": "Four.  Which boy is Sam?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Look Dad. There’s Sam. He’s my new friend."
+            },
+            {
+              "speaker": "M",
+              "text": "The boy in the jeans and black jacket?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Not him. Sam’s got a black jacket but he’s wearing brown trousers."
+            },
+            {
+              "speaker": "M",
+              "text": "Oh yes."
+            },
+            {
+              "speaker": "R",
+              "text": "Five.  Which is the girl’s favourite picture?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "These paintings are great, Mrs Door. Those flowers are beautiful."
+            },
+            {
+              "speaker": "F",
+              "text": "Thank you! Which painting is your favourite? The one of the houses?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "That’s nice, but no. My favourite is the one of the goats. I love that."
+            },
+            {
+              "speaker": "F",
+              "text": "Me too."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 3 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 3."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Where’s Lucy? She isn’t in the living ",
+              "after": ".",
+              "answer": "room",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "Who’s Dad ",
+              "after": " to, Mum?",
+              "answer": "talking",
+              "message": 8
+            },
+            {
+              "id": "2",
+              "before": "Not now. It’s playing a ",
+              "after": "! Look!",
+              "answer": "guitar",
+              "message": 15
+            },
+            {
+              "id": "3",
+              "before": "Look Dad. There’s Sam. He’s my new ",
+              "after": ".",
+              "answer": "friend",
+              "message": 23
+            },
+            {
+              "id": "4",
+              "before": "That’s nice, but no. My favourite is the one of the goats. I ",
+              "after": " that.",
+              "answer": "love",
+              "message": 30
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "room",
+              "right": "Where’s Lucy? She isn’t in the living _____ ."
+            },
+            {
+              "id": "1",
+              "left": "talking",
+              "right": "Who’s Dad _____  to, Mum?"
+            },
+            {
+              "id": "2",
+              "left": "guitar",
+              "right": "Not now. It’s playing a _____ ! Look!"
+            },
+            {
+              "id": "3",
+              "left": "friend",
+              "right": "Look Dad. There’s Sam. He’s my new _____ ."
+            },
+            {
+              "id": "4",
+              "left": "love",
+              "right": "That’s nice, but no. My favourite is the one of the goats. I _____  that."
+            }
+          ]
+        },
+        "4": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the picture. Listen and look. There is one example."
+            },
+            {
+              "speaker": "Fch",
+              "text": "There’s a lot of fruit in this picture! Is it a shop?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, it is. Can you see the pineapple on the clock?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "The pineapple on the clock. Oh yes! Can I colour it yellow, please?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, you can."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the yellow pineapple? This is an example. Now you listen and colour."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "M",
+              "text": "Can you colour the pineapple in the box now?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "The pineapple in the box?"
+            },
+            {
+              "speaker": "M",
+              "text": "That’s right. Colour it green, please."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK! I love that colour! There!"
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "M",
+              "text": "Now find the pineapple under the lemons."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Under the lemons?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. Colour that pineapple purple."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. I’m doing that now."
+            },
+            {
+              "speaker": "M",
+              "text": "Fantastic! Thank you."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "Fch",
+              "text": "There’s a picture of a pineapple on the computer too. Look!"
+            },
+            {
+              "speaker": "M",
+              "text": "On the computer? Oh yes!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I colour that pineapple orange?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, you can. That’s great!"
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "M",
+              "text": "And … I know! Can you see the pineapple between the two watermelons?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "The one between the watermelons? Yes I can."
+            },
+            {
+              "speaker": "M",
+              "text": "Good. Colour that pineapple blue."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. That’s funny."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "M",
+              "text": "And can you colour this pineapple now?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Which pineapple? The one on the board?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes! The pineapple on the board. Colour it red."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. I’m colouring that one now."
+            },
+            {
+              "speaker": "M",
+              "text": "Very good. Thanks!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 4 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of the Starters Listening test."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "There’s a lot of fruit in this picture! Is it a ",
+              "after": "?",
+              "answer": "shop",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "Can you colour the ",
+              "after": " in the box now?",
+              "answer": "pineapple",
+              "message": 7
+            },
+            {
+              "id": "2",
+              "before": "Yes. Colour that pineapple ",
+              "after": ".",
+              "answer": "purple",
+              "message": 14
+            },
+            {
+              "id": "3",
+              "before": "And … I know! Can you see the pineapple between the two ",
+              "after": "?",
+              "answer": "watermelons",
+              "message": 23
+            },
+            {
+              "id": "4",
+              "before": "OK. I’m ",
+              "after": " that one now.",
+              "answer": "colouring",
+              "message": 31
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "shop",
+              "right": "There’s a lot of fruit in this picture! Is it a _____ ?"
+            },
+            {
+              "id": "1",
+              "left": "pineapple",
+              "right": "Can you colour the _____  in the box now?"
+            },
+            {
+              "id": "2",
+              "left": "purple",
+              "right": "Yes. Colour that pineapple _____ ."
+            },
+            {
+              "id": "3",
+              "left": "watermelons",
+              "right": "And … I know! Can you see the pineapple between the two _____ ?"
+            },
+            {
+              "id": "4",
+              "left": "colouring",
+              "right": "OK. I’m _____  that one now."
+            }
+          ]
+        }
+      }
+    },
+    "movers": {
+      "parts": {
+        "1": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Hello. This is the Cambridge Movers Listening test."
+            },
+            {
+              "speaker": "R",
+              "text": "Now look at the picture. Listen and look. There is one example."
+            },
+            {
+              "speaker": "Fch",
+              "text": "We have great music lessons at our school, Uncle! Look!"
+            },
+            {
+              "speaker": "M",
+              "text": "Wow! Is the man with the blonde hair your teacher?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. He always wears that blue jacket. His name’s Mr Young, but the older children call him Peter."
+            },
+            {
+              "speaker": "M",
+              "text": "Oh!"
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the line? This is an example. Now you listen and draw lines."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "M",
+              "text": "Who’s the boy with the purple socks on? He’s enjoying the lesson!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "That’s Fred. He’s very clever. He can play the guitar and he can sing very well."
+            },
+            {
+              "speaker": "M",
+              "text": "But he isn’t singing here."
+            },
+            {
+              "speaker": "Fch",
+              "text": "No."
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "M",
+              "text": "And who are the two women? Are they your teachers too?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "No. The woman with the bag is one of the mothers. She comes and helps sometimes."
+            },
+            {
+              "speaker": "M",
+              "text": "Oh."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Her name is Vicky. She’s nice."
+            },
+            {
+              "speaker": "M",
+              "text": "Why is she laughing?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Oh, she’s always happy when she comes to our lessons."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "M",
+              "text": "And who’s the girl with the long, straight hair?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Do you mean Jane? The girl who’s writing the words to the song?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. Why’s she doing that?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Because our teacher asked her to."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "Fch",
+              "text": "And the boy with the curly hair is Mark."
+            },
+            {
+              "speaker": "M",
+              "text": "The one who’s playing the piano?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. He practises a lot! He loves music – like me."
+            },
+            {
+              "speaker": "M",
+              "text": "Brilliant! Me too."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "M",
+              "text": "And that girl’s good at dancing!"
+            },
+            {
+              "speaker": "Fch",
+              "text": "You mean Daisy. Yes she is!"
+            },
+            {
+              "speaker": "M",
+              "text": "But why is she wearing a hat?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Oh she often puts that on. She likes the colours."
+            },
+            {
+              "speaker": "M",
+              "text": "Good!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 1 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 1."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "We have great music lessons at our school, ",
+              "after": "! Look!",
+              "answer": "Uncle",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "That’s Fred. He’s very clever. He can play the guitar and he can ",
+              "after": " very well.",
+              "answer": "sing",
+              "message": 9
+            },
+            {
+              "id": "2",
+              "before": "Oh, she’s always happy when she comes to our ",
+              "after": ".",
+              "answer": "lessons",
+              "message": 18
+            },
+            {
+              "id": "3",
+              "before": "The one who’s playing the ",
+              "after": "?",
+              "answer": "piano",
+              "message": 26
+            },
+            {
+              "id": "4",
+              "before": "Oh she often puts that on. She likes the ",
+              "after": ".",
+              "answer": "colours",
+              "message": 33
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "Fred",
+              "right": "purple socks, playing guitar"
+            },
+            {
+              "id": "1",
+              "left": "Vicky",
+              "right": "laughing, next to bag"
+            },
+            {
+              "id": "2",
+              "left": "Jane",
+              "right": "long straight hair, writing"
+            },
+            {
+              "id": "3",
+              "left": "Mark",
+              "right": "playing piano"
+            },
+            {
+              "id": "4",
+              "left": "Daisy",
+              "right": "hat, dancing"
+            }
+          ]
+        },
+        "2": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Grandma, where did you work when you were a nurse?"
+            },
+            {
+              "speaker": "F",
+              "text": "I worked in City Hospital."
+            },
+            {
+              "speaker": "Mch",
+              "text": "OK, City Hospital. I have to write about the places that different people work in. It’s for my homework."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh!"
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the answer? Now you listen and write."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "Mch",
+              "text": "What did you do in the mornings at the hospital?"
+            },
+            {
+              "speaker": "F",
+              "text": "I washed the floor in the morning."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Do all the nurses have to wash the floors?"
+            },
+            {
+              "speaker": "F",
+              "text": "Not now, but they did when I was young."
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "Mch",
+              "text": "How many days of the week did you work?"
+            },
+            {
+              "speaker": "F",
+              "text": "Oh. I only worked four days."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Four days isn’t very long, Grandma! Dad works six days a week!"
+            },
+            {
+              "speaker": "F",
+              "text": "I know, but my work was very difficult."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "Mch",
+              "text": "What clothes did you have to wear for work?"
+            },
+            {
+              "speaker": "F",
+              "text": "I wore a blue dress every day."
+            },
+            {
+              "speaker": "Mch",
+              "text": "A blue dress? Every day?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes, but I always took it off when I got home and then put my jeans on!"
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Did you like being a nurse?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. I enjoyed working at the hospital a lot because I had lots of friends there."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Did you?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. It’s good to have lots of friends at work."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Who came to your hospital?"
+            },
+            {
+              "speaker": "F",
+              "text": "Our hospital was only for women."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Only for women who were ill?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes, but they always got better because the doctors were very clever."
+            },
+            {
+              "speaker": "Mch",
+              "text": "And you were too!"
+            },
+            {
+              "speaker": "F",
+              "text": "Oh yes! I helped lots of people there."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 2 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 2."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Grandma, where did you work when you were a ",
+              "after": "?",
+              "answer": "nurse",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "Do all the nurses have to wash the ",
+              "after": "?",
+              "answer": "floors",
+              "message": 9
+            },
+            {
+              "id": "2",
+              "before": "I know, but my work was very ",
+              "after": ".",
+              "answer": "difficult",
+              "message": 15
+            },
+            {
+              "id": "3",
+              "before": "Yes. I enjoyed working at the hospital a lot because I had lots of ",
+              "after": " there.",
+              "answer": "friends",
+              "message": 23
+            },
+            {
+              "id": "4",
+              "before": "Oh yes! I helped lots of ",
+              "after": " there.",
+              "answer": "people",
+              "message": 32
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "nurse",
+              "right": "Grandma, where did you work when you were a _____ ?"
+            },
+            {
+              "id": "1",
+              "left": "floors",
+              "right": "Do all the nurses have to wash the _____ ?"
+            },
+            {
+              "id": "2",
+              "left": "difficult",
+              "right": "I know, but my work was very _____ ."
+            },
+            {
+              "id": "3",
+              "left": "friends",
+              "right": "Yes. I enjoyed working at the hospital a lot because I had lots of _____  there."
+            },
+            {
+              "id": "4",
+              "left": "people",
+              "right": "Oh yes! I helped lots of _____  there."
+            }
+          ]
+        },
+        "3": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the pictures and listen. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "Mrs First is telling Paul about the people in her family. What are the people doing now?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Hello, Mrs First!"
+            },
+            {
+              "speaker": "F",
+              "text": "Good morning, Paul!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "What’s your son doing today?"
+            },
+            {
+              "speaker": "F",
+              "text": "Oh, he’s fishing with his best friend. He loves doing that! But he doesn’t often catch anything!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Ha ha."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the letter B? Now you listen and write a letter in each box."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "F",
+              "text": "My brother’s busy today, too."
+            },
+            {
+              "speaker": "Mch",
+              "text": "What’s he doing?"
+            },
+            {
+              "speaker": "F",
+              "text": "He’s really clever. He’s building a wall."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Inside his house?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, outside. He wants to make the garden safer for his pets. He’s got two dogs and two cats."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Cool!"
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "Mch",
+              "text": "What about your daughter? I know her. She goes to my school."
+            },
+            {
+              "speaker": "F",
+              "text": "That’s right. She’s making some paper aeroplanes today from her old comics."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Why?"
+            },
+            {
+              "speaker": "F",
+              "text": "I don’t know … She enjoys doing things like that."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "F",
+              "text": "And my sister’s having fun, too."
+            },
+            {
+              "speaker": "Mch",
+              "text": "What’s she doing?"
+            },
+            {
+              "speaker": "F",
+              "text": "Oh … she’s working outside because the weather’s nice today. She bought some flowers and wants to plant them."
+            },
+            {
+              "speaker": "Mch",
+              "text": "That’s my mum’s favourite hobby!"
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "F",
+              "text": "My cousin phoned me this morning to tell me about her newest hobby!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "What’s that?"
+            },
+            {
+              "speaker": "F",
+              "text": "Roller skating!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Really? Is she doing that today? The park is a good place for that."
+            },
+            {
+              "speaker": "F",
+              "text": "No, she’s got to do some work on her laptop. She’s busy doing that today."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "F",
+              "text": "And my uncle took the bus to town today."
+            },
+            {
+              "speaker": "Mch",
+              "text": "What’s he doing there?"
+            },
+            {
+              "speaker": "F",
+              "text": "He’s at the zoo. He loves feeding the penguins. They’re so funny."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Wow! I’d like to do that one day."
+            },
+            {
+              "speaker": "F",
+              "text": "Me too, but I’ve got to go to the shops now, Paul. Bye!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh OK, Goodbye Mrs First."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 3 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 3."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Oh, he’s fishing with his best friend. He loves doing that! But he doesn’t often catch ",
+              "after": "!",
+              "answer": "anything",
+              "message": 5
+            },
+            {
+              "id": "1",
+              "before": "What about your daughter? I know her. She goes to my ",
+              "after": ".",
+              "answer": "school",
+              "message": 16
+            },
+            {
+              "id": "2",
+              "before": "Oh … she’s working outside because the weather’s nice today. She bought some flowers and wants to ",
+              "after": " them.",
+              "answer": "plant",
+              "message": 23
+            },
+            {
+              "id": "3",
+              "before": "No, she’s got to do some work on her ",
+              "after": ". She’s busy doing that today.",
+              "answer": "laptop",
+              "message": 30
+            },
+            {
+              "id": "4",
+              "before": "Oh OK, Goodbye Mrs ",
+              "after": ".",
+              "answer": "First",
+              "message": 37
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "anything",
+              "right": "Oh, he’s fishing with his best friend. He loves doing that! But he doesn’t often catch _____ !"
+            },
+            {
+              "id": "1",
+              "left": "school",
+              "right": "What about your daughter? I know her. She goes to my _____ ."
+            },
+            {
+              "id": "2",
+              "left": "plant",
+              "right": "Oh … she’s working outside because the weather’s nice today. She bought some flowers and wants to _____  them."
+            },
+            {
+              "id": "3",
+              "left": "laptop",
+              "right": "No, she’s got to do some work on her _____ . She’s busy doing that today."
+            },
+            {
+              "id": "4",
+              "left": "First",
+              "right": "Oh OK, Goodbye Mrs _____ ."
+            }
+          ]
+        },
+        "4": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the pictures. Listen and look. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "Which is Charlie’s favourite animal?"
+            },
+            {
+              "speaker": "F",
+              "text": "I love that poster on your wall, Charlie. Those pandas look great!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes, I like them a lot, Grandma, but I like lions best."
+            },
+            {
+              "speaker": "F",
+              "text": "Do you? I like kangaroos. I saw some at the zoo."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Well, they’re great at jumping, but they aren’t my favourite animals."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the tick? Now you listen and tick the box."
+            },
+            {
+              "speaker": "R",
+              "text": "One.  Which man is the girl’s teacher?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "There’s my teacher! Can you see him?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "The man with the fair hair?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes. He’s wearing his black shirt today … Mom doesn’t like his new beard but I do!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh!"
+            },
+            {
+              "speaker": "R",
+              "text": "Two. What did Sally lose?"
+            },
+            {
+              "speaker": "M",
+              "text": "What’s the matter, Sally?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "My baseball cap’s in my sports bag, but you know my blue towel? That’s not here."
+            },
+            {
+              "speaker": "M",
+              "text": "Well, go and get another one from the bathroom. And put your swimsuit back in your bag too. It’s dry now."
+            },
+            {
+              "speaker": "R",
+              "text": "Three.  What does Hugo want to eat?"
+            },
+            {
+              "speaker": "F",
+              "text": "Would you like some noodles, Hugo?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Errmm, can I have a salad, Mum? I want to eat something that’s cold."
+            },
+            {
+              "speaker": "F",
+              "text": "OK. Do you want some bread and cheese with it?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Not today, thanks."
+            },
+            {
+              "speaker": "R",
+              "text": "Four.  Where is Jill?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Hello, Mrs Store? Is Jill here? I want to give her a school book."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh hello! Jill’s sitting in the living room, I think. Oh no, she’s in the basement. She’s cleaning her bike."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh. That’s five floors down!"
+            },
+            {
+              "speaker": "F",
+              "text": "I know! Take the elevator."
+            },
+            {
+              "speaker": "R",
+              "text": "Five.  What must Ben’s father buy?"
+            },
+            {
+              "speaker": "M",
+              "text": "I want to go to the store now, Ben. Would you like to come with me?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes, Dad. Can we go and get some new DVDs? And I need some new tennis shoes!"
+            },
+            {
+              "speaker": "M",
+              "text": "Not today, Ben. I’ve only got to get a map."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh! That’s boring."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 4 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 4."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "I love that poster on your wall, Charlie. Those ",
+              "after": " look great!",
+              "answer": "pandas",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "There’s my ",
+              "after": "! Can you see him?",
+              "answer": "teacher",
+              "message": 8
+            },
+            {
+              "id": "2",
+              "before": "Well, go and get another one from the bathroom. And put your swimsuit ",
+              "after": " in your bag too. It’s dry now.",
+              "answer": "back",
+              "message": 15
+            },
+            {
+              "id": "3",
+              "before": "Hello, Mrs Store? Is Jill here? I want to give her a school ",
+              "after": ".",
+              "answer": "book",
+              "message": 22
+            },
+            {
+              "id": "4",
+              "before": "Yes, Dad. Can we go and get some new DVDs? And I need some new tennis ",
+              "after": "!",
+              "answer": "shoes",
+              "message": 28
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "pandas",
+              "right": "I love that poster on your wall, Charlie. Those _____  look great!"
+            },
+            {
+              "id": "1",
+              "left": "teacher",
+              "right": "There’s my _____ ! Can you see him?"
+            },
+            {
+              "id": "2",
+              "left": "back",
+              "right": "Well, go and get another one from the bathroom. And put your swimsuit _____  in your bag too. It’s dry now."
+            },
+            {
+              "id": "3",
+              "left": "book",
+              "right": "Hello, Mrs Store? Is Jill here? I want to give her a school _____ ."
+            },
+            {
+              "id": "4",
+              "left": "shoes",
+              "right": "Yes, Dad. Can we go and get some new DVDs? And I need some new tennis _____ !"
+            }
+          ]
+        },
+        "5": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Look at the picture. Listen and colour and write. There is one example."
+            },
+            {
+              "speaker": "F",
+              "text": "Would you like to colour this picture now?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes, please. I like this place. It looks nice there."
+            },
+            {
+              "speaker": "F",
+              "text": "Yes, it does. Can you colour one of the bird’s eggs, please?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "The bigger one?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. Colour it red."
+            },
+            {
+              "speaker": "Mch",
+              "text": "OK."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the red egg? This is an example. Now you listen and colour and write."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "F",
+              "text": "Can you colour the two trees now, please?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Which ones? The two trees that are on the small island?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. Colour those yellow."
+            },
+            {
+              "speaker": "Mch",
+              "text": "All right."
+            },
+            {
+              "speaker": "F",
+              "text": "Great! Thank you."
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "Mch",
+              "text": "I’d like to colour the boat next – the one that’s sailing on the water."
+            },
+            {
+              "speaker": "F",
+              "text": "OK. You choose the colour for the sailing boat."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Shall I do it green?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. That’s a good idea."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "F",
+              "text": "Now, would you like to colour the boy’s sweater?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "All right. How about blue? Can I make it that colour?"
+            },
+            {
+              "speaker": "F",
+              "text": "Erm, no. I think purple is better there."
+            },
+            {
+              "speaker": "Mch",
+              "text": "OK! I love that colour too."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "F",
+              "text": "Now … I’d like you to write something here now."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Good! The bird’s carrying a message, I think. Can I write on that?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes! That’s a great idea. Write ‘Hello!’"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Hello? OK. I’m doing that now."
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "F",
+              "text": "And now some more colouring. The shell I think."
+            },
+            {
+              "speaker": "Mch",
+              "text": "The one in the boat?"
+            },
+            {
+              "speaker": "F",
+              "text": "Not that one. The one on the rock. Colour it brown."
+            },
+            {
+              "speaker": "Mch",
+              "text": "OK! There! I’d like to pick that one up and take it home!"
+            },
+            {
+              "speaker": "F",
+              "text": "Do you do that sometimes?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes!"
+            },
+            {
+              "speaker": "F",
+              "text": "Well, this picture looks great now. Thank you."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 5 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of the Movers Listening test."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Would you like to colour this ",
+              "after": " now?",
+              "answer": "picture",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "Which ones? The two trees that are on the small ",
+              "after": "?",
+              "answer": "island",
+              "message": 10
+            },
+            {
+              "id": "2",
+              "before": "Now, would you like to colour the boy’s ",
+              "after": "?",
+              "answer": "sweater",
+              "message": 20
+            },
+            {
+              "id": "3",
+              "before": "Now … I’d like you to write something ",
+              "after": " now.",
+              "answer": "here",
+              "message": 25
+            },
+            {
+              "id": "4",
+              "before": "Do you do that ",
+              "after": "?",
+              "answer": "sometimes",
+              "message": 34
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "picture",
+              "right": "Would you like to colour this _____  now?"
+            },
+            {
+              "id": "1",
+              "left": "island",
+              "right": "Which ones? The two trees that are on the small _____ ?"
+            },
+            {
+              "id": "2",
+              "left": "sweater",
+              "right": "Now, would you like to colour the boy’s _____ ?"
+            },
+            {
+              "id": "3",
+              "left": "here",
+              "right": "Now … I’d like you to write something _____  now."
+            },
+            {
+              "id": "4",
+              "left": "sometimes",
+              "right": "Do you do that _____ ?"
+            }
+          ]
+        }
+      }
+    },
+    "flyers": {
+      "parts": {
+        "1": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Hello.  This is the Cambridge Flyers Listening test."
+            },
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "F",
+              "text": "Do you know some of these people at the beach?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes, I do. Can you see the man under the umbrella?"
+            },
+            {
+              "speaker": "F",
+              "text": "Do you mean the one who’s holding the magazine?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Yes, him. That’s my cousin, David."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the line?  This is an example. Now you listen and draw lines."
+            },
+            {
+              "speaker": "F",
+              "text": "Do you know the girls who are playing volleyball?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "I know one of them – the girl in the pink skirt."
+            },
+            {
+              "speaker": "F",
+              "text": "What’s her name?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Emma. Her brother’s a friend of mine. We go skateboarding together sometimes."
+            },
+            {
+              "speaker": "F",
+              "text": "That man doesn’t look very happy!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh, you mean William? Well, he was asleep, but he woke up when the volleyball hit him on the head!"
+            },
+            {
+              "speaker": "F",
+              "text": "What’s he saying?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Please be more careful next time, I think …"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Can you see that boy?"
+            },
+            {
+              "speaker": "F",
+              "text": "The one who’s falling into the water?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "No the other one who’s just pushed him. The boy in the blue shorts. That’s my cousin, Oliver."
+            },
+            {
+              "speaker": "F",
+              "text": "Well he isn’t very kind."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Oh, it’s OK. They’re only playing."
+            },
+            {
+              "speaker": "Mch",
+              "text": "And look. Daisy’s here too."
+            },
+            {
+              "speaker": "F",
+              "text": "She’s trying to make those flies go away I think. They like ice cream!"
+            },
+            {
+              "speaker": "Mch",
+              "text": "I didn’t mean the girl in the swimsuit. I meant the one who’s holding the net."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh, her. Right. I see."
+            },
+            {
+              "speaker": "Mch",
+              "text": "I think she’s going to go fishing."
+            },
+            {
+              "speaker": "F",
+              "text": "And what’s that boy’s name?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Which boy?"
+            },
+            {
+              "speaker": "F",
+              "text": "The boy with the shell. Is he collecting them?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Perhaps. He’s got a big smile on his face. He’s called Jack."
+            },
+            {
+              "speaker": "F",
+              "text": "Right. Let’s go and talk to him."
+            },
+            {
+              "speaker": "Mch",
+              "text": "OK."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 1 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 1."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Do you know some of these people at the ",
+              "after": "?",
+              "answer": "beach",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "I know one of them – the girl in the pink ",
+              "after": ".",
+              "answer": "skirt",
+              "message": 8
+            },
+            {
+              "id": "2",
+              "before": "The one who’s falling into the ",
+              "after": "?",
+              "answer": "water",
+              "message": 16
+            },
+            {
+              "id": "3",
+              "before": "She’s trying to make those flies go away I think. They like ice ",
+              "after": "!",
+              "answer": "cream",
+              "message": 21
+            },
+            {
+              "id": "4",
+              "before": "Right. Let’s go and ",
+              "after": " to him.",
+              "answer": "talk",
+              "message": 29
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "Emma",
+              "right": "pink skirt, playing volleyball"
+            },
+            {
+              "id": "1",
+              "left": "William",
+              "right": "angry man pointing to ball"
+            },
+            {
+              "id": "2",
+              "left": "Oliver",
+              "right": "pushing other boy into sea"
+            },
+            {
+              "id": "3",
+              "left": "Daisy",
+              "right": "hat, holding fishing net"
+            },
+            {
+              "id": "4",
+              "left": "Jack",
+              "right": "blue shorts, holding shell"
+            }
+          ]
+        },
+        "2": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Dad. The man from the ‘New Homes’ office phoned today. He wanted to speak to you."
+            },
+            {
+              "speaker": "M",
+              "text": "Oh, yes. Was it about a house which someone wants to sell?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, that’s right. And it sounds really cool!"
+            },
+            {
+              "speaker": "M",
+              "text": "Well, we might buy it."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the answer? Now you listen and write."
+            },
+            {
+              "speaker": "M",
+              "text": "Where is the house? I mean, what’s the address?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s number 12 Princes Street."
+            },
+            {
+              "speaker": "M",
+              "text": "How do you spell the name of the street? I want to write it down."
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s P-R-I-N-C-E-S."
+            },
+            {
+              "speaker": "M",
+              "text": "I don’t know that street. Is it near the train station? That’s important for me."
+            },
+            {
+              "speaker": "Fch",
+              "text": "No, it isn’t. It’s near the library. It’s a nice quiet street, he said. My friend Jane lives near there and she likes it very much."
+            },
+            {
+              "speaker": "M",
+              "text": "How many bedrooms has it got?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s got three. And – listen to this! – there are two bathrooms: a big one upstairs and a smaller one downstairs."
+            },
+            {
+              "speaker": "M",
+              "text": "Well, that’s good for us. Is there a garden?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes, there is."
+            },
+            {
+              "speaker": "M",
+              "text": "And is there a swimming pool in the garden?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "No, Dad. There’s a swing in it."
+            },
+            {
+              "speaker": "M",
+              "text": "Mm. It sounds nice. How much is it?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "The man didn’t tell me. But my friend Jane says …"
+            },
+            {
+              "speaker": "M",
+              "text": "He didn’t tell you? But that’s the most important thing. Well, is it expensive?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Sorry, Dad, I don’t know. But there’s something else, something great …"
+            },
+            {
+              "speaker": "M",
+              "text": "What?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "The house has got a music room!"
+            },
+            {
+              "speaker": "M",
+              "text": "Has it? Well, that’s something different. Where is it?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "It’s in the basement. I could play my pop music and drums really loudly!"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, you could. Mm … well, let’s go and look at this house, shall we?"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 2 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 2."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Dad. The man from the ‘New Homes’ office phoned today. He wanted to ",
+              "after": " to you.",
+              "answer": "speak",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "It’s number 12 Princes ",
+              "after": ".",
+              "answer": "Street",
+              "message": 7
+            },
+            {
+              "id": "2",
+              "before": "It’s got three. And – listen to this! – there are two bathrooms: a big one upstairs and a smaller one ",
+              "after": ".",
+              "answer": "downstairs",
+              "message": 13
+            },
+            {
+              "id": "3",
+              "before": "The man didn’t tell me. But my friend Jane ",
+              "after": " …",
+              "answer": "says",
+              "message": 19
+            },
+            {
+              "id": "4",
+              "before": "It’s in the basement. I could play my pop music and drums really ",
+              "after": "!",
+              "answer": "loudly",
+              "message": 25
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "speak",
+              "right": "Dad. The man from the ‘New Homes’ office phoned today. He wanted to _____  to you."
+            },
+            {
+              "id": "1",
+              "left": "Street",
+              "right": "It’s number 12 Princes _____ ."
+            },
+            {
+              "id": "2",
+              "left": "downstairs",
+              "right": "It’s got three. And – listen to this! – there are two bathrooms: a big one upstairs and a smaller one _____ ."
+            },
+            {
+              "id": "3",
+              "left": "says",
+              "right": "The man didn’t tell me. But my friend Jane _____  …"
+            },
+            {
+              "id": "4",
+              "left": "loudly",
+              "right": "It’s in the basement. I could play my pop music and drums really _____ !"
+            }
+          ]
+        },
+        "3": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "Peter teaches an art class for grown-ups. They have had a competition and Peter is talking about the paintings. Which picture did each person paint?"
+            },
+            {
+              "speaker": "F",
+              "text": "Can you tell me something about the art competition, Peter?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, of course. There were 25 paintings when we started, and I’ve chosen six. They’re all excellent, so it’s very difficult to choose just one."
+            },
+            {
+              "speaker": "F",
+              "text": "What about this picture?"
+            },
+            {
+              "speaker": "M",
+              "text": "The table with the bowl of fruit in the middle of it? That’s Mr Green’s. I could eat that large piece of cheese, it looks so good. The light in the painting is excellent too, isn’t it?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the letter B?  Now you listen and write a letter in each box."
+            },
+            {
+              "speaker": "F",
+              "text": "I like this picture of the old castle. Whose is this?"
+            },
+            {
+              "speaker": "M",
+              "text": "Ah … let me see … That’s one of Mrs Cook’s. She started painting it in the morning but then it began to rain."
+            },
+            {
+              "speaker": "F",
+              "text": "So she had to finish it later …"
+            },
+            {
+              "speaker": "M",
+              "text": "That’s right. In her hotel room."
+            },
+            {
+              "speaker": "F",
+              "text": "Tell me about this picture, here."
+            },
+            {
+              "speaker": "M",
+              "text": "The fields look lovely in the summer sun, don’t they?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes! It looks like a brilliant place for a picnic … no houses or streets …"
+            },
+            {
+              "speaker": "M",
+              "text": "I think that’s one of the best pictures by Mrs West that I’ve ever seen."
+            },
+            {
+              "speaker": "M",
+              "text": "And what do you think of this one?"
+            },
+            {
+              "speaker": "F",
+              "text": "What’s it called?"
+            },
+            {
+              "speaker": "M",
+              "text": "A Day at the Races. The artist, Miss Richards, has a lot of dogs at home which she enjoys painting … but this is the first time she’s tried painting horses."
+            },
+            {
+              "speaker": "F",
+              "text": "Well I think it’s really good."
+            },
+            {
+              "speaker": "M",
+              "text": "So do I."
+            },
+            {
+              "speaker": "M",
+              "text": "This one is a favourite."
+            },
+            {
+              "speaker": "F",
+              "text": "I can understand that. But snow isn’t easy to paint. Mountains are really difficult too."
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, but Mr Bridges didn’t have to worry about that, here."
+            },
+            {
+              "speaker": "F",
+              "text": "No. And the kids are having lots of fun. Look!"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes!"
+            },
+            {
+              "speaker": "F",
+              "text": "Oh … I’m very interested in this one."
+            },
+            {
+              "speaker": "M",
+              "text": "Yes … me too. Mrs Hill’s very good at painting water."
+            },
+            {
+              "speaker": "F",
+              "text": "Who’s the person in the lake?"
+            },
+            {
+              "speaker": "M",
+              "text": "Her husband!"
+            },
+            {
+              "speaker": "F",
+              "text": "It looks wonderful there. Thanks for showing me all the paintings. Well done to everyone."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 3 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 3."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Can you tell me something about the art competition, ",
+              "after": "?",
+              "answer": "Peter",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "Ah … let me see … That’s one of Mrs Cook’s. She started painting it in the morning but then it began to ",
+              "after": ".",
+              "answer": "rain",
+              "message": 9
+            },
+            {
+              "id": "2",
+              "before": "Yes! It looks like a brilliant place for a picnic … no houses or ",
+              "after": " …",
+              "answer": "streets",
+              "message": 14
+            },
+            {
+              "id": "3",
+              "before": "I can understand that. But snow isn’t easy to paint. Mountains are really ",
+              "after": " too.",
+              "answer": "difficult",
+              "message": 22
+            },
+            {
+              "id": "4",
+              "before": "It looks wonderful there. Thanks for showing me all the paintings. Well done to ",
+              "after": ".",
+              "answer": "everyone",
+              "message": 30
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "Peter",
+              "right": "Can you tell me something about the art competition, _____ ?"
+            },
+            {
+              "id": "1",
+              "left": "rain",
+              "right": "Ah … let me see … That’s one of Mrs Cook’s. She started painting it in the morning but then it began to _____ ."
+            },
+            {
+              "id": "2",
+              "left": "streets",
+              "right": "Yes! It looks like a brilliant place for a picnic … no houses or _____  …"
+            },
+            {
+              "id": "3",
+              "left": "difficult",
+              "right": "I can understand that. But snow isn’t easy to paint. Mountains are really _____  too."
+            },
+            {
+              "id": "4",
+              "left": "everyone",
+              "right": "It looks wonderful there. Thanks for showing me all the paintings. Well done to _____ ."
+            }
+          ]
+        },
+        "4": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look. There is one example."
+            },
+            {
+              "speaker": "R",
+              "text": "What is Frank doing?"
+            },
+            {
+              "speaker": "F",
+              "text": "Frank! What are you doing? Are you playing video games again?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "No, Mum. I’m tidying the living room."
+            },
+            {
+              "speaker": "F",
+              "text": "Oh. Are you? Well, that’s great, but please come upstairs and help me."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Why?"
+            },
+            {
+              "speaker": "F",
+              "text": "I’m putting your clothes in the suitcase. Have you forgotten? We’re going to go on holiday today!"
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the tick? Now you listen and tick the box."
+            },
+            {
+              "speaker": "R",
+              "text": "One.  Which shirt does Frank want to take on holiday?"
+            },
+            {
+              "speaker": "F",
+              "text": "Which shirt do you want to take on holiday?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Well, I don’t want that striped one – it’s too small now."
+            },
+            {
+              "speaker": "F",
+              "text": "Mm. You’re right. What about this one with the butterflies on it?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "No, thanks. I hate that shirt. I want to take that black one."
+            },
+            {
+              "speaker": "F",
+              "text": "For a holiday in the sun? Oh, Frank!"
+            },
+            {
+              "speaker": "R",
+              "text": "Two.  Where are the tickets?"
+            },
+            {
+              "speaker": "F",
+              "text": "Have you seen the plane tickets, Frank? I can’t find them."
+            },
+            {
+              "speaker": "Mch",
+              "text": "I saw them this morning. They were on the shelf in your room, I think."
+            },
+            {
+              "speaker": "F",
+              "text": "Well, they’re not there now."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Have you looked in your handbag?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes, of course I have. Oh, here they are – on the desk, next to this book!"
+            },
+            {
+              "speaker": "R",
+              "text": "Three.  What time do they have to arrive at the airport?"
+            },
+            {
+              "speaker": "F",
+              "text": "What time is it now?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "It’s quarter past ten."
+            },
+            {
+              "speaker": "F",
+              "text": "We have to meet Dad at the airport at 1.30. No later."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Are we going to take a taxi there?"
+            },
+            {
+              "speaker": "F",
+              "text": "Yes. It will arrive here at 12 o’clock. We must be ready then."
+            },
+            {
+              "speaker": "R",
+              "text": "Four.  Who is going to look after their pets?"
+            },
+            {
+              "speaker": "F",
+              "text": "Mrs Hill will be here soon. We have to talk about the pets."
+            },
+            {
+              "speaker": "Mch",
+              "text": "She is going to look after them?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, her son, Michael, is going to do it."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Why can’t Grandpa do it?"
+            },
+            {
+              "speaker": "F",
+              "text": "Oh, Frank, he can’t come here every day. It’s too far."
+            },
+            {
+              "speaker": "R",
+              "text": "Five.  Where are they going to have lunch?"
+            },
+            {
+              "speaker": "Mch",
+              "text": "Are we going to have lunch here, Mum?"
+            },
+            {
+              "speaker": "F",
+              "text": "No, it’s too early. We can have it on the plane."
+            },
+            {
+              "speaker": "Mch",
+              "text": "Can’t we buy something at the airport? We’ll be very hungry."
+            },
+            {
+              "speaker": "F",
+              "text": "We won’t have time, Frank. You’ll be OK – you had a lot to eat this morning!"
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 4 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of Part 4."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Frank! What are you doing? Are you playing video ",
+              "after": " again?",
+              "answer": "games",
+              "message": 2
+            },
+            {
+              "id": "1",
+              "before": "Mm. You’re right. What about this one with the ",
+              "after": " on it?",
+              "answer": "butterflies",
+              "message": 11
+            },
+            {
+              "id": "2",
+              "before": "Yes, of course I have. Oh, here they are – on the desk, next to this ",
+              "after": "!",
+              "answer": "book",
+              "message": 19
+            },
+            {
+              "id": "3",
+              "before": "She is going to look ",
+              "after": " them?",
+              "answer": "after",
+              "message": 28
+            },
+            {
+              "id": "4",
+              "before": "We won’t have time, Frank. You’ll be OK – you had a lot to eat this ",
+              "after": "!",
+              "answer": "morning",
+              "message": 36
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "games",
+              "right": "Frank! What are you doing? Are you playing video _____  again?"
+            },
+            {
+              "id": "1",
+              "left": "butterflies",
+              "right": "Mm. You’re right. What about this one with the _____  on it?"
+            },
+            {
+              "id": "2",
+              "left": "book",
+              "right": "Yes, of course I have. Oh, here they are – on the desk, next to this _____ !"
+            },
+            {
+              "id": "3",
+              "left": "after",
+              "right": "She is going to look _____  them?"
+            },
+            {
+              "id": "4",
+              "left": "morning",
+              "right": "We won’t have time, Frank. You’ll be OK – you had a lot to eat this _____ !"
+            }
+          ]
+        },
+        "5": {
+          "messages": [
+            {
+              "speaker": "R",
+              "text": "Listen and look at the picture. There is one example."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I colour this picture, please?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes, of course, Betty. Can you see the cloud?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "The one that’s in front of the sun?"
+            },
+            {
+              "speaker": "M",
+              "text": "That’s right. Colour that yellow."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK."
+            },
+            {
+              "speaker": "R",
+              "text": "Can you see the yellow cloud? This is an example. Now you listen and colour and write."
+            },
+            {
+              "speaker": "R",
+              "text": "One"
+            },
+            {
+              "speaker": "M",
+              "text": "The man’s looking at the penguins, I think."
+            },
+            {
+              "speaker": "Fch",
+              "text": "They’re so funny. Can I colour one of those next?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. Colour the one that’s standing on the top of the rock. Use grey for that."
+            },
+            {
+              "speaker": "Fch",
+              "text": "All right. There! I think it’s waving with its wings!"
+            },
+            {
+              "speaker": "R",
+              "text": "Two"
+            },
+            {
+              "speaker": "Fch",
+              "text": "I think the octopus looks scary!"
+            },
+            {
+              "speaker": "M",
+              "text": "Do you? Perhaps the larger one does. Well let’s colour the smaller one."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Cool! Green?"
+            },
+            {
+              "speaker": "M",
+              "text": "No, let’s make it pink, this time."
+            },
+            {
+              "speaker": "Fch",
+              "text": "All right. I’ve got that colour here."
+            },
+            {
+              "speaker": "M",
+              "text": "Brilliant."
+            },
+            {
+              "speaker": "R",
+              "text": "Three"
+            },
+            {
+              "speaker": "M",
+              "text": "How about some writing now? Look at the boat."
+            },
+            {
+              "speaker": "Fch",
+              "text": "OK. One word is missing there, isn’t it?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes! Above the words ‘of the Sea’ there’s a space. In that space, write the word QUEEN. Can you do that?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Sure! That’s a good name for a boat."
+            },
+            {
+              "speaker": "R",
+              "text": "Four"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I write something else, too?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. What would you like to write?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Well, I’d like to write something on the treasure box … in that square."
+            },
+            {
+              "speaker": "M",
+              "text": "GOLD?"
+            },
+            {
+              "speaker": "Fch",
+              "text": "Yes! I was thinking the same as you! Do you think they’ll find it?"
+            },
+            {
+              "speaker": "M",
+              "text": "I don’t know …"
+            },
+            {
+              "speaker": "R",
+              "text": "Five"
+            },
+            {
+              "speaker": "M",
+              "text": "And now for some more colouring."
+            },
+            {
+              "speaker": "Fch",
+              "text": "Can I colour the spotted fish? The little one. It looks really sweet."
+            },
+            {
+              "speaker": "M",
+              "text": "I agree, but colour the striped one for me please, instead."
+            },
+            {
+              "speaker": "Fch",
+              "text": "No problem. Can I use purple?"
+            },
+            {
+              "speaker": "M",
+              "text": "Yes. Good idea. Thank you. Fantastic."
+            },
+            {
+              "speaker": "R",
+              "text": "Now listen to Part 5 again."
+            },
+            {
+              "speaker": "R",
+              "text": "That is the end of the Flyers Listening test."
+            }
+          ],
+          "gaps": [
+            {
+              "id": "0",
+              "before": "Can I colour this ",
+              "after": ", please?",
+              "answer": "picture",
+              "message": 1
+            },
+            {
+              "id": "1",
+              "before": "Yes. Colour the one that’s standing on the top of the rock. Use ",
+              "after": " for that.",
+              "answer": "grey",
+              "message": 10
+            },
+            {
+              "id": "2",
+              "before": "How about some writing now? Look at the ",
+              "after": ".",
+              "answer": "boat",
+              "message": 20
+            },
+            {
+              "id": "3",
+              "before": "Well, I’d like to write something on the treasure box … in that ",
+              "after": ".",
+              "answer": "square",
+              "message": 27
+            },
+            {
+              "id": "4",
+              "before": "Yes. Good idea. Thank you. ",
+              "after": ".",
+              "answer": "Fantastic",
+              "message": 36
+            }
+          ],
+          "pairs": [
+            {
+              "id": "0",
+              "left": "picture",
+              "right": "Can I colour this _____ , please?"
+            },
+            {
+              "id": "1",
+              "left": "grey",
+              "right": "Yes. Colour the one that’s standing on the top of the rock. Use _____  for that."
+            },
+            {
+              "id": "2",
+              "left": "boat",
+              "right": "How about some writing now? Look at the _____ ."
+            },
+            {
+              "id": "3",
+              "left": "square",
+              "right": "Well, I’d like to write something on the treasure box … in that _____ ."
+            },
+            {
+              "id": "4",
+              "left": "Fantastic",
+              "right": "Yes. Good idea. Thank you. _____ ."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

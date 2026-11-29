@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "repairs": [
+    {
+      "paper": "v2",
+      "level": "flyers",
+      "skill": "listening",
+      "part": 3,
+      "asset": "assets/cambridge-sample-volume2.pdf",
+      "retainedPdfPage": 65,
+      "image": "assets/exam/page-65.jpg",
+      "officialSourceUrl": "https://www.cambridgeenglish.org/Images/722536-cambridge-english-young-learners-sample-papers-volume-2.pdf",
+      "officialSourcePdfPage": 66,
+      "officialSourceCopyrightYear": 2024,
+      "reason_vi": "Bản PDF 2018 bị cắt phần đầu câu hướng dẫn và thiếu hàng Miss Richards. Trang này được thay bằng đúng trang câu hỏi đầy đủ cùng nội dung trong bản Cambridge hiện hành; đáp án và audio vẫn khớp.",
+      "missingQuestionKeyRestored": "3-2",
+      "restoredName": "Miss Richards",
+      "originalSha256": "3755b8beb762e6132f2092d7dfd167f39903b6f18820b19e74b58ca22e65abaf",
+      "patchedSha256": "e57c4eb97c0a2bc96d13c64dd60494436a15b25cf3d38059a5a8d32d84c25e93",
+      "unrelatedPagesPreserved": 97
+    }
+  ]
+}
