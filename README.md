@@ -2,7 +2,13 @@
 
 Webapp học tiếng Anh trên trình duyệt: Everybody Up, Starters, Movers, Flyers, bài tập tương tác, luyện nghe, luyện nói, luyện viết và thế giới công chúa.
 
-Địa chỉ GitHub Pages dự kiến sau khi bật xuất bản: https://hiennguyenngocle0307.github.io/bong-english-garden/
+Storyverse nằm tại `#story-world`: 9 thế giới kể chuyện song ngữ, 44 nhiệm vụ xây dựng và 132 câu hỏi luyện nói mới. Lâu đài hoa hồng có 12 công trình; bốn truyện công chúa và bốn hành trình Doraemon bổ sung nhiệm vụ, kiến thức và kể chuyện. Bé chọn nhân vật trai/gái, phối 40 món trang phục/phụ kiện, đặt tên và mời tối đa 3 trong 16 bạn đã mở khóa chạy cùng.
+
+Mỗi nhiệm vụ cần đọc truyện, trả lời đúng câu đố và ghi 3 bản thu dài 3–120 giây, nghe lại rồi chốt trước khi nhận công trình/xu. Các bản thu rỗng, quá ngắn hoặc im lặng (khi thiết bị đo được hoạt động micro) không được nhận. Hoàn thành chỉ ghi nhận hoạt động luyện nói; không tự suy đoán phát âm hoặc nội dung âm thanh. Góp ý AI là tùy chọn dùng API của phụ huynh, dựa trên bản chữ được kiểm tra. Truyện là bản kể lại/sáng tạo cho hoạt động học; nhân vật Doraemon xuất hiện trong hành trình học tưởng tượng.
+
+Bản thu giữ trong IndexedDB của thiết bị; file tiến độ JSON chứa thông tin nhiệm vụ và trang phục, không chứa dữ liệu âm thanh. Có nút tải từng bản thu về máy. Công trình đã xây vẫn được giữ khi nhập tiến độ sang máy khác; nhiệm vụ đang làm cần đủ bản thu thực trên thiết bị để nhận thưởng.
+
+Địa chỉ GitHub Pages: https://hiennguyenngocle0307.github.io/bong-english-garden/
 
 ## Mở và chỉnh sửa
 

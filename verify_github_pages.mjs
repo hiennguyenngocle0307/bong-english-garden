@@ -16,6 +16,7 @@ for(const node of document.querySelectorAll('script[src],link[href]')){
  if(!/^(?:data:|https?:)/.test(src))paths.add(src);
 }
 async function visit(file){
+ file=file.split(/[?#]/)[0];
  const text=await fs.readFile(path.join(root,file),'utf8');
  if(file.endsWith('.js'))for(const m of text.matchAll(/(?:from\s*|import\s*)['"](\.\/[^'"]+)['"]/g)){
   const dest=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));
@@ -25,7 +26,7 @@ async function visit(file){
   if(!/^(?:data:|https?:|#)/.test(m[1]))paths.add(path.posix.join(path.posix.dirname(file),m[1]));
  }
 }
-for(const file of [...paths])if(/\.(?:js|css)$/.test(file))await visit(file);
+for(const file of [...paths])if(/\.(?:js|css)(?:[?#]|$)/.test(file))await visit(file);
 function assets(value){
  if(typeof value==='string'&&value.startsWith('assets/'))paths.add(value);
  else if(Array.isArray(value))value.forEach(assets);
