@@ -10,6 +10,37 @@ export const requestedSongs = [
     artist: "Bản MP3 mẹ chọn",
   },
 ];
+export const personalMusicLimit = 30;
+export const isPersonalMusicId = (id) =>
+  typeof id === "string" &&
+  (requestedSongs.some((s) => s.id === id) ||
+    /^local-file-[0-9]{13}-[a-z0-9]{6,10}$/.test(id));
+const cleanText = (value, fallback, max = 100) =>
+  typeof value === "string"
+    ? value
+        .replace(/[\u0000-\u001f\u007f]/g, "")
+        .trim()
+        .slice(0, max) || fallback
+    : fallback;
+export function cleanMusicMetadata(song) {
+  if (!song || !isPersonalMusicId(song.id)) return null;
+  const preset = requestedSongs.find((s) => s.id === song.id);
+  return {
+    id: song.id,
+    name: preset?.name || cleanText(song.name, "Bài MP3 của Bông"),
+    artist: preset?.artist || cleanText(song.artist, "MP3 trên thiết bị", 80),
+    local: true,
+  };
+}
+export function newMusicMetadata(file) {
+  let suffix = "";
+  while (suffix.length < 6) suffix += Math.random().toString(36).slice(2);
+  return cleanMusicMetadata({
+    id: "local-file-" + Date.now() + "-" + suffix.slice(0, 8),
+    name: String(file?.name || "Bài MP3 của Bông").replace(/\.mp3$/i, ""),
+    artist: "MP3 trên thiết bị",
+  });
+}
 export async function validateMusicFile(file) {
   if (!file || file.size < 1000 || file.size > 30 * 1024 * 1024)
     throw Error("Con chọn file MP3 từ 1 KB đến 30 MB nhé.");
@@ -61,6 +92,8 @@ export function createMusicFileStore() {
     get: (id) => run("readonly", (s) => s.get(id)),
     async put(song, file) {
       await validateMusicFile(file);
+      song = cleanMusicMetadata(song);
+      if (!song) throw Error("Thông tin bài MP3 chưa hợp lệ.");
       return run("readwrite", (s) =>
         s.put({
           ...song,

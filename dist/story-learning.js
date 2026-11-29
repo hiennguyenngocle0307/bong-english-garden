@@ -1,4 +1,4 @@
-import { flashcardIllustration } from "./flashcard-art.js?v=details-spelling-20261129";
+import { flashcardIllustration } from "./flashcard-art.js?v=flow-mp3-20261129";
 export const spellingScenes = [
   [
     "kitchen",
@@ -92,6 +92,8 @@ export function sanitizeLearning(raw = {}) {
       attempts,
       mastered: r.mastered === true && attempts > 0,
       draft: typeof r.draft === "string" ? r.draft.slice(0, 350) : "",
+      answerDraft:
+        typeof r.answerDraft === "string" ? r.answerDraft.slice(0, 40) : "",
     };
   }
   const reading = {};
@@ -103,6 +105,10 @@ export function sanitizeLearning(raw = {}) {
         .slice(0, 3)
         .map((x) => (Number.isInteger(x) && x >= 0 && x < 3 ? x : null)),
       submitted: r.submitted === true,
+      tab: ["story", "virtue", "test"].includes(r.tab) ? r.tab : "story",
+      question: Number.isInteger(r.question)
+        ? Math.max(0, Math.min(2, r.question))
+        : 0,
     };
   }
   return { spelling, reading };

@@ -1,5 +1,8 @@
-import { storyBooks } from "./story-content.js?v=details-spelling-20261129";
-import { sanitizeLearning, readingScore } from "./story-learning.js?v=details-spelling-20261129";
+import { storyBooks } from "./story-content.js?v=flow-mp3-20261129";
+import {
+  sanitizeLearning,
+  readingScore,
+} from "./story-learning.js?v=flow-mp3-20261129";
 export { storyBooks };
 export const storyMissions = storyBooks.flatMap((b) => b.missions);
 export const storyMission = (id) => storyMissions.find((m) => m.id === id);
@@ -520,6 +523,12 @@ export function sanitizeStoryState(raw = {}) {
     completed,
     work: {},
     learning: sanitizeLearning(raw.learning),
+    ui: {
+      expanded: raw.ui?.expanded === true,
+      zoom: [1, 1.5, 2].includes(raw.ui?.zoom) ? raw.ui.zoom : 1,
+      activeMission: storyMission(raw.ui?.activeMission)?.id || "",
+      positions: {},
+    },
     names: {},
     team: [],
     teams: {},
@@ -539,6 +548,14 @@ export function sanitizeStoryState(raw = {}) {
       equipped: { ...defaults },
     },
   };
+  for (const b of storyBooks) {
+    const p = raw.ui?.positions?.[b.id];
+    if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+    s.ui.positions[b.id] = {
+      x: Math.max(7, Math.min(93, p.x)),
+      y: Math.max(16, Math.min(93, p.y)),
+    };
+  }
   for (const c of Array.isArray(raw.customCompanions)
     ? raw.customCompanions.slice(0, 12)
     : []) {

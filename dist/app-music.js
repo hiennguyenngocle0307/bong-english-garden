@@ -1,5 +1,12 @@
-import { localMusicTracks } from "./music-library.js?v=details-spelling-20261129";
-import { requestedSongs, createMusicFileStore } from "./music-files.js?v=details-spelling-20261129";
+import { localMusicTracks } from "./music-library.js?v=flow-mp3-20261129";
+import {
+  requestedSongs,
+  createMusicFileStore,
+  isPersonalMusicId,
+  cleanMusicMetadata,
+  newMusicMetadata,
+  personalMusicLimit,
+} from "./music-files.js?v=flow-mp3-20261129";
 export const musicTracks = localMusicTracks;
 const aliases = {
   tacos: "carefree",
@@ -16,16 +23,19 @@ export function sanitizeAppMusic(raw = {}) {
       ? Math.max(0.03, Math.min(0.45, raw.volume))
       : 0.1,
     track:
-      valid(raw.track) || requestedSongs.some((s) => s.id === raw.track)
+      valid(raw.track) || isPersonalMusicId(raw.track)
         ? raw.track
-        : aliases[raw.track] || "carefree",
+        : Object.hasOwn(aliases, raw.track)
+          ? aliases[raw.track]
+          : "carefree",
     custom: [],
   };
 }
 export function createAppMusic(ctx) {
   const files = ctx.files || createMusicFileStore();
   let personal = [],
-    importing = false;
+    importing = false,
+    personalReady = null;
   const playlist = () => [...musicTracks, ...personal];
   const $ = (s) => document.querySelector(s),
     e = (s) =>
@@ -101,14 +111,25 @@ export function createAppMusic(ctx) {
     panel = $("#app-music-panel");
     const personalBox = document.createElement("section");
     personalBox.className = "app-music-personal";
-    personalBox.innerHTML = `<h3>MP3 gia đình yêu thích</h3><p>Chọn file MP3 mẹ đã có. File chỉ lưu trên thiết bị này, không tải lên GitHub hay gửi AI.</p><div id="app-music-wanted"></div><label>Bài hát của file MP3<select id="app-music-slot">${requestedSongs.map((t) => `<option value="${t.id}">${e(t.name)} · ${e(t.artist)}</option>`).join("")}</select></label><label class="app-music-import-button">＋ Thêm file MP3<input id="app-music-import" type="file" accept=".mp3,audio/mpeg"></label><small>“Cinderella” có nhiều bản; mẹ chọn đúng bản muốn nghe. Mỗi file tối đa 30 MB.</small>`;
+    personalBox.innerHTML = `<h3>MP3 gia đình yêu thích</h3><p>Chọn file MP3 mẹ đã có. File chỉ lưu trên thiết bị này, không tải lên GitHub hay gửi AI.</p><div id="app-music-wanted"></div><div id="app-music-personal-list"></div><label>Bài hát của file MP3<select id="app-music-slot"><option value="new">Thêm các bài khác vào thư viện riêng</option>${requestedSongs.map((t) => `<option value="${t.id}">${e(t.name)} · ${e(t.artist)}</option>`).join("")}</select></label><label class="app-music-import-button">＋ Thêm file MP3<input id="app-music-import" type="file" accept=".mp3,audio/mpeg" multiple></label><small>Mẹ có thể chọn nhiều file vào thư viện riêng, tối đa 30 bài trên thiết bị. Với ô tên bài có sẵn, chọn một file để thêm hoặc thay bản cũ. Mỗi file tối đa 30 MB.</small>`;
     panel.querySelector(".app-music-controls").before(personalBox);
     $("#app-music-import").onchange = (event) =>
-      importFile(event.target.files?.[0]);
-    refreshPersonal();
+      importFiles([...(event.target.files || [])]);
+    personalReady = refreshPersonal();
     audio = $("#app-music-audio");
     audio.volume = prefs.volume;
-    audio.onplay = update;
+    audio.onplay = () => {
+      if (stopped) {
+        audio.pause();
+        return;
+      }
+      if (audio.paused === false) {
+        held = false;
+        prefs.enabled = true;
+        save();
+      }
+      update();
+    };
     audio.onpause = update;
     audio.onended = () => {
       if (prefs.enabled && !held) action("music-next");
@@ -119,11 +140,7 @@ export function createAppMusic(ctx) {
       held = true;
       update();
     };
-    $("#app-music-query").oninput = () => {
-      const q = $("#app-music-query").value.trim().toLowerCase();
-      for (const b of document.querySelectorAll(".app-music-tracks button"))
-        b.hidden = !b.textContent.toLowerCase().includes(q);
-    };
+    $("#app-music-query").oninput = filterTracks;
     for (const input of root.querySelectorAll("[data-app-volume]"))
       input.oninput = () => {
         prefs.volume = Math.max(
@@ -150,40 +167,101 @@ export function createAppMusic(ctx) {
           `<div class="app-music-request"><span><b>${e(t.name)}</b><small>${e(t.artist)}</small></span>${personal.some((p) => p.id === t.id) ? `<button data-action="music-track" data-track="${t.id}">▶ Nghe MP3</button><button data-action="music-remove" data-track="${t.id}" aria-label="Xóa MP3 ${e(t.name)} khỏi thiết bị">✕</button>` : `<button data-action="music-import-slot" data-track="${t.id}">Chọn file MP3</button>`}</div>`,
       )
       .join("");
+    const extra = personal.filter(
+      (t) => !requestedSongs.some((s) => s.id === t.id),
+    );
+    $("#app-music-personal-list").innerHTML =
+      `<h4>Thư viện riêng · ${personal.length}/${personalMusicLimit} bài</h4>${extra.map((t) => `<div class="app-music-request"><span><b>${e(t.name)}</b><small>${e(t.artist)}</small></span><button data-action="music-track" data-track="${t.id}">▶ Nghe MP3</button><button data-action="music-remove" data-track="${t.id}" aria-label="Xóa MP3 ${e(t.name)} khỏi thiết bị">✕</button></div>`).join("")}`;
+    filterTracks();
+  }
+  function filterTracks() {
+    const fold = (s) =>
+      String(s || "")
+        .toLocaleLowerCase("vi")
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .replace(/đ/g, "d");
+    const q = fold($("#app-music-query")?.value.trim());
+    for (const b of document.querySelectorAll(
+      ".app-music-tracks>button,.app-music-request",
+    ))
+      b.hidden = !fold(b.textContent).includes(q);
   }
   async function refreshPersonal() {
     try {
-      personal = (await files.list()).filter((t) =>
-        requestedSongs.some((s) => s.id === t.id),
-      );
+      personal = (await files.list())
+        .map(cleanMusicMetadata)
+        .filter(Boolean)
+        .slice(0, personalMusicLimit);
       if (stopped) return;
       personalHTML();
       update();
     } catch {
-      personalHTML();
+      if (!stopped) personalHTML();
     }
   }
-  async function importFile(file) {
-    if (!file || importing) return;
-    const meta = requestedSongs.find(
-      (s) => s.id === $("#app-music-slot").value,
-    );
-    if (!meta) return;
+  async function importFiles(selection) {
+    if (!selection.length || importing) return;
+    const slot = $("#app-music-slot").value,
+      preset = requestedSongs.find((s) => s.id === slot);
+    if (slot !== "new" && !preset) return;
+    if (preset && selection.length > 1) {
+      notice =
+        "Ô tên bài cần một file MP3. Mẹ chọn Thư viện riêng để thêm nhiều bài cùng lúc.";
+      update();
+      return;
+    }
     importing = true;
     notice = "Đang lưu MP3 trên thiết bị…";
     update();
+    let count = 0,
+      failed = 0,
+      reason = "";
     try {
-      await files.put(meta, file);
+      await personalReady;
+      for (const file of selection.slice(0, personalMusicLimit)) {
+        if (stopped) break;
+        const meta = preset || newMusicMetadata(file);
+        if (
+          !personal.some((t) => t.id === meta.id) &&
+          personal.length >= personalMusicLimit
+        ) {
+          failed++;
+          reason = "Thư viện đã đủ 30 bài; mẹ xóa một bài để thêm bài mới.";
+          continue;
+        }
+        try {
+          await files.put(meta, file);
+          if (stopped) return;
+          count++;
+          if (meta.id === prefs.track) {
+            hold("Đã thay MP3. Con bấm Nghe MP3 để nghe bản mới.");
+            release();
+            audio.src = "";
+          }
+          personal = personal.filter((t) => t.id !== meta.id);
+          personal.push({ ...meta, local: true });
+        } catch (err) {
+          failed++;
+          reason =
+            err.message ||
+            "Chưa lưu được MP3. Mẹ kiểm tra dung lượng thiết bị nhé.";
+        }
+      }
+      if (selection.length > personalMusicLimit) {
+        failed += selection.length - personalMusicLimit;
+        reason = "Mỗi lần chọn tối đa 30 file nhé.";
+      }
       await refreshPersonal();
-      notice =
-        "✓ Đã lưu " + meta.name + " trên thiết bị này. Bấm Nghe MP3 để phát.";
+      notice = `${count ? "✓ Đã lưu " + count + " MP3 trên thiết bị. Bấm Nghe MP3 để phát. " : ""}${failed ? failed + " file chưa được thêm. " + reason : ""}`;
     } catch (err) {
       notice =
         err.message ||
         "Chưa lưu được MP3. Mẹ kiểm tra dung lượng thiết bị nhé.";
     } finally {
       importing = false;
-      $("#app-music-import").value = "";
+      if (stopped) return;
+      if ($("#app-music-import")) $("#app-music-import").value = "";
       update();
     }
   }
@@ -196,6 +274,12 @@ export function createAppMusic(ctx) {
     for (const b of document.querySelectorAll('[data-action="music-track"]'))
       b.setAttribute("aria-pressed", String(b.dataset.track === prefs.track));
     $("#app-music-status").textContent = notice;
+    if ($("#app-music-import")) $("#app-music-import").disabled = importing;
+    if ($("#app-music-slot")) $("#app-music-slot").disabled = importing;
+    for (const button of document.querySelectorAll(
+      '[data-action="music-remove"]',
+    ))
+      button.disabled = importing;
     $("#app-music-launcher").setAttribute(
       "aria-expanded",
       String(!panel.hidden),
@@ -209,10 +293,21 @@ export function createAppMusic(ctx) {
   }
   async function choose(id, automatic = false) {
     id = aliases[id] || id;
-    if (!playlist().some((t) => t.id === id) || stopped) return;
+    if ((!valid(id) && !isPersonalMusicId(id)) || stopped) return;
     if (!audio) boot();
     const epoch = ++view;
     audio.pause();
+    held = false;
+    if (isPersonalMusicId(id)) {
+      await personalReady;
+      if (epoch !== view || held || stopped) return;
+    }
+    if (!playlist().some((t) => t.id === id)) {
+      held = true;
+      notice = "Bài MP3 chưa có trên thiết bị này. Mẹ thêm file để nghe nhé.";
+      update();
+      return;
+    }
     prefs.track = id;
     prefs.enabled = true;
     held = false;
@@ -226,6 +321,7 @@ export function createAppMusic(ctx) {
     try {
       src = await source(track());
     } catch {
+      if (epoch !== view || stopped) return;
       held = true;
       notice = "File MP3 không còn trên thiết bị. Mẹ chọn lại file nhé.";
       update();
@@ -352,15 +448,16 @@ export function createAppMusic(ctx) {
       $("#app-music-import").click();
     } else if (name === "music-remove") {
       if (!personal.some((t) => t.id === b.dataset.track)) return;
-      if (prefs.track === b.dataset.track) {
-        hold("Đã xóa MP3 cá nhân khỏi thiết bị.");
-        release();
-        audio.src = "";
-        prefs.track = "carefree";
-        save();
-      }
       try {
         await files.remove(b.dataset.track);
+        if (stopped) return;
+        if (prefs.track === b.dataset.track) {
+          hold("Đã xóa MP3 cá nhân khỏi thiết bị.");
+          release();
+          audio.src = "";
+          prefs.track = "carefree";
+          save();
+        }
         await refreshPersonal();
       } catch {
         notice = "Chưa xóa được file. Mẹ thử lại nhé.";
