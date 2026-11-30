@@ -1,4 +1,4 @@
-import { oppositePairs } from "./story-picture-data.js?v=storybook-20261130-r2";
+import { oppositePairs } from "./story-picture-data.js?v=storybook-20261130-r3";
 import { storyBooks } from "./story-content.js";
 const ids = new Set(
   storyBooks

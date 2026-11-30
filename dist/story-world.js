@@ -2,13 +2,13 @@ import {
   createStoryReader,
   readerWords,
   readerEditions,
-} from "./story-reader.js?v=storybook-20261130-r2";
-import { createPictureActivities } from "./story-picture-activities.js?v=storybook-20261130-r2";
+} from "./story-reader.js?v=storybook-20261130-r3";
+import { createPictureActivities } from "./story-picture-activities.js?v=storybook-20261130-r3";
 import {
   blockStoryAvatar,
   storyLifePortrait,
   storyHomeArt,
-} from "./story-block-art.js?v=storybook-20261130-r2";
+} from "./story-block-art.js?v=storybook-20261130-r3";
 import {
   storyBooks,
   storyBook,
@@ -30,35 +30,35 @@ import {
   createStoryCompanion,
   buddyKinds,
   buddyColours,
-} from "./story-state.js?v=storybook-20261130-r2";
+} from "./story-state.js?v=storybook-20261130-r3";
 import {
   storyAvatar,
   storyCompanionArt,
   storyMapArt,
   storyPoints,
-} from "./story-art.js?v=storybook-20261130-r2";
+} from "./story-art.js?v=storybook-20261130-r3";
 import {
   sceneSpec,
   storyCastleArt,
-} from "./story-scenic-art.js?v=storybook-20261130-r2";
+} from "./story-scenic-art.js?v=storybook-20261130-r3";
 import {
   renderLifeLesson,
   renderSpelling,
   storyAudioPanel,
   portraitCredit,
-} from "./story-learning-ui.js?v=storybook-20261130-r2";
+} from "./story-learning-ui.js?v=storybook-20261130-r3";
 import {
   readingScore,
   spellingScenes,
   checkSpelling,
   normalizeSpelling,
-} from "./story-learning.js?v=storybook-20261130-r2";
-import { storyAudio } from "./story-audio.js?v=storybook-20261130-r2";
-import { wordContexts } from "./story-word-contexts.js?v=storybook-20261130-r2";
+} from "./story-learning.js?v=storybook-20261130-r3";
+import { storyAudio } from "./story-audio.js?v=storybook-20261130-r3";
+import { wordContexts } from "./story-word-contexts.js?v=storybook-20261130-r3";
 import {
   storyZoomLevels,
   storyCameraTransform,
-} from "./story-camera.js?v=storybook-20261130-r2";
+} from "./story-camera.js?v=storybook-20261130-r3";
 import { createRecordingStore } from "./speaking-recordings.js";
 
 export function createStoryWorld(ctx) {
@@ -739,6 +739,7 @@ export function createStoryWorld(ctx) {
   }
   function closePanel() {
     if (!active) return;
+    clearTimeout(travel);$("#story-actors")?.classList.remove("walking");
     reader.leave();
     pictures.leave();
     cancelMedia();

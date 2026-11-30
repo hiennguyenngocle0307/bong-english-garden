@@ -1,18 +1,18 @@
-import { extraReaderGlossary } from "./story-extra-glossary.js?v=storybook-20261130-r2";
-import { oppositeGlossary } from "./story-opposites.js?v=storybook-20261130-r2";
+import { extraReaderGlossary } from "./story-extra-glossary.js?v=storybook-20261130-r3";
+import { oppositeGlossary } from "./story-opposites.js?v=storybook-20261130-r3";
 import {
   openStoryEditions,
   openReaderGlossary,
-} from "./story-open-books.js?v=storybook-20261130-r2";
+} from "./story-open-books.js?v=storybook-20261130-r3";
 import {
   storyEditions,
   readerGlossary,
-} from "./story-reader-content.js?v=storybook-20261130-r2";
-import { storyReaderAudio } from "./story-reader-audio.js?v=storybook-20261130-r2";
+} from "./story-reader-content.js?v=storybook-20261130-r3";
+import { storyReaderAudio } from "./story-reader-audio.js?v=storybook-20261130-r3";
 import { storyAudio } from "./story-audio.js";
-import { readerProgress } from "./story-reader-state.js?v=storybook-20261130-r2";
-import { createReaderMedia } from "./story-reader-media.js?v=storybook-20261130-r2";
-import { pictureScenes } from "./story-picture-data.js?v=storybook-20261130-r2";
+import { readerProgress } from "./story-reader-state.js?v=storybook-20261130-r3";
+import { createReaderMedia } from "./story-reader-media.js?v=storybook-20261130-r3";
+import { pictureScenes } from "./story-picture-data.js?v=storybook-20261130-r3";
 export const readerEditions = { ...storyEditions, ...openStoryEditions };
 const allGlossary = {
   ...readerGlossary,
