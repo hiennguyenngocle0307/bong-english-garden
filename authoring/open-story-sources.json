@@ -1,0 +1,183 @@
+{
+  "verifiedAt": "2026-11-30",
+  "collection": "Two African Storybook works distributed by Storybooks Canada",
+  "scope": "English text and unchanged source illustrations, plus newly authored Vietnamese translations and comprehension activities.",
+  "licensePolicy": "Each work retains its specific Creative Commons Attribution license. No endorsement is implied. Credits must stay visible in the reader and when shared.",
+  "stories": [
+    {
+      "id": "open-anansi-wisdom",
+      "credits": {
+        "author": "Ghanaian folktale",
+        "illustrator": "Wiehan de Jager",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "url": "https://www.storybookscanada.ca/stories/en/0006/",
+        "originalUrl": "https://africanstorybook.org/reader.php?id=1938",
+        "publisher": "African Storybook / Storybooks Canada",
+        "title": "Anansi and Wisdom",
+        "changes": "Vietnamese translation and comprehension activities authored for Bông English Garden; English story text and original illustrations unchanged, except whitespace and page layout.",
+        "translationCredit": "Bông English Garden",
+        "verifiedAt": "2026-11-30",
+        "endorsement": "Use does not imply endorsement by the authors, illustrators, African Storybook or Storybooks Canada."
+      },
+      "sourcePageSha256": "7a959737de2f6931e73651fe361133c93b47fdf4b78c0cbc3b05d6c354e984ef",
+      "sourceNotice": "This work is licensed under a Creative Commons Attribution 3.0 International License.",
+      "sourceNoticeCaveat": "The source page calls version 3.0 International; the linked canonical license deed is titled Attribution 3.0 Unported.",
+      "englishTextPolicy": "All original English story paragraphs reproduced in order; whitespace normalized only. Each source illustration remains paired with its original story paragraph.",
+      "englishParagraphsSha256": "fcdfd1222f88186aee45a23e343ff570d49d68f2c2eab5ae92b394a522b45d19",
+      "vietnamesePolicy": "New Vietnamese translation authored from the English original; no existing Vietnamese translation copied.",
+      "images": [
+        {
+          "path": "dist/assets/open-storybooks/open-anansi-wisdom/cover.jpg",
+          "url": "https://www.storybookscanada.ca/images/0006/01.jpg",
+          "sha256": "3c198c3743756e8c029eb8846ffee612bca7fe479621bea066751884a2e2f1f5",
+          "bytes": 31965,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-anansi-wisdom/01.jpg",
+          "url": "https://www.storybookscanada.ca/images/0006/02.jpg",
+          "sha256": "9cb1bf725831a02bd59efcf38e75e3ca20e932fb0242bf056f8e1eb2ee1391f6",
+          "bytes": 20739,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-anansi-wisdom/02.jpg",
+          "url": "https://www.storybookscanada.ca/images/0006/03.jpg",
+          "sha256": "3c198c3743756e8c029eb8846ffee612bca7fe479621bea066751884a2e2f1f5",
+          "bytes": 31965,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-anansi-wisdom/03.jpg",
+          "url": "https://www.storybookscanada.ca/images/0006/04.jpg",
+          "sha256": "6029a99b1101fb65e66b20c0d8271cd6afb85e287499385816f087c0b4ba9643",
+          "bytes": 25384,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-anansi-wisdom/04.jpg",
+          "url": "https://www.storybookscanada.ca/images/0006/05.jpg",
+          "sha256": "81f20fa48eea7bd6d879391d7a1a4c051d916aced65fd1c52e2be9df5074d993",
+          "bytes": 24139,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-anansi-wisdom/05.jpg",
+          "url": "https://www.storybookscanada.ca/images/0006/06.jpg",
+          "sha256": "1834cea3370cea4ae0d4cfe7c50472725a3baea98cdeb7317dc8bbf190a16cc6",
+          "bytes": 19769,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-anansi-wisdom/06.jpg",
+          "url": "https://www.storybookscanada.ca/images/0006/07.jpg",
+          "sha256": "3f4e15269bb282830792bf5ba44d8c955a7b039baf05735a9e288af96a0b6b08",
+          "bytes": 32583,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        }
+      ]
+    },
+    {
+      "id": "open-khalai-plants",
+      "credits": {
+        "author": "Ursula Nafula",
+        "illustrator": "Jesse Pietersen",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "url": "https://www.storybookscanada.ca/stories/en/0089/",
+        "originalUrl": "https://africanstorybook.org/reader.php?id=13545",
+        "publisher": "African Storybook / Storybooks Canada",
+        "title": "Khalai talks to plants",
+        "changes": "Vietnamese translation and comprehension activities authored for Bông English Garden; English story text and original illustrations unchanged, except whitespace and page layout.",
+        "translationCredit": "Bông English Garden",
+        "verifiedAt": "2026-11-30",
+        "endorsement": "Use does not imply endorsement by the authors, illustrators, African Storybook or Storybooks Canada."
+      },
+      "sourcePageSha256": "7e9728a74f91ce088831d60130089476d21796983316bc22c4d8314d9fc349ee",
+      "sourceNotice": "This work is licensed under a Creative Commons Attribution 4.0 International License.",
+      "sourceNoticeCaveat": null,
+      "englishTextPolicy": "All original English story paragraphs reproduced in order; whitespace normalized only. Each source illustration remains paired with its original story paragraph.",
+      "englishParagraphsSha256": "99ce57871a27028f0c2d874cb1602172077e41afbe878457338db2b802c3bec3",
+      "vietnamesePolicy": "New Vietnamese translation authored from the English original; no existing Vietnamese translation copied.",
+      "images": [
+        {
+          "path": "dist/assets/open-storybooks/open-khalai-plants/cover.jpg",
+          "url": "https://www.storybookscanada.ca/images/0089/01.jpg",
+          "sha256": "58e22f34d944a8efa32c0c47bcd3e5214f1a17fee36b915d06577711fc970119",
+          "bytes": 62426,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-khalai-plants/01.jpg",
+          "url": "https://www.storybookscanada.ca/images/0089/02.jpg",
+          "sha256": "c8278a31af25e223d3f7272c2d60ab0cee0d8ae6749b1ab023e496a7564c0d1d",
+          "bytes": 40212,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-khalai-plants/02.jpg",
+          "url": "https://www.storybookscanada.ca/images/0089/03.jpg",
+          "sha256": "6563b6ca640089aa93798bf497d174346157483d74aadf8cb925dd066b3e2315",
+          "bytes": 55946,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-khalai-plants/03.jpg",
+          "url": "https://www.storybookscanada.ca/images/0089/04.jpg",
+          "sha256": "5a3fc170997e0e9ef1a8f52f59781c85a1e6afc4d5302b46df8a2a04c384f6b4",
+          "bytes": 66418,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-khalai-plants/04.jpg",
+          "url": "https://www.storybookscanada.ca/images/0089/05.jpg",
+          "sha256": "9935319b012ded7f63e8c7f58b7a1af3bf4da18d227058d56dfb1d2db0738f1d",
+          "bytes": 63466,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-khalai-plants/05.jpg",
+          "url": "https://www.storybookscanada.ca/images/0089/06.jpg",
+          "sha256": "d627dbe53b4ea74ba7ed4d246a85344f4036f8161edcea5e8db46b20eb38b1d6",
+          "bytes": 64278,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-khalai-plants/06.jpg",
+          "url": "https://www.storybookscanada.ca/images/0089/07.jpg",
+          "sha256": "f8922106a00e284b03501372da3fb16ce84d4976423f1f0d488462c860e58d82",
+          "bytes": 56588,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-khalai-plants/07.jpg",
+          "url": "https://www.storybookscanada.ca/images/0089/08.jpg",
+          "sha256": "08e336bbfd425184bf7ebb0bcce6ed053c5e3dd49c88827e3b88442b7fd675ee",
+          "bytes": 63018,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        },
+        {
+          "path": "dist/assets/open-storybooks/open-khalai-plants/08.jpg",
+          "url": "https://www.storybookscanada.ca/images/0089/09.jpg",
+          "sha256": "58e22f34d944a8efa32c0c47bcd3e5214f1a17fee36b915d06577711fc970119",
+          "bytes": 62426,
+          "changes": "None. Original JPEG bytes copied unchanged."
+        }
+      ]
+    }
+  ],
+  "excludedCandidates": [
+    {
+      "title": "Decision",
+      "url": "https://www.storybookscanada.ca/stories/en/0027/",
+      "reason": "Not selected: 16 pages and an injured-foot illustration do not fit this short gentle pack."
+    },
+    {
+      "title": "Andiswa Soccer Star",
+      "url": "https://www.storybookscanada.ca/stories/en/0234/",
+      "license": "CC BY-NC 3.0",
+      "reason": "Not selected: prefer materials without a NonCommercial condition for this pack."
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { storyAvatar } from "./story-avatar.js?v=storybook-20261130";
 // Painted game portrait atlases, with distinct vector fallbacks for the wider cast.
 export function castPortrait(id) {
   const explorer = ["doraemon", "nobita", "shizuka", "gian", "suneo"].indexOf(
@@ -80,24 +81,35 @@ export function castPortrait(id) {
   };
   if (princesses[id]) {
     const [dress, hair, skin] = princesses[id],
-      braid = ["rapunzel", "elsa", "anna"].includes(id),
-      curly = id === "merida",
-      dark = ["jasmine", "mulan", "tiana"].includes(id);
-    let back = `<path d="M25 43q-3-32 35-32t35 32l5 70-24-9-17 12-31-9Z" fill="${hair}"/>`;
-    if (curly)
-      back = Array.from(
-        { length: 16 },
-        (_, i) =>
-          `<circle cx="${25 + (i % 4) * 23}" cy="${30 + Math.floor(i / 4) * 24}" r="15" fill="${hair}"/>`,
-      ).join("");
-    if (dark) back += `<circle cx="60" cy="15" r="14" fill="${hair}"/>`;
-    return wrap(
-      back +
-        `<path d="M40 86h40l18 54q-38 17-76 0Z" fill="${dress}" stroke="#5b5b78" stroke-width="1.2"/><path d="m60 89 24 56-23 6-23-6Z" fill="#ffffff22"/><path d="M39 91 21 116m59-25 19 25" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><rect x="53" y="72" width="14" height="18" rx="5" fill="${skin}"/><ellipse cx="60" cy="49" rx="28" ry="31" fill="${skin}"/><path d="M32 43q-7-35 28-34 35-1 29 34L63 24q-8 15-31 19" fill="${hair}"/>` +
-        eyes(60, 49) +
-        `<path d="M51 67q9 8 18 0" stroke="#a66671" stroke-width="2" fill="none"/><ellipse cx="39" cy="62" rx="5" ry="2.5" fill="#e8a4a6"/><ellipse cx="81" cy="62" rx="5" ry="2.5" fill="#e8a4a6"/>${braid ? Array.from({ length: id === "rapunzel" ? 10 : 6 }, (_, i) => `<ellipse cx="${87 + Math.sin(i) * 3}" cy="${58 + i * 9}" rx="8" ry="9" fill="${hair}" stroke="#ac914f66" stroke-width=".7"/>`).join("") : ""}${id === "snow-white" ? '<path d="m42 17-14-6v18l14-8 13 8V11Z" fill="#df666f"/>' : id === "jasmine" ? '<path d="M31 29h58" stroke="#49c7cc" stroke-width="5"/><circle cx="60" cy="29" r="5" fill="#71def0" stroke="#e9c267"/>' : `<path d="m43 23-3-13 12 6 8-12 8 12 12-6-3 13Z" fill="#f1ce75" stroke="#bc9754"/>`}<path d="M40 148h15m10 0h15" stroke="${dress}" stroke-width="6" stroke-linecap="round"/>`,
+      blonde = ["cinderella", "elsa", "aurora"].includes(id),
+      braid = ["elsa", "anna"].includes(id),
+      black = ["pocahontas", "moana", "snow-white"].includes(id);
+    const profile = {
+      gender: "girl",
+      skin,
+      eyes: blonde ? "#348994" : "#79513d",
+      hairstyle: braid ? "braid" : id === "snow-white" ? "bob" : "waves",
+      equipped: {
+        outfit: "rose-gown",
+        hair: black ? "black-hair" : blonde ? "honey-hair" : "chestnut-hair",
+        hat: id === "snow-white" ? "rose-bow" : "gold-crown",
+        shoes: "rose-shoes",
+        charm: "no-charm",
+      },
+    };
+    return storyAvatar(
+      { profile },
+      {
+        item: { slot: "outfit", colour: dress, shape: "gown" },
+        skin,
+        noHat: ["elsa", "anna", "pocahontas", "moana", "merida"].includes(id),
+      },
+    ).replace(
+      "story-avatar-svg",
+      "story-avatar-svg story-cast-portrait cast-" + id,
     );
   }
+
   if (id === "mrs-potts")
     return wrap(
       '<path d="M36 61q-6-28 24-33 30 5 24 33" fill="#e5cae7" stroke="#a285af" stroke-width="2"/><ellipse cx="60" cy="94" rx="38" ry="37" fill="#fff4dd" stroke="#b39bc0" stroke-width="3"/><path d="M29 77 7 54l8 40 16 11m61-33q30-5 18 30L91 115" fill="#f4dfed" stroke="#b39bc0" stroke-width="4"/><ellipse cx="60" cy="130" rx="31" ry="9" fill="#d8b3d8"/><circle cx="60" cy="25" r="7" fill="#e6c373"/>' +

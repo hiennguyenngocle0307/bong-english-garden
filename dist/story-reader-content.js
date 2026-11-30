@@ -1,0 +1,1386 @@
+// Short, independently worded bilingual retellings and original learning adventures.
+// Pocahontas here is explicitly a fictional animated character, not a biography.
+const page = (en, vi, character, word, meaning) => ({ en, vi, character, key: [word, meaning] });
+const question = (en, vi, options, correct, explanationEn, explanationVi) => ({
+  q: [en, vi], options, correct, explanation: [explanationEn, explanationVi],
+});
+
+export const storyEditions = {
+  "rose-castle": {
+    title: ["Belle and the Enchanted Rose", "Belle và bông hồng bị phù phép"], colour: "#F5B728",
+    pages: [
+      page("Belle comes to an enchanted castle to help her father. She meets Beast, who has forgotten how to welcome a guest.", "Belle đến một lâu đài bị phù phép để giúp cha. Cô gặp Beast, người đã quên cách chào đón một vị khách.", "belle", "guest", "vị khách"),
+      page("Under a glass cover, a magic rose slowly loses its petals. Beast must learn to love and be loved before the last petal falls.", "Dưới nắp kính, bông hồng phép thuật dần rụng cánh. Beast phải học cách yêu thương và được yêu thương trước khi cánh cuối cùng rơi xuống.", "beast", "petal", "cánh hoa"),
+      page("At first, Beast gives orders. Belle asks him to speak kindly, and he begins to listen and ask instead.", "Ban đầu, Beast ra lệnh. Belle đề nghị bạn nói năng tử tế, rồi bạn bắt đầu lắng nghe và hỏi thay vì ra lệnh.", "belle", "kindly", "một cách tử tế"),
+      page("Belle and Beast read books and share meals. When Belle misses her father, Beast lets her leave, although he feels sad.", "Belle và Beast đọc sách, dùng bữa cùng nhau. Khi Belle nhớ cha, Beast để cô ra về, dù bạn thấy buồn.", "beast", "share", "chia sẻ"),
+      page("Belle returns because she cares about Beast. She tells him that she loves him just as the last rose petal falls.", "Belle trở lại vì quan tâm đến Beast. Cô nói rằng mình yêu bạn đúng lúc cánh hồng cuối cùng rơi xuống.", "belle", "returns", "trở lại"),
+      page("The curse lifts, and Beast becomes a prince again. Belle and her friends celebrate the kindness and freedom they have learned to share.", "Lời nguyền được hóa giải, và Beast lại trở thành hoàng tử. Belle cùng các bạn mừng lòng tốt và sự tự do mà họ đã học cách chia sẻ.", "beast", "kindness", "lòng tốt"),
+    ],
+    questions: [
+      question("What does Beast learn?", "Beast học được điều gì?", [["To hide every book", "Giấu mọi cuốn sách"], ["To listen and care", "Lắng nghe và quan tâm"], ["To give more orders", "Ra thêm mệnh lệnh"]], 1, "Beast learns to listen, speak kindly and care about Belle.", "Beast học cách lắng nghe, nói tử tế và quan tâm đến Belle."),
+      question("Why does Belle return?", "Vì sao Belle trở lại?", [["She cares about Beast", "Cô quan tâm đến Beast"], ["She wants the glass cover", "Cô muốn chiếc nắp kính"], ["She loses a shoe", "Cô mất một chiếc giày"]], 0, "Belle returns because she cares about Beast.", "Belle trở lại vì cô quan tâm đến Beast."),
+      question("What happens at the end?", "Điều gì xảy ra ở cuối truyện?", [["The castle loses its books", "Lâu đài mất hết sách"], ["Belle forgets her father", "Belle quên cha mình"], ["The curse lifts", "Lời nguyền được hóa giải"]], 2, "The curse lifts, and Beast becomes a prince again.", "Lời nguyền được hóa giải, và Beast lại thành hoàng tử."),
+    ],
+  },
+  cinderella: {
+    title: ["Cinderella and the Glass Slipper", "Lọ Lem và chiếc giày thủy tinh"], colour: "#37B9F3",
+    pages: [
+      page("Cinderella works hard at home while her stepfamily prepares for a royal ball. She wishes she could join the music and dancing too.", "Lọ Lem làm việc vất vả ở nhà khi gia đình kế chuẩn bị dự dạ hội hoàng gia. Cô cũng ước được nghe nhạc và khiêu vũ.", "cinderella", "ball", "dạ hội"),
+      page("A fairy godmother offers to help Cinderella. With magic, she makes a carriage and a dress, and gives Cinderella glass slippers.", "Bà tiên đỡ đầu ngỏ ý giúp Lọ Lem. Bằng phép thuật, bà tạo xe ngựa, váy và tặng cô đôi giày thủy tinh.", "fairy-godmother", "carriage", "xe ngựa"),
+      page("The fairy explains that the magic ends at midnight. Cinderella thanks her, remembers the time, and travels to the palace.", "Bà tiên giải thích rằng phép thuật hết hiệu lực lúc nửa đêm. Lọ Lem cảm ơn, ghi nhớ thời gian rồi đến cung điện.", "cinderella", "midnight", "nửa đêm"),
+      page("At the ball, Cinderella and the prince enjoy talking and dancing together. When the clock strikes midnight, she hurries away and loses one slipper.", "Ở dạ hội, Lọ Lem và hoàng tử vui vẻ trò chuyện, khiêu vũ. Khi đồng hồ điểm nửa đêm, cô vội đi và mất một chiếc giày.", "cinderella", "slipper", "chiếc giày"),
+      page("The prince searches for the guest with the glass slipper. Cinderella asks to try it, and the little shoe fits her foot.", "Hoàng tử tìm vị khách có chiếc giày thủy tinh. Lọ Lem xin thử giày, và chiếc giày nhỏ vừa chân cô.", "cinderella", "fits", "vừa vặn"),
+      page("Cinderella shows the other slipper and tells her story. She chooses a new life at the palace, where her voice matters.", "Lọ Lem đưa ra chiếc giày còn lại và kể chuyện của mình. Cô chọn cuộc sống mới ở cung điện, nơi tiếng nói của cô được coi trọng.", "cinderella", "chooses", "lựa chọn"),
+    ],
+    questions: [
+      question("Who helps Cinderella go to the ball?", "Ai giúp Lọ Lem đến dạ hội?", [["The palace clock", "Chiếc đồng hồ cung điện"], ["A forest bird", "Một chú chim rừng"], ["A fairy godmother", "Bà tiên đỡ đầu"]], 2, "The fairy godmother makes a carriage and a dress.", "Bà tiên đỡ đầu tạo xe ngựa và váy."),
+      question("Why does Cinderella leave quickly?", "Vì sao Lọ Lem rời đi vội vã?", [["The magic ends at midnight", "Phép thuật hết lúc nửa đêm"], ["The music is too quiet", "Âm nhạc quá nhỏ"], ["She wants to find a bird", "Cô muốn tìm một chú chim"]], 0, "The fairy says that the magic ends at midnight.", "Bà tiên nói phép thuật hết hiệu lực lúc nửa đêm."),
+      question("What helps the prince find Cinderella?", "Điều gì giúp hoàng tử tìm được Lọ Lem?", [["A book of maps", "Một cuốn sách bản đồ"], ["The glass slipper", "Chiếc giày thủy tinh"], ["A garden seed", "Một hạt giống trong vườn"]], 1, "The glass slipper fits Cinderella, and she has the other one.", "Chiếc giày thủy tinh vừa chân Lọ Lem, và cô có chiếc còn lại."),
+    ],
+  },
+  "snow-white": {
+    title: ["Snow White and the Forest Cottage", "Bạch Tuyết và ngôi nhà trong rừng"], colour: "#F25A76",
+    pages: [
+      page("Snow White lives with a queen who wants to control her life. One day, the queen sends her away from the castle.", "Bạch Tuyết sống với một hoàng hậu muốn kiểm soát cuộc sống của cô. Một ngày nọ, hoàng hậu đuổi cô khỏi lâu đài.", "snow-white", "queen", "hoàng hậu"),
+      page("A kind guide helps Snow White reach the forest safely. She finds a little cottage and waits to meet the people who live there.", "Một người dẫn đường tốt bụng giúp Bạch Tuyết đến rừng an toàn. Cô tìm thấy ngôi nhà nhỏ và chờ gặp những người sống ở đó.", "snow-white", "cottage", "ngôi nhà nhỏ"),
+      page("Seven miners welcome Snow White into their home. Together, they agree to share the work, the meals and their stories.", "Bảy người thợ mỏ chào đón Bạch Tuyết vào nhà. Họ cùng đồng ý chia sẻ công việc, bữa ăn và những câu chuyện.", "snow-white", "miners", "những người thợ mỏ"),
+      page("The queen arrives in disguise and offers an enchanted apple. Snow White takes a bite and falls into a deep magical sleep.", "Hoàng hậu cải trang đến và đưa một quả táo bị phù phép. Bạch Tuyết cắn một miếng rồi chìm vào giấc ngủ sâu do phép thuật.", "snow-white", "apple", "quả táo"),
+      page("The miners stay near their sleeping friend. As helpers gently move her bed, the apple piece slips free, and Snow White wakes.", "Các thợ mỏ ở bên người bạn đang ngủ. Khi những người giúp đỡ nhẹ nhàng chuyển giường, miếng táo rơi ra và Bạch Tuyết tỉnh lại.", "snow-white", "wakes", "tỉnh dậy"),
+      page("Snow White thanks the friends who cared for her. She chooses a safe home and a future where she can make her own decisions.", "Bạch Tuyết cảm ơn những người bạn đã chăm sóc mình. Cô chọn một mái nhà an toàn và tương lai được tự quyết định.", "snow-white", "safe", "an toàn"),
+    ],
+    questions: [
+      question("Where does Snow White find friends?", "Bạch Tuyết tìm thấy bạn bè ở đâu?", [["In a forest cottage", "Trong ngôi nhà nhỏ ở rừng"], ["On the moon", "Trên Mặt Trăng"], ["Inside a carriage", "Trong xe ngựa"]], 0, "Seven miners welcome Snow White into their forest cottage.", "Bảy thợ mỏ chào đón Bạch Tuyết trong ngôi nhà ở rừng."),
+      question("What makes Snow White sleep?", "Điều gì khiến Bạch Tuyết ngủ?", [["A quiet story", "Một câu chuyện êm dịu"], ["An enchanted apple", "Quả táo bị phù phép"], ["A warm meal", "Một bữa ăn ấm nóng"]], 1, "Snow White falls asleep after a bite of the enchanted apple.", "Bạch Tuyết ngủ sau khi cắn một miếng táo bị phù phép."),
+      question("What do her friends do?", "Các bạn của cô làm gì?", [["They leave her alone", "Họ bỏ cô lại một mình"], ["They hide her home", "Họ giấu ngôi nhà của cô"], ["They stay and care for her", "Họ ở lại và chăm sóc cô"]], 2, "The miners stay near Snow White while she sleeps.", "Các thợ mỏ ở bên Bạch Tuyết khi cô ngủ."),
+    ],
+  },
+  rapunzel: {
+    title: ["Rapunzel Beyond the Tower", "Rapunzel bước ra khỏi ngọn tháp"], colour: "#B975F2",
+    pages: [
+      page("Rapunzel grows up in a tower with no door. Gothel keeps her there, but Rapunzel dreams of discovering the world outside.", "Rapunzel lớn lên trong ngọn tháp không có cửa. Gothel giữ cô ở đó, nhưng Rapunzel mơ khám phá thế giới bên ngoài.", "rapunzel", "tower", "ngọn tháp"),
+      page("Rapunzel has very long hair and loves to sing by the window. A prince hears her song and asks to visit.", "Rapunzel có mái tóc rất dài và thích hát bên cửa sổ. Một hoàng tử nghe tiếng hát và xin đến thăm.", "rapunzel", "window", "cửa sổ"),
+      page("Rapunzel lets down her hair so the prince can climb up. They talk about the world and plan to leave the tower together.", "Rapunzel thả tóc xuống để hoàng tử leo lên. Họ trò chuyện về thế giới và lên kế hoạch cùng rời ngọn tháp.", "rapunzel", "plan", "kế hoạch"),
+      page("Gothel discovers their plan and takes Rapunzel far away. Rapunzel keeps singing, and the prince travels through the land to find her.", "Gothel phát hiện kế hoạch và đưa Rapunzel đi xa. Rapunzel vẫn hát, còn hoàng tử đi khắp miền đất để tìm cô.", "rapunzel", "find", "tìm thấy"),
+      page("One day, the prince hears a familiar song. He follows the sound and finds Rapunzel, who is free from the tower at last.", "Một ngày, hoàng tử nghe bài hát quen thuộc. Chàng đi theo tiếng hát và tìm thấy Rapunzel, người cuối cùng đã thoát khỏi ngọn tháp.", "rapunzel", "free", "tự do"),
+      page("Rapunzel chooses to travel with her friend and build a new home. Now she can open her own door and explore.", "Rapunzel chọn đi cùng bạn và xây mái nhà mới. Giờ cô có thể tự mở cửa nhà mình và khám phá.", "rapunzel", "explore", "khám phá"),
+    ],
+    questions: [
+      question("What does Rapunzel want?", "Rapunzel muốn điều gì?", [["To stay alone forever", "Ở một mình mãi mãi"], ["To hide every window", "Che mọi cửa sổ"], ["To explore the outside world", "Khám phá thế giới bên ngoài"]], 2, "Rapunzel dreams of discovering the world outside her tower.", "Rapunzel mơ khám phá thế giới bên ngoài ngọn tháp."),
+      question("How does the prince find Rapunzel again?", "Hoàng tử tìm lại Rapunzel bằng cách nào?", [["He follows a carriage", "Chàng đi theo xe ngựa"], ["He hears her song", "Chàng nghe tiếng hát của cô"], ["He reads a menu", "Chàng đọc thực đơn"]], 1, "The prince hears Rapunzel singing and follows the sound.", "Hoàng tử nghe Rapunzel hát và đi theo tiếng hát."),
+      question("What changes for Rapunzel at the end?", "Điều gì thay đổi với Rapunzel ở cuối truyện?", [["She can choose and explore", "Cô được lựa chọn và khám phá"], ["She loses every friend", "Cô mất mọi người bạn"], ["She must close every door", "Cô phải đóng mọi cánh cửa"]], 0, "Rapunzel is free to choose a new home and explore.", "Rapunzel được tự do chọn nhà mới và khám phá."),
+    ],
+  },
+  "sleeping-beauty": {
+    title: ["Aurora and the Waking Castle", "Aurora và lâu đài thức giấc"], colour: "#F17CC2",
+    pages: [
+      page("When Princess Aurora is born, fairies bring gifts to the castle. One angry fairy places a spell on a spinning wheel.", "Khi công chúa Aurora chào đời, các nàng tiên mang quà đến lâu đài. Một nàng tiên giận dữ đặt lời nguyền lên bánh xe quay sợi.", "aurora", "fairies", "những nàng tiên"),
+      page("A kind fairy changes the spell to a long sleep. She promises that Aurora and the castle will wake one day.", "Một nàng tiên tốt bụng đổi lời nguyền thành giấc ngủ dài. Nàng hứa rằng một ngày Aurora và lâu đài sẽ thức giấc.", "luna", "spell", "phép thuật; lời nguyền"),
+      page("Years later, Aurora finds a spinning wheel in a quiet room. She touches its spindle, and the sleeping spell begins.", "Nhiều năm sau, Aurora tìm thấy bánh xe quay sợi trong căn phòng yên tĩnh. Cô chạm vào trục quay và phép ngủ bắt đầu.", "aurora", "spindle", "trục quay sợi"),
+      page("Aurora sleeps, and the whole castle sleeps too. Roses grow around the walls while the fairies keep watch over everyone.", "Aurora ngủ, và cả lâu đài cũng ngủ. Hoa hồng mọc quanh tường trong khi các nàng tiên trông nom mọi người.", "aurora", "sleeps", "ngủ"),
+      page("A hundred years pass, and the sleeping spell ends. A prince reaches the castle as Aurora and all her friends wake.", "Một trăm năm trôi qua, và phép ngủ kết thúc. Một hoàng tử đến lâu đài khi Aurora cùng tất cả bạn bè thức giấc.", "aurora", "hundred", "một trăm"),
+      page("Aurora opens the garden gates and welcomes a new morning. With her friends beside her, she chooses to learn about the changed world.", "Aurora mở cổng vườn và đón buổi sáng mới. Có bạn bè bên cạnh, cô chọn tìm hiểu thế giới đã đổi thay.", "aurora", "morning", "buổi sáng"),
+    ],
+    questions: [
+      question("How does the kind fairy help Aurora?", "Nàng tiên tốt bụng giúp Aurora thế nào?", [["She closes the garden forever", "Nàng đóng vườn mãi mãi"], ["She changes the spell to sleep", "Nàng đổi lời nguyền thành giấc ngủ"], ["She takes every gift away", "Nàng lấy đi mọi món quà"]], 1, "The kind fairy changes the spell to a long sleep.", "Nàng tiên tốt bụng đổi lời nguyền thành giấc ngủ dài."),
+      question("Who sleeps with Aurora?", "Ai ngủ cùng Aurora?", [["Everyone in the castle", "Mọi người trong lâu đài"], ["Only a forest bird", "Chỉ một chú chim rừng"], ["Only the visiting prince", "Chỉ hoàng tử đến thăm"]], 0, "The whole castle sleeps while the fairies keep watch.", "Cả lâu đài ngủ trong khi các nàng tiên trông nom."),
+      question("What happens when the spell ends?", "Điều gì xảy ra khi phép thuật kết thúc?", [["The castle disappears", "Lâu đài biến mất"], ["The roses become glass", "Hoa hồng biến thành thủy tinh"], ["Aurora and her friends wake", "Aurora và các bạn thức giấc"]], 2, "Aurora and all her friends wake after a hundred years.", "Aurora và tất cả bạn bè thức giấc sau một trăm năm."),
+    ],
+  },
+  "elsa-palace": {
+    title: ["Elsa, Anna and a Loving Choice", "Elsa, Anna và lựa chọn yêu thương"], colour: "#2CC6E9",
+    pages: [
+      page("Elsa can make snow and ice with her hands. She loves her sister Anna, but worries that her magic could hurt someone.", "Elsa có thể tạo tuyết và băng bằng đôi tay. Cô yêu em gái Anna, nhưng lo phép thuật có thể làm ai đó bị thương.", "elsa", "ice", "băng"),
+      page("When Elsa becomes queen, her secret magic surprises everyone. Afraid and upset, she leaves the kingdom and builds an ice palace.", "Khi Elsa trở thành nữ hoàng, phép thuật bí mật của cô khiến mọi người ngạc nhiên. Sợ hãi và buồn bã, cô rời vương quốc, xây cung điện băng.", "elsa", "palace", "cung điện"),
+      page("Snow covers the kingdom in summer. Anna travels through the cold to find Elsa and ask her to come home.", "Tuyết phủ vương quốc giữa mùa hè. Anna đi qua giá lạnh để tìm Elsa và mời chị trở về nhà.", "anna", "summer", "mùa hè"),
+      page("Anna reaches the palace, but Elsa still feels afraid. An accident with the magic leaves Anna needing a true act of love.", "Anna đến cung điện, nhưng Elsa vẫn sợ hãi. Một tai nạn phép thuật khiến Anna cần một hành động yêu thương thật lòng.", "anna", "love", "tình yêu thương"),
+      page("Anna chooses to protect her sister, even when she needs help herself. Her loving choice breaks the cold spell around her.", "Anna chọn bảo vệ chị, ngay cả khi bản thân cũng cần giúp đỡ. Lựa chọn yêu thương ấy phá bỏ phép lạnh bao quanh cô.", "anna", "protect", "bảo vệ"),
+      page("Elsa understands that love can guide her magic. She brings back summer, and the sisters open their home to their friends.", "Elsa hiểu rằng tình yêu thương có thể dẫn dắt phép thuật. Cô mang mùa hè trở lại, và hai chị em mở cửa đón bạn bè.", "elsa", "sisters", "hai chị em gái"),
+    ],
+    questions: [
+      question("Why does Anna look for Elsa?", "Vì sao Anna đi tìm Elsa?", [["To hide her books", "Để giấu sách của chị"], ["To take her shoes", "Để lấy giày của chị"], ["To bring her home", "Để đưa chị về nhà"]], 2, "Anna travels to find Elsa and ask her to come home.", "Anna lên đường tìm Elsa và mời chị về nhà."),
+      question("What helps break the cold spell?", "Điều gì giúp phá bỏ phép lạnh?", [["Anna protects her sister", "Anna bảo vệ chị gái"], ["Anna builds a tower", "Anna xây ngọn tháp"], ["Elsa hides a rose", "Elsa giấu bông hồng"]], 0, "Anna makes a loving choice to protect Elsa.", "Anna lựa chọn yêu thương để bảo vệ Elsa."),
+      question("What does Elsa learn about her magic?", "Elsa học được gì về phép thuật của mình?", [["Books make it disappear", "Sách khiến phép thuật biến mất"], ["Love can guide it", "Tình yêu thương có thể dẫn dắt nó"], ["It needs more fear", "Nó cần thêm sợ hãi"]], 1, "Elsa understands that love can guide her magic.", "Elsa hiểu tình yêu thương có thể dẫn dắt phép thuật."),
+    ],
+  },
+  "pocahontas-river": {
+    title: ["Pocahontas and the Woodland Path", "Pocahontas và lối mòn trong rừng"], colour: "#23C58D",
+    pages: [
+      page("This is a fictional animated woodland story, not a biography. Pocahontas and her animal friends set out to find a quiet river path.", "Đây là truyện rừng hoạt hình hư cấu, không phải tiểu sử. Pocahontas và các bạn động vật lên đường tìm một lối mòn yên tĩnh bên sông.", "pocahontas", "fictional", "hư cấu"),
+      page("By the river, Pocahontas sees branches across the path. Her friends want to rush ahead, but she stops to look carefully.", "Bên sông, Pocahontas thấy cành cây chắn lối. Các bạn muốn vội bước tiếp, nhưng cô dừng lại để quan sát kỹ.", "pocahontas", "path", "lối mòn"),
+      page("A small nest rests among the branches. Pocahontas gives it space and asks her friends to find another way around.", "Một chiếc tổ nhỏ nằm giữa các cành cây. Pocahontas giữ khoảng cách và đề nghị các bạn tìm đường khác để vòng qua.", "pocahontas", "nest", "cái tổ"),
+      page("The friends follow a wide path away from the nest. They listen to birds and notice leaves moving in the wind.", "Các bạn đi theo lối rộng cách xa chiếc tổ. Họ nghe tiếng chim và nhận ra những chiếc lá lay động trong gió.", "pocahontas", "listen", "lắng nghe"),
+      page("Near the water, they find a good place to rest. Pocahontas shares a snack, and everyone gathers their things before leaving.", "Gần mặt nước, họ tìm được chỗ nghỉ phù hợp. Pocahontas chia đồ ăn nhẹ, rồi mọi người thu dọn đồ trước khi đi.", "pocahontas", "rest", "nghỉ ngơi"),
+      page("They return home with a story about the nest. Their adventure shows that a careful choice can help friends and woodland animals.", "Họ trở về với câu chuyện về chiếc tổ. Chuyến đi cho thấy lựa chọn cẩn thận có thể giúp bạn bè và động vật trong rừng.", "pocahontas", "careful", "cẩn thận"),
+    ],
+    questions: [
+      question("What kind of story is this?", "Đây là loại truyện gì?", [["A fictional woodland adventure", "Chuyến phiêu lưu trong rừng hư cấu"], ["A biography of a real person", "Tiểu sử một người có thật"], ["A guide to building rockets", "Hướng dẫn chế tạo tên lửa"]], 0, "The first page calls this a fictional animated story.", "Trang đầu gọi đây là truyện hoạt hình hư cấu."),
+      question("Why do the friends take another path?", "Vì sao các bạn chọn lối khác?", [["To find a glass slipper", "Để tìm giày thủy tinh"], ["To give the nest space", "Để giữ khoảng cách với chiếc tổ"], ["To wake a sleeping castle", "Để đánh thức lâu đài đang ngủ"]], 1, "Pocahontas asks them to go around the nest.", "Pocahontas đề nghị các bạn đi vòng qua chiếc tổ."),
+      question("What helps the woodland animals?", "Điều gì giúp các động vật trong rừng?", [["Rushing through the branches", "Vội lao qua cành cây"], ["Taking the nest home", "Mang tổ về nhà"], ["Looking carefully and giving space", "Quan sát kỹ và giữ khoảng cách"]], 2, "The friends notice the nest and leave space around it.", "Các bạn nhận ra chiếc tổ và chừa khoảng trống quanh nó."),
+    ],
+  },
+  "princess-home": {
+    title: ["Bông and the Welcome Home", "Bông và mái nhà chào đón bạn bè"], colour: "#FF8D47",
+    pages: [
+      page("Bông wants to make a little dream home for visiting friends. Luna brings paper, and they draw a plan together.", "Bông muốn làm ngôi nhà mơ ước nhỏ để đón bạn bè. Luna mang giấy đến, và hai bạn cùng vẽ kế hoạch.", "luna", "home", "ngôi nhà"),
+      page("First, Bông asks each friend what helps them feel comfortable. Some want a quiet reading corner, and others want room to play.", "Đầu tiên, Bông hỏi từng bạn điều gì giúp bạn thấy dễ chịu. Có bạn muốn góc đọc yên tĩnh, có bạn muốn chỗ chơi.", "luna", "comfortable", "dễ chịu; thoải mái"),
+      page("Belle helps Bông arrange books on a low shelf. They leave a wide path so every friend can reach the reading corner.", "Belle giúp Bông xếp sách trên kệ thấp. Hai bạn chừa lối rộng để mọi người đều đến được góc đọc.", "belle", "shelf", "cái kệ"),
+      page("Tiana brings a tray of fruit to the kitchen. Bông asks before choosing a snack for a friend, and everyone washes their hands.", "Tiana mang khay trái cây vào bếp. Bông hỏi trước khi chọn đồ ăn nhẹ cho bạn, và mọi người rửa tay.", "tiana", "asks", "hỏi"),
+      page("Rain begins just before the guests arrive. Bông and Luna move the welcome game inside and make a dry place for wet shoes.", "Mưa bắt đầu ngay trước khi khách đến. Bông và Luna chuyển trò chào đón vào trong, làm chỗ khô để giày ướt.", "luna", "inside", "bên trong"),
+      page("The friends read, play and share their ideas in the new home. Bông smiles because everyone has a place to belong.", "Các bạn đọc, chơi và chia sẻ ý tưởng trong ngôi nhà mới. Bông mỉm cười vì ai cũng có một nơi mình thuộc về.", "belle", "belong", "thuộc về; cảm thấy được đón nhận"),
+    ],
+    questions: [
+      question("Why does Bông ask the friends questions?", "Vì sao Bông hỏi các bạn?", [["To choose everything alone", "Để tự chọn mọi thứ"], ["To learn what they need", "Để biết các bạn cần gì"], ["To make them leave", "Để khiến các bạn ra về"]], 1, "Bông asks what helps each friend feel comfortable.", "Bông hỏi điều gì giúp từng bạn thấy dễ chịu."),
+      question("What do Bông and Luna do when rain begins?", "Bông và Luna làm gì khi trời mưa?", [["They hide all the books", "Hai bạn giấu hết sách"], ["They cancel every visit", "Hai bạn hủy mọi cuộc ghé thăm"], ["They move the game inside", "Hai bạn chuyển trò chơi vào trong"]], 2, "They move the welcome game inside before the guests arrive.", "Hai bạn chuyển trò chào đón vào trong trước khi khách đến."),
+      question("What makes this home welcoming?", "Điều gì khiến ngôi nhà chào đón mọi người?", [["Everyone has a place", "Ai cũng có chỗ của mình"], ["Only Bông may read", "Chỉ Bông được đọc"], ["Friends must stay outside", "Các bạn phải ở ngoài"]], 0, "The home has space for different needs and ideas.", "Ngôi nhà có chỗ cho những nhu cầu và ý tưởng khác nhau."),
+    ],
+  },
+  "bong-castle": {
+    title: ["The Castle for Every Friend", "Lâu đài dành cho mọi người bạn"], colour: "#FD6BAC",
+    pages: [
+      page("Bông and Mulan plan a pretend castle for a story festival. Before building, they ask the team which rooms everyone would enjoy.", "Bông và Mulan lên kế hoạch làm lâu đài giả cho lễ hội truyện. Trước khi xây, hai bạn hỏi cả đội thích những phòng nào.", "mulan", "team", "đội; nhóm"),
+      page("Rapunzel wants an art room, and Belle suggests a library. Bông draws both rooms on the plan and leaves space for a garden.", "Rapunzel muốn phòng mỹ thuật, còn Belle đề xuất thư viện. Bông vẽ cả hai phòng vào kế hoạch và chừa chỗ cho khu vườn.", "rapunzel", "library", "thư viện"),
+      page("The first cardboard tower leans to one side. Mulan asks everyone to stop, then the team makes its base wider and stronger.", "Ngọn tháp bìa đầu tiên nghiêng sang một bên. Mulan đề nghị mọi người dừng lại, rồi cả đội làm chân tháp rộng và chắc hơn.", "mulan", "base", "phần đế; chân tháp"),
+      page("Jasmine adds a garden path, and Ariel paints a river on paper. They ask Bông where the pretend bridge should go.", "Jasmine thêm lối đi trong vườn, còn Ariel vẽ dòng sông trên giấy. Hai bạn hỏi Bông nên đặt cây cầu giả ở đâu.", "jasmine", "bridge", "cây cầu"),
+      page("Tiana prepares a pretend feast while Belle makes welcome signs. Each builder chooses a job and helps a teammate finish before the festival.", "Tiana chuẩn bị tiệc giả, còn Belle làm biển chào đón. Mỗi người chọn một việc và giúp đồng đội hoàn thành trước lễ hội.", "tiana", "builder", "người xây dựng"),
+      page("At the festival, Bông guides friends through the finished castle. The team celebrates a home built from shared ideas and patient work.", "Ở lễ hội, Bông dẫn các bạn tham quan lâu đài đã hoàn thành. Cả đội mừng mái nhà được tạo nên từ ý tưởng chung và công sức kiên nhẫn.", "belle", "patient", "kiên nhẫn"),
+    ],
+    questions: [
+      question("How does the team choose the castle rooms?", "Cả đội chọn các phòng thế nào?", [["They copy a shoe", "Họ chép theo chiếc giày"], ["They keep every idea secret", "Họ giữ kín mọi ý tưởng"], ["They ask and share ideas", "Họ hỏi và chia sẻ ý tưởng"]], 2, "Bông and Mulan ask the team which rooms everyone would enjoy.", "Bông và Mulan hỏi cả đội thích những phòng nào."),
+      question("How do they fix the leaning tower?", "Họ sửa ngọn tháp nghiêng thế nào?", [["They make a wider base", "Họ làm chân tháp rộng hơn"], ["They add more water", "Họ thêm nước"], ["They hide it under fruit", "Họ giấu nó dưới trái cây"]], 0, "The team stops and makes the tower base wider and stronger.", "Cả đội dừng lại rồi làm chân tháp rộng và chắc hơn."),
+      question("What helps them finish the castle?", "Điều gì giúp họ hoàn thành lâu đài?", [["One person does every job", "Một người làm mọi việc"], ["Everyone helps a teammate", "Ai cũng giúp đồng đội"], ["Nobody follows a plan", "Không ai theo kế hoạch"]], 1, "Each builder chooses a job and helps a teammate.", "Mỗi người xây dựng chọn việc và giúp đồng đội."),
+    ],
+  },
+  "dino-world": {
+    title: ["Doraemon and the Dinosaur Notebook", "Doraemon và sổ tay khủng long"], colour: "#54C951",
+    pages: [
+      page("Doraemon opens a pretend dinosaur world for a school project. Nobita brings a notebook, and Shizuka asks what the team wants to learn.", "Doraemon mở thế giới khủng long giả cho dự án ở trường. Nobita mang sổ tay, còn Shizuka hỏi cả đội muốn học điều gì.", "doraemon", "dinosaur", "khủng long"),
+      page("Nobita wants to know how dinosaurs moved. The friends follow a marked path and look at model footprints without touching the display.", "Nobita muốn biết khủng long di chuyển thế nào. Các bạn theo lối có đánh dấu và xem dấu chân mô hình mà không chạm hiện vật.", "nobita", "footprints", "những dấu chân"),
+      page("Gian notices that some footprints are much larger than others. Shizuka measures the models, and Nobita draws what they can actually see.", "Gian nhận ra có dấu chân lớn hơn hẳn những dấu khác. Shizuka đo mô hình, còn Nobita vẽ điều các bạn thực sự nhìn thấy.", "gian", "measures", "đo"),
+      page("At the next display, Suneo finds a fossil label. It explains that fossils can give clues about living things from long ago.", "Ở khu trưng bày tiếp theo, Suneo tìm thấy nhãn hóa thạch. Nhãn giải thích hóa thạch có thể cho manh mối về sinh vật thời xa xưa.", "suneo", "fossil", "hóa thạch"),
+      page("Nobita draws a purple dinosaur, then checks the label again. He marks the colour as his idea, because the display does not explain it.", "Nobita vẽ khủng long màu tím rồi xem lại nhãn. Bạn ghi màu ấy là ý tưởng của mình, vì trưng bày không giải thích màu đó.", "nobita", "clues", "những manh mối"),
+      page("Back at school, the team shares its notebook. Doraemon helps them separate observed clues from imagined details, and their classmates ask new questions.", "Trở lại trường, cả đội chia sẻ sổ tay. Doraemon giúp phân biệt manh mối đã quan sát với chi tiết tưởng tượng, rồi các bạn lớp đặt câu hỏi mới.", "doraemon", "notebook", "sổ tay"),
+    ],
+    questions: [
+      question("What is the team learning about?", "Cả đội đang tìm hiểu điều gì?", [["Dinosaurs and clues from the past", "Khủng long và manh mối từ quá khứ"], ["How to bake a cake", "Cách nướng bánh"], ["How to make glass shoes", "Cách làm giày thủy tinh"]], 0, "The friends study dinosaur footprints and a fossil display.", "Các bạn tìm hiểu dấu chân khủng long và trưng bày hóa thạch."),
+      question("Why does Nobita mark the purple colour as his idea?", "Vì sao Nobita ghi màu tím là ý tưởng của mình?", [["All dinosaurs were purple", "Mọi khủng long đều màu tím"], ["The label does not explain the colour", "Nhãn không giải thích màu sắc"], ["Shizuka loses the notebook", "Shizuka làm mất sổ"]], 1, "The display gives no answer about that colour.", "Trưng bày không đưa ra câu trả lời về màu đó."),
+      question("What do the friends share at school?", "Các bạn chia sẻ gì ở trường?", [["A real dinosaur", "Một khủng long thật"], ["A magic slipper", "Một chiếc giày phép thuật"], ["Their learning notebook", "Sổ tay học tập của mình"]], 2, "The team shares its notebook of clues and ideas.", "Cả đội chia sẻ sổ tay ghi manh mối và ý tưởng."),
+    ],
+  },
+  "ocean-world": {
+    title: ["Doraemon and the Ocean Window", "Doraemon và ô cửa đại dương"], colour: "#159FE9",
+    pages: [
+      page("Doraemon invites Nobita and Shizuka into a pretend submarine. Their school mission is to observe ocean animals through a wide window.", "Doraemon mời Nobita và Shizuka vào tàu ngầm giả. Nhiệm vụ ở trường là quan sát động vật đại dương qua ô cửa rộng.", "doraemon", "submarine", "tàu ngầm"),
+      page("Shizuka sees small fish moving together near a reef. She draws their shapes while Nobita counts only the fish he can clearly see.", "Shizuka thấy cá nhỏ bơi cùng nhau gần rạn san hô. Bạn vẽ hình dáng cá, còn Nobita chỉ đếm những con mình thấy rõ.", "shizuka", "reef", "rạn san hô"),
+      page("A turtle passes the window and swims towards the surface. Doraemon explains that sea turtles breathe air, so they must come up to breathe.", "Một con rùa bơi qua cửa sổ hướng lên mặt nước. Doraemon giải thích rùa biển thở không khí nên phải ngoi lên để thở.", "doraemon", "surface", "mặt nước"),
+      page("Nobita wants to follow the turtle closely. Shizuka suggests staying back, so the turtle has room to swim in its own way.", "Nobita muốn theo sát con rùa. Shizuka đề nghị ở xa để rùa có khoảng trống bơi theo cách của nó.", "shizuka", "turtle", "con rùa"),
+      page("The friends spot a plastic bag in the pretend sea. They use a game tool to collect it without disturbing the animals nearby.", "Các bạn thấy túi nhựa trong biển giả. Họ dùng dụng cụ trong trò chơi để nhặt túi mà không làm phiền động vật gần đó.", "nobita", "plastic", "nhựa"),
+      page("Back in class, they show their ocean drawings. Their message is simple: watch carefully, give animals space, and keep rubbish out of the sea.", "Về lớp, các bạn giới thiệu tranh đại dương. Thông điệp rất đơn giản: quan sát kỹ, cho động vật khoảng trống, giữ rác khỏi biển.", "doraemon", "ocean", "đại dương"),
+    ],
+    questions: [
+      question("Why does the turtle swim to the surface?", "Vì sao rùa bơi lên mặt nước?", [["To read a book", "Để đọc sách"], ["To find a glass shoe", "Để tìm giày thủy tinh"], ["To breathe air", "Để thở không khí"]], 2, "Doraemon explains that sea turtles breathe air.", "Doraemon giải thích rùa biển thở không khí."),
+      question("How do the friends respect the turtle?", "Các bạn tôn trọng rùa thế nào?", [["They stay back and give space", "Họ ở xa và chừa khoảng trống"], ["They hold its tail", "Họ giữ đuôi rùa"], ["They chase it closely", "Họ đuổi sát rùa"]], 0, "Shizuka suggests staying back so the turtle can swim freely.", "Shizuka đề nghị ở xa để rùa có thể bơi tự do."),
+      question("What is the main message of their project?", "Thông điệp chính của dự án là gì?", [["Take every animal home", "Mang mọi con vật về nhà"], ["Observe and care for the sea", "Quan sát và chăm sóc biển"], ["Put more plastic in the sea", "Bỏ thêm nhựa xuống biển"]], 1, "Their message is to observe animals respectfully and keep rubbish out.", "Thông điệp là quan sát động vật với sự tôn trọng và giữ biển sạch rác."),
+    ],
+  },
+  "space-world": {
+    title: ["Doraemon and the Missing Moon Map", "Doraemon và tấm bản đồ Mặt Trăng thất lạc"], colour: "#8265EE",
+    pages: [
+      page("Doraemon starts a pretend Moon mission with Nobita and Shizuka. Before the game begins, each friend checks a spacesuit and learns the team signals.", "Doraemon bắt đầu nhiệm vụ Mặt Trăng giả cùng Nobita và Shizuka. Trước khi chơi, mỗi bạn kiểm tra bộ đồ vũ trụ và học tín hiệu của đội.", "doraemon", "spacesuit", "bộ đồ vũ trụ"),
+      page("On the model Moon, Nobita notices round marks in the ground. Shizuka checks their guide and learns that these marks are craters.", "Trên Mặt Trăng mô hình, Nobita thấy những vết tròn trên mặt đất. Shizuka xem hướng dẫn và biết đó là các miệng hố.", "shizuka", "craters", "các miệng hố"),
+      page("The team needs a map to reach its pretend base. Nobita opens his bag, but the map is not there.", "Cả đội cần bản đồ để đến căn cứ giả. Nobita mở túi, nhưng bản đồ không có trong đó.", "nobita", "map", "bản đồ"),
+      page("Nobita tells his friends about the missing map instead of walking away alone. Doraemon asks everyone to stop and remember their last steps.", "Nobita kể với các bạn chuyện mất bản đồ thay vì tự đi một mình. Doraemon đề nghị mọi người dừng và nhớ lại các bước vừa qua.", "doraemon", "signals", "các tín hiệu"),
+      page("Shizuka remembers seeing the map beside the model rocket. The friends return together, find it on a bench, and check the route again.", "Shizuka nhớ đã thấy bản đồ cạnh tên lửa mô hình. Các bạn cùng quay lại, tìm thấy nó trên ghế và kiểm tra lại đường đi.", "shizuka", "route", "tuyến đường"),
+      page("The team reaches the base and finishes its Moon report. Nobita adds one lesson: ask for help and stay together when a plan changes.", "Cả đội đến căn cứ và hoàn thành báo cáo Mặt Trăng. Nobita thêm một bài học: nhờ giúp đỡ và ở cùng nhau khi kế hoạch thay đổi.", "nobita", "together", "cùng nhau"),
+    ],
+    questions: [
+      question("What problem does Nobita notice?", "Nobita nhận ra vấn đề gì?", [["The Moon is made of fruit", "Mặt Trăng làm bằng trái cây"], ["The team map is missing", "Bản đồ của đội bị thất lạc"], ["The sea turtle is asleep", "Rùa biển đang ngủ"]], 1, "Nobita opens his bag and cannot find the map.", "Nobita mở túi nhưng không tìm thấy bản đồ."),
+      question("How does the team solve the problem?", "Cả đội giải quyết vấn đề thế nào?", [["Everyone walks away alone", "Mọi người tự đi một mình"], ["They stop asking questions", "Họ ngừng đặt câu hỏi"], ["They remember and return together", "Họ nhớ lại và cùng quay lại"]], 2, "Shizuka remembers the rocket, and the team returns together.", "Shizuka nhớ tên lửa, rồi cả đội cùng quay lại."),
+      question("What lesson does Nobita add?", "Nobita thêm bài học gì?", [["Ask for help and stay together", "Nhờ giúp đỡ và ở cùng nhau"], ["Hide every mistake", "Giấu mọi sai sót"], ["Leave friends behind", "Bỏ các bạn lại"]], 0, "Nobita learns to ask for help when the plan changes.", "Nobita học cách nhờ giúp đỡ khi kế hoạch thay đổi."),
+    ],
+  },
+  "ice-age": {
+    title: ["Doraemon and the Mammoth Trail", "Doraemon và lối đi của ma mút"], colour: "#26C9C2",
+    pages: [
+      page("Doraemon invites his friends into an imaginary Ice Age valley. They wear warm clothes and follow Momo, their friendly mammoth story guide.", "Doraemon mời các bạn vào thung lũng Kỷ Băng Hà tưởng tượng. Họ mặc đồ ấm và theo Momo, bạn ma mút dẫn truyện thân thiện.", "mammoth", "mammoth", "ma mút"),
+      page("Momo points to deep footprints in the snow. Nobita draws the trail, and Shizuka notices how wide the steps are.", "Momo chỉ những dấu chân sâu trên tuyết. Nobita vẽ lối dấu chân, còn Shizuka nhận ra các bước chân rộng thế nào.", "nobita", "trail", "lối đi; vệt dấu chân"),
+      page("A display shows a mammoth with long hair and curved tusks. Doraemon explains that mammoths were relatives of elephants and are now extinct.", "Trưng bày có ma mút với lông dài và ngà cong. Doraemon giải thích ma mút là họ hàng của voi và nay đã tuyệt chủng.", "doraemon", "extinct", "đã tuyệt chủng"),
+      page("A pretend snowstorm hides the path in the game. Momo leads the team to a marked shelter, where they wait together.", "Cơn bão tuyết giả che khuất lối trong trò chơi. Momo dẫn cả đội đến nơi trú có đánh dấu, rồi họ cùng chờ ở đó.", "mammoth", "shelter", "nơi trú"),
+      page("Inside, Shizuka compares their drawing with the valley map. When the game storm ends, the team follows the marked route back.", "Bên trong, Shizuka so bản vẽ với bản đồ thung lũng. Khi bão trong trò chơi hết, cả đội theo đường đánh dấu trở về.", "shizuka", "compares", "so sánh"),
+      page("The friends thank Momo and finish their class poster. They label Momo as imaginary and the museum facts as things they learned about real mammoths.", "Các bạn cảm ơn Momo và hoàn thành áp phích lớp. Họ ghi Momo là tưởng tượng, còn thông tin bảo tàng là điều đã học về ma mút thật.", "mammoth", "imaginary", "tưởng tượng"),
+    ],
+    questions: [
+      question("What do the friends learn about real mammoths?", "Các bạn biết điều gì về ma mút thật?", [["They live in every classroom", "Chúng sống trong mọi lớp học"], ["They are small sea fish", "Chúng là cá biển nhỏ"], ["They are extinct relatives of elephants", "Chúng là họ hàng đã tuyệt chủng của voi"]], 2, "The display explains that mammoths were relatives of elephants.", "Trưng bày giải thích ma mút là họ hàng của voi."),
+      question("What does the team do during the game storm?", "Cả đội làm gì khi có bão trong trò chơi?", [["They wait together in a shelter", "Họ cùng chờ ở nơi trú"], ["They run away alone", "Họ tự chạy đi một mình"], ["They throw away the map", "Họ vứt bản đồ đi"]], 0, "Momo leads them to a marked shelter to wait.", "Momo dẫn họ đến nơi trú có đánh dấu để chờ."),
+      question("How do they describe Momo on the poster?", "Họ miêu tả Momo trên áp phích thế nào?", [["A real pet at school", "Thú cưng thật ở trường"], ["An imaginary story guide", "Bạn dẫn truyện tưởng tượng"], ["A living elephant from the museum", "Voi sống từ bảo tàng"]], 1, "They label Momo as imaginary and keep real facts separate.", "Họ ghi Momo là tưởng tượng và phân biệt với thông tin thật."),
+    ],
+  },
+  "great-lives": {
+    title: ["Atlas and the Question Notebook", "Atlas và sổ tay câu hỏi"], colour: "#FFBE31",
+    pages: [
+      page("Atlas brings Bông a notebook for exploring real lives. They choose a biography and write one question about the person before reading.", "Atlas mang cho Bông sổ tay để khám phá những cuộc đời có thật. Hai bạn chọn một tiểu sử và viết một câu hỏi trước khi đọc.", "atlas", "biography", "tiểu sử"),
+      page("Bông finds a date in the biography and wonders where it came from. Atlas points to the source link beside the fact.", "Bông thấy một ngày tháng trong tiểu sử và thắc mắc thông tin từ đâu. Atlas chỉ đường dẫn nguồn bên cạnh thông tin đó.", "atlas", "source", "nguồn thông tin"),
+      page("They open the source and check the person's name and date. A reliable museum or archive can help them check a claim.", "Hai bạn mở nguồn và kiểm tra tên, ngày tháng của nhân vật. Bảo tàng hay kho lưu trữ đáng tin có thể giúp kiểm tra một nhận định.", "atlas", "check", "kiểm tra"),
+      page("Next, Bông imagines a conversation with the person. Atlas helps label the dialogue as pretend, because imagined words are not a recorded quotation.", "Tiếp theo, Bông tưởng tượng cuộc trò chuyện với nhân vật. Atlas giúp ghi lời thoại là giả tưởng, vì lời tưởng tượng không phải trích dẫn được ghi lại.", "atlas", "quotation", "lời trích dẫn"),
+      page("One question still has no clear answer. Bông writes that they do not know yet, then saves it for more reading.", "Một câu hỏi vẫn chưa có câu trả lời rõ ràng. Bông ghi rằng hai bạn chưa biết, rồi giữ lại để đọc thêm.", "atlas", "question", "câu hỏi"),
+      page("Bông shares the notebook with facts, source links and new questions. Atlas celebrates careful curiosity: learning about a life means checking and wondering together.", "Bông chia sẻ sổ có thông tin, đường dẫn nguồn và câu hỏi mới. Atlas mừng sự tò mò cẩn thận: tìm hiểu một cuộc đời là cùng kiểm tra và thắc mắc.", "atlas", "curiosity", "sự tò mò; ham tìm hiểu"),
+    ],
+    questions: [
+      question("Why do Bông and Atlas open the source?", "Vì sao Bông và Atlas mở nguồn?", [["To check the name and date", "Để kiểm tra tên và ngày tháng"], ["To invent a new birthday", "Để bịa ngày sinh mới"], ["To hide the biography", "Để giấu tiểu sử"]], 0, "They use the source to check a fact in the biography.", "Hai bạn dùng nguồn để kiểm tra thông tin trong tiểu sử."),
+      question("How should they label an imagined conversation?", "Hai bạn nên ghi cuộc trò chuyện tưởng tượng là gì?", [["A recorded quotation", "Trích dẫn được ghi lại"], ["Pretend dialogue", "Lời thoại giả tưởng"], ["A checked date", "Ngày tháng đã kiểm tra"]], 1, "Imagined words are pretend dialogue, not a recorded quotation.", "Lời tưởng tượng là lời thoại giả tưởng, không phải trích dẫn được ghi lại."),
+      question("What do they do with an unanswered question?", "Hai bạn làm gì với câu hỏi chưa có lời đáp?", [["They make up an answer", "Họ bịa câu trả lời"], ["They remove every source", "Họ xóa mọi nguồn"], ["They save it for more reading", "Họ giữ lại để đọc thêm"]], 2, "Bông writes that they do not know yet and keeps the question.", "Bông ghi rằng hai bạn chưa biết và giữ lại câu hỏi."),
+    ],
+  },
+  "bong-town": {
+    title: ["Bông and the Little Green Seed", "Bông và hạt giống xanh nhỏ"], colour: "#6BD246",
+    pages: [
+      page("At breakfast, Bông tells Bunny about a class garden project. With an adult's help, they pack a snack and a small notebook for school.", "Trong bữa sáng, Bông kể Bunny về dự án vườn của lớp. Nhờ người lớn giúp, hai bạn chuẩn bị đồ ăn nhẹ và sổ nhỏ mang đến trường.", "bunny", "breakfast", "bữa sáng"),
+      page("At school, the teacher gives each team a seed and a pot. Bông asks what this plant needs before choosing a place for it.", "Ở trường, cô giáo đưa mỗi nhóm hạt giống và chậu. Bông hỏi cây này cần gì trước khi chọn chỗ đặt chậu.", "bunny", "seed", "hạt giống"),
+      page("Bunny helps read the care card beside the pot. The team adds suitable soil, plants the seed, and gives it the water the card recommends.", "Bunny giúp đọc thẻ chăm sóc bên chậu. Cả nhóm cho đất phù hợp, gieo hạt và tưới lượng nước thẻ hướng dẫn.", "bunny", "soil", "đất trồng"),
+      page("For several days, Bông checks the pot without digging up the seed. Each morning, the team draws what has changed in its notebook.", "Trong vài ngày, Bông kiểm tra chậu mà không đào hạt lên. Mỗi sáng, cả nhóm vẽ điều đã thay đổi vào sổ.", "bunny", "days", "những ngày"),
+      page("A little green shoot finally appears above the soil. Bông wants to touch it, but Bunny suggests watching gently and giving it room to grow.", "Cuối cùng, mầm xanh nhỏ xuất hiện trên mặt đất. Bông muốn chạm vào, nhưng Bunny đề nghị nhẹ nhàng quan sát và cho mầm chỗ lớn lên.", "bunny", "shoot", "chồi; mầm cây"),
+      page("The class shares drawings of the growing plant. At home, Bông tells the family how asking questions and patient care helped the little seed.", "Cả lớp chia sẻ tranh về cây đang lớn. Về nhà, Bông kể gia đình nghe việc hỏi và kiên nhẫn chăm sóc đã giúp hạt nhỏ thế nào.", "bunny", "grow", "lớn lên; phát triển"),
+    ],
+    questions: [
+      question("What does Bông ask before planting?", "Bông hỏi gì trước khi trồng?", [["Where is the glass slipper?", "Giày thủy tinh ở đâu?"], ["What does this plant need?", "Cây này cần gì?"], ["Who lives on the Moon?", "Ai sống trên Mặt Trăng?"]], 1, "Bông asks what this plant needs before choosing its place.", "Bông hỏi cây cần gì trước khi chọn chỗ đặt cây."),
+      question("How does the team record changes?", "Cả nhóm ghi lại thay đổi thế nào?", [["They dig up the seed daily", "Họ đào hạt lên mỗi ngày"], ["They stop looking at the pot", "Họ ngừng nhìn chậu"], ["They draw in a notebook", "Họ vẽ vào sổ tay"]], 2, "The team draws the changes each morning in its notebook.", "Mỗi sáng, cả nhóm vẽ những thay đổi vào sổ."),
+      question("What helps the seed grow?", "Điều gì giúp hạt giống lớn lên?", [["Suitable care and patience", "Chăm sóc phù hợp và kiên nhẫn"], ["Pulling the shoot every day", "Kéo mầm cây mỗi ngày"], ["Hiding it in a shoe", "Giấu hạt trong giày"]], 0, "The team follows the care card and watches patiently.", "Cả nhóm làm theo thẻ chăm sóc và kiên nhẫn quan sát."),
+    ],
+  },
+};
+
+// Token meanings are reviewed for the senses used in these reader editions.
+const glossaryRows = `
+a an|một
+about|về
+above|ở phía trên
+accident|tai nạn
+across|ngang qua
+act actions acts|hành động
+actually|thực sự
+add added adds|thêm vào
+adult adult's|người lớn
+adventure adventures|chuyến phiêu lưu
+afraid|sợ hãi
+after|sau
+again|lại; một lần nữa
+age|thời đại; tuổi
+ago|trước đây
+agree agrees agreeing|đồng ý; thống nhất
+ahead|phía trước
+air|không khí
+all|tất cả
+alone|một mình
+although|mặc dù
+among|ở giữa
+and|và
+angry|giận dữ
+animal animals|động vật
+animated|thuộc phim hoạt hình
+anna|Anna
+another|một cái khác
+answer answers|câu trả lời; trả lời
+appears|xuất hiện
+apple|quả táo
+archive|kho lưu trữ
+are is be am|là; thì; ở
+ariel|Ariel
+around|xung quanh
+arrange|sắp xếp
+arrive arrives|đến
+art|mỹ thuật
+as|khi; như
+ask asking asks asked|hỏi; đề nghị
+asleep|đang ngủ
+at|ở; tại; vào lúc
+atlas|Atlas
+aurora|Aurora
+away|đi xa; ra xa
+back|trở lại; phía sau
+bag|cái túi
+bake|nướng bánh
+ball|dạ hội
+base|chân đế; căn cứ
+beast beast's|Beast
+because|bởi vì
+become becomes became|trở thành
+bed beds|giường
+before|trước
+begin begins began|bắt đầu
+behind|ở phía sau
+belle|Belle
+belong belongs|thuộc về
+bench|ghế dài
+beside|bên cạnh
+beyond|vượt ra ngoài
+biography|tiểu sử
+bird birds|chim
+birthday|ngày sinh; sinh nhật
+bite|miếng cắn; cắn
+book books|sách
+born|được sinh ra
+both|cả hai
+branches|cành cây
+break breaks|phá vỡ; hóa giải
+breakfast|bữa sáng
+breathe breathes breathing|thở
+bridge|cây cầu
+bring brings brought|mang đến
+build building builds built|xây dựng
+builder builders|người xây dựng
+bunny|Bunny
+but|nhưng
+by|bên cạnh; bằng; bởi
+bông bông's|Bông
+cake|bánh ngọt
+calls|gọi
+came come comes|đến
+can|có thể
+cancel|hủy
+cannot|không thể
+card|tấm thẻ
+cardboard|bìa cứng
+care cared cares|chăm sóc; quan tâm
+careful|cẩn thận
+carefully|một cách cẩn thận
+carriage|xe ngựa
+castle castles|lâu đài
+celebrate celebrates|ăn mừng; tán dương
+changed changes change changing|thay đổi
+chase|đuổi theo
+check checked checking checks|kiểm tra
+choice|lựa chọn
+choose chooses choosing chosen|chọn
+cinderella|Lọ Lem
+claim claims claiming|nhận định; tuyên bố
+class|lớp học
+classmates classmate|bạn cùng lớp
+classroom|phòng học
+clear|rõ ràng
+clearly|một cách rõ ràng
+climb|leo
+clock|đồng hồ
+close closes|đóng
+closely|sát; gần
+clothes|quần áo
+clues|manh mối
+cold|lạnh; cái lạnh
+collect|thu gom
+colour|màu sắc
+come|đến
+comfortable|thoải mái; dễ chịu
+compares compare compared comparing|so sánh
+control controlled|kiểm soát
+conversation|cuộc trò chuyện
+copy|sao chép
+corner|góc
+cottage|ngôi nhà nhỏ
+could|có thể
+counts|đếm
+cover covers|nắp; che phủ
+craters|miệng hố
+curiosity|sự tò mò; ham tìm hiểu
+curse|lời nguyền
+curved|cong
+daily|hằng ngày
+dancing dance|khiêu vũ
+date|ngày tháng
+day days|ngày
+decisions|những quyết định
+deep|sâu
+describe describes describing|miêu tả
+details detail|chi tiết
+dialogue|lời thoại
+different|khác nhau
+dig digging|đào
+dinosaur dinosaurs|khủng long
+disappear disappears|biến mất
+discovering discovers|khám phá; phát hiện
+disguise|sự cải trang
+display|khu trưng bày; vật trưng bày
+disturbing|làm phiền
+do does did|làm; trợ động từ trong câu hỏi
+door|cánh cửa
+doraemon|Doraemon
+down|xuống
+draw drawing drawings draws|vẽ; bức vẽ
+dream dreams|giấc mơ; mơ ước
+dress|váy
+dry|khô
+during|trong khi
+each|mỗi
+elephant elephants|voi
+elsa|Elsa
+enchanted|bị phù phép
+end ends|kết thúc
+enjoy|thích; tận hưởng
+even|ngay cả
+every|mỗi; mọi
+everyone|mọi người
+everything|mọi thứ
+explain explains explained explaining|giải thích
+explore exploring explored|khám phá
+extinct|đã tuyệt chủng
+fact facts|thông tin có thật
+fairies fairy|nàng tiên
+falls fall|rơi; ngã
+familiar|quen thuộc
+family|gia đình
+far|xa
+father|cha
+fear|nỗi sợ
+feast|bữa tiệc
+feel feels|cảm thấy
+festival|lễ hội
+fictional|hư cấu
+finally|cuối cùng
+find finds finding|tìm thấy
+finish finished finishes|hoàn thành
+first|đầu tiên
+fish|cá
+fits fit|vừa vặn; phù hợp
+fix|sửa
+follow follows following|đi theo; làm theo
+foot feet|bàn chân
+footprints|dấu chân
+for|cho; để
+forest|rừng
+forever|mãi mãi
+forgets forgotten|quên
+fossil fossils|hóa thạch
+free|tự do
+freedom|sự tự do
+freely|một cách tự do
+friend friends|bạn
+friendly|thân thiện
+from|từ
+fruit|trái cây
+future|tương lai
+game|trò chơi
+garden|khu vườn
+gates gate|cổng
+gathers gather gathering|thu gom; tập hợp
+gently|nhẹ nhàng
+gian|Gian; Chaien
+gift gifts|quà tặng
+give gives giving|cho; đưa
+glass|thủy tinh; kính
+go|đi
+godmother|mẹ đỡ đầu
+good|tốt
+gothel|Gothel
+green|xanh lá
+ground|mặt đất
+grow growing grows grew|lớn lên; phát triển
+guest guests|khách
+guide guides|hướng dẫn; người dẫn đường
+hair|tóc; lông
+hands|bàn tay
+happens|xảy ra
+hard|vất vả; chăm chỉ
+has have|có
+he|anh ấy; chàng
+hears hear|nghe
+help helped helps helping|giúp đỡ
+helpers helper|người giúp đỡ
+her|cô ấy; của cô ấy
+herself|chính cô ấy
+hide hides hiding|giấu; che khuất
+him|anh ấy; bạn ấy
+his|của anh ấy
+hold|giữ; nắm
+home|ngôi nhà; về nhà
+how|như thế nào
+hundred|một trăm
+hurries|vội vã
+hurt|làm đau
+ice|băng
+idea ideas|ý tưởng
+imaginary|tưởng tượng
+imagined imagines imagining|tưởng tượng
+in|trong; ở
+inside|bên trong
+instead|thay vào đó
+into|vào trong
+invent invents|phát minh; bịa ra
+invites|mời
+it|nó; điều đó
+its|của nó
+jasmine|Jasmine
+job jobs|công việc
+join joined|tham gia
+just|vừa đúng lúc
+keep keeps keeping kept|giữ
+kind|tử tế; loại
+kindly|một cách tử tế
+kindness|lòng tốt
+kingdom|vương quốc
+kitchen|nhà bếp
+know knows|biết
+label|nhãn; ghi nhãn
+land|vùng đất
+larger|lớn hơn
+last|cuối cùng; vừa qua
+later|sau đó
+leads|dẫn đường
+leaning leans|nghiêng
+learn learned learning learns|học; tìm hiểu
+leave leaves leaving|rời đi; để lại; lá cây
+lesson|bài học
+lets|cho phép
+library|thư viện
+life|cuộc đời; sự sống
+lifts|được hóa giải; nâng lên
+link links|đường dẫn
+listen listening|lắng nghe
+little|nhỏ
+live lives lived living|sống; cuộc đời
+long|dài; lâu
+look looking|nhìn; quan sát
+loses|mất; làm rơi
+love loved loves loving|yêu thương; tình yêu thương
+low|thấp
+luna|Luna
+made|được làm
+magic magical|phép thuật; kỳ diệu
+main|chính
+make makes making|làm; tạo ra
+mammoth mammoths|ma mút
+map maps|bản đồ
+mark marked marks|đánh dấu; dấu vết
+matters|có ý nghĩa; được coi trọng
+may|có thể; được phép
+meal meals|bữa ăn
+means|có nghĩa là
+measures|đo
+meet meets|gặp
+menu|thực đơn
+message|thông điệp
+midnight|nửa đêm
+miners|thợ mỏ
+misses|nhớ; thấy thiếu
+missing|bị thất lạc
+mission|nhiệm vụ
+mistake mistakes|sai sót
+model models|mô hình
+momo|Momo
+moon|Mặt Trăng
+more|thêm; hơn
+morning|buổi sáng
+move moved moving|di chuyển
+much|nhiều
+mulan|Mulan; Mộc Lan
+museum|bảo tàng
+music|âm nhạc
+must|phải
+name|tên
+near|gần
+nearby|ở gần đó
+need needing needs needed|cần; nhu cầu
+nest|cái tổ
+new|mới
+next|tiếp theo
+no|không
+nobita|Nobita; Nô-bi-ta
+nobody|không ai
+not|không
+notebook notebooks|sổ tay
+notice notices noticing|nhận thấy
+now|bây giờ
+observe observed observes observing|quan sát
+ocean oceans|đại dương
+of|của
+offers offer|ngỏ ý; đưa cho
+on|trên; vào
+one|một
+only|chỉ
+open opens|mở
+or|hoặc
+orders|mệnh lệnh; ra lệnh
+other|cái khác; còn lại
+others|những người khác; những cái khác
+out|ra ngoài
+outside|bên ngoài
+over|phía trên; trông nom khi đi với watch
+own|của riêng
+pack|chuẩn bị; xếp vào túi
+page|trang
+paints paint painted|vẽ; sơn; màu vẽ
+palace|cung điện
+paper|giấy
+pass passes|trôi qua; đi qua
+past|quá khứ
+path|lối đi; lối mòn
+patience|sự kiên nhẫn
+patient|kiên nhẫn
+patiently|một cách kiên nhẫn
+people|mọi người
+person person's|người; của người đó
+pet|thú cưng
+petal petals|cánh hoa
+piece|miếng; mảnh
+place places|nơi; đặt
+plan plans|kế hoạch; bản thiết kế
+plant planting plants|cây; trồng cây
+plastic|nhựa
+play|chơi
+pocahontas|Pocahontas
+points point|chỉ; điểm
+poster|áp phích
+pot|chậu; nồi
+prepares prepare|chuẩn bị
+pretend|giả tưởng; giả vờ
+prince|hoàng tử
+princess|công chúa
+problem|vấn đề
+project projects|dự án
+promises promise|hứa; lời hứa
+protect protects protecting|bảo vệ
+pulling|kéo
+purple|màu tím
+put puts|đặt; bỏ vào
+queen|hoàng hậu; nữ hoàng
+question questions|câu hỏi
+quickly|nhanh chóng
+quiet|yên tĩnh
+quotation|lời trích dẫn
+rain|mưa
+rapunzel|Rapunzel
+reach reaches|đến; với tới
+read reading reads|đọc
+real|có thật
+recommends|khuyên; hướng dẫn
+record recorded records|ghi lại; bản ghi
+reef reefs|rạn san hô
+relatives|họ hàng
+reliable|đáng tin cậy
+remember remembers remembering|nhớ lại
+remove|loại bỏ; xóa
+report|báo cáo
+respect|tôn trọng
+respectfully|một cách tôn trọng
+rest rests|nghỉ ngơi; nằm
+return returns returning|trở lại
+river|dòng sông
+rocket rockets|tên lửa
+room rooms|phòng; khoảng trống
+rose roses|hoa hồng
+round|tròn
+route|tuyến đường
+royal|thuộc hoàng gia
+rubbish|rác
+run|chạy
+rush rushing|vội vã; lao đi
+sad|buồn
+safe|an toàn
+safely|một cách an toàn
+save saves|giữ lại; lưu
+says say|nói
+school|trường học
+sea|biển
+searches|tìm kiếm
+secret|bí mật
+see seeing sees saw|nhìn thấy
+seed|hạt giống
+sends|gửi; cho đi
+separate separates|phân biệt; tách riêng
+set sets|đặt; bắt đầu khi đi với out
+seven|bảy
+several|một vài
+shapes|hình dáng
+share shared shares sharing|chia sẻ
+she|cô ấy
+shelf|cái kệ
+shelter|nơi trú
+shizuka|Shizuka; Xuka
+shoe shoes|giày
+shoot|chồi; mầm cây
+should|nên
+show shows|cho xem; cho thấy
+side|bên; phía
+signals|tín hiệu
+signs sign|biển báo; ký hiệu
+simple|đơn giản
+sing singing|hát
+sister sisters|chị em gái
+sleep sleeping sleeps|ngủ; giấc ngủ
+slipper slippers|chiếc giày; giày thủy tinh trong truyện
+slips|trượt; tuột ra
+slowly|chậm rãi
+small|nhỏ
+smiles|mỉm cười
+snack|đồ ăn nhẹ
+snow|tuyết
+snowstorm|bão tuyết
+so|vì vậy; để
+soil|đất trồng
+solve|giải quyết
+some|một số
+someone|ai đó
+song|bài hát; tiếng hát
+sound|âm thanh
+source|nguồn thông tin
+space|khoảng trống; vũ trụ
+spacesuit|bộ đồ vũ trụ
+speak|nói
+spell|phép thuật; lời nguyền
+spindle|trục quay sợi
+spinning|quay; kéo sợi
+spot spots|nhìn thấy; chỗ
+starts start|bắt đầu
+stay staying stays|ở lại
+stepfamily|gia đình kế
+steps step|bước chân; bước
+still|vẫn
+stop stops|dừng lại
+stories story|câu chuyện
+storm|cơn bão
+strikes|điểm giờ
+stronger|chắc hơn
+study studied studies studying|học; nghiên cứu
+submarine|tàu ngầm
+suggests|đề xuất; gợi ý
+suitable|phù hợp
+summer|mùa hè
+suneo|Suneo; Xêkô
+surface|mặt nước; bề mặt
+surprises|làm ngạc nhiên
+swim swims|bơi
+tail|đuôi
+take takes taking|lấy; đưa đi; nhận
+talk talking talks|nói chuyện
+teacher|giáo viên
+team teams|đội; nhóm
+teammate|đồng đội
+tells tell telling|kể; nói
+than|hơn
+thank thanks|cảm ơn
+that|rằng; cái đó
+the|từ chỉ người hoặc vật đã xác định
+their|của họ
+them|họ; các vật đó
+then|sau đó
+there|ở đó
+these|những thứ này
+they|họ; chúng
+things|những thứ; điều
+this|này; điều này
+through|qua; xuyên qua
+throw|ném; vứt
+tiana|Tiana
+time times|thời gian; lần
+to|đến; để
+together|cùng nhau
+too|cũng; quá
+tool tools|dụng cụ
+touch touches touching|chạm
+towards|về phía
+tower|ngọn tháp
+trail|lối đi; vệt dấu chân
+travel travels|đi; du hành
+tray|cái khay
+true|thật lòng; đúng
+try trying|thử; cố gắng
+turtle turtles|rùa
+tusks|ngà
+unanswered|chưa có lời đáp
+under|ở dưới
+understands understand understanding|hiểu
+up|lên
+upset|buồn bã; lo lắng
+use uses used using|dùng
+valley|thung lũng
+very|rất
+visit visits visiting|ghé thăm
+voice|tiếng nói
+wait waits|chờ
+wake wakes waking|thức dậy
+walking walks|đi bộ
+walls|tường
+want wants|muốn
+warm|ấm
+washes|rửa
+watch watches watching|quan sát; trông nom
+water watering|nước; tưới nước
+way ways|cách; đường
+wear|mặc
+welcome welcomes welcoming|chào đón
+were was|đã là; đã ở
+wet|ướt
+what|cái gì; điều gì
+wheel|bánh xe
+when|khi
+where|ở đâu
+which|nào
+while|trong khi
+white|trắng; White trong tên Snow White
+who|ai; người mà
+whole|toàn bộ
+why|vì sao
+wide|rộng
+wider|rộng hơn
+will|sẽ
+wind|gió
+window|cửa sổ
+wishes|ước
+with|với
+without|không có; không làm
+wondering wonders|thắc mắc; tự hỏi
+woodland|thuộc rừng
+words|lời nói; từ
+work works worked working|làm việc; công việc; tác phẩm
+world|thế giới
+worries|lo lắng
+would|sẽ; muốn trong lời đề nghị
+write writes writing|viết
+years year|năm
+yet|chưa; vẫn
+abilities|khả năng
+access|sự tiếp cận
+accessible|dễ tiếp cận; dễ sử dụng
+account|tài khoản; bản tường thuật
+activities|hoạt động
+ada ada's|Ada
+advice|lời khuyên
+advocate|lên tiếng ủng hộ
+affect|ảnh hưởng
+africa|châu Phi
+airlock|buồng khóa khí
+alan|Alan
+albert|Albert
+alexander|Alexander
+algorithm|thuật toán
+allen|Allen
+allows|cho phép
+along|dọc theo
+alongside|bên cạnh; cùng với
+also|cũng
+altair|Altair
+alternating|luân phiên; xoay chiều
+american|thuộc Hoa Kỳ; người Mỹ
+analytical|thuộc phân tích; Analytical trong tên máy
+ancient|cổ xưa
+animal's|của động vật
+anne|Anne
+anyone|bất kỳ ai
+apartheid|chế độ phân biệt chủng tộc apartheid
+appearance|ngoại hình
+appreciate|trân trọng
+area|khu vực
+arithmetic|số học; phép tính số học
+associated|có liên quan
+assuming|tự cho rằng
+astronauts|phi hành gia
+astronaut's|của phi hành gia
+autobiography|tự truyện
+babbage's|của Babbage
+bacteria|vi khuẩn
+bad|xấu; không tốt
+beach beaches|bãi biển
+beautiful|đẹp
+bedroom|phòng ngủ
+been|đã; từng
+beginning|phần bắt đầu
+behaviour|hành vi
+belt|dây đai
+beneath|ở phía dưới
+benefits|lợi ích
+big|to; lớn
+bill|Bill
+bin|thùng rác
+biology|sinh học
+blows|thổi
+board|bảng
+bone|xương
+bowls|bát
+bread|bánh mì
+british|thuộc nước Anh; người Anh
+broken|bị hỏng
+bush|bụi cây
+businesses|doanh nghiệp
+calculate calculated calculations|tính toán; các phép tính
+calf|con non của thú lớn
+california|California
+camp|trại
+carries carry|mang; chở
+celebration|lễ ăn mừng
+chain|chuỗi
+chairs|ghế
+challenge|thử thách
+chance|cơ hội
+charles|Charles
+chemistry|hóa học
+children|trẻ em
+chimpanzees|tinh tinh
+chip|Chip
+clean|sạch; làm sạch
+clever|thông minh; khéo léo
+climates|khí hậu
+clinic|phòng khám
+co|tiền tố mang nghĩa cùng
+codebreaking|việc giải mật mã
+cogsworth|Cogsworth
+collaborators|những người cộng tác
+colleagues|đồng nghiệp
+colourful|nhiều màu sắc
+combine combined|kết hợp
+communicate|giao tiếp
+communities community|cộng đồng
+companies|các công ty
+companion|bạn đồng hành
+company's|của công ty
+comparisons|những sự so sánh
+complete completed completes|hoàn thành
+computation|sự tính toán
+compute|tính toán
+computer computers|máy tính
+computing|việc tính toán; ngành máy tính
+connect connected connects|kết nối
+continued|tiếp tục
+contribute contributed|đóng góp
+contributor|người đóng góp
+coral corals|san hô
+countdown|đếm ngược
+country country's|đất nước; của đất nước
+create creates|tạo ra
+creative|sáng tạo
+creatures|sinh vật
+curie|Curie
+curious|tò mò; ham tìm hiểu
+current|dòng điện; dòng chảy
+da|da trong tên Leonardo da Vinci
+deafblind|khiếm thính và khiếm thị
+deciding|quyết định
+democratically|một cách dân chủ
+denied|bị từ chối; bị tước
+depends|phụ thuộc
+design designs|thiết kế; bản thiết kế
+designers|nhà thiết kế
+desk|bàn học; bàn làm việc
+destination|điểm đến
+develop developed development|phát triển; sự phát triển
+device|thiết bị
+difference|sự khác biệt
+difficult|khó
+dinner|bữa tối
+discoveries discovery|khám phá; phát hiện
+disease|bệnh
+distance|khoảng cách
+distant|xa xôi
+distinction|sự phân biệt
+divide|chia
+doing|đang làm
+drink|uống; đồ uống
+dust|bụi
+earlier|sớm hơn; trước đó
+early|sớm
+earth|Trái Đất
+edison|Edison
+education|giáo dục
+effect|hiệu ứng; tác động
+einstein einstein's|Einstein
+elected|được bầu
+electric electrical|thuộc điện
+electricity|điện
+electronic|điện tử
+elon|Elon
+else|khác
+encourage encouraged|khuyến khích
+engine|động cơ; máy
+engineers|kỹ sư
+england|nước Anh
+entrance|lối vào
+environment|môi trường
+equal|bình đẳng; bằng nhau
+ernst|Ernst
+error|sai sót
+establish|thành lập
+evening|buổi tối
+evidence|bằng chứng
+exact|chính xác
+exciting|thú vị
+exhibition|triển lãm
+expecting|mong đợi; cho rằng sẽ có
+experiments|thí nghiệm
+explanation|lời giải thích
+explorer|người khám phá
+eyes|mắt
+fabric|vải
+fails|thất bại; không hoạt động
+fair|công bằng
+fairly|một cách công bằng
+famous|nổi tiếng
+farm|nông trại
+faster|nhanh hơn
+favourite|yêu thích
+feedback|ý kiến phản hồi
+feeding feeds|cho ăn
+fermentation|sự lên men
+field|lĩnh vực; cánh đồng
+filled|được lấp đầy
+fine|đẹp; tinh; ổn
+fleming fleming's|Fleming
+flight|chuyến bay
+floor|tầng; sàn
+florey|Florey
+flower flowers|hoa
+fly|bay
+food|thức ăn
+found|tìm thấy
+founded|thành lập
+fountain|đài phun nước
+france|nước Pháp
+fresh|tươi; trong lành
+further|thêm nữa
+gallery|phòng trưng bày
+gardeners|người làm vườn
+gentle|dịu dàng; nhẹ nhàng
+get|nhận; lấy; trở nên
+giant|khổng lồ
+glenn|Glenn
+gombe|Gombe
+goodall|Goodall
+graduated|tốt nghiệp
+gravitation|lực hấp dẫn
+greenhouse|nhà kính
+guess guessing|đoán
+guidance|sự hướng dẫn
+habit|thói quen
+habitats|môi trường sống
+hall|sảnh; hội trường
+hangs|treo
+health|sức khỏe
+helen|Helen
+helmets|mũ bảo hộ
+hidden|bị giấu; ẩn
+history|lịch sử
+honestly|một cách trung thực
+house|ngôi nhà
+howard|Howard
+human|con người
+hut|túp lều
+học|học trong tên Nguyễn Ngọc Ký
+i|tôi; mình
+identify|nhận biết; xác định
+if|nếu
+important|quan trọng
+improve improvements|cải thiện; những cải tiến
+included|bao gồm
+information|thông tin
+instructions|hướng dẫn
+interested|quan tâm; thích thú
+interests|mối quan tâm; sở thích
+invention inventions|phát minh
+investigation|cuộc điều tra; sự tìm hiểu
+involved|tham gia; có liên quan
+isaac|Isaac
+italy|nước Ý
+jane|Jane
+john|John
+johnson johnson's|Johnson
+journey|hành trình
+judging|đánh giá
+katherine|Katherine
+keller keller's|Keller
+kenya|Kenya
+ký|Ký trong tên Nguyễn Ngọc Ký
+laboratory|phòng thí nghiệm
+lamp|đèn
+lanterns|đèn lồng
+laptop|máy tính xách tay
+launch|phóng
+laws|quy luật; luật
+leader|người lãnh đạo
+learner learners|người học
+left|bên trái; đã rời đi
+leonardo|Leonardo
+light lighting lights|ánh sáng; chiếu sáng; đèn
+like|thích; giống như
+linked|được liên kết
+list|danh sách
+listeners|người nghe
+litter|rác vứt bừa bãi
+local|địa phương
+longer|dài hơn; lâu hơn
+lost|bị lạc; đã mất
+louis|Louis
+lovelace|Lovelace
+lucky|may mắn
+lumière|Lumière
+maathai maathai's|Maathai
+machine machines|máy móc
+mandela mandela's|Mandela
+many|nhiều
+marie|Marie
+materials|vật liệu; tư liệu
+mathematical|thuộc toán học
+mathematician|nhà toán học
+mathematics|toán học
+matter|quan trọng; vật chất
+maze|mê cung
+mean|có nghĩa là
+medicine|thuốc; y học
+member|thành viên
+memorable|đáng nhớ
+method methods|phương pháp
+microbes|vi sinh vật
+microsoft|Microsoft
+might|có thể
+millions|hàng triệu
+moment|khoảnh khắc
+motion|chuyển động
+motors|động cơ
+mould's|của nấm mốc
+movement|phong trào; chuyển động
+mrs|bà
+mud|bùn
+musk|Musk
+mvezo|Mvezo
+nam|Nam trong tên Việt Nam
+nasa|NASA
+nature|thiên nhiên
+neck|cổ
+necked|có cổ; phần sau của từ ghép chỉ cổ
+nelson|Nelson
+newton|Newton
+nguyễn|Nguyễn
+ngọc|Ngọc
+nikola|Nikola
+nobel|Nobel
+note notes|ghi chú
+numbers|con số
+objects|đồ vật
+observation observations|sự quan sát; điều quan sát được
+off|ra; khỏi
+often|thường
+olaf|Olaf
+old|cũ; xưa
+opposed|phản đối
+orbital|thuộc quỹ đạo
+orchard|vườn cây ăn quả
+organise|sắp xếp
+our|của chúng ta
+outfit outfits|bộ quần áo
+paris|Paris
+park|công viên
+part parts|phần
+particularly|đặc biệt
+pasteur pasteur's|Pasteur
+pasteurization|sự thanh trùng
+pattern|quy luật; mẫu
+paul|Paul
+pause|tạm dừng
+peace|hòa bình
+penicillin|penicillin
+perfect|hoàn hảo
+permission|sự cho phép
+personal|cá nhân
+phonograph|máy ghi âm cơ học
+photoelectric|quang điện
+photograph|bức ảnh
+physics|vật lý
+picnic|buổi dã ngoại
+picture pictures|bức tranh; hình ảnh
+pierre|Pierre
+pity|sự thương hại
+planet|hành tinh
+planning|lập kế hoạch
+playground|sân chơi
+politely|một cách lịch sự
+polonium|nguyên tố polonium
+poor|nghèo
+possibility|khả năng có thể xảy ra
+potts|Potts trong tên Mrs Potts
+power|năng lượng; quyền lực
+practical|thực tế; hữu ích
+practice practise practises|luyện tập
+precise|chính xác
+preparation|sự chuẩn bị
+preserve|bảo tồn
+president|tổng thống; chủ tịch
+prize prizes|giải thưởng
+product products|sản phẩm
+professionals|người có chuyên môn
+programming|lập trình
+programs|chương trình
+proof|bằng chứng xác thực
+proposed|đề xuất
+pumpkin|quả bí ngô
+puzzle|câu đố
+qualified|có chuyên môn; đủ năng lực
+quick|nhanh
+quietly|một cách yên lặng
+quiz|câu hỏi kiểm tra
+race|chủng tộc; cuộc đua
+racial|thuộc chủng tộc
+radcliffe|Radcliffe
+radioactive|có tính phóng xạ
+radium|nguyên tố radium
+rails|tay vịn; đường ray
+raise|nâng lên; nêu lên
+rather|thay vì khi đi với than
+ready|sẵn sàng
+reason|lý do
+reasoning|sự suy luận
+rebuilt|xây lại
+received|nhận được
+recognise recognised|nhận ra; được công nhận
+relativity|thuyết tương đối
+remained|vẫn còn
+reminding reminds|nhắc nhở
+renaissance|thời Phục Hưng
+repair|sửa chữa
+research|nghiên cứu
+researchers|nhà nghiên cứu
+resources|tài nguyên; nguồn lực
+respectful respecting|tôn trọng
+respond|trả lời; đáp lại
+result results|kết quả
+rex|rex trong tên khủng long T. rex
+ride|đi bằng phương tiện; chuyến đi
+right|đúng; bên phải
+rights|quyền
+rises|mọc lên; dâng lên
+riverside|bờ sông
+ronald|Ronald
+routine|thói quen hằng ngày
+rules|quy tắc
+safety|sự an toàn
+sally|Sally
+same|giống nhau; cùng một
+saturn|Saturn trong tên tên lửa
+sauropod|khủng long chân thằn lằn
+science|khoa học
+scientists|nhà khoa học
+sealed|được đóng kín
+seasons|các mùa
+seats|chỗ ngồi
+second|thứ hai; giây
+separation|sự tách biệt
+shaped|có hình; tạo nên
+sheltering|che chở; trú ẩn
+simply|chỉ đơn giản
+single|một; đơn lẻ
+sketch sketches|bản phác thảo
+skills|kỹ năng
+sky|bầu trời
+slogan|khẩu hiệu
+smiljan|Smiljan
+snowflake|bông tuyết
+snowy|phủ tuyết
+soft|mềm
+software|phần mềm
+solid|vững chắc; ở thể rắn
+something|điều gì đó
+sort sorts|phân loại; sắp xếp
+soup|súp
+south|phía nam; Nam trong tên quốc gia
+spaceflight|chuyến bay vào vũ trụ
+spacex|SpaceX
+specialists|chuyên gia
+staircase stairs|cầu thang
+states|các bang; States trong United States
+station|trạm
+steve|Steve
+stone stones|đá
+storybook|sách truyện
+stream|dòng suối
+strength|sức mạnh; độ bền
+struggle|cuộc đấu tranh; sự cố gắng
+student|học sinh; sinh viên
+such|như vậy
+suit|bộ đồ; phù hợp
+sullivan|Sullivan
+supplies|đồ dùng; cung cấp
+support supported supporting|ủng hộ; hỗ trợ
+surprising|gây ngạc nhiên
+surrounding|xung quanh
+swings|xích đu
+symbol symbols|biểu tượng; ký hiệu
+system systems|hệ thống
+t|chữ T trong tên T. rex
+tale|câu chuyện
+tangled|bị rối
+tanzania|Tanzania
+task tasks|nhiệm vụ
+taste|nếm; vị
+teaching|việc giảng dạy
+teamwork|sự phối hợp trong đội
+technology|công nghệ
+telescope|kính thiên văn
+tesla tesla's|Tesla
+test tested|kiểm tra; thử nghiệm
+theories|lý thuyết
+think thinking thinks|nghĩ; suy nghĩ
+thinkers|người có tư tưởng; nhà tư tưởng
+thomas|Thomas
+thorny|có gai
+those|những thứ đó; những người đó
+thoughtful|chu đáo; suy nghĩ kỹ
+three|ba
+timeline|dòng thời gian
+tiny|rất nhỏ
+toy|đồ chơi
+traces|dấu vết
+tracks|dấu chân; dấu vết
+training|sự đào tạo; luyện tập
+treat treating|đối xử; điều trị
+treatment|cách đối xử; sự điều trị
+tree|cây
+turing turing's|Turing
+turns|lượt; xoay
+two|hai
+tôi|tôi
+uncertain|chưa chắc chắn
+unclear|chưa rõ
+unexpected|bất ngờ
+unfair|không công bằng
+united|thống nhất; United trong tên quốc gia
+universal|phổ quát
+unknown|chưa biết
+us|chúng ta; chúng tôi
+useful|hữu ích
+users|người dùng
+vaccines|vắc-xin
+value|coi trọng; giá trị
+vehicles|phương tiện
+version versions|phiên bản
+vet|bác sĩ thú y
+vietnam|Việt Nam
+view|cảnh nhìn; xem
+viewing|xem; ngắm
+village|làng
+vinci|Vinci trong tên Leonardo da Vinci
+visitors|khách ghé thăm
+walkway|lối đi bộ
+wangari|Wangari
+war|chiến tranh
+warsaw|Warsaw
+wayne|Wayne
+we|chúng ta; chúng tôi
+weather|thời tiết
+well|tốt; khỏe
+whale whales|cá voi
+whether|liệu; có hay không
+wild|hoang dã
+within|trong phạm vi
+woman|người phụ nữ
+woolly|có lông dày
+workers|người lao động
+workshop|xưởng
+wozniak|Wozniak
+writer|người viết; nhà văn
+you|bạn; con
+đi|đi
+định|định trong lời gốc tiếng Việt
+`;
+
+export const readerGlossary = Object.fromEntries(
+  glossaryRows.trim().split("\n").flatMap((row) => {
+    const [tokens, meaning] = row.split("|");
+    return tokens.split(" ").flatMap((token) => {
+      const entries = [[token, meaning]];
+      if (token.includes("'")) entries.push([token.replaceAll("'", "’"), meaning]);
+      return entries;
+    });
+  }),
+);

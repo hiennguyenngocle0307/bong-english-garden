@@ -66,3 +66,17 @@ Tủ PPT có phần thêm tệp luôn hiện. PPT/PPTX riêng lưu trong Indexed
 Bông có tạo hình anime với màu da, mắt, bốn kiểu tóc và tủ đồ cũ. Đặt lại diện mạo giữ công trình, xu và đồ đã mua. Hai atlas PNG mới cung cấp sáu chân dung công chúa ở Royal Castle và Doraemon, Nobita, Shizuka, Gian, Suneo, dùng chung trong bản đồ/hội thoại/đội. Đúng câu đố sẽ mở màn nhận nhiệm vụ; vẫn cần ba bản ghi âm có bằng chứng tệp, đã nghe và chốt để xây, không suy ra điểm nói từ thời lượng.
 
 Kiểm tra mới: `verify_exam_split.mjs`, `verify_ppt_reference.mjs`, `verify_story_avatar.mjs`. DOM, audio và thiết bị lưu trữ được mô phỏng; không thay thế kiểm tra giao diện trên điện thoại thật.
+
+### Sách tranh, ghi nhớ và hoạt động theo bối cảnh
+
+Bản Storybook có 17 sách/104 trang Anh–Việt và 51 câu hỏi ý chính: 15 tập truyện ngắn biên soạn cho các thế giới có sẵn, cộng hai truyện mở Anansi and Wisdom (CC BY 3.0) và Khalai talks to plants (CC BY 4.0). Hai truyện mở dùng nguyên văn tiếng Anh và 16 ảnh JPEG gốc; bản Việt và câu hỏi do khu vườn biên soạn. Ghi công, giấy phép và phần thay đổi hiện trong sách; ledger URL/hash ở `authoring/open-story-sources.json`. Tài liệu Cambridge được liên kết về PDF chính thức để đọc miễn phí, không được mô tả là giấy phép mở.
+
+Mỗi sách có nút lật trang/chuyển nhiệm vụ, nhân vật minh họa, chạm từng từ để nghe/xem nghĩa Việt, gợi ý từ khóa, ba câu hỏi ngắn và ghi âm đọc theo hoặc ẩn chữ kể lại. 325 MP3 cho câu tiếng Anh và trang tiếng Việt được tạo bởi `authoring/build_reader_audio.py`; tô sáng đi theo câu đang phát, không giả lập căn thời gian từng từ cho MP3. Giọng thiết bị đọc từ riêng lẻ và đọc dự phòng; boundary thật chỉ được dùng khi thiết bị cung cấp. Nghe không cần API của phụ huynh. Bản thu thực hành tối đa 180 giây, giữ tại kho ghi âm của thiết bị; không suy điểm nói từ độ dài file. Trang đang đọc, lựa chọn, chữ tự viết và metadata bản thu lưu trong `learning.readers`; tệp âm thanh không đi vào JSON tiến độ.
+
+Các nhiệm vụ xây dựng cũ giữ điều kiện trả lời đúng và ba bản thu có bằng chứng tệp. Câu đúng chuyển thẳng sang nói; nghe hết bản thu chuyển lượt và giữ phản hồi nhân vật ngay cạnh câu tiếp theo. Sách nhiệm vụ dùng đúng câu hỏi nguồn; kết quả được nối lại vào nhiệm vụ để tránh bắt bé trả lời hai lần. Mọi công trình, xu và đồ đã mua được giữ.
+
+Thêm 10 tranh gốc/80 mục từ ở phòng tắm, phòng khách, phòng ngủ, nhà bếp, tiệm đồ chơi, bữa tiệc, thị trấn, mùa thu, mùa đông, bãi biển mùa hè. Bông có thể khám phá, dán nhãn bằng chạm/kéo, gõ và sửa lại từ, nói câu theo tranh. Tọa độ được đo trên hai atlas PNG sinh riêng, không dùng ảnh chụp sách làm vùng nhấp. Bộ 50 cặp/100 thẻ đối nghĩa có 400 ví dụ Anh–Việt, nhóm chủ đề, ghép cặp, gõ từ và ghi âm riêng cho từng cặp. Các quan hệ brother/sister được dẫn sang bộ gia đình. Bài Everybody Up có liên kết hoạt động mở rộng theo từ trùng trong bài, không thay nguồn mẫu câu hoặc worksheet gốc.
+
+Khung game bỏ giới hạn/padding của thẻ main chung; cửa sổ sách và nhiệm vụ dùng rộng màn hình, có cuộn riêng phần nội dung. Nút mở rộng ở thanh đầu trang có thể thu menu bên. Không thêm app cài đặt hay service worker cache mới.
+
+Kiểm tra mới: `verify_story_reader.mjs`, `verify_story_reader_media.mjs`, `verify_picture_activities.mjs`. Bao gồm nguồn/giấy phép, âm thanh, tra từ, tô sáng câu, chuyển bước, ghi nhớ, lỗi micro/quyền trễ, phát âm thanh trễ, nhập tiến độ, kéo/chạm và phần thưởng không bị tự cấp bởi bài đọc. Browser preview không sẵn trong môi trường kiểm tra; các phép thử DOM/media là mô phỏng.

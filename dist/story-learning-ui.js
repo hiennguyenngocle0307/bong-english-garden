@@ -1,6 +1,7 @@
-import { lifePortraits } from "./life-portraits.js?v=desk-castle-20261129";
-import { storyAudio } from "./story-audio.js?v=desk-castle-20261129";
-import { readingScore } from "./story-learning.js?v=desk-castle-20261129";
+import { readerWords } from "./story-reader.js?v=storybook-20261130";
+import { lifePortraits } from "./life-portraits.js?v=storybook-20261130";
+import { storyAudio } from "./story-audio.js?v=storybook-20261130";
+import { readingScore } from "./story-learning.js?v=storybook-20261130";
 const e = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -10,7 +11,7 @@ const e = (s) =>
       ],
   );
 const pair = (p, tag = "p", cls = "") =>
-  `<${tag} class="story-en ${cls}" lang="en">${e(p[0])}</${tag}><${tag} class="story-vi ${cls}" lang="vi">${e(p[1])}</${tag}>`;
+  `<${tag} class="story-en ${cls}" lang="en">${readerWords(p[0], { translation: p[1] })}</${tag}><${tag} class="story-vi ${cls}" lang="vi">${e(p[1])}</${tag}>`;
 export function storyAudioPanel(m) {
   return `<section class="story-audio-panel"><div><b>♫ Truyện có file MP3</b><small>Giọng đọc tổng hợp · ${m.virtue ? "gồm truyện và bài học đức tính" : "English / Tiếng Việt"}</small></div><div class="story-audio-buttons">${[
     "en",
@@ -40,7 +41,10 @@ export function renderLifeLesson(m, state, tab = "story", question = 0) {
   if (tab === "story")
     body = `<div class="story-bilingual-pages"><article><h3 lang="en">A life to explore</h3>${m.story[0]
       .split("\n\n")
-      .map((s) => `<p lang="en">${e(s)}</p>`)
+      .map(
+        (s) =>
+          `<p lang="en">${readerWords(s, { translation: m.story[1] })}</p>`,
+      )
       .join(
         "",
       )}</article><article><h3 lang="vi">Một cuộc đời để khám phá</h3>${m.story[1]
@@ -64,4 +68,4 @@ export function renderLifeLesson(m, state, tab = "story", question = 0) {
     )
     .join("")}</nav>${tab === "story" ? storyAudioPanel(m) : ""}${body}</div>`;
 }
-export { renderSpelling } from "./story-spelling-ui.js?v=desk-castle-20261129";
+export { renderSpelling } from "./story-spelling-ui.js?v=storybook-20261130";

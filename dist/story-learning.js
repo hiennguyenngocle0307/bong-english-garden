@@ -1,4 +1,6 @@
-import { flashcardIllustration } from "./flashcard-art.js?v=desk-castle-20261129";
+import { sanitizePictureProgress } from "./story-picture-state.js?v=storybook-20261130";
+import { sanitizeReaderProgress } from "./story-reader-state.js?v=storybook-20261130";
+import { flashcardIllustration } from "./flashcard-art.js?v=storybook-20261130";
 export const spellingScenes = [
   [
     "kitchen",
@@ -111,7 +113,12 @@ export function sanitizeLearning(raw = {}) {
         : 0,
     };
   }
-  return { spelling, reading };
+  return {
+    spelling,
+    reading,
+    readers: sanitizeReaderProgress(raw.readers),
+    pictures: sanitizePictureProgress(raw.pictures),
+  };
 }
 export function readingScore(state, mission) {
   const r = state.learning?.reading?.[mission.id];
