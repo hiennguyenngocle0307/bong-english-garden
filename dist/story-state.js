@@ -1,8 +1,8 @@
-import { storyBooks } from "./story-content.js?v=storybook-20261130";
+import { storyBooks } from "./story-content.js?v=storybook-20261130-r2";
 import {
   sanitizeLearning,
   readingScore,
-} from "./story-learning.js?v=storybook-20261130";
+} from "./story-learning.js?v=storybook-20261130-r2";
 export { storyBooks };
 export const storyMissions = storyBooks.flatMap((b) => b.missions);
 export const storyMission = (id) => storyMissions.find((m) => m.id === id);

@@ -1,4 +1,4 @@
-import { pictureScenes, oppositePairs } from "./story-picture-data.js?v=storybook-20261130";
+import { pictureScenes, oppositePairs } from "./story-picture-data.js?v=storybook-20261130-r2";
 const valid = new Set(
   pictureScenes
     .flatMap((s) => s.items.map((w) => s.id + "/" + w.id))

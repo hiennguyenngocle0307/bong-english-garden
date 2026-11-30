@@ -1,7 +1,7 @@
-import { readerWords } from "./story-reader.js?v=storybook-20261130";
-import { lifePortraits } from "./life-portraits.js?v=storybook-20261130";
-import { storyAudio } from "./story-audio.js?v=storybook-20261130";
-import { readingScore } from "./story-learning.js?v=storybook-20261130";
+import { readerWords } from "./story-reader.js?v=storybook-20261130-r2";
+import { lifePortraits } from "./life-portraits.js?v=storybook-20261130-r2";
+import { storyAudio } from "./story-audio.js?v=storybook-20261130-r2";
+import { readingScore } from "./story-learning.js?v=storybook-20261130-r2";
 const e = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -68,4 +68,4 @@ export function renderLifeLesson(m, state, tab = "story", question = 0) {
     )
     .join("")}</nav>${tab === "story" ? storyAudioPanel(m) : ""}${body}</div>`;
 }
-export { renderSpelling } from "./story-spelling-ui.js?v=storybook-20261130";
+export { renderSpelling } from "./story-spelling-ui.js?v=storybook-20261130-r2";

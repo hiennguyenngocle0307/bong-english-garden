@@ -1,9 +1,9 @@
 import {
   pictureScenes,
   oppositePairs,
-} from "./story-picture-data.js?v=storybook-20261130";
-import { pictureAnswer } from "./story-picture-state.js?v=storybook-20261130";
-import { oppositeArt } from "./story-opposite-art.js?v=storybook-20261130";
+} from "./story-picture-data.js?v=storybook-20261130-r2";
+import { pictureAnswer } from "./story-picture-state.js?v=storybook-20261130-r2";
+import { oppositeArt } from "./story-opposite-art.js?v=storybook-20261130-r2";
 export function createPictureActivities(ctx) {
   const e = ctx.escapeHTML,
     $ = (s) => document.querySelector(s);
@@ -149,7 +149,12 @@ export function createPictureActivities(ctx) {
       .map((side) => {
         const conceal = oppositeTask === "quiz" && side === "b" && !revealed,
           hiddenWord =
-            oppositeTask === "spell" && !record(p.id + "-" + side).spelled;
+            oppositeTask === "spell" &&
+            !(
+              oppositeChecked &&
+              oppositeSide === side &&
+              record(p.id + "-" + side).spelled
+            );
         return `<article class="opposite-card ${oppositeSide === side ? "is-current" : ""}">${conceal ? '<div class="opposite-question-mark">?</div>' : oppositeArt(side === "a" ? p.artA : p.artB, p.id)}<button data-action="picture-opposite-card" data-side="${side}" aria-pressed="${oppositeSide === side}"><b>${conceal || hiddenWord ? "Nhớ từ này" : e(side === "a" ? p.a : p.b)}</b>${conceal || hiddenWord ? "" : " ♫"}</button><span>${conceal ? "Từ nào đối nghĩa?" : e(side === "a" ? p.av : p.bv)}</span></article>`;
       })
       .join(
@@ -258,6 +263,11 @@ export function createPictureActivities(ctx) {
     oppositeAt = matches[(at + direction + matches.length) % matches.length];
     revealed = false;
     oppositeChecked = false;
+    if (
+      oppositeTask === "spell" &&
+      record(pair().id + "-" + oppositeSide).spelled
+    )
+      record(pair().id + "-" + oppositeSide).draft = "";
     notice = "";
   }
   function speakScene() {
@@ -298,6 +308,11 @@ export function createPictureActivities(ctx) {
     ) {
       oppositeTask = b.dataset.task;
       oppositeSide = oppositeTask === "spell" ? "b" : "a";
+      if (
+        oppositeTask === "spell" &&
+        record(pair().id + "-" + oppositeSide).spelled
+      )
+        record(pair().id + "-" + oppositeSide).draft = "";
       revealed = false;
       oppositeChecked = false;
       notice = "";
@@ -309,6 +324,11 @@ export function createPictureActivities(ctx) {
       ["a", "b"].includes(b.dataset.side)
     ) {
       oppositeSide = b.dataset.side;
+      if (
+        oppositeTask === "spell" &&
+        record(pair().id + "-" + oppositeSide).spelled
+      )
+        record(pair().id + "-" + oppositeSide).draft = "";
       oppositeChecked = false;
       notice = "";
       if (oppositeTask === "learn") ctx.say(pair()[oppositeSide]);
@@ -426,6 +446,8 @@ export function createPictureActivities(ctx) {
       if (mode === "spell" && !record(key(w)).spelled) {
         notice = "Con gõ đúng từ này rồi mình sang từ tiếp nhé.";
       } else {
+        if (mode === "spell" && record(key(w)).spelled)
+          record(key(w)).draft = "";
         index = (index + 1) % scene.items.length;
         if (mode === "explore") {
           selected = index;

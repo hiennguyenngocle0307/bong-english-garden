@@ -1,4 +1,4 @@
-import {pictureLessonLinks} from "./picture-lesson-links.js?v=storybook-20261130";
+import {pictureLessonLinks} from "./picture-lesson-links.js?v=storybook-20261130-r2";
 import {duePracticeLessons} from './practice-memory.js';
 import {downloadLessonPptx} from './lesson-pptx.js';
 import {lessonAudioCache} from './audio-cache.js';

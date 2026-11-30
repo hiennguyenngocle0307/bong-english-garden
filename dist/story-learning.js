@@ -1,6 +1,6 @@
-import { sanitizePictureProgress } from "./story-picture-state.js?v=storybook-20261130";
-import { sanitizeReaderProgress } from "./story-reader-state.js?v=storybook-20261130";
-import { flashcardIllustration } from "./flashcard-art.js?v=storybook-20261130";
+import { sanitizePictureProgress } from "./story-picture-state.js?v=storybook-20261130-r2";
+import { sanitizeReaderProgress } from "./story-reader-state.js?v=storybook-20261130-r2";
+import { flashcardIllustration } from "./flashcard-art.js?v=storybook-20261130-r2";
 export const spellingScenes = [
   [
     "kitchen",

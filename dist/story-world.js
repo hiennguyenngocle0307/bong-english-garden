@@ -2,13 +2,13 @@ import {
   createStoryReader,
   readerWords,
   readerEditions,
-} from "./story-reader.js?v=storybook-20261130";
-import { createPictureActivities } from "./story-picture-activities.js?v=storybook-20261130";
+} from "./story-reader.js?v=storybook-20261130-r2";
+import { createPictureActivities } from "./story-picture-activities.js?v=storybook-20261130-r2";
 import {
   blockStoryAvatar,
   storyLifePortrait,
   storyHomeArt,
-} from "./story-block-art.js?v=storybook-20261130";
+} from "./story-block-art.js?v=storybook-20261130-r2";
 import {
   storyBooks,
   storyBook,
@@ -30,35 +30,35 @@ import {
   createStoryCompanion,
   buddyKinds,
   buddyColours,
-} from "./story-state.js?v=storybook-20261130";
+} from "./story-state.js?v=storybook-20261130-r2";
 import {
   storyAvatar,
   storyCompanionArt,
   storyMapArt,
   storyPoints,
-} from "./story-art.js?v=storybook-20261130";
+} from "./story-art.js?v=storybook-20261130-r2";
 import {
   sceneSpec,
   storyCastleArt,
-} from "./story-scenic-art.js?v=storybook-20261130";
+} from "./story-scenic-art.js?v=storybook-20261130-r2";
 import {
   renderLifeLesson,
   renderSpelling,
   storyAudioPanel,
   portraitCredit,
-} from "./story-learning-ui.js?v=storybook-20261130";
+} from "./story-learning-ui.js?v=storybook-20261130-r2";
 import {
   readingScore,
   spellingScenes,
   checkSpelling,
   normalizeSpelling,
-} from "./story-learning.js?v=storybook-20261130";
-import { storyAudio } from "./story-audio.js?v=storybook-20261130";
-import { wordContexts } from "./story-word-contexts.js?v=storybook-20261130";
+} from "./story-learning.js?v=storybook-20261130-r2";
+import { storyAudio } from "./story-audio.js?v=storybook-20261130-r2";
+import { wordContexts } from "./story-word-contexts.js?v=storybook-20261130-r2";
 import {
   storyZoomLevels,
   storyCameraTransform,
-} from "./story-camera.js?v=storybook-20261130";
+} from "./story-camera.js?v=storybook-20261130-r2";
 import { createRecordingStore } from "./speaking-recordings.js";
 
 export function createStoryWorld(ctx) {
