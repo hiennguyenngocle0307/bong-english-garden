@@ -1,4 +1,4 @@
-import { oppositePairs } from "./story-picture-data.js?v=storybook-20261130-r3";
+import { oppositePairs } from "./story-picture-data.js?v=speech-20261130-r1";
 import { storyBooks } from "./story-content.js";
 const ids = new Set(
   storyBooks
@@ -53,6 +53,8 @@ export function sanitizeReaderProgress(raw = {}) {
         bytes: t.bytes,
         local: t.local === true,
         at: Number.isFinite(t.at) ? t.at : 0,
+        transcript: typeof t.transcript === 'string' ? t.transcript.slice(0,4000) : '',
+        speechError: typeof t.speechError === 'string' ? t.speechError.slice(0,60) : '',
       };
     }
     out[id] = {

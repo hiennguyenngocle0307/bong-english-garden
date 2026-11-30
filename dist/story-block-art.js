@@ -1,5 +1,5 @@
-import { lifePortraits } from "./life-portraits.js?v=storybook-20261130-r3";
-import { storyAppearance } from "./story-state.js?v=storybook-20261130-r3";
+import { lifePortraits } from "./life-portraits.js?v=speech-20261130-r1";
+import { storyAppearance } from "./story-state.js?v=speech-20261130-r1";
 export function blockStoryAvatar(s) {
   const a = storyAppearance(s),
     c = a.colour,

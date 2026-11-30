@@ -1,3 +1,4 @@
+import { createLiveSpeech } from './live-speech.js';
 // Reading practice only. Clip duration is never treated as pronunciation or comprehension.
 export function createReaderMedia({ music, store, toast }) {
   let epoch = 0,
@@ -9,6 +10,8 @@ export function createReaderMedia({ music, store, toast }) {
     limit = null,
     clock = null,
     urls = [];
+  let liveTextCallback = null, liveStatusCallback = null;
+  const captions = createLiveSpeech({onText:text=>liveTextCallback?.(text),onStatus:text=>liveStatusCallback?.(text)});
   const busy = () => pending || !!recorder;
   function stopRead() {
     epoch++;
@@ -28,6 +31,8 @@ export function createReaderMedia({ music, store, toast }) {
     stream = null;
   }
   function leave() {
+    captions.cancel();
+    liveTextCallback = liveStatusCallback = null;
     stopRead();
     pending = false;
     const r = recorder;
@@ -97,7 +102,7 @@ export function createReaderMedia({ music, store, toast }) {
     };
     window.speechSynthesis.speak(u);
   }
-  async function record({ id, slot, onStart, onClock, onSaved, onError }) {
+  async function record({ id, slot, onStart, onClock, onSaved, onError, onTranscript, onSpeechStatus }) {
     if (busy()) return;
     stopRead();
     music.hold("Nhạc tạm nghỉ để ghi giọng kể của Bông.");
@@ -134,8 +139,13 @@ export function createReaderMedia({ music, store, toast }) {
           media.getTracks().forEach((t) => t.stop());
           return;
         }
-        const seconds = Math.min(180, (Date.now() - start) / 1000),
-          blob = new Blob(chunks, { type: current.mimeType || "audio/webm" });
+        const seconds = Math.min(180, (Date.now() - start) / 1000);
+        pending = true;
+        clearTimeout(limit); clearInterval(clock);
+        const finishing = captions.finish();
+        media.getTracks().forEach(t=>t.stop());
+        const recognized = await finishing;
+        const blob = new Blob(chunks, { type: current.mimeType || "audio/webm" });
         if (recorder === current) recorder = null;
         clearRecord();
         if (ticket !== epoch) return;
@@ -157,11 +167,14 @@ export function createReaderMedia({ music, store, toast }) {
         if (ticket !== epoch) return;
         pending = false;
         onSaved?.(
-          { clip: key, seconds, bytes: blob.size, local, at: Date.now() },
+          { clip: key, seconds, bytes: blob.size, local, at: Date.now(), transcript:recognized.text, speechError:recognized.error },
           blob,
         );
       };
       current.start();
+      liveTextCallback = text=>{if(ticket===epoch)onTranscript?.(text)};
+      liveStatusCallback = text=>{if(ticket===epoch)onSpeechStatus?.(text)};
+      captions.start();
       pending = false;
       onStart?.("recording");
       clock = setInterval(

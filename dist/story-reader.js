@@ -1,18 +1,20 @@
-import { extraReaderGlossary } from "./story-extra-glossary.js?v=storybook-20261130-r3";
-import { oppositeGlossary } from "./story-opposites.js?v=storybook-20261130-r3";
+import { extraReaderGlossary } from "./story-extra-glossary.js?v=speech-20261130-r1";
+import { oppositeGlossary } from "./story-opposites.js?v=speech-20261130-r1";
 import {
   openStoryEditions,
   openReaderGlossary,
-} from "./story-open-books.js?v=storybook-20261130-r3";
+} from "./story-open-books.js?v=speech-20261130-r1";
 import {
   storyEditions,
   readerGlossary,
-} from "./story-reader-content.js?v=storybook-20261130-r3";
-import { storyReaderAudio } from "./story-reader-audio.js?v=storybook-20261130-r3";
+} from "./story-reader-content.js?v=speech-20261130-r1";
+import { storyReaderAudio } from "./story-reader-audio.js?v=speech-20261130-r1";
 import { storyAudio } from "./story-audio.js";
-import { readerProgress } from "./story-reader-state.js?v=storybook-20261130-r3";
-import { createReaderMedia } from "./story-reader-media.js?v=storybook-20261130-r3";
-import { pictureScenes } from "./story-picture-data.js?v=storybook-20261130-r3";
+import { readerProgress } from "./story-reader-state.js?v=speech-20261130-r1";
+import { createReaderMedia } from "./story-reader-media.js?v=speech-20261130-r1";
+import { pictureScenes } from "./story-picture-data.js?v=speech-20261130-r1";
+import { speechNotice } from './live-speech.js';
+import { speechFeedbackHTML } from './speech-feedback.js';
 export const readerEditions = { ...storyEditions, ...openStoryEditions };
 const allGlossary = {
   ...readerGlossary,
@@ -82,7 +84,7 @@ export function createStoryReader(ctx) {
     status = "",
     recording = false,
     request = 0,
-    quizNotice = "";
+    quizNotice = "", liveText = '', speechStatus = '';
   const progress = () => readerProgress(ctx.state().learning, source.id),
     save = () => ctx.save();
   const count = () => source?.pages.length || 0;
@@ -131,6 +133,7 @@ export function createStoryReader(ctx) {
     word = "";
     status = "";
     quizNotice = "";
+    liveText = speechStatus = '';
     render();
   }
   function page() {
@@ -167,7 +170,7 @@ export function createStoryReader(ctx) {
         correct = choice === q.correct;
       content = `<div class="reader-page-heading"><span>NHỚ Ý CHÍNH · CÂU ${index + 1}/${source.questions.length}</span><b>${answered}/${source.questions.length} đúng</b></div><h2 lang="en">${readerWords(q.q[0], { translation: q.q[1] })}</h2>${showVi ? `<p class="reader-page-vi">${e(q.q[1])}</p>` : ""}<button data-action="reader-question-listen">♫ Nghe câu hỏi</button><div class="reader-quiz-options">${q.options.map((a, i) => `<button data-action="reader-answer" data-index="${i}" aria-pressed="${choice === i}" class="${choice === i ? (correct ? "is-correct" : "try-again") : ""}"><span>${String.fromCharCode(65 + i)}</span><div><b lang="en">${e(a[0])}</b>${showVi ? `<small>${e(a[1])}</small>` : ""}</div></button>`).join("")}</div><p class="reader-feedback" role="status">${e(quizNotice || (!Number.isInteger(choice) ? "Chọn một câu trả lời nhé." : correct ? "Đúng rồi! Con đã nhớ được ý này." : "Con xem lại truyện rồi thử nhé."))}</p>${correct ? `<p class="reader-page-vi">${e(q.explanation?.[1] || "")}</p>` : ""}<div class="reader-question-nav">${source.questions.map((_, i) => `<button data-action="reader-question" data-index="${i}" aria-pressed="${index === i}">Câu ${i + 1}${p.answers[i] === source.questions[i].correct ? " ✓" : ""}</button>`).join("")}</div>`;
     } else
-      content = `<div class="reader-page-heading"><span>GIỌNG KỂ CỦA BÔNG</span><button data-action="reader-recall" aria-pressed="${recall}">${recall ? "Xem chữ để đọc theo" : "Ẩn chữ · nhớ và kể lại"}</button></div><h2>${recall ? "Con nhớ điều gì?" : "Cô đọc trước, con đọc sau"}</h2>${recall ? `<div class="reader-memory-cues"><span>Who? · Ai?</span><span>Where? · Ở đâu?</span><span>What happened? · Chuyện gì?</span></div><p>Nhìn tranh và kể 2–4 câu bằng tiếng Anh. Con được dùng lời của mình.</p><button data-action="reader-reveal">${reveal ? "Giấu" : "Xem"} gợi ý</button>${reveal ? textPage() : ""}` : textPage()}<div class="reader-record-controls"><button data-action="reader-listen" ${recording ? "disabled" : ""}>♫ Nghe mẫu</button><button class="story-primary" data-action="reader-record" ${recording ? "disabled" : ""}>🎙 ${p.takes[recall ? "retell" : "p" + p.page] ? "Thu lại" : "Ghi âm"}</button><button data-action="reader-stop" ${recording ? "" : "disabled"}>■ Dừng</button><span id="reader-record-clock">Tối đa 3 phút</span></div><p id="reader-status" class="reader-feedback" role="status">${e(status || "Con nghe mẫu, đọc to và nghe lại giọng mình nhé.")}</p><div id="reader-playback"></div><details class="reader-own"><summary>Con gõ lời kể của riêng mình</summary><textarea id="reader-own-text" maxlength="700" rows="3" aria-label="Lời kể của Bông">${e(p.own)}</textarea></details><small class="reader-small">Bản thu lưu trên thiết bị. Đây là luyện đọc và ghi nhớ; không tự suy ra điểm phát âm.</small>`;
+      content = `<div class="reader-page-heading"><span>GIỌNG KỂ CỦA BÔNG</span><button data-action="reader-recall" aria-pressed="${recall}">${recall ? "Xem chữ để đọc theo" : "Ẩn chữ · nhớ và kể lại"}</button></div><h2>${recall ? "Con nhớ điều gì?" : "Cô đọc trước, con đọc sau"}</h2>${recall ? `<div class="reader-memory-cues"><span>Who? · Ai?</span><span>Where? · Ở đâu?</span><span>What happened? · Chuyện gì?</span></div><p>Nhìn tranh và kể 2–4 câu bằng tiếng Anh. Con được dùng lời của mình.</p><button data-action="reader-reveal">${reveal ? "Giấu" : "Xem"} gợi ý</button>${reveal ? textPage() : ""}` : textPage()}<div class="reader-record-controls"><button data-action="reader-listen" ${recording ? "disabled" : ""}>♫ Nghe mẫu</button><button class="story-primary" data-action="reader-record" ${recording ? "disabled" : ""}>🎙 ${p.takes[recall ? "retell" : "p" + p.page] ? "Thu lại" : "Ghi âm"}</button><button data-action="reader-stop" ${recording ? "" : "disabled"}>■ Dừng</button><span id="reader-record-clock">Tối đa 3 phút</span></div><p id="reader-status" class="reader-feedback" role="status">${e(status || "Con nghe mẫu, đọc to và nghe lại giọng mình nhé.")}</p><div id="reader-playback"></div>${transcriptHTML()}<details class="reader-own"><summary>Con gõ lời kể của riêng mình</summary><textarea id="reader-own-text" maxlength="700" rows="3" aria-label="Lời kể của Bông">${e(p.own)}</textarea></details><small class="reader-small">Bản thu lưu trên thiết bị. Đây là luyện đọc và ghi nhớ; không tự suy ra điểm phát âm.</small>`;
     ctx.layer(
       source.title[1],
       `<section class="storybook-reader" style="--reader-colour:${e(source.colour || "#8647cc")};--reader-ink:${readerInk(source.colour || "#8647cc")}"><nav class="reader-tasks" aria-label="Chuyển hoạt động">${[
@@ -190,7 +193,18 @@ export function createStoryReader(ctx) {
         progress().own = own.value.slice(0, 700);
         save();
       };
+    const transcriptInput = $("#reader-transcript");
+    if(transcriptInput) transcriptInput.oninput=()=>{
+      const take=progress().takes[recall?'retell':'p'+progress().page];
+      if(!take||recording)return;
+      take.transcript=transcriptInput.value.slice(0,4000);save();
+      $("#reader-basic-feedback").innerHTML=speechFeedbackHTML(take.transcript,{model:page().en,readAlong:!recall});
+    };
     if (p.mode === "echo" && !recording) loadTake();
+  }
+  function transcriptHTML() {
+    const p=progress(),take=p.takes[recall?'retell':'p'+p.page],text=recording?liveText:take?.transcript||'';
+    return `<p class="speech-capture-info">${e(speechNotice)}</p><section class="speech-transcript"><label for="reader-transcript">Lời Bông vừa nói · máy tự nghe</label><textarea id="reader-transcript" maxlength="4000" rows="3" ${recording?'readonly':''} placeholder="Chữ sẽ hiện khi con ghi âm. Con cũng có thể dùng micro tiếng Anh trên bàn phím.">${e(text)}</textarea><p id="reader-speech-status" role="status">${e(recording?speechStatus:'Con nghe lại và sửa chữ nếu máy nghe nhầm.')}</p><div id="reader-basic-feedback">${!recording&&take?speechFeedbackHTML(text,{model:page().en,readAlong:!recall}):''}</div></section>`;
   }
   function characterName(id) {
     return (
@@ -356,7 +370,7 @@ export function createStoryReader(ctx) {
       ctx.stopOtherAudio?.();
       const id = source.id,
         slot = recall ? "retell" : "p" + p.page;
-      recording = true;
+      recording = true;liveText=speechStatus="";
       await media.record({
         id,
         slot,
@@ -367,6 +381,8 @@ export function createStoryReader(ctx) {
               : "Bông đang đọc. Bấm Dừng khi xong nhé.";
           render();
         },
+        onTranscript: text=>{liveText=text;const node=$("#reader-transcript");if(node)node.value=text},
+        onSpeechStatus: text=>{speechStatus=text;const node=$("#reader-speech-status");if(node)node.textContent=text},
         onClock: (seconds) => {
           const el = $("#reader-record-clock");
           if (el) el.textContent = seconds + " / 180 giây";
@@ -376,7 +392,7 @@ export function createStoryReader(ctx) {
           progress().takes[slot] = take;
           recording = false;
           status = take.local
-            ? "✓ Đã lưu giọng kể trên thiết bị. Con nghe lại nhé."
+            ? "✓ Đã lưu bản thu. "+(take.transcript?"Đã có bản chữ và góp ý bên dưới.":"Chưa nhận được chữ; con có thể thu lại hoặc dùng micro trên bàn phím.")
             : "Đã thu trong phiên. Con tải bản thu để giữ lại nhé.";
           save();
           render();

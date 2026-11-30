@@ -1,13 +1,13 @@
-import { storyAvatar } from "./story-avatar.js?v=storybook-20261130-r3";
-export { storyAvatar } from "./story-avatar.js?v=storybook-20261130-r3";
-import { scenicMap } from "./story-scenic-art.js?v=storybook-20261130-r3";
-import { storyHomeArt } from "./story-block-art.js?v=storybook-20261130-r3";
-import { castPortrait } from "./story-cast-art.js?v=storybook-20261130-r3";
+import { storyAvatar } from "./story-avatar.js?v=speech-20261130-r1";
+export { storyAvatar } from "./story-avatar.js?v=speech-20261130-r1";
+import { scenicMap } from "./story-scenic-art.js?v=speech-20261130-r1";
+import { storyHomeArt } from "./story-block-art.js?v=speech-20261130-r1";
+import { castPortrait } from "./story-cast-art.js?v=speech-20261130-r1";
 import {
   storyAppearance,
   storyCompanions,
   storyGoods,
-} from "./story-state.js?v=storybook-20261130-r3";
+} from "./story-state.js?v=speech-20261130-r1";
 const star = (x, y, s, c = "#f8d776") =>
   `<path d="m${x} ${y - s} ${s * 0.3} ${s * 0.65} ${s * 0.7} ${s * 0.08}-${s * 0.5} ${s * 0.45} ${s * 0.14} ${s * 0.75}-${s * 0.64}-${s * 0.36}-${s * 0.64} ${s * 0.36} ${s * 0.14}-${s * 0.75}-${s * 0.5}-${s * 0.45} ${s * 0.7}-${s * 0.08}z" fill="${c}"/>`;
 export function storyCompanionArt(id, custom = []) {

@@ -753,7 +753,7 @@ pictureScenes.push(
     ],
   ),
 );
-export { oppositePairs } from "./story-opposites.js?v=storybook-20261130-r3";
+export { oppositePairs } from "./story-opposites.js?v=speech-20261130-r1";
 
 const measuredHome = {
   bathroom: [

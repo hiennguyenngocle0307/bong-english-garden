@@ -1,4 +1,4 @@
-import { storyAvatar } from "./story-avatar.js?v=storybook-20261130-r3";
+import { storyAvatar } from "./story-avatar.js?v=speech-20261130-r1";
 // Painted game portrait atlases, with distinct vector fallbacks for the wider cast.
 export function castPortrait(id) {
   const explorer = ["doraemon", "nobita", "shizuka", "gian", "suneo"].indexOf(

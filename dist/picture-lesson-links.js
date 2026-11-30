@@ -1,7 +1,7 @@
 import {
   pictureScenes,
   oppositePairs,
-} from "./story-picture-data.js?v=storybook-20261130-r3";
+} from "./story-picture-data.js?v=speech-20261130-r1";
 export function pictureLessonMatches(lesson) {
   const words = (lesson?.words || []).map((w) =>
     String(w.en || "")

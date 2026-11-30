@@ -1,8 +1,8 @@
 import {
   spellingScenes,
   spellingArt,
-} from "./story-learning.js?v=storybook-20261130-r3";
-import { wordContexts } from "./story-word-contexts.js?v=storybook-20261130-r3";
+} from "./story-learning.js?v=speech-20261130-r1";
+import { wordContexts } from "./story-word-contexts.js?v=speech-20261130-r1";
 const e = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,

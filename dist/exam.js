@@ -1,7 +1,7 @@
 import {
   wantsExamSplit,
   examAnswerPane,
-} from "./exam-spread.js?v=storybook-20261130-r3";
+} from "./exam-spread.js?v=speech-20261130-r1";
 import {
   interactiveExamGroups,
   createPaperInteractions,

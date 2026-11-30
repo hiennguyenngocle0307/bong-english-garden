@@ -49,6 +49,12 @@ Tiến độ lưu trên trình duyệt của thiết bị. Website ở tên mi�
 
 Khóa AI do phụ huynh nhập chỉ dùng trong phiên hiện tại. OpenAI API có phí sử dụng riêng; ứng dụng không tự cấp khóa. Không đưa khóa API, số điện thoại, bài làm riêng hoặc bản sao tiến độ vào kho công khai. Chia sẻ Zalo cá nhân là thao tác do phụ huynh thực hiện.
 
+### Ghi âm, hiện chữ và góp ý không cần khóa
+
+Sách tranh, nhiệm vụ Storyverse, góc luyện nói, bài luyện theo Lesson và Speaking Part 4 nhận chữ trực tiếp qua `SpeechRecognition` / `webkitSpeechRecognition` khi trình duyệt hỗ trợ. Chỉ khởi động nhận dạng sau khi bé bấm ghi âm. Tiếng Anh được nhận đồng thời với bản thu; dừng thu sẽ hiện bản chữ có thể sửa và góp ý cơ bản chạy trên thiết bị. Mỗi bản chữ gắn với đúng trang/lượt/câu/bản thu, không lấy câu mẫu làm lời bé nói. Có xử lý mất mạng, thiếu hỗ trợ, quyền micro, kết quả đến muộn và kết thúc khi đổi hoạt động. Khi nhận dạng thất bại, vẫn giữ bản ghi; có thể dùng micro tiếng Anh trên bàn phím hoặc gõ lại. Chuyển file thu cũ bằng AI và chấm AI nâng cao vẫn là tính năng API tùy chọn.
+
+Nhận dạng của trình duyệt có thể gửi âm thanh tới dịch vụ của nhà cung cấp và cần mạng; không mô tả là nhận dạng hoàn toàn offline. Góp ý nhanh chỉ kiểm tra một số mẫu ngữ pháp đơn giản, hướng dẫn đọc theo mẫu hoặc thêm ý, không chấm toàn bộ ngữ pháp, đọc hiểu hay phát âm, không tạo điểm hoặc thưởng. `verify_free_speech.mjs` kiểm tra cả năm luồng với nhận dạng/DOM/media mô phỏng và xác nhận không có yêu cầu OpenAI hoặc màn hình nhập khóa trên luồng này.
+
 ## Kiểm tra
 
 Chạy `npm ci`, sau đó `npm run check` và `node verify_github_pages.mjs`. Một số kiểm tra tài liệu cần Python với PyMuPDF và python-pptx. Các kiểm tra DOM/media mô phỏng không thay thế việc dùng thử trên điện thoại thật.

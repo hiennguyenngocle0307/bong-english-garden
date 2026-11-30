@@ -1,8 +1,8 @@
-import { storyBooks } from "./story-content.js?v=storybook-20261130-r3";
+import { storyBooks } from "./story-content.js?v=speech-20261130-r1";
 import {
   sanitizeLearning,
   readingScore,
-} from "./story-learning.js?v=storybook-20261130-r3";
+} from "./story-learning.js?v=speech-20261130-r1";
 export { storyBooks };
 export const storyMissions = storyBooks.flatMap((b) => b.missions);
 export const storyMission = (id) => storyMissions.find((m) => m.id === id);
@@ -645,6 +645,8 @@ export function sanitizeStoryState(raw = {}) {
           typeof a.text === "string"
             ? a.text.slice(0, 2800)
             : m.turns[i].model[0],
+        transcript: valid && typeof a.transcript === 'string' ? a.transcript.slice(0,4000) : '',
+        speechError: valid && typeof a.speechError === 'string' ? a.speechError.slice(0,60) : '',
         clip: valid ? key : "",
         seconds: valid ? seconds : 0,
         bytes: valid ? bytes : 0,
@@ -705,6 +707,8 @@ export function storyWork(s, id) {
     turn: 0,
     turns: m.turns.map((t) => ({
       text: t.model[0],
+      transcript: "",
+      speechError: "",
       clip: "",
       seconds: 0,
       bytes: 0,

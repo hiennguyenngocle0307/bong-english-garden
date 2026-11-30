@@ -1,14 +1,16 @@
+import {createLiveSpeech,speechNotice} from './live-speech.js';
+import {speechFeedbackHTML} from './speech-feedback.js';
 import {
   createStoryReader,
   readerWords,
   readerEditions,
-} from "./story-reader.js?v=storybook-20261130-r3";
-import { createPictureActivities } from "./story-picture-activities.js?v=storybook-20261130-r3";
+} from "./story-reader.js?v=speech-20261130-r1";
+import { createPictureActivities } from "./story-picture-activities.js?v=speech-20261130-r1";
 import {
   blockStoryAvatar,
   storyLifePortrait,
   storyHomeArt,
-} from "./story-block-art.js?v=storybook-20261130-r3";
+} from "./story-block-art.js?v=speech-20261130-r1";
 import {
   storyBooks,
   storyBook,
@@ -30,35 +32,35 @@ import {
   createStoryCompanion,
   buddyKinds,
   buddyColours,
-} from "./story-state.js?v=storybook-20261130-r3";
+} from "./story-state.js?v=speech-20261130-r1";
 import {
   storyAvatar,
   storyCompanionArt,
   storyMapArt,
   storyPoints,
-} from "./story-art.js?v=storybook-20261130-r3";
+} from "./story-art.js?v=speech-20261130-r1";
 import {
   sceneSpec,
   storyCastleArt,
-} from "./story-scenic-art.js?v=storybook-20261130-r3";
+} from "./story-scenic-art.js?v=speech-20261130-r1";
 import {
   renderLifeLesson,
   renderSpelling,
   storyAudioPanel,
   portraitCredit,
-} from "./story-learning-ui.js?v=storybook-20261130-r3";
+} from "./story-learning-ui.js?v=speech-20261130-r1";
 import {
   readingScore,
   spellingScenes,
   checkSpelling,
   normalizeSpelling,
-} from "./story-learning.js?v=storybook-20261130-r3";
-import { storyAudio } from "./story-audio.js?v=storybook-20261130-r3";
-import { wordContexts } from "./story-word-contexts.js?v=storybook-20261130-r3";
+} from "./story-learning.js?v=speech-20261130-r1";
+import { storyAudio } from "./story-audio.js?v=speech-20261130-r1";
+import { wordContexts } from "./story-word-contexts.js?v=speech-20261130-r1";
 import {
   storyZoomLevels,
   storyCameraTransform,
-} from "./story-camera.js?v=storybook-20261130-r3";
+} from "./story-camera.js?v=speech-20261130-r1";
 import { createRecordingStore } from "./speaking-recordings.js";
 
 export function createStoryWorld(ctx) {
@@ -98,6 +100,8 @@ export function createStoryWorld(ctx) {
     readingQuestion = 0,
     spellChoice = null,
     mapSave = null;
+  let liveDraft='',liveSpeechStatus='';
+  const captions=createLiveSpeech({onText:text=>{liveDraft=text;const node=$("#story-live-transcript");if(node&&recorder?.state==='recording')node.value=text},onStatus:text=>{liveSpeechStatus=text;const node=$("#story-speech-status");if(node)node.textContent=text}});
   const persist = () => {
     if (state) {
       state.teams[state.realm] = [...state.team];
@@ -720,6 +724,7 @@ export function createStoryWorld(ctx) {
   }
   function cancelMedia() {
     view++;
+    captions.cancel();
     autoUse = false;
     pending = false;
     clearInterval(clock);
@@ -830,7 +835,7 @@ export function createStoryWorld(ctx) {
     else if (phase === "unlocked")
       task = `<div class="story-quest-unlocked"><span class="story-unlock-key">🗝</span><span class="story-eyebrow">QUESTION SOLVED · CÂU TRẢ LỜI ĐÚNG</span>${pair(["A new building quest is unlocked!", "Con đã mở nhiệm vụ xây dựng mới!"], "h2")}${pair(mission.build, "h3")}<p>Giờ con trò chuyện 3 lượt cùng ${e(mission.npc)}. Xong nhiệm vụ, công trình mới xuất hiện và con nhận 60 xu.</p><button class="story-primary" data-action="story-accept-quest">Nhận nhiệm vụ · Bắt đầu nói</button></div>`;
     else
-      task = `<div class="story-speaking"><nav class="story-turns" aria-label="Ba lượt luyện nói">${mission.turns.map((_, i) => `<button data-action="story-turn" data-index="${i}" aria-pressed="${index === i}" ${recording || (i > 0 && !w.turns.slice(0, i).every((t) => t.confirmed)) ? "disabled" : ""}>${w.turns[i].confirmed ? "✓ " : ""}Lượt ${i + 1}</button>`).join("")}</nav><div class="story-speaking-prompt">${pair(t.prompt, "h3")}<button data-action="story-listen" data-kind="prompt" data-lang="en" ${recording ? "disabled" : ""}>♫ Nghe câu hỏi</button></div><details open class="story-model"><summary>Gợi ý câu nói · English / Tiếng Việt</summary><span>MẪU THAM KHẢO · CON CÓ THỂ THAY Ý RIÊNG</span>${pair(t.model)}<button data-action="story-listen" data-kind="model" data-lang="en" ${recording ? "disabled" : ""}>♫ Nghe mẫu để tập nói</button></details><details class="story-own-script"><summary>Con muốn sửa mẫu thành lời riêng?</summary><label class="story-script-label" for="story-script">Con tập nói theo mẫu, hoặc sửa thành lời của mình</label><textarea id="story-script" rows="2" maxlength="2800" ${recording ? "disabled" : ""}>${e(r.text)}</textarea></details><div class="story-record-controls"><button class="story-primary" data-action="story-record" ${recording ? "disabled" : ""}>${r.clip ? "🎙 Thu lại câu này" : "🎙 Bắt đầu ghi âm"}</button><button class="story-stop" data-action="story-stop" ${recorder?.state === "recording" ? "" : "disabled"}>■ Dừng thu</button><span id="story-record-clock">${recorder?.state === "recording" ? "Đang thu" : "3–120 giây / lượt"}</span></div><p class="story-status ${recording ? "is-recording" : ""}" id="story-status" role="status">${e(notice || "Nghe mẫu, ghi âm, rồi nghe hết bản thu để chốt lượt nói.")}</p><div id="story-clip"></div><div class="story-speaking-footer"><span>${w.turns.filter((a) => a.confirmed).length}/3 bản thu đã chốt</span>${ready ? '<button class="story-primary" data-action="story-claim">✦ Xây công trình & nhận 60 xu</button>' : '<button class="story-secondary" id="story-confirm" data-action="story-use-clip" ' + (r.clip && !recording ? "" : "disabled") + ">" + (r.heard ? "Dùng bản thu này" : "▶ Nghe & dùng bản thu") + "</button>"}</div><details class="story-ai"><summary>AI góp ý bản thu · cần API của mẹ</summary><p>Con có thể hoàn thành nhiệm vụ bằng bản thu trên thiết bị. Chỉ bấm gửi AI khi mẹ muốn dùng API có phí riêng.</p><button data-action="story-transcribe" ${r.clip && !recording && !aiBusy ? "" : "disabled"}>${aiBusy ? "Đang xử lý…" : "Chuyển bản thu thành chữ"}</button>${transcript ? `<label>Bông và mẹ kiểm tra đúng lời con nói<textarea id="story-transcript" maxlength="4000" rows="3">${e(transcript)}</textarea></label><label><input type="checkbox" id="story-transcript-confirmed"> Bản chữ đúng với lời con nói</label><button data-action="story-assess" ${aiBusy ? "disabled" : ""}>Góp ý từ bản chữ đã kiểm tra</button>` : ""}${feedback ? `<div class="story-feedback"><p>${e(feedback.summary_vi)}</p><p lang="en">${e(feedback.corrected_english)}</p><p>${e(feedback.next_step_vi)}</p><small>Góp ý nội dung bản chữ; không phải điểm phát âm.</small></div>` : ""}</details></div>`;
+      task = `<div class="story-speaking"><nav class="story-turns" aria-label="Ba lượt luyện nói">${mission.turns.map((_, i) => `<button data-action="story-turn" data-index="${i}" aria-pressed="${index === i}" ${recording || (i > 0 && !w.turns.slice(0, i).every((t) => t.confirmed)) ? "disabled" : ""}>${w.turns[i].confirmed ? "✓ " : ""}Lượt ${i + 1}</button>`).join("")}</nav><div class="story-speaking-prompt">${pair(t.prompt, "h3")}<button data-action="story-listen" data-kind="prompt" data-lang="en" ${recording ? "disabled" : ""}>♫ Nghe câu hỏi</button></div><details open class="story-model"><summary>Gợi ý câu nói · English / Tiếng Việt</summary><span>MẪU THAM KHẢO · CON CÓ THỂ THAY Ý RIÊNG</span>${pair(t.model)}<button data-action="story-listen" data-kind="model" data-lang="en" ${recording ? "disabled" : ""}>♫ Nghe mẫu để tập nói</button></details><details class="story-own-script"><summary>Con muốn sửa mẫu thành lời riêng?</summary><label class="story-script-label" for="story-script">Con tập nói theo mẫu, hoặc sửa thành lời của mình</label><textarea id="story-script" rows="2" maxlength="2800" ${recording ? "disabled" : ""}>${e(r.text)}</textarea></details><div class="story-record-controls"><button class="story-primary" data-action="story-record" ${recording ? "disabled" : ""}>${r.clip ? "🎙 Thu lại câu này" : "🎙 Bắt đầu ghi âm"}</button><button class="story-stop" data-action="story-stop" ${recorder?.state === "recording" ? "" : "disabled"}>■ Dừng thu</button><span id="story-record-clock">${recorder?.state === "recording" ? "Đang thu" : "3–120 giây / lượt"}</span></div><p class="story-status ${recording ? "is-recording" : ""}" id="story-status" role="status">${e(notice || "Nghe mẫu, ghi âm, rồi nghe hết bản thu để chốt lượt nói.")}</p><div id="story-clip"></div><div class="story-speaking-footer"><span>${w.turns.filter((a) => a.confirmed).length}/3 bản thu đã chốt</span>${ready ? '<button class="story-primary" data-action="story-claim">✦ Xây công trình & nhận 60 xu</button>' : '<button class="story-secondary" id="story-confirm" data-action="story-use-clip" ' + (r.clip && !recording ? "" : "disabled") + ">" + (r.heard ? "Dùng bản thu này" : "▶ Nghe & dùng bản thu") + "</button>"}</div>${freeSpeechHTML(r,recording)}<details class="story-ai"><summary>Góp ý AI nâng cao · tùy chọn API của mẹ</summary><p>Con có thể hoàn thành nhiệm vụ bằng bản thu trên thiết bị. Chỉ bấm gửi AI khi mẹ muốn dùng API có phí riêng.</p><button data-action="story-transcribe" ${r.clip && !recording && !aiBusy ? "" : "disabled"}>${aiBusy ? "Đang xử lý…" : "Chuyển bản thu thành chữ"}</button>${transcript ? `<label>Bông và mẹ kiểm tra đúng lời con nói<textarea id="story-transcript" maxlength="4000" rows="3">${e(transcript)}</textarea></label><label><input type="checkbox" id="story-transcript-confirmed"> Bản chữ đúng với lời con nói</label><button data-action="story-assess" ${aiBusy ? "disabled" : ""}>Góp ý từ bản chữ đã kiểm tra</button>` : ""}${feedback ? `<div class="story-feedback"><p>${e(feedback.summary_vi)}</p><p lang="en">${e(feedback.corrected_english)}</p><p>${e(feedback.next_step_vi)}</p><small>Góp ý nội dung bản chữ; không phải điểm phát âm.</small></div>` : ""}</details></div>`;
     if (dialogueReply)
       task =
         `<div class="story-npc-reply reader-compact-reply"><div class="story-reaction-sparkles" aria-hidden="true">✦ ♡ ✧</div><span>${e(mission.npc)} · LƯỢT ${dialogueReply.turn + 1}/3 · CÙNG ĐỘI TRÒ CHUYỆN</span>${pair(dialogueReply.text)}<button data-action="story-listen-reply">♫ Nghe lời đáp</button></div>` +
@@ -846,7 +851,13 @@ export function createStoryWorld(ctx) {
       answer().confirmed = false;
       persist();
     });
+    const freeText=$("#story-live-transcript");
+    if(freeText)freeText.oninput=()=>{if(recording)return;answer().transcript=freeText.value.slice(0,4000);persist();$("#story-basic-feedback").innerHTML=speechFeedbackHTML(answer().transcript)};
     if (phase === "speak" && r.clip && !recording && !dialogueReply) loadClip();
+  }
+  function freeSpeechHTML(r,recording){
+    const text=recording?liveDraft:r.transcript||'';
+    return `<p class="speech-capture-info">${e(speechNotice)}</p><section class="speech-transcript"><label for="story-live-transcript">Lời Bông vừa nói · máy tự nghe</label><textarea id="story-live-transcript" rows="3" maxlength="4000" ${recording?'readonly':''} placeholder="Chữ hiện khi con ghi âm. Nếu cần, con dùng micro tiếng Anh trên bàn phím.">${e(text)}</textarea><p id="story-speech-status" role="status">${e(recording?liveSpeechStatus:'Con được sửa chữ nếu máy nghe nhầm.')}</p><div id="story-basic-feedback">${!recording&&r.clip?speechFeedbackHTML(text):''}</div></section>`;
   }
   function npcId(name) {
     const n = name.toLowerCase();
@@ -933,6 +944,7 @@ export function createStoryWorld(ctx) {
     const epoch = view,
       id = mission.id,
       i = work().turn;
+    liveDraft = liveSpeechStatus = '';
     pending = true;
     notice = "Đang xin quyền dùng micro…";
     ctx.music.hold("Nhạc tạm nghỉ để thu đúng giọng con.");
@@ -976,7 +988,13 @@ export function createStoryWorld(ctx) {
         if (event.data?.size) chunks.push(event.data);
       };
       current.onstop = async () => {
+        if(epoch!==view||mission?.id!==id){media.getTracks().forEach(t=>t.stop());return}
+        const capturedSeconds=Math.min(120,(Date.now()-started)/1000);
+        pending=true;
+        clearInterval(clock);clearTimeout(limit);
+        const finishing=captions.finish();
         media.getTracks().forEach((t) => t.stop());
+        const recognized=await finishing;
         recordContext?.close?.().catch?.(() => {});
         if (epoch !== view || mission?.id !== id) return;
         clearInterval(clock);
@@ -986,7 +1004,7 @@ export function createStoryWorld(ctx) {
         recorder = null;
         stream = null;
         pending = true;
-        const seconds = Math.min(120, (Date.now() - started) / 1000),
+        const seconds = capturedSeconds,
           blob = new Blob(chunks, {
             type: current.mimeType || chunks[0]?.type || "audio/webm",
           });
@@ -1013,6 +1031,8 @@ export function createStoryWorld(ctx) {
         work().turns[i] = {
           ...work().turns[i],
           clip: key,
+          transcript: recognized.text,
+          speechError: recognized.error,
           seconds,
           bytes: blob.size,
           heard: false,
@@ -1029,7 +1049,7 @@ export function createStoryWorld(ctx) {
           seconds,
           key: "recording-" + key,
         });
-        notice = "Thu xong! Bấm Nghe & dùng bản thu để sang câu tiếp theo.";
+        notice = "Thu xong! "+(recognized.text?"Đã có bản chữ và góp ý bên dưới. ":"Chưa hiện được chữ; con có thể dùng micro trên bàn phím. ")+"Nghe & dùng bản thu để sang câu tiếp theo.";
         showMission();
       };
       current.onerror = () => {
@@ -1040,6 +1060,7 @@ export function createStoryWorld(ctx) {
       };
       current.start();
       started = Date.now();
+      liveDraft=liveSpeechStatus="";captions.start();
       notice = "● Đang thu. Con có thể nói nhiều câu, tối đa 2 phút.";
       showMission();
       clock = setInterval(() => {
