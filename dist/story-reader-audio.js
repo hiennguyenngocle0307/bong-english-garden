@@ -2273,5 +2273,299 @@ export const storyReaderAudio = {
   "hash": "08682ac9e3d698f21ea9800b15c49540c74c8a69fe3b63d6640e667bd514d27e",
   "language": "vi",
   "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p0-s0": {
+  "src": "assets/story-reader-audio/secret-garden-p0-s0.mp3",
+  "seconds": 4.7,
+  "hash": "4ec15efa61d74988bfe39d5704a4687167478190b669325984681748af56d9cf",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p0-s1": {
+  "src": "assets/story-reader-audio/secret-garden-p0-s1.mp3",
+  "seconds": 4.54,
+  "hash": "31dda46398ccbbce65e6c134728963320a8d2dd8296c0b1f6b6ecfe58b10ced8",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p1-s0": {
+  "src": "assets/story-reader-audio/secret-garden-p1-s0.mp3",
+  "seconds": 3.41,
+  "hash": "9c0126440748ba1abc55563c3415ae676585fb68fa9dc16c462ea7c4760eaeaa",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p1-s1": {
+  "src": "assets/story-reader-audio/secret-garden-p1-s1.mp3",
+  "seconds": 1.27,
+  "hash": "9f52a89e795754a48517ee193ee2082bee91c73c8acec8aa8d1e9c5f05be2f1c",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p1-s2": {
+  "src": "assets/story-reader-audio/secret-garden-p1-s2.mp3",
+  "seconds": 1.75,
+  "hash": "44b46b89d08bf9b256b21a5051cb80e700f32d6515e413b3a190caf2dc021ca0",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p1-s3": {
+  "src": "assets/story-reader-audio/secret-garden-p1-s3.mp3",
+  "seconds": 3.12,
+  "hash": "e4eccf014ee2b3262acb670dbc22c7bfb17784f5ab384568ad0c1abaa7bcd650",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p0-vi": {
+  "src": "assets/story-reader-audio/secret-garden-p0-vi.mp3",
+  "seconds": 10.15,
+  "hash": "efdc34053032d0bdb49b46f3d821b806f320c46bb5acac408daae714bca2cd90",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p2-s1": {
+  "src": "assets/story-reader-audio/secret-garden-p2-s1.mp3",
+  "seconds": 4.73,
+  "hash": "c2c0575152e0386924a832ac128c04c529b8169deade2b0c6c3343e63333fb49",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p2-s0": {
+  "src": "assets/story-reader-audio/secret-garden-p2-s0.mp3",
+  "seconds": 2.98,
+  "hash": "c15a5ad3fc5fe0fcefb88a0d310134d1cb6b74990c00dbcaee61548f6b0be2cd",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p2-vi": {
+  "src": "assets/story-reader-audio/secret-garden-p2-vi.mp3",
+  "seconds": 8.4,
+  "hash": "16a0689adac1a0775f4372ee218ae484053564907c86c6c754c37912cec418c7",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p3-s1": {
+  "src": "assets/story-reader-audio/secret-garden-p3-s1.mp3",
+  "seconds": 5.64,
+  "hash": "b5711e2e8db8816c2dab4c0c980ada685398cc93345fb594ad84bb9fc07384d1",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p3-s0": {
+  "src": "assets/story-reader-audio/secret-garden-p3-s0.mp3",
+  "seconds": 2.88,
+  "hash": "0ff38dbb892571f5b0302714d20103c7bc7465515eed077380ea97a958248043",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p4-s0": {
+  "src": "assets/story-reader-audio/secret-garden-p4-s0.mp3",
+  "seconds": 1.66,
+  "hash": "32702dded4140eca6e422e340336210dc04709057fa1a2316a365238324c8a7f",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p4-s1": {
+  "src": "assets/story-reader-audio/secret-garden-p4-s1.mp3",
+  "seconds": 6.53,
+  "hash": "ae8645688de7456a452adea5c53aa0fc1b7d30c72e350741149b60ae0e6308a4",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p5-s0": {
+  "src": "assets/story-reader-audio/secret-garden-p5-s0.mp3",
+  "seconds": 4.27,
+  "hash": "728f35060e7ac569ee4786c1cd1beadfb2804aea95a7c6f0310a54c2a09fae3a",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p1-vi": {
+  "src": "assets/story-reader-audio/secret-garden-p1-vi.mp3",
+  "seconds": 9.36,
+  "hash": "1422270168234e2b7b3b3c829cc6a2910693a02a5dcacc8a4427660d57e3b29e",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p3-vi": {
+  "src": "assets/story-reader-audio/secret-garden-p3-vi.mp3",
+  "seconds": 8.54,
+  "hash": "1fc485552df29882cbe29744371d5afcb7577000202d13973c08ce6fa0d4fe6b",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p4-vi": {
+  "src": "assets/story-reader-audio/secret-garden-p4-vi.mp3",
+  "seconds": 8.11,
+  "hash": "74410aa4ea5a1da202f0175a1bc888de40d0c1fcb3a6475a33bcdcf8a595b7b5",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p5-s1": {
+  "src": "assets/story-reader-audio/secret-garden-p5-s1.mp3",
+  "seconds": 5.14,
+  "hash": "6f575953235d2b0fb76c8251cf5e998020738e76cefa1172100719c555367884",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p0-s2": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p0-s2.mp3",
+  "seconds": 2.78,
+  "hash": "d19e59c2d00021793f7eb58cfc78670db7861aeed0a0bad7ef37988d09bfa428",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p0-s1": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p0-s1.mp3",
+  "seconds": 3.48,
+  "hash": "3b039f6186163f9d0f733f7bc29d9f48a52f591b5e213496d24ca2a449b2060d",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p0-s0": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p0-s0.mp3",
+  "seconds": 3.86,
+  "hash": "dfd967dd986e72762f67b58c12e5e36057e02c0edc2bf5c2a99e46438a3fa16a",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p1-s0": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p1-s0.mp3",
+  "seconds": 2.95,
+  "hash": "c123005dd2c4cb891301ea0e2d0bbc15a8034b5eefe7bc9a180444124d4dc6d4",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p1-s1": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p1-s1.mp3",
+  "seconds": 5.78,
+  "hash": "a476998cbd4509436d1da276885489bf525662326b7d200a67e9baaa52b793a2",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "secret-garden-p5-vi": {
+  "src": "assets/story-reader-audio/secret-garden-p5-vi.mp3",
+  "seconds": 9.05,
+  "hash": "c807b3935bf896fdc11158109d205101d07062ed1ab19b92f87e1a3821e94312",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p2-s0": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p2-s0.mp3",
+  "seconds": 2.88,
+  "hash": "c5f32ff67ff5ec1004aa70239f31cc1653a8af27b13f650cc3b60af03fda60d8",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p2-s1": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p2-s1.mp3",
+  "seconds": 3.14,
+  "hash": "36dadc1ec1ce163654c8b420bc2c50b11e043f31ee52ce980882253f3b3eec85",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p0-vi": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p0-vi.mp3",
+  "seconds": 9.65,
+  "hash": "49721e4d511be18ef9fa37fb06f2b30e6fc3ff3a544094eabc676d22e13d30b2",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p1-vi": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p1-vi.mp3",
+  "seconds": 8.93,
+  "hash": "50d9709d2512fbbf74e801908b1ee5706a764b6407a8f5eacc2951e6d3316946",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p2-s2": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p2-s2.mp3",
+  "seconds": 4.13,
+  "hash": "e19d74d2a8562598997c842848d9c7dc3e3ca02342e453e42ff005cda67d3dd7",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p3-s0": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p3-s0.mp3",
+  "seconds": 2.93,
+  "hash": "8580894989837d4459923025bc61ea4f5e73f0e0e2056a72249badd41943399a",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p3-s2": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p3-s2.mp3",
+  "seconds": 2.93,
+  "hash": "5f958f4aeb8f17a6d727e0a917e898a02e51ab37ede40339d3b14b6bf8d914b9",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p3-s1": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p3-s1.mp3",
+  "seconds": 3.17,
+  "hash": "d8e503f7d5fc621cf3921696ad9d49409f71b9bf3bfd0b64137df5b116c0ce82",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p4-s0": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p4-s0.mp3",
+  "seconds": 3.31,
+  "hash": "94b1ce33547f8934141a481ed46064fd794c2d2ecbb6037dbb02ea24ba1d81a5",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p2-vi": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p2-vi.mp3",
+  "seconds": 9.53,
+  "hash": "cf4c68c5c678e482ab513649da9eecbc6fc071d86b001166c4ba65123dc2e4d0",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p4-s1": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p4-s1.mp3",
+  "seconds": 5.26,
+  "hash": "c12a0936fe409e716afcf83507085aab112ef5b0cc9c4e4ffbfed8c9cb8e2718",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p5-s1": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p5-s1.mp3",
+  "seconds": 4.49,
+  "hash": "81956d5c867f9500b95ca870a769c6a0f38674a67e10b01e88b04420cdb129f2",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p5-s0": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p5-s0.mp3",
+  "seconds": 3.31,
+  "hash": "1ae71e3b0c8d0c1f11471d31009c019dcebcdc01be4898b8b2a6e6d4d641009f",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p3-vi": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p3-vi.mp3",
+  "seconds": 8.93,
+  "hash": "73ddd63fc070069cec581211a0e651c4bb25d08e475883a8f867173139f3304c",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p5-s2": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p5-s2.mp3",
+  "seconds": 3.58,
+  "hash": "d51aa0b379b5d3e054a097934c5e0fe5b5355f8604ca8f3899965e4bf8991e24",
+  "language": "en",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p4-vi": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p4-vi.mp3",
+  "seconds": 8.83,
+  "hash": "9f5cf9a4d0ffcab407cc8869fd0dbea307c4cfa9f4f2ce66844f69248a2f4fc2",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
+ },
+ "goldilocks-garden-p5-vi": {
+  "src": "assets/story-reader-audio/goldilocks-garden-p5-vi.mp3",
+  "seconds": 12.24,
+  "hash": "39ed4b26d71c1abc0b6bff4dd74117a4da1efbce0ff4ad44bcdd34727f4366cb",
+  "language": "vi",
+  "voice": "Synthetic educational reading"
  }
 };

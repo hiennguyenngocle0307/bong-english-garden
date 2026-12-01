@@ -3,19 +3,20 @@ import {storyLevelAudio} from './story-level-audio.js?v=kids-levels-20261130-r1'
 import {levelGlossary} from './story-level-content.js?v=kids-levels-20261130-r1';
 import { extraReaderGlossary } from "./story-extra-glossary.js?v=kids-levels-20261130-r1";
 import { oppositeGlossary } from "./story-opposites.js?v=kids-levels-20261130-r1";
+import { extendedOppositeGlossary } from "./story-opposites-extra.js?v=opposites-150-20261201-r1";
 import {
   openStoryEditions,
   openReaderGlossary,
-} from "./story-open-books.js?v=kids-levels-20261130-r1";
+} from "./story-open-books.js?v=fairy-journey-20261201-r2";
 import {
   storyEditions,
   readerGlossary,
-} from "./story-reader-content.js?v=fairy-secret-garden-20261201-r1";
-import { storyReaderAudio } from "./story-reader-audio.js?v=kids-levels-20261130-r1";
+} from "./story-reader-content.js?v=fairy-journey-20261201-r2";
+import { storyReaderAudio } from "./story-reader-audio.js?v=fairy-journey-20261201-r2";
 import { storyAudio } from "./story-audio.js";
 import { readerProgress } from "./story-reader-state.js?v=kids-levels-20261130-r1";
 import { createReaderMedia } from "./story-reader-media.js?v=kids-levels-20261130-r1";
-import { pictureScenes } from "./story-picture-data.js?v=kids-levels-20261130-r1";
+import { pictureScenes } from "./story-picture-data.js?v=opposites-150-20261201-r1";
 import { speechNotice } from './live-speech.js';
 import { speechFeedbackHTML } from './speech-feedback.js';
 export const readerEditions = { ...storyEditions, ...openStoryEditions };
@@ -23,6 +24,7 @@ const allGlossary = {
   ...readerGlossary,
   ...openReaderGlossary,
   ...oppositeGlossary,
+  ...extendedOppositeGlossary,
   ...extraReaderGlossary,
   ...levelGlossary,
 };
@@ -51,8 +53,9 @@ export const readingSentences = (text) =>
     .filter(Boolean);
 export function readerWords(
   text,
-  { prefix = "reader", translation = "", keyword = "" } = {},
+  { prefix = "reader", translation = "", keyword = "", keywords = [] } = {},
 ) {
+  const marked = new Set([keyword, ...keywords].map((word) => String(word || "").normalize("NFKC").toLowerCase()).filter(Boolean));
   let at = 0,
     out = "",
     i = 0;
@@ -60,7 +63,7 @@ export function readerWords(
     /[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:[’'-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu,
   )) {
     out += clean(text.slice(at, m.index));
-    out += `<button type="button" class="reader-word ${m[0].toLowerCase() === keyword.toLowerCase() ? "reader-keyword" : ""}" data-action="${prefix}-word" data-word="${clean(m[0])}" data-char="${m.index}" data-token="${i++}" aria-label="Nghe và xem nghĩa: ${clean(m[0])}">${clean(m[0])}</button>`;
+    out += `<button type="button" class="reader-word ${marked.has(m[0].normalize("NFKC").toLowerCase()) ? "reader-keyword" : ""}" data-action="${prefix}-word" data-word="${clean(m[0])}" data-char="${m.index}" data-token="${i++}" aria-label="Nghe và xem nghĩa: ${clean(m[0])}">${clean(m[0])}</button>`;
     at = m.index + m[0].length;
   }
   return `<span class="reader-word-context" data-sentence="${clean(text)}" data-translation="${clean(translation)}">${out + clean(String(text).slice(at))}</span>`;
@@ -152,7 +155,7 @@ export function createStoryReader(ctx) {
     return `<div class="reader-story-lines">${readingSentences(p.en)
       .map(
         (line, i) =>
-          `<p lang="en" data-reader-line="${i}">${readerWords(line, { translation: p.vi, keyword: p.key?.[0] || "" })}<button class="reader-line-listen" data-action="reader-line" data-index="${i}" aria-label="Nghe câu ${i + 1}">♫</button></p>`,
+          `<p lang="en" data-reader-line="${i}">${readerWords(line, { translation: p.vi, keyword: p.key?.[0] || "", keywords: (p.vocabulary || []).map((item) => Array.isArray(item) ? item[0] : item) })}<button class="reader-line-listen" data-action="reader-line" data-index="${i}" aria-label="Nghe câu ${i + 1}">♫</button></p>`,
       )
       .join(
         "",
@@ -181,7 +184,7 @@ export function createStoryReader(ctx) {
       content = `<div class="reader-page-heading"><span>GIỌNG KỂ CỦA BÔNG</span><button data-action="reader-recall" aria-pressed="${recall}">${recall ? "Xem chữ để đọc theo" : "Ẩn chữ · nhớ và kể lại"}</button></div><h2>${recall ? "Con nhớ điều gì?" : "Cô đọc trước, con đọc sau"}</h2>${recall ? `<div class="reader-memory-cues"><span>Who? · Ai?</span><span>Where? · Ở đâu?</span><span>${source.level==='a1'?'What? · Có gì?':'What happened? · Chuyện gì?'}</span></div><p>${source.level==='a1'?'Nhìn tranh và nói 1–2 câu ngắn bằng tiếng Anh. Con được nhìn gợi ý khi cần.':source.level==='b1'?'Nhìn tranh và kể 3–5 câu. Con thêm một lý do hoặc điều mình nghĩ nếu làm được.':'Nhìn tranh và kể 2–4 câu bằng tiếng Anh. Con được dùng lời của mình.'}</p><button data-action="reader-reveal">${reveal ? "Giấu" : "Xem"} gợi ý</button>${reveal ? textPage() : ""}` : textPage()}<div class="reader-record-controls"><button data-action="reader-listen" ${recording ? "disabled" : ""}>♫ Nghe mẫu</button><button class="story-primary" data-action="reader-record" ${recording ? "disabled" : ""}>🎙 ${p.takes[recall ? "retell" : "p" + p.page] ? "Thu lại" : "Ghi âm"}</button><button data-action="reader-stop" ${recording ? "" : "disabled"}>■ Dừng</button><span id="reader-record-clock">Tối đa 3 phút</span></div><p id="reader-status" class="reader-feedback" role="status">${e(status || "Con nghe mẫu, đọc to và nghe lại giọng mình nhé.")}</p><div id="reader-playback"></div>${transcriptHTML()}<details class="reader-own"><summary>Con gõ lời kể của riêng mình</summary><textarea id="reader-own-text" maxlength="700" rows="3" aria-label="Lời kể của Bông">${e(p.own)}</textarea></details><small class="reader-small">Bản thu lưu trên thiết bị. Đây là luyện đọc và ghi nhớ; không tự suy ra điểm phát âm.</small>`;
     ctx.layer(
       source.title[1],
-      `<section class="storybook-reader" style="--reader-colour:${e(source.colour || "#8647cc")};--reader-ink:${readerInk(source.colour || "#8647cc")}">${source.managedLevels?levelControl('reader-level',source.level,recording):''}<nav class="reader-tasks" aria-label="Chuyển hoạt động">${[
+      `<section class="storybook-reader" data-reading-mode="${e(p.mode)}" style="--reader-colour:${e(source.colour || "#8647cc")};--reader-ink:${readerInk(source.colour || "#8647cc")}">${source.managedLevels?levelControl('reader-level',source.level,recording):''}<nav class="reader-tasks" aria-label="Chuyển hoạt động">${[
         ["read", "📖 Đọc & nghe"],
         ["quiz", "✦ Nhớ ý chính"],
         ["echo", "🎙 Con kể lại"],
@@ -192,7 +195,7 @@ export function createStoryReader(ctx) {
         )
         .join(
           "",
-        )}<span>${source.level?source.level.toUpperCase()+' · ':''}${count()} trang · ${answered}/${source.questions.length} ý chính</span></nav><div class="reader-open-book"><aside class="reader-illustration">${pg.image ? `<img class="reader-source-image" src="${pg.image}" alt="${e(pg.imageAlt?.[1] || source.title[1])}">` : ctx.illustration(currentBook)}<div class="reader-character ${pg.image ? "has-source-image" : ""}">${source.mission?.person ? ctx.photo(source.mission) : ctx.character(pg.character || "belle")}<span>${e(pg.storyCharacter || source.mission?.npc || characterName(pg.character))}</span></div><div class="reader-picture-caption"><b>${e(source.title[0])}</b><span>${e(source.title[1])}</span></div>${pg.key?.[0] ? `<button class="reader-picture-word" data-action="reader-word" data-word="${e(pg.key[0])}">${e(pg.key[0])}<small>${e(pg.key[1])}</small></button>` : ""}</aside><article class="reader-paper reader-page-turn">${content}</article></div>${source.credits ? `<details class="reader-source-credit"><summary>Tác giả, họa sĩ & giấy phép mở</summary><p>${e(source.credits.author)} · Minh họa: ${e(source.credits.illustrator)} · ${e(source.credits.license)}</p><p>${e(source.credits.changes)}</p><a href="${e(source.credits.url)}" target="_blank" rel="noopener noreferrer">Nguồn truyện</a> · <a href="${e(source.credits.licenseUrl)}" target="_blank" rel="noopener noreferrer">Giấy phép</a></details>` : ""}<div class="reader-word-dock" id="reader-word-dock" aria-live="polite"><span>Chạm một từ trong truyện để nghe cách đọc và xem nghĩa tiếng Việt.</span></div><footer class="reader-bottom"><button data-action="reader-prev" ${p.page === 0 || recording ? "disabled" : ""}>Trang trước</button><div class="reader-page-dots" aria-label="Chọn trang truyện">${source.pages.map((_, i) => `<button data-action="reader-page" data-page="${i}" aria-label="Trang ${i + 1}" aria-pressed="${p.page === i}" ${recording ? "disabled" : ""}>${i + 1}</button>`).join("")}</div><button class="story-primary" data-action="reader-next" ${recording ? "disabled" : ""}>${p.mode === "read" && p.page === count() - 1 ? "Nhớ ý chính" : p.mode === "quiz" && p.quizAt === source.questions.length - 1 ? "Con kể lại" : p.mode === "echo" && p.page === count() - 1 ? "Khám phá thế giới" : "Trang tiếp"}</button><button data-action="reader-done" ${recording ? "disabled" : ""}>Vào bản đồ</button></footer></section>`,
+        )}<span>${source.level?source.level.toUpperCase()+' · ':''}${count()} trang · ${answered}/${source.questions.length} ý chính</span></nav><div class="reader-open-book"><aside class="reader-illustration">${pg.image ? `<img class="reader-source-image" src="${pg.image}" alt="${e(pg.imageAlt?.[1] || source.title[1])}">` : ctx.illustration(currentBook)}<div class="reader-character ${pg.image ? "has-source-image" : ""}">${source.mission?.person ? ctx.photo(source.mission) : ctx.character(pg.character || "belle")}<span>${e(pg.storyCharacter || source.mission?.npc || characterName(pg.character))}</span></div><div class="reader-picture-caption"><b>${e(source.title[0])}</b><span>${e(source.title[1])}</span></div>${(() => { const words = [...new Map([pg.key, ...(pg.vocabulary || [])].filter((item) => Array.isArray(item) && item[0]).map((item) => [item[0], item])).values()].slice(0, 3); return words.length ? `<div class="reader-vocabulary-strip" aria-label="Từ khóa có hình minh họa">${words.map(([en, vi]) => `<button data-action="reader-word" data-word="${e(en)}"><span aria-hidden="true">${e(vocabularyIcon(en))}</span><b>${e(en)}</b><small>${e(vi)}</small></button>`).join("")}</div>` : ""; })()}</aside><article class="reader-paper reader-page-turn">${content}</article></div>${source.credits ? `<details class="reader-source-credit"><summary>Tác giả, họa sĩ & giấy phép mở</summary><p>${e(source.credits.author)} · Minh họa: ${e(source.credits.illustrator)} · ${e(source.credits.license)}</p><p>${e(source.credits.changes)}</p><a href="${e(source.credits.url)}" target="_blank" rel="noopener noreferrer">Nguồn truyện</a> · <a href="${e(source.credits.licenseUrl)}" target="_blank" rel="noopener noreferrer">Giấy phép</a></details>` : ""}<div class="reader-word-dock" id="reader-word-dock" aria-live="polite"><span>Chạm một từ trong truyện để nghe cách đọc và xem nghĩa tiếng Việt.</span></div><footer class="reader-bottom"><button data-action="reader-prev" ${p.page === 0 || recording ? "disabled" : ""}>Trang trước</button><div class="reader-page-dots" aria-label="Chọn trang truyện">${source.pages.map((_, i) => `<button data-action="reader-page" data-page="${i}" aria-label="Trang ${i + 1}" aria-pressed="${p.page === i}" ${recording ? "disabled" : ""}>${i + 1}</button>`).join("")}</div><button class="story-primary" data-action="reader-next" ${recording ? "disabled" : ""}>${p.mode === "read" && p.page === count() - 1 ? "Nhớ ý chính" : p.mode === "quiz" && p.quizAt === source.questions.length - 1 ? "Con kể lại" : p.mode === "echo" && p.page === count() - 1 ? "Khám phá thế giới" : "Trang tiếp"}</button><button data-action="reader-done" ${recording ? "disabled" : ""}>Vào bản đồ</button></footer></section>`,
       "story-reading-panel",
     );
     const own = $("#reader-own-text");
@@ -213,6 +216,14 @@ export function createStoryReader(ctx) {
   function transcriptHTML() {
     const p=progress(),take=p.takes[recall?'retell':'p'+p.page],text=recording?liveText:take?.transcript||'';
     return `<p class="speech-capture-info">${e(speechNotice)}</p><section class="speech-transcript"><label for="reader-transcript">Lời Bông vừa nói · máy tự nghe</label><textarea id="reader-transcript" maxlength="4000" rows="3" ${recording?'readonly':''} placeholder="Chữ sẽ hiện khi con ghi âm. Con cũng có thể dùng micro tiếng Anh trên bàn phím.">${e(text)}</textarea><p id="reader-speech-status" role="status">${e(recording?speechStatus:'Con nghe lại và sửa chữ nếu máy nghe nhầm.')}</p><div id="reader-basic-feedback">${!recording&&take?speechFeedbackHTML(text,{model:page().en,readAlong:!recall}):''}</div></section>`;
+  }
+  function vocabularyIcon(word) {
+    const icons = {
+      ivy: "🌿", gate: "🚪", key: "🗝️", path: "🪨", dew: "💧", rose: "🌹", petal: "🌸", bee: "🐝", nectar: "🍯", fountain: "⛲", bloom: "🌷",
+      woods: "🌲", forest: "🌲", house: "🏡", cottage: "🏡", bear: "🐻", bears: "🐻", porridge: "🥣", bowl: "🥣", bed: "🛏️", garden: "🌼",
+      dinosaur: "🦕", footprints: "🐾", ocean: "🌊", planet: "🪐", star: "⭐", doraemon: "🔵", friendship: "🤝",
+    };
+    return icons[String(word).toLowerCase()] || "✨";
   }
   function characterName(id) {
     return (

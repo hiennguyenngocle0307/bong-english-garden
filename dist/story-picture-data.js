@@ -1,4 +1,6 @@
 // Original practice scenes, inspired by the family's picture-book examples.
+import { oppositePairs as baseOppositePairs } from "./story-opposites.js?v=kids-levels-20261130-r1";
+import { extendedOppositePairs } from "./story-opposites-extra.js?v=opposites-150-20261201-r1";
 const item = (en, vi, x, y, line, translation, aliases = []) => ({
   id: en.replace(/ /g, "-"),
   en,
@@ -753,7 +755,7 @@ pictureScenes.push(
     ],
   ),
 );
-export { oppositePairs } from "./story-opposites.js?v=kids-levels-20261130-r1";
+export const oppositePairs = [...baseOppositePairs, ...extendedOppositePairs];
 
 const measuredHome = {
   bathroom: [

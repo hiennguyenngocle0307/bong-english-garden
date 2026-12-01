@@ -1,8 +1,8 @@
-import { storyBooks } from "./story-content.js?v=fairy-secret-garden-20261201-r1";
+import { storyBooks } from "./story-content.js?v=fairy-journey-20261201-r2";
 import {
   sanitizeLearning,
   readingScore,
-} from "./story-learning.js?v=kids-levels-20261130-r1";
+} from "./story-learning.js?v=opposites-150-20261201-r1";
 export { storyBooks };
 export const storyMissions = storyBooks.flatMap((b) => b.missions);
 export const storyMission = (id) => storyMissions.find((m) => m.id === id);

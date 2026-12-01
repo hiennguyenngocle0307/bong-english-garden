@@ -262,6 +262,24 @@ export const storyEditions = {
       question("How do Bông and the fairy help the quiet fountain?", "Bông và bà tiên giúp đài phun nước im lìm thế nào?", [["They clear fallen leaves and ask the gardener to check it", "Họ dọn lá rụng và nhờ người làm vườn kiểm tra"], ["They pull every flower out", "Họ nhổ hết hoa"], ["They close the garden gate", "Họ đóng cổng vườn"]], 0, "They gently clear the water channel and ask the gardener for help.", "Họ nhẹ nhàng dọn rãnh nước và nhờ người làm vườn giúp."),
     ],
   },
+
+  "goldilocks-garden": {
+    title: ["Goldilocks and the Three Bears: Garden Quest", "Goldilocks và ba chú gấu: Khu vườn nhiệm màu"], colour: "#F1B940",
+    pages: [
+      { ...page("A golden story door opens beside the secret garden. Bông meets Goldilocks and the Fairy Godmother. They find a map to the bears’ cottage.", "Cánh cửa truyện vàng mở bên khu vườn bí mật. Bông gặp Goldilocks và bà tiên đỡ đầu. Các bạn tìm thấy bản đồ đến nhà gấu.", "belle", "map", "bản đồ"), image: "assets/goldilocks-garden/page-1.svg", imageAlt: ["Bông, Goldilocks and the Fairy Godmother find a glowing map beside a storybook door.", "Bông, Goldilocks và bà tiên đỡ đầu tìm bản đồ phát sáng cạnh cánh cửa truyện."], storyCharacter: "Bông, Goldilocks & Fairy Godmother", vocabulary: [["door", "cánh cửa"], ["garden", "khu vườn"]] },
+      { ...page("The friends follow a path through the woods. They see tall trees, a little bridge and a sign for the bear family’s cottage.", "Các bạn theo lối mòn xuyên rừng. Họ thấy những cây cao, cây cầu nhỏ và tấm biển chỉ nhà của gia đình gấu.", "belle", "woods", "khu rừng"), image: "assets/goldilocks-garden/page-2.svg", imageAlt: ["Goldilocks and Bông follow a flower path across a little bridge in the woods.", "Goldilocks và Bông theo lối hoa qua cây cầu nhỏ trong rừng."], storyCharacter: "Goldilocks & Bông", vocabulary: [["path", "lối mòn"], ["cottage", "ngôi nhà nhỏ"]] },
+      { ...page("Mother Bear welcomes the explorers. Three bowls of porridge are on the garden table. One bowl is hot, one is warm and one is cool.", "Mẹ gấu chào đón các nhà thám hiểm. Ba bát cháo đặt trên bàn ngoài vườn. Một bát nóng, một bát ấm và một bát mát.", "belle", "porridge", "cháo"), image: "assets/goldilocks-garden/page-3.svg", imageAlt: ["Mother Bear shares three colourful bowls of porridge with the explorers in the garden.", "Mẹ gấu chia sẻ ba bát cháo nhiều màu với các nhà thám hiểm trong vườn."], storyCharacter: "Mother Bear & friends", vocabulary: [["bowl", "cái bát"], ["warm", "ấm"]] },
+      { ...page("The friends wait and ask before tasting. Baby Bear shares a small bowl with Bông. They talk about the taste and say thank you.", "Các bạn chờ và hỏi trước khi nếm. Gấu con chia sẻ một bát nhỏ với Bông. Họ kể vị món ăn và nói lời cảm ơn.", "belle", "share", "chia sẻ"), image: "assets/goldilocks-garden/page-4.svg", imageAlt: ["Bông and Baby Bear wait for the porridge to cool, then share a small bowl politely.", "Bông và gấu con chờ cháo nguội rồi lịch sự cùng ăn một bát nhỏ."], storyCharacter: "Baby Bear & Bông", vocabulary: [["wait", "chờ"], ["thank you", "cảm ơn"]] },
+      { ...page("The team finds an empty patch by the cottage. They plant flower seeds, make a clear path and share the garden jobs.", "Cả đội tìm một khoảng đất trống cạnh ngôi nhà. Họ gieo hạt hoa, làm lối đi thông thoáng và cùng chia việc trong vườn.", "belle", "seeds", "hạt giống"), image: "assets/goldilocks-garden/page-5.svg", imageAlt: ["Goldilocks, Bông and the three bears plant seeds together in a bright woodland garden.", "Goldilocks, Bông và ba chú gấu cùng gieo hạt trong khu vườn rừng rực rỡ."], storyCharacter: "The Three Bears & team", vocabulary: [["seeds", "hạt giống"], ["share", "chia sẻ"]] },
+      { ...page("Soon, the little garden is full of flowers. Goldilocks, Bông and the bears invite their neighbours to explore. The Fairy Godmother opens the next story door.", "Chẳng bao lâu, khu vườn nhỏ ngập tràn hoa. Goldilocks, Bông và gia đình gấu mời hàng xóm đến khám phá. Bà tiên đỡ đầu mở cánh cửa truyện tiếp theo.", "belle", "neighbours", "hàng xóm"), image: "assets/goldilocks-garden/page-6.svg", imageAlt: ["The friends celebrate their blooming garden while the Fairy Godmother opens a bright story portal.", "Các bạn mừng khu vườn nở hoa khi bà tiên đỡ đầu mở cánh cổng truyện sáng rực."], storyCharacter: "Bông & the Fairy Godmother", vocabulary: [["flowers", "những bông hoa"], ["explore", "khám phá"]] },
+    ],
+    questions: [
+      question("What do the friends find beside the secret garden?", "Các bạn tìm thấy gì cạnh khu vườn bí mật?", [["A golden story door", "Cánh cửa truyện vàng"], ["A toy shop", "Cửa hàng đồ chơi"], ["A red bus", "Xe buýt đỏ"]], 0, "A golden story door opens beside the secret garden.", "Cánh cửa truyện vàng mở bên khu vườn bí mật."),
+      question("What do the three bowls contain?", "Ba chiếc bát đựng món gì?", [["Porridge", "Cháo"], ["Flowers", "Hoa"], ["Paint", "Màu vẽ"]], 0, "Mother Bear shares bowls of porridge with the explorers.", "Mẹ gấu chia sẻ những bát cháo với các nhà thám hiểm."),
+      question("How do the friends make the garden?", "Các bạn làm khu vườn thế nào?", [["They share jobs and plant seeds", "Họ chia việc và gieo hạt"], ["They hide the map", "Họ giấu bản đồ"], ["They close every path", "Họ đóng mọi lối đi"]], 0, "They plant seeds, make a path and share the garden jobs.", "Họ gieo hạt, làm lối đi và chia việc trong vườn."),
+    ],
+  },
+
 };
 
 // Token meanings are reviewed for the senses used in these reader editions.
@@ -483,6 +501,21 @@ glass|thủy tinh; kính
 go|đi
 godmother|mẹ đỡ đầu
 good|tốt
+goldilocks|Goldilocks
+bear bears|gấu; những chú gấu
+porridge|cháo
+woods|khu rừng
+map|bản đồ
+picnic|buổi dã ngoại
+warm|ấm
+cool|mát; nguội
+bowl bowls|cái bát; những cái bát
+seed seeds|hạt giống
+neighbour neighbours|hàng xóm
+cottage|ngôi nhà nhỏ
+thank|cảm ơn
+wait waits|chờ
+flowers|những bông hoa
 gothel|Gothel
 green|xanh lá
 ground|mặt đất

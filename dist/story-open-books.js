@@ -188,7 +188,7 @@ export const openStoryEditions = {
       "originalUrl": "https://africanstorybook.org/reader.php?id=1938",
       "publisher": "African Storybook / Storybooks Canada",
       "title": "Anansi and Wisdom",
-      "changes": "Vietnamese translation and comprehension activities authored for Bông English Garden; English story text and original illustrations unchanged, except whitespace and page layout.",
+      "changes": "Original English story text retained from the open source. This edition uses new vector illustrations, with an English-Vietnamese learning translation and page layout authored for Bông.",
       "translationCredit": "Bông English Garden",
       "verifiedAt": "2026-11-30",
       "endorsement": "Use does not imply endorsement by the authors, illustrators, African Storybook or Storybooks Canada."
@@ -294,7 +294,7 @@ export const openStoryEditions = {
           "name",
           "tên"
         ],
-        "image": "assets/open-storybooks/open-khalai-plants/01.jpg",
+        "image": "assets/khalai-plants/page-1.svg",
         "imageAlt": [
           "A girl in a field waving.",
           "Khalai đứng giữa cánh đồng và vẫy tay."
@@ -309,7 +309,7 @@ export const openStoryEditions = {
           "ripe",
           "chín"
         ],
-        "image": "assets/open-storybooks/open-khalai-plants/02.jpg",
+        "image": "assets/khalai-plants/page-2.svg",
         "imageAlt": [
           "A girl talking to an orange tree.",
           "Khalai ngước nhìn và trò chuyện với cây cam."
@@ -324,7 +324,7 @@ export const openStoryEditions = {
           "grass",
           "cỏ"
         ],
-        "image": "assets/open-storybooks/open-khalai-plants/03.jpg",
+        "image": "assets/khalai-plants/page-3.svg",
         "imageAlt": [
           "A girl kneeling on the ground talking to grass.",
           "Khalai quỳ cạnh lối đi và trò chuyện với cỏ."
@@ -339,7 +339,7 @@ export const openStoryEditions = {
           "flowers",
           "hoa"
         ],
-        "image": "assets/open-storybooks/open-khalai-plants/04.jpg",
+        "image": "assets/khalai-plants/page-4.svg",
         "imageAlt": [
           "A girl looking at wild flowers.",
           "Khalai đi ngang những bông hoa dại trên đường đến trường."
@@ -354,7 +354,7 @@ export const openStoryEditions = {
           "shade",
           "bóng mát"
         ],
-        "image": "assets/open-storybooks/open-khalai-plants/05.jpg",
+        "image": "assets/khalai-plants/page-5.svg",
         "imageAlt": [
           "A girl next to a tree in a school playground.",
           "Khalai đứng cạnh cây giữa sân trường, nơi các bạn đang đọc sách và chơi."
@@ -369,7 +369,7 @@ export const openStoryEditions = {
           "hedge",
           "hàng rào cây"
         ],
-        "image": "assets/open-storybooks/open-khalai-plants/06.jpg",
+        "image": "assets/khalai-plants/page-6.svg",
         "imageAlt": [
           "A girl talking to a hedge outside a school.",
           "Khalai đứng bên hàng rào cây và cổng trường."
@@ -384,7 +384,7 @@ export const openStoryEditions = {
           "home",
           "nhà"
         ],
-        "image": "assets/open-storybooks/open-khalai-plants/07.jpg",
+        "image": "assets/khalai-plants/page-7.svg",
         "imageAlt": [
           "A girl next to an orange tree.",
           "Khalai trở về đứng cạnh cây cam đầy quả xanh."
@@ -399,7 +399,7 @@ export const openStoryEditions = {
           "tomorrow",
           "ngày mai"
         ],
-        "image": "assets/open-storybooks/open-khalai-plants/08.jpg",
+        "image": "assets/khalai-plants/page-8.svg",
         "imageAlt": [
           "A girl next to an orange tree.",
           "Khalai nhìn những quả cam vẫn còn xanh trên cành."
@@ -408,7 +408,7 @@ export const openStoryEditions = {
     ],
     "credits": {
       "author": "Ursula Nafula",
-      "illustrator": "Jesse Pietersen",
+      "illustrator": "New Bông English Garden vector art (source illustrations by Jesse Pietersen are cited separately)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.storybookscanada.ca/stories/en/0089/",

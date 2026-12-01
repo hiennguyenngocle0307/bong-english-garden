@@ -1,12 +1,19 @@
 import {
   pictureScenes,
   oppositePairs,
-} from "./story-picture-data.js?v=kids-levels-20261130-r1";
-import { pictureAnswer } from "./story-picture-state.js?v=kids-levels-20261130-r1";
+} from "./story-picture-data.js?v=opposites-150-20261201-r1";
+import { pictureAnswer } from "./story-picture-state.js?v=opposites-150-20261201-r1";
 import { oppositeArt } from "./story-opposite-art.js?v=kids-levels-20261130-r1";
 export function createPictureActivities(ctx) {
   const e = ctx.escapeHTML,
     $ = (s) => document.querySelector(s);
+  const oppositeCardArt = (p, side) => {
+    const word = side === "a" ? p.a : p.b;
+    const emoji = side === "a" ? p.emojiA : p.emojiB;
+    return emoji
+      ? `<div class="opposite-emoji-art" role="img" aria-label="Tranh minh họa ${e(word)}"><span aria-hidden="true">${e(emoji)}</span></div>`
+      : oppositeArt(side === "a" ? p.artA : p.artB, p.id);
+  };
   let active = false,
     scene = pictureScenes[0],
     mode = "explore",
@@ -117,10 +124,19 @@ export function createPictureActivities(ctx) {
       safety: "An toàn",
       friendship: "Tình bạn",
       learning: "Học tập",
+      food: "Đồ ăn",
+      nature: "Thiên nhiên",
+      science: "Khoa học",
+      technology: "Công nghệ",
+      shapes: "Hình dạng",
+      clothes: "Quần áo",
+      appearance: "Ngoại hình",
+      position: "Vị trí",
+      texture: "Bề mặt",
     };
     let task =
       oppositeTask === "learn"
-        ? `<h3>4 cách dùng “${e(term)}”</h3><div class="opposite-single-examples">${examples.map((x, i) => `<article><button data-action="picture-opposite-example" data-side="${oppositeSide === "a" ? "examplesA" : "examplesB"}" data-index="${i}">♫</button><div><p lang="en">${e(x[0])}</p><small>${e(x[1])}</small></div></article>`).join("")}</div><p class="reader-small">Chọn thẻ bên trái để học bốn câu của từ còn lại.</p>`
+        ? `<h3>4 cách dùng “${e(term)}”</h3><div class="opposite-single-examples">${examples.map((x, i) => `<article><button data-action="picture-opposite-example" data-side="${oppositeSide === "a" ? "examplesA" : "examplesB"}" data-index="${i}" aria-label="Nghe câu ví dụ ${i + 1}">♫</button><div><p lang="en">${e(x[0])}</p><small>${e(x[1])}</small></div></article>`).join("")}</div><p class="reader-small">Chọn thẻ bên trái để học bốn câu của từ còn lại.</p>`
         : oppositeTask === "quiz"
           ? `<h3 lang="en">What is the opposite of “${e(p.a)}”?</h3><p>Chọn từ trái nghĩa với ${e(p.av)}.</p><div class="picture-choice-options">${pOptions()
               .map(
@@ -131,7 +147,7 @@ export function createPictureActivities(ctx) {
                 "",
               )}</div><button data-action="picture-opposite-flip">${revealed ? "Giấu" : "Lật"} thẻ để xem gợi ý</button>`
           : `<h3>Nhìn tranh, gõ từ tiếng Anh</h3><p class="picture-example">Ví dụ: nhìn hình mặt trời, con nhớ từ <b>day</b>. Bây giờ con tự nhớ từ của thẻ đang chọn nhé.</p><b class="picture-spelling-clue">${e(meaning)}</b><form id="picture-opposite-spell-form"><input id="picture-opposite-input" maxlength="50" value="${e(r.draft)}" autocomplete="off" spellcheck="false" aria-label="Gõ từ trái nghĩa đang chọn"><button class="story-primary" type="submit">Kiểm tra</button></form>${oppositeChecked && !r.spelled ? `<p class="picture-correction">Từ đúng là <b>${e(term)}</b>. Con tự gõ sửa nhé.</p>` : ""}`;
-    return `<div class="picture-opposites picture-opposites-focused"><header><div><span class="story-eyebrow">100 THẺ · 50 CẶP · 400 CÂU VÍ DỤ</span><h2>Opposites · Từ trái nghĩa</h2><a class="picture-family-link" href="#flashcards/starters~starters-family">Thẻ gia đình · brother, sister…</a></div><label>Nhóm từ<select id="picture-opposite-group"><option value="all">Tất cả nhóm</option>${[...new Set(oppositePairs.map((x) => x.group))].map((g) => `<option value="${g}" ${group === g ? "selected" : ""}>${e(groupNames[g] || g)}</option>`).join("")}</select></label></header><nav class="opposite-task-tabs">${[
+    return `<div class="picture-opposites picture-opposites-focused"><header><div><span class="story-eyebrow">300 THẺ · 150 CẶP · 1.200 CÂU VÍ DỤ</span><h2>Opposites · Từ trái nghĩa</h2><a class="picture-family-link" href="#flashcards/starters~starters-family">Thẻ gia đình · brother, sister…</a></div><label>Nhóm từ<select id="picture-opposite-group"><option value="all">Tất cả nhóm</option>${[...new Set(oppositePairs.map((x) => x.group))].map((g) => `<option value="${g}" ${group === g ? "selected" : ""}>${e(groupNames[g] || g)}</option>`).join("")}</select></label></header><nav class="opposite-task-tabs">${[
       ["learn", "📖 Thẻ từ & ví dụ"],
       ["quiz", "✦ Ghép cặp"],
       ["spell", "⌨ Gõ & nhớ"],
@@ -155,7 +171,7 @@ export function createPictureActivities(ctx) {
               oppositeSide === side &&
               record(p.id + "-" + side).spelled
             );
-        return `<article class="opposite-card ${oppositeSide === side ? "is-current" : ""}">${conceal ? '<div class="opposite-question-mark">?</div>' : oppositeArt(side === "a" ? p.artA : p.artB, p.id)}<button data-action="picture-opposite-card" data-side="${side}" aria-pressed="${oppositeSide === side}"><b>${conceal || hiddenWord ? "Nhớ từ này" : e(side === "a" ? p.a : p.b)}</b>${conceal || hiddenWord ? "" : " ♫"}</button><span>${conceal ? "Từ nào đối nghĩa?" : e(side === "a" ? p.av : p.bv)}</span></article>`;
+        return `<article class="opposite-card ${oppositeSide === side ? "is-current" : ""}">${conceal ? '<div class="opposite-question-mark">?</div>' : oppositeCardArt(p, side)}<button data-action="picture-opposite-card" data-side="${side}" aria-pressed="${oppositeSide === side}" aria-label="Nghe và học từ ${e(side === "a" ? p.a : p.b)}"><b>${conceal || hiddenWord ? "Nhớ từ này" : e(side === "a" ? p.a : p.b)}</b>${conceal || hiddenWord ? "" : " ♫"}</button><span>${conceal ? "Từ nào đối nghĩa?" : e(side === "a" ? p.av : p.bv)}</span></article>`;
       })
       .join(
         "",

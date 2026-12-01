@@ -148,6 +148,49 @@ for i,p in enumerate(people):
     m=books[-1]['missions'][-1];m['person']=p['id'];m['born']=p['born'];m['role']=p['role'];m['sources']=[{'label':name+' · biography source','url':p['source']}];m['turns'][0]['reply']=p['reply'];m['turns'][1]['reply']=['Many people contribute to discoveries. Keep asking who helped and what evidence supports a claim.','Nhiều người góp sức cho khám phá. Con tiếp tục hỏi ai giúp và bằng chứng nào ủng hộ nhận định.']
 books[-1]['realm']='lives';books[-1]['freeOrder']=True
 
+# A new original A1-A2 chapter joins the Fairy Tales travel trail.
+base.book('goldilocks-garden','Goldilocks and the Three Bears: Garden Quest','Goldilocks và ba chú gấu: Nhiệm vụ khu vườn','Bông · Goldilocks · Baby Bear · Mother Bear · Father Bear · Fairy Godmother',0,'#F1B940','Bông steps through a moonlit story door and meets Goldilocks and the three bears. Together they explore a woodland cottage, compare bowls of porridge and build a garden where every friend can help.~Bông bước qua cánh cửa truyện dưới trăng và gặp Goldilocks cùng ba chú gấu. Các bạn cùng khám phá ngôi nhà trong rừng, so sánh bát cháo và làm khu vườn nơi ai cũng có thể góp sức.')
+
+def goldilocks_scene(id,title,npc,story,fact,build,q,turns):
+    base.scene(id,title,npc,story,fact,build,q[0],q[1],q[2],turns)
+
+goldilocks_scene('gold-map','The golden story map~Bản đồ truyện màu vàng','Goldilocks',
+ 'A golden door opens beside the secret garden. Bông meets Goldilocks, who is looking for a map to the bear family’s woodland cottage.~Cánh cửa vàng mở cạnh khu vườn bí mật. Bông gặp Goldilocks, bạn đang tìm bản đồ đến ngôi nhà trong rừng của gia đình gấu.',
+ 'A map helps explorers find places and plan a safe route.~Bản đồ giúp nhà thám hiểm tìm địa điểm và lên lối đi an toàn.',
+ 'Golden story gate~Cổng truyện vàng',
+ ('What is Goldilocks looking for?~Goldilocks đang tìm gì?',['A map to the cottage~Bản đồ đến ngôi nhà','A spaceship~Tàu vũ trụ','A glass slipper~Giày thủy tinh'],0),[
+ ('Greet Goldilocks and offer to help.~Con chào Goldilocks và đề nghị giúp.','Hello, Goldilocks. I can help you look for the map.~Chào Goldilocks. Mình có thể giúp bạn tìm bản đồ.'),
+ ('Ask where the cottage is.~Con hỏi ngôi nhà ở đâu.','Where is the bear family’s cottage? Can you show me on the map?~Nhà của gia đình gấu ở đâu? Bạn chỉ mình trên bản đồ nhé?'),
+ ('Tell the team how to explore safely.~Con nói với đội cách khám phá an toàn.','Let us stay together and follow the path. We can ask the bears before we go inside.~Mình đi cùng nhau và theo lối mòn nhé. Mình có thể hỏi gia đình gấu trước khi vào nhà.')])
+
+goldilocks_scene('gold-woodland-path','The woodland path~Lối mòn trong rừng','Fairy Godmother',
+ 'Bông, Goldilocks and the Fairy Godmother follow the map through the woods. They find three tall trees, a little bridge and a sign for the bear cottage.~Bông, Goldilocks và bà tiên đỡ đầu theo bản đồ xuyên khu rừng. Các bạn thấy ba cây cao, cây cầu nhỏ và tấm biển chỉ nhà gấu.',
+ 'Woods are land with many trees. A path helps visitors walk without stepping on plants.~Khu rừng có nhiều cây. Lối mòn giúp khách đi mà không giẫm lên cây cỏ.',
+ 'Woodland bridge~Cầu trong rừng',
+ ('What helps the friends follow the map?~Điều gì giúp các bạn đi theo bản đồ?',['A marked path~Lối mòn có đánh dấu','A toy boat~Thuyền đồ chơi','A dark room~Căn phòng tối'],0),[
+ ('Describe one thing you can see in the woods.~Con tả một thứ con thấy trong rừng.','I can see three tall trees beside the path. The little bridge is near the cottage.~Mình thấy ba cây cao cạnh lối đi. Cây cầu nhỏ ở gần ngôi nhà.'),
+ ('Give Goldilocks a direction to the cottage.~Con chỉ Goldilocks đường đến ngôi nhà.','Follow the path to the little bridge, then turn right at the sign.~Đi theo lối mòn đến cây cầu nhỏ rồi rẽ phải ở tấm biển.'),
+ ('Ask the Fairy Godmother to check the route.~Con nhờ bà tiên kiểm tra lối đi.','Could you check the map with us, please? I want our whole team to stay together.~Bà xem bản đồ cùng chúng cháu nhé? Cháu muốn cả đội đi cùng nhau.')])
+
+goldilocks_scene('gold-three-bowls','Three bowls of porridge~Ba bát cháo','Mother Bear',
+ 'The bear family welcomes the explorers to its garden table. Three bowls of porridge are cooling: one is hot, one is warm and one is cool.~Gia đình gấu chào đón các nhà thám hiểm đến bàn ngoài vườn. Ba bát cháo đang nguội dần: một bát nóng, một bát ấm và một bát mát.',
+ 'Porridge is a soft hot breakfast made with oats or another grain and liquid.~Cháo là món ăn sáng nóng, mềm, nấu từ yến mạch hoặc ngũ cốc với chất lỏng.',
+ 'Three-bowl picnic table~Bàn dã ngoại ba bát',
+ ('Which bowl is warm?~Bát nào ấm?',['The bowl in the middle~Bát ở giữa','The biggest tree~Cây to nhất','The blue map~Bản đồ xanh'],0),[
+ ('Ask Mother Bear about the porridge.~Con hỏi mẹ gấu về món cháo.','What is in the three bowls, Mother Bear? They smell delicious.~Trong ba bát có món gì vậy mẹ gấu? Thơm quá ạ.'),
+ ('Compare the warm bowl with the cool bowl.~Con so sánh bát ấm và bát mát.','This porridge is warm. That porridge is cool. I will ask before I taste it.~Bát cháo này ấm. Bát kia mát. Mình sẽ hỏi trước khi nếm.'),
+ ('Choose a polite way to ask for a small taste.~Con xin nếm thử một chút thật lịch sự.','May I try a little porridge, please? I will wait until it is cool enough.~Cháu xin nếm một ít cháo được không ạ? Cháu sẽ chờ đến khi đủ nguội.')])
+
+goldilocks_scene('gold-shared-garden','A garden for every friend~Khu vườn cho mọi người','Baby Bear',
+ 'The friends find an empty patch beside the cottage. They plant flower seeds, place a little bench on the path and share the jobs. Baby Bear waters the first seed.~Các bạn tìm một khoảng đất trống cạnh ngôi nhà. Họ gieo hạt hoa, đặt chiếc ghế nhỏ bên lối đi và chia nhau công việc. Gấu con tưới hạt đầu tiên.',
+ 'Seeds need suitable soil, water and time. Friends can share garden jobs and care for plants gently.~Hạt giống cần đất phù hợp, nước và thời gian. Bạn bè có thể chia việc làm vườn và nhẹ nhàng chăm cây.',
+ 'Three Bears’ shared garden~Khu vườn chung của gia đình gấu',
+ ('What do the friends plant?~Các bạn trồng gì?',['Flower seeds~Hạt hoa','A silver key~Chìa khóa bạc','A toy train~Tàu đồ chơi'],0),[
+ ('Tell Baby Bear which garden job you can do.~Con nói với gấu con mình làm việc vườn nào.','I can water the flower seeds. Then I can help put the tools away.~Mình có thể tưới hạt hoa. Sau đó mình giúp cất dụng cụ.'),
+ ('Invite the bears to share the garden jobs.~Con mời gia đình gấu chia việc trong vườn.','Let us share the jobs. One friend can water, and another can make a clear path.~Mình cùng chia việc nhé. Một bạn tưới cây, bạn khác dọn lối đi.'),
+ ('Retell the adventure in two short sentences.~Con kể lại chuyến phiêu lưu bằng hai câu ngắn.','Bông and Goldilocks followed a map to the cottage. They shared porridge and planted a garden with the bears.~Bông và Goldilocks theo bản đồ đến nhà gấu. Họ cùng ăn cháo và trồng vườn với gia đình gấu.')])
+books[-1]['realm']='fairy'
+
 # Preserve the richer published missions and replies. The legacy builders do
 # not author every field in the current 15 worlds, so merge only new books and
 # replace this story's own generated entry on subsequent builds.
@@ -156,27 +199,37 @@ if prefix in published:
     start=published.index(prefix)+len(prefix)
     existing_books=json.loads(published[start:published.rfind(';')])
     generated={book['id']:book for book in books}
-    new_book=generated.get('secret-garden')
+    generated_ids={'secret-garden','goldilocks-garden'}
+    generated_books={book_id:generated.get(book_id) for book_id in generated_ids}
     merged=[]
     seen=set()
     for existing in existing_books:
-        if existing['id']=='secret-garden' and new_book:
-            merged.append(new_book)
+        book_id=existing['id']
+        if book_id in seen:
+            continue
+        if book_id in generated_books and generated_books[book_id]:
+            merged.append(generated_books[book_id])
         else:
             merged.append(existing)
-        seen.add(existing['id'])
-        if existing['id']=='princess-home' and 'secret-garden' not in seen and new_book:
-            merged.append(new_book)
-            seen.add('secret-garden')
+        seen.add(book_id)
+        if book_id=='princess-home':
+            for inserted_id in ('secret-garden','goldilocks-garden'):
+                candidate=generated_books.get(inserted_id)
+                if candidate and inserted_id not in seen:
+                    merged.append(candidate);seen.add(inserted_id)
+        elif book_id=='secret-garden':
+            candidate=generated_books.get('goldilocks-garden')
+            if candidate and 'goldilocks-garden' not in seen:
+                merged.append(candidate);seen.add('goldilocks-garden')
     for generated_book in books:
         if generated_book['id'] not in seen:
             merged.append(generated_book)
             seen.add(generated_book['id'])
     books=merged
 
-assert len(books)==16
+assert len(books)==17
 missions=[m for b in books for m in b['missions']]
-assert len(missions)==92
-assert len({t['prompt'][0] for m in missions for t in m['turns']})==276
+assert len(missions)==96
+assert len({t['prompt'][0] for m in missions for t in m['turns']})==288
 target.write_text('// Authored bilingual stories and sourced biographical lessons.\nexport const storyBooks = '+json.dumps(books,ensure_ascii=False,indent=1)+';\n')
-print('16 books across the story realms; 92 missions, 276 distinct speaking prompts, 20 sourced lives.')
+print('17 books across the story realms; 96 missions, 288 distinct speaking prompts, 20 sourced lives.')

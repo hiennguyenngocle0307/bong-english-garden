@@ -5509,6 +5509,327 @@ export const storyBooks = [
   "freeOrder": false
  },
  {
+  "id": "goldilocks-garden",
+  "title": [
+   "Goldilocks and the Three Bears: Garden Quest",
+   "Goldilocks và ba chú gấu: Nhiệm vụ khu vườn"
+  ],
+  "cast": "Bông · Goldilocks · Baby Bear · Mother Bear · Father Bear · Fairy Godmother",
+  "art": 0,
+  "colour": "#F1B940",
+  "intro": [
+   "Bông steps through a moonlit story door and meets Goldilocks and the three bears. Together they explore a woodland cottage, compare bowls of porridge and build a garden where every friend can help.",
+   "Bông bước qua cánh cửa truyện dưới trăng và gặp Goldilocks cùng ba chú gấu. Các bạn cùng khám phá ngôi nhà trong rừng, so sánh bát cháo và làm khu vườn nơi ai cũng có thể góp sức."
+  ],
+  "missions": [
+   {
+    "id": "gold-map",
+    "title": [
+     "The golden story map",
+     "Bản đồ truyện màu vàng"
+    ],
+    "npc": "Goldilocks",
+    "story": [
+     "A golden door opens beside the secret garden. Bông meets Goldilocks, who is looking for a map to the bear family’s woodland cottage.",
+     "Cánh cửa vàng mở cạnh khu vườn bí mật. Bông gặp Goldilocks, bạn đang tìm bản đồ đến ngôi nhà trong rừng của gia đình gấu."
+    ],
+    "fact": [
+     "A map helps explorers find places and plan a safe route.",
+     "Bản đồ giúp nhà thám hiểm tìm địa điểm và lên lối đi an toàn."
+    ],
+    "build": [
+     "Golden story gate",
+     "Cổng truyện vàng"
+    ],
+    "quiz": {
+     "q": [
+      "What is Goldilocks looking for?",
+      "Goldilocks đang tìm gì?"
+     ],
+     "options": [
+      [
+       "A map to the cottage",
+       "Bản đồ đến ngôi nhà"
+      ],
+      [
+       "A spaceship",
+       "Tàu vũ trụ"
+      ],
+      [
+       "A glass slipper",
+       "Giày thủy tinh"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "gold-map-0",
+      "prompt": [
+       "Greet Goldilocks and offer to help.",
+       "Con chào Goldilocks và đề nghị giúp."
+      ],
+      "model": [
+       "Hello, Goldilocks. I can help you look for the map.",
+       "Chào Goldilocks. Mình có thể giúp bạn tìm bản đồ."
+      ]
+     },
+     {
+      "id": "gold-map-1",
+      "prompt": [
+       "Ask where the cottage is.",
+       "Con hỏi ngôi nhà ở đâu."
+      ],
+      "model": [
+       "Where is the bear family’s cottage? Can you show me on the map?",
+       "Nhà của gia đình gấu ở đâu? Bạn chỉ mình trên bản đồ nhé?"
+      ]
+     },
+     {
+      "id": "gold-map-2",
+      "prompt": [
+       "Tell the team how to explore safely.",
+       "Con nói với đội cách khám phá an toàn."
+      ],
+      "model": [
+       "Let us stay together and follow the path. We can ask the bears before we go inside.",
+       "Mình đi cùng nhau và theo lối mòn nhé. Mình có thể hỏi gia đình gấu trước khi vào nhà."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gold-woodland-path",
+    "title": [
+     "The woodland path",
+     "Lối mòn trong rừng"
+    ],
+    "npc": "Fairy Godmother",
+    "story": [
+     "Bông, Goldilocks and the Fairy Godmother follow the map through the woods. They find three tall trees, a little bridge and a sign for the bear cottage.",
+     "Bông, Goldilocks và bà tiên đỡ đầu theo bản đồ xuyên khu rừng. Các bạn thấy ba cây cao, cây cầu nhỏ và tấm biển chỉ nhà gấu."
+    ],
+    "fact": [
+     "Woods are land with many trees. A path helps visitors walk without stepping on plants.",
+     "Khu rừng có nhiều cây. Lối mòn giúp khách đi mà không giẫm lên cây cỏ."
+    ],
+    "build": [
+     "Woodland bridge",
+     "Cầu trong rừng"
+    ],
+    "quiz": {
+     "q": [
+      "What helps the friends follow the map?",
+      "Điều gì giúp các bạn đi theo bản đồ?"
+     ],
+     "options": [
+      [
+       "A marked path",
+       "Lối mòn có đánh dấu"
+      ],
+      [
+       "A toy boat",
+       "Thuyền đồ chơi"
+      ],
+      [
+       "A dark room",
+       "Căn phòng tối"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "gold-woodland-path-0",
+      "prompt": [
+       "Describe one thing you can see in the woods.",
+       "Con tả một thứ con thấy trong rừng."
+      ],
+      "model": [
+       "I can see three tall trees beside the path. The little bridge is near the cottage.",
+       "Mình thấy ba cây cao cạnh lối đi. Cây cầu nhỏ ở gần ngôi nhà."
+      ]
+     },
+     {
+      "id": "gold-woodland-path-1",
+      "prompt": [
+       "Give Goldilocks a direction to the cottage.",
+       "Con chỉ Goldilocks đường đến ngôi nhà."
+      ],
+      "model": [
+       "Follow the path to the little bridge, then turn right at the sign.",
+       "Đi theo lối mòn đến cây cầu nhỏ rồi rẽ phải ở tấm biển."
+      ]
+     },
+     {
+      "id": "gold-woodland-path-2",
+      "prompt": [
+       "Ask the Fairy Godmother to check the route.",
+       "Con nhờ bà tiên kiểm tra lối đi."
+      ],
+      "model": [
+       "Could you check the map with us, please? I want our whole team to stay together.",
+       "Bà xem bản đồ cùng chúng cháu nhé? Cháu muốn cả đội đi cùng nhau."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gold-three-bowls",
+    "title": [
+     "Three bowls of porridge",
+     "Ba bát cháo"
+    ],
+    "npc": "Mother Bear",
+    "story": [
+     "The bear family welcomes the explorers to its garden table. Three bowls of porridge are cooling: one is hot, one is warm and one is cool.",
+     "Gia đình gấu chào đón các nhà thám hiểm đến bàn ngoài vườn. Ba bát cháo đang nguội dần: một bát nóng, một bát ấm và một bát mát."
+    ],
+    "fact": [
+     "Porridge is a soft hot breakfast made with oats or another grain and liquid.",
+     "Cháo là món ăn sáng nóng, mềm, nấu từ yến mạch hoặc ngũ cốc với chất lỏng."
+    ],
+    "build": [
+     "Three-bowl picnic table",
+     "Bàn dã ngoại ba bát"
+    ],
+    "quiz": {
+     "q": [
+      "Which bowl is warm?",
+      "Bát nào ấm?"
+     ],
+     "options": [
+      [
+       "The bowl in the middle",
+       "Bát ở giữa"
+      ],
+      [
+       "The biggest tree",
+       "Cây to nhất"
+      ],
+      [
+       "The blue map",
+       "Bản đồ xanh"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "gold-three-bowls-0",
+      "prompt": [
+       "Ask Mother Bear about the porridge.",
+       "Con hỏi mẹ gấu về món cháo."
+      ],
+      "model": [
+       "What is in the three bowls, Mother Bear? They smell delicious.",
+       "Trong ba bát có món gì vậy mẹ gấu? Thơm quá ạ."
+      ]
+     },
+     {
+      "id": "gold-three-bowls-1",
+      "prompt": [
+       "Compare the warm bowl with the cool bowl.",
+       "Con so sánh bát ấm và bát mát."
+      ],
+      "model": [
+       "This porridge is warm. That porridge is cool. I will ask before I taste it.",
+       "Bát cháo này ấm. Bát kia mát. Mình sẽ hỏi trước khi nếm."
+      ]
+     },
+     {
+      "id": "gold-three-bowls-2",
+      "prompt": [
+       "Choose a polite way to ask for a small taste.",
+       "Con xin nếm thử một chút thật lịch sự."
+      ],
+      "model": [
+       "May I try a little porridge, please? I will wait until it is cool enough.",
+       "Cháu xin nếm một ít cháo được không ạ? Cháu sẽ chờ đến khi đủ nguội."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gold-shared-garden",
+    "title": [
+     "A garden for every friend",
+     "Khu vườn cho mọi người"
+    ],
+    "npc": "Baby Bear",
+    "story": [
+     "The friends find an empty patch beside the cottage. They plant flower seeds, place a little bench on the path and share the jobs. Baby Bear waters the first seed.",
+     "Các bạn tìm một khoảng đất trống cạnh ngôi nhà. Họ gieo hạt hoa, đặt chiếc ghế nhỏ bên lối đi và chia nhau công việc. Gấu con tưới hạt đầu tiên."
+    ],
+    "fact": [
+     "Seeds need suitable soil, water and time. Friends can share garden jobs and care for plants gently.",
+     "Hạt giống cần đất phù hợp, nước và thời gian. Bạn bè có thể chia việc làm vườn và nhẹ nhàng chăm cây."
+    ],
+    "build": [
+     "Three Bears’ shared garden",
+     "Khu vườn chung của gia đình gấu"
+    ],
+    "quiz": {
+     "q": [
+      "What do the friends plant?",
+      "Các bạn trồng gì?"
+     ],
+     "options": [
+      [
+       "Flower seeds",
+       "Hạt hoa"
+      ],
+      [
+       "A silver key",
+       "Chìa khóa bạc"
+      ],
+      [
+       "A toy train",
+       "Tàu đồ chơi"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "gold-shared-garden-0",
+      "prompt": [
+       "Tell Baby Bear which garden job you can do.",
+       "Con nói với gấu con mình làm việc vườn nào."
+      ],
+      "model": [
+       "I can water the flower seeds. Then I can help put the tools away.",
+       "Mình có thể tưới hạt hoa. Sau đó mình giúp cất dụng cụ."
+      ]
+     },
+     {
+      "id": "gold-shared-garden-1",
+      "prompt": [
+       "Invite the bears to share the garden jobs.",
+       "Con mời gia đình gấu chia việc trong vườn."
+      ],
+      "model": [
+       "Let us share the jobs. One friend can water, and another can make a clear path.",
+       "Mình cùng chia việc nhé. Một bạn tưới cây, bạn khác dọn lối đi."
+      ]
+     },
+     {
+      "id": "gold-shared-garden-2",
+      "prompt": [
+       "Retell the adventure in two short sentences.",
+       "Con kể lại chuyến phiêu lưu bằng hai câu ngắn."
+      ],
+      "model": [
+       "Bông and Goldilocks followed a map to the cottage. They shared porridge and planted a garden with the bears.",
+       "Bông và Goldilocks theo bản đồ đến nhà gấu. Họ cùng ăn cháo và trồng vườn với gia đình gấu."
+      ]
+     }
+    ]
+   }
+  ],
+  "realm": "fairy"
+ },
+ {
   "id": "great-lives",
   "title": [
    "People Who Changed Ideas",

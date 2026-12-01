@@ -1,4 +1,4 @@
-import {pictureLessonLinks} from "./picture-lesson-links.js?v=kids-levels-20261130-r1";
+import {pictureLessonLinks} from "./picture-lesson-links.js?v=opposites-150-20261201-r1";
 import {duePracticeLessons} from './practice-memory.js';
 import {downloadLessonPptx} from './lesson-pptx.js';
 import {lessonAudioCache} from './audio-cache.js';
