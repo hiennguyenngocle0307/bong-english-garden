@@ -3,7 +3,7 @@ import {createPhoneApp} from './phone-app.js?v=realms-mp3-20261129';
 import {createParentReports} from './parent-reports.js';
 import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
-import {createStoryWorld} from './story-world.js?v=kids-levels-20261130-r1';
+import {createStoryWorld} from './story-world.js?v=layout-reading-20261201-r1';
 import {sanitizeStoryState} from './story-state.js?v=kids-levels-20261130-r1';
 import {createPrincessWorld} from './princess-world.js?v=space-team-20261201-r1';
 import {createPrincessSalon} from './princess-salon.js';
@@ -17,7 +17,7 @@ import {createEverybodyWorksheets,sanitizeWorksheetState,migrateWorksheetState} 
 import {createEverybody} from './everybody.js?v=kids-levels-20261130-r1';
 import {createPractice} from './practice.js';
 import { createListening } from './listening.js';
-import { createCoach } from './coach.js?v=kids-levels-20261130-r1';
+import { createCoach } from './coach.js?v=layout-reading-20261201-r1';
 import { createPresentations } from './presentations.js?v=kids-levels-20261130-r1';
 import { createShadowing } from './shadowing.js';
 import { createExamController } from './exam.js?v=kids-levels-20261130-r1';

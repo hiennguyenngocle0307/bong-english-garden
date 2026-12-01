@@ -6,6 +6,7 @@ import {speechFeedbackHTML} from './speech-feedback.js';
 import {
   createStoryReader,
   readerWords,
+  readingSentences,
   readerEditions,
 } from "./story-reader.js?v=kids-levels-20261130-r1";
 import { createPictureActivities } from "./story-picture-activities.js?v=kids-levels-20261130-r1";
@@ -52,7 +53,7 @@ import {
   renderSpelling,
   storyAudioPanel,
   portraitCredit,
-} from "./story-learning-ui.js?v=kids-levels-20261130-r1";
+} from "./story-learning-ui.js?v=layout-reading-20261201-r1";
 import {
   readingScore,
   spellingScenes,
@@ -102,6 +103,7 @@ export function createStoryWorld(ctx) {
     nearbyId = null,
     lifeTab = "story",
     readingQuestion = 0,
+    lifeLineIndex = -1,
     spellChoice = null,
     mapSave = null;
   let liveDraft='',liveSpeechStatus='';
@@ -789,6 +791,7 @@ export function createStoryWorld(ctx) {
     }
     cancelMedia();
     mission = missionForLevel(m,storyLevel(state.learning));
+    lifeLineIndex = -1;
     state.ui.activeMission = m.id;
     lifeTab = state.learning.reading[id]?.tab || "story";
     readingQuestion = state.learning.reading[id]?.question || 0;
@@ -840,7 +843,7 @@ export function createStoryWorld(ctx) {
     let task = "";
     if (phase === "read")
       task = mission.person
-        ? renderLifeLesson(mission, state, lifeTab, readingQuestion) +
+        ? renderLifeLesson(mission, state, lifeTab, readingQuestion, lifeLineIndex) +
           sourceLinks(mission)
         : `<div class="story-task-copy"><button class="story-open-canonical" data-action="story-open-book" data-book="${book.id}">📖 Câu chuyện của ${e(mission.npc)} · mở sách tranh</button><span class="story-eyebrow">TRANG TRUYỆN ${position} · ${e(mission.npc)}</span>${pair(mission.story, "p", "story-narrative")}${storyAudioPanel(mission)}<div class="story-knowledge"><b>MỘT ĐIỀU CON KHÁM PHÁ</b>${pair(mission.fact)}</div>${sourceLinks(mission)}<button class="story-primary" data-action="story-read">Con đã hiểu · Nhận nhiệm vụ</button></div>`;
     else if (phase === "quiz")
@@ -1733,6 +1736,20 @@ export function createStoryWorld(ctx) {
       return;
     }
     if (!mission) return;
+    if (name === "story-life-line" && mission.person) {
+      const lines = mission.story[0].split("\n\n").flatMap(readingSentences);
+      const i = Number(b.dataset.index);
+      if (Number.isInteger(i) && lines[i]) {
+        lifeLineIndex = i;
+        showMission();
+        voice(lines[i]);
+      }
+      return;
+    }
+    if (name === "story-life-word" && mission.person) {
+      voice(b.dataset.word || "", "en");
+      return;
+    }
     if (name === "story-life-tab") {
       if (["story", "virtue", "test"].includes(b.dataset.tab)) {
         lifeTab = b.dataset.tab;

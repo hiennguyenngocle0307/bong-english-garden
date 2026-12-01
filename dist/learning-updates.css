@@ -12,3 +12,76 @@
 
 #app-music-panel header [data-action=music-minimize]{font-size:.875rem;width:auto;padding:6px 9px;white-space:nowrap}#app-music-panel.is-mini{width:min(350px,calc(100vw - 24px));padding:10px}#app-music-panel.is-mini .app-music-tracks,#app-music-panel.is-mini .app-music-controls,#app-music-panel.is-mini #app-music-status,#app-music-panel.is-mini #app-music-source,#app-music-panel.is-mini .app-music-copy,#app-music-panel.is-mini header small{display:none}#app-music-panel.is-mini h2{font-size:1rem;margin:0}#app-music-panel.is-mini header{margin-bottom:8px}#app-music-panel.is-mini #app-music-video{min-height:200px}
 #app-music-panel .app-music-tracks{max-height:240px;overflow:auto;overscroll-behavior:contain;border-top:1px solid #ddd5ed;border-bottom:1px solid #ddd5ed;margin:10px 0}#app-music-panel .app-music-controls{position:sticky;top:0;z-index:1;background:#fff;padding:8px 0}#app-music-panel .app-music-personal summary{font-weight:750;cursor:pointer;padding:12px 0;color:#685178}#app-music-panel button{min-height:40px}
+
+/* Keep life-reading portraits, story vocabulary and answer text clear. */
+.is-dialogue .life-reading-panel .story-task-layout{grid-template-columns:minmax(255px,28%) minmax(0,1fr)}
+.is-dialogue .life-reading-panel .story-task-scene{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:18px 14px;overflow:auto}
+.is-dialogue .life-reading-panel .story-npc{position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding:0}
+.is-dialogue .life-reading-panel .story-npc>.story-life-photo{display:block;width:min(100%,260px);height:min(38dvh,320px);object-fit:contain;object-position:center;background:#fff;border:4px solid #fff;border-radius:18px}
+.is-dialogue .life-reading-panel .story-npc>span{max-width:100%;font-size:1.2rem;line-height:1.35;text-align:center;color:#36546e;text-shadow:none}
+.is-dialogue .life-reading-panel .story-life-born{font-size:.9rem;line-height:1.4;color:#62798e}
+.is-dialogue .life-reading-panel .story-photo-credit{max-width:100%;background:#ffffffd9;border-radius:10px}
+.is-dialogue .life-reading-panel .story-build-tag{display:none}
+.is-dialogue .life-reading-panel .story-task-work{min-width:0}
+.life-reading-panel .story-life-sentence{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start;margin:0 0 11px;padding:7px 9px;border-left:4px solid transparent;border-radius:10px;overflow-wrap:anywhere}
+.life-reading-panel .story-life-sentence.is-current{background:#fff0ad;border-left-color:#edac32;box-shadow:0 2px 0 #edac3230}
+.story-app .story-life-line-play{width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border:1px solid #d8c2ef;border-radius:9px;background:#f4eaff;color:#71449d;font-weight:900}
+.life-reading-panel .story-life-sentence .reader-word-context{min-width:0;line-height:1.8}
+.story-life-vocabulary{margin:22px 0;padding:18px;border:1px solid #d7c6e8;border-radius:18px;background:linear-gradient(115deg,#eef8ff,#fff7d9)}
+.story-life-vocabulary>h3{font-size:1.15rem;color:#59416f;margin:0 0 5px}
+.story-life-vocabulary>p{font-size:.9rem;color:#748499;margin:0 0 12px}
+.story-life-vocabulary>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.story-app .story-life-vocabulary>div>button{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:9px;text-align:left;min-width:0;min-height:72px;padding:10px;border:1px solid #d8c7e8;border-radius:14px;background:#fff;box-shadow:0 3px 0 #d9c7e855}
+.story-life-vocabulary>div>button>span{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#f2e8ff;font-size:1.65rem}
+.story-life-vocabulary>div>button>b{font-size:.95rem;color:#4e6078;overflow-wrap:anywhere}
+.story-life-vocabulary>div>button>small{font-size:.85rem;color:#75869a;line-height:1.35;overflow-wrap:anywhere}
+.story-reading-options button{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;width:100%;min-width:0;height:auto;white-space:normal;overflow-wrap:anywhere}
+.story-reading-options .story-reading-option-letter{background:#edf4f9;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;color:#56718c;font-weight:800}
+.story-reading-option-copy{display:grid;gap:4px;min-width:0;line-height:1.5;overflow-wrap:anywhere}
+.story-reading-option-copy .story-en,.story-reading-option-copy .story-vi{display:block;min-width:0;overflow-wrap:anywhere;white-space:normal}
+.story-reading-option-copy .story-vi{font-size:.95rem;color:#677f93}
+
+/* Opposite-card actions stay below a scrollable activity instead of covering it. */
+.picture-opposites-focused{height:100%;min-height:0;overflow:hidden}
+.picture-opposites-focused>header,.picture-opposites-focused>.opposite-task-tabs,.picture-opposites-focused>footer{flex:none}
+.opposite-focused-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.picture-opposites-focused>footer{position:sticky;bottom:0;z-index:4;background:#fff;padding:12px 0 2px;border-top:1px solid #dfd1ed;box-shadow:0 -8px 18px #ffffffed}
+.opposite-focused-task,.opposite-focused-body>.opposite-card-pair{min-width:0}
+@media(max-width:900px){.opposite-focused-body{display:flex;flex-direction:column;gap:12px}.opposite-focused-body>.opposite-card-pair{width:100%;max-width:550px;margin:0 auto 12px}.opposite-focused-task{overflow:visible}.picture-opposites-focused>footer{position:sticky;bottom:0;flex-wrap:wrap}}
+
+/* Speaking Parts use a full-width picture and a simple step bar beneath it. */
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"]{display:flex;flex-direction:column;align-items:stretch;gap:12px;overflow:auto;overscroll-behavior:contain;padding:14px clamp(10px,2vw,28px)}
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .coach-task-sheet{flex:none;min-height:0;overflow:visible;width:100%;box-sizing:border-box}
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .studio-task-heading,
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .coach-examiner,
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .studio-picture-nav{flex:none}
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .coach-picture-grid{display:block;flex:none;width:100%;height:auto;min-height:0;max-height:none;overflow:visible}
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .coach-picture-grid figure{height:clamp(280px,54dvh,620px);max-height:none;width:100%;min-height:0;display:flex;justify-content:center}
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .coach-picture-grid .coach-source{display:block;flex:none;width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;background:#f7f9fc}
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .coach-learning-layout{flex:none;min-height:480px;width:100%;display:flex;flex-direction:column;gap:10px}
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .studio-pane-nav{position:sticky;top:0;z-index:5;box-shadow:0 3px 10px #29364a18}
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .studio-pane-content{flex:none;height:min(62dvh,640px);min-height:420px}
+.coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .studio-pane{min-height:0}
+@media(max-width:760px){
+ .is-dialogue .life-reading-panel .story-task-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:96px minmax(0,1fr)}
+ .is-dialogue .life-reading-panel .story-task-scene{height:96px;max-height:96px;min-height:96px;overflow:hidden;padding:6px 10px;display:flex;flex-direction:row;justify-content:flex-start;align-items:center}
+ .is-dialogue .life-reading-panel .story-npc{width:100%;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:0}
+ .is-dialogue .life-reading-panel .story-npc>.story-life-photo{width:58px;height:78px;flex:none;border-width:2px;border-radius:10px}
+ .is-dialogue .life-reading-panel .story-npc>span{font-size:.95rem;text-align:left}
+ .is-dialogue .life-reading-panel .story-life-born{margin-left:auto;max-width:95px;text-align:right;font-size:.75rem}
+ .is-dialogue .life-reading-panel .story-photo-credit{display:none}
+ .story-life-vocabulary{padding:13px;margin:16px 0}
+ .story-life-vocabulary>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .story-app .story-life-vocabulary>div>button{min-height:66px;padding:8px;grid-template-columns:34px minmax(0,1fr);column-gap:7px}
+ .story-life-vocabulary>div>button>span{width:34px;height:34px;font-size:1.35rem}
+ .coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"]{display:flex;overflow:auto;padding:8px;gap:10px}
+ .coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .coach-task-sheet{max-height:none;min-height:0;margin:0;padding:14px;overflow:visible}
+ .coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .coach-picture-grid figure{height:clamp(260px,43dvh,480px)}
+ .coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .coach-learning-layout{min-height:440px}
+ .coach-studio:not(.studio-personal) .coach-workspace[data-skill="speaking"] .studio-pane-content{height:65dvh;min-height:390px}
+}
+
+/* Give the story illustration a real page-sized area, especially on phones. */
+.story-app .reader-open-book{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.story-app .reader-character.has-source-image{display:none}
+@media(max-width:700px){.story-app .reader-open-book{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(230px,35dvh) minmax(0,1fr)}.story-app .reader-illustration{min-height:230px}.story-app .reader-character.has-source-image{display:none}}
