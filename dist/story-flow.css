@@ -4,3 +4,106 @@
 .story-map-board{position:absolute;inset:0;margin:auto;width:100%;height:100%;max-width:calc(100cqh * 1.47059);max-height:calc(100cqw / 1.47059);transform-origin:center;transition:transform .7s ease-in-out}.story-map-board>.story-hotspots{max-width:none;max-height:none}.story-map-tools{display:flex;gap:6px;align-items:center;flex:none}.story-app .story-map-tools button{font-size:.875rem;padding:5px 9px;min-height:34px}.story-map-hint>span{flex:1}.story-app .story-map-hint>button{font-size:.875rem}
 @media(max-width:600px){.story-map-hint{gap:5px;padding:5px 7px}.story-map-tools{gap:5px}.story-app .story-map-tools button{font-size:.875rem;padding:5px 7px}.story-app .story-map-hint>button{font-size:.875rem;padding:5px 7px}}
 @media(prefers-reduced-motion:reduce){.story-map-board{transition:none}}
+
+/* Give the princess and Doraemon adventures the same roomy, walkable feel as
+   Bông's town: the illustrated world is the stage, while controls float over it. */
+.story-map-layout{position:relative;display:block;height:100%;padding:10px;overflow:hidden}
+.story-scene{position:absolute;inset:10px;overflow:hidden;border:3px solid #ffffffd9;border-radius:26px;box-shadow:0 12px 36px #233d6240;background:#a7d4e4}
+.realm-fairy .story-scene{border-color:#fff4d9;box-shadow:0 12px 38px #92577538}
+.realm-doraemon .story-scene{border-color:#d9fbff;box-shadow:0 12px 38px #176ea63c}
+.story-map{position:absolute;inset:0;flex:none;min-height:0;overflow:hidden;background:linear-gradient(145deg,#5fc5e3,#ffe0a3 54%,#7fd6a5)}
+.story-map-board{width:100%;height:100%;max-width:none;max-height:none;border-radius:inherit;overflow:hidden}
+.story-map-board>.story-map-art{width:100%;height:100%;object-fit:fill;filter:saturate(1.12) contrast(1.03)}
+.story-map-board>.story-hotspots{max-width:none;max-height:none}
+.story-map:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#173d631c 0%,transparent 26%,transparent 76%,#173d6333 100%);box-shadow:inset 0 0 65px #23436c30;z-index:1}
+.story-map-lights .map-firefly{filter:drop-shadow(0 0 9px #fff5bc);opacity:.95}
+.story-scene-title{position:absolute;z-index:6;top:13px;left:14px;right:14px;width:max-content;max-width:calc(100% - 28px);min-height:58px;border:1px solid #ffffffd9;border-radius:18px;padding:7px 10px;background:#fffdf0eF;box-shadow:0 5px 18px #2747693b;backdrop-filter:blur(10px)}
+.story-scene-title>div{min-width:140px}
+.story-scene-title b{color:#315375}
+.realm-fairy .story-scene-title b{color:#8b4a74}
+.realm-doraemon .story-scene-title b{color:#08799c}
+.story-scene-title .story-map-expand{background:#e9f7fb}
+.story-cast-strip{position:absolute;z-index:6;top:80px;left:16px;right:16px;width:max-content;max-width:min(72%,900px);min-height:0;height:68px;margin:0;padding:5px 8px;border:1px solid #ffffffd9;border-radius:17px;background:#ffffffd9;box-shadow:0 5px 18px #27476932;backdrop-filter:blur(9px)}
+.story-cast-strip>button{min-height:52px;border-radius:13px;background:#fffefa}
+.story-cast-strip>button>svg{width:34px;height:50px}
+.story-cast-strip b{font-size:.78rem}
+.story-map-hint{position:absolute;z-index:6;left:0;right:0;bottom:0;min-height:48px;padding:5px 12px;background:#173a63d9;color:#fff;font-size:.78rem;backdrop-filter:blur(8px)}
+.story-map-hint button{background:#ffffffed;color:#355875}
+.story-touch-pad{z-index:7;left:18px;bottom:60px;filter:drop-shadow(0 4px 7px #1e416644)}
+.story-touch-pad button{min-height:48px;width:48px;border-radius:15px;background:#fff8e8eF;border:2px solid #fff;box-shadow:0 4px 0 #be9b5d88;color:#476681;font-size:1.15rem}
+.story-app .story-interact{z-index:7;right:350px;bottom:62px;background:#fff8e8f2;border:2px solid #e7c56f;color:#71552e}
+.story-mission-card{position:absolute;z-index:6;right:20px;bottom:62px;width:clamp(275px,23vw,360px);max-height:55%;padding:17px;border:2px solid #ffffffed;border-radius:22px;background:#fffdf0ec;box-shadow:0 10px 30px #183d5c4a;backdrop-filter:blur(10px)}
+.story-mission-card .story-map-thumb{display:none}
+.story-mission-card .story-eyebrow{color:#a36a84}
+.story-mission-card h2{font-size:1.45rem;color:#345471}
+.realm-fairy .story-mission-card h2{color:#915277}
+.realm-doraemon .story-mission-card h2{color:#0b7896}
+.story-mission-card .story-primary{flex:none}
+.story-mission-card .story-secondary{flex:none}
+.story-mission-card .story-mission-steps{gap:6px;margin:8px 0 12px}
+.story-mission-card .story-mission-steps>span{font-size:.78rem}
+.story-place{min-width:86px;transition:transform .18s,filter .18s}
+.story-place:hover{transform:translate(-50%,-56%) scale(1.07);filter:drop-shadow(0 7px 8px #1c36564d)}
+.story-place.available{outline-color:#fff2a9;box-shadow:0 0 0 4px #e7a94888,0 5px 16px #1836504a}
+.story-place.complete{background:#e7fff0ed;border-color:#83be98}
+.story-actors{z-index:4;filter:drop-shadow(0 8px 7px #14345455)}
+.story-map-layout.expanded .story-mission-card{display:none}
+
+.story-realm-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1480px;gap:22px}
+.story-app .story-realm-gate{position:relative;min-height:260px;border:2px solid #ffffffc9;box-shadow:0 12px 28px #263e5a23}
+.story-realm-gate>.story-atlas{position:absolute;inset:0;aspect-ratio:auto;filter:saturate(1.14)}
+.story-realm-gate>.story-atlas:after{background:linear-gradient(90deg,#182e4e08 10%,#fffdf2f0 48%,#fffdf2f2 100%);box-shadow:none}
+.story-realm-gate>div:last-child{position:relative;z-index:1;width:min(56%,470px);margin-left:auto;padding:22px 24px 20px 12px}
+.story-realm-gate h2{font-size:clamp(1.35rem,2vw,2rem)}
+.story-realm-gate h3{font-size:1.1rem}
+.story-realm-gate[data-realm="fairy"] b{background:#9a5d86}
+.story-realm-gate[data-realm="doraemon"] b{background:#167f9d}
+.story-realm-gate[data-realm="bong"] b{background:#458569}
+
+@media(max-width:900px){
+ .story-map-layout{padding:5px}
+ .story-scene{inset:5px;border-radius:18px}
+ .story-cast-strip{max-width:calc(100% - 24px);top:74px;left:12px;right:12px;height:59px}
+ .story-scene-title{top:9px;left:9px;right:9px;max-width:calc(100% - 18px);min-height:50px}
+ .story-scene-title b{font-size:.95rem}
+ .story-map-hint{min-height:42px;font-size:.7rem}
+ .story-touch-pad{left:12px;bottom:52px}
+ .story-touch-pad button{width:42px;min-height:42px}
+ .story-app .story-interact{right:12px;bottom:220px}
+ .story-mission-card{right:12px;bottom:50px;width:min(340px,52vw);max-height:34%;padding:11px;border-radius:16px}
+ .story-mission-card h2{font-size:1.05rem;margin:3px 0}
+ .story-mission-card .story-mission-steps,.story-mission-card .story-small,.story-mission-card>p,.story-mission-card .story-secondary{display:none}
+ .story-mission-card>.story-primary{font-size:.75rem;min-height:38px;padding:6px 8px}
+ .story-realm-grid{grid-template-columns:1fr;gap:14px}
+ .story-app .story-realm-gate{min-height:210px}
+}
+@media(max-width:600px){
+ .story-map-layout{padding:3px}
+ .story-scene{inset:3px;border-width:2px;border-radius:15px}
+ .story-scene-title{top:6px;left:6px;right:6px;min-height:43px;gap:4px;padding:4px 6px}
+ .story-scene-title>div{min-width:90px}
+ .story-scene-title>button{max-width:72px;font-size:.65rem;padding:4px 5px}
+ .story-scene-title .story-map-expand{max-width:64px}
+ .story-cast-strip{top:57px;left:7px;right:7px;height:48px;max-width:calc(100% - 14px);gap:3px;padding:3px 5px}
+ .story-cast-strip>button{min-height:38px;gap:3px;padding:2px 5px}
+ .story-cast-strip>button>svg{width:24px;height:34px}
+ .story-cast-strip b{font-size:.65rem}
+ .story-map-hint{min-height:36px;padding:3px 5px;font-size:.58rem}
+ .story-map-hint .story-map-tools button,.story-map-hint>button{font-size:.6rem;min-height:28px;padding:3px 5px}
+ .story-touch-pad{left:7px;bottom:44px;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,34px)}
+ .story-touch-pad button{width:34px;min-height:34px;border-radius:11px;padding:2px;font-size:.9rem}
+ .story-app .story-interact{right:7px;bottom:172px;font-size:.7rem;min-height:34px;padding:5px 7px}
+ .story-mission-card{right:6px;bottom:42px;width:min(250px,55vw);max-height:24%;padding:7px;border-width:1px}
+ .story-mission-card .story-eyebrow{font-size:.5rem}
+ .story-mission-card h2{font-size:.78rem}
+ .story-mission-card>.story-primary{font-size:.62rem;min-height:30px;padding:4px 5px}
+ .story-place{min-width:58px;padding:3px 5px!important}
+ .story-place b{font-size:.55rem}
+ .story-place small{display:none}
+ .story-realm-gate>.story-atlas:after{background:linear-gradient(90deg,#182e4e08 0%,#fffdf2e0 65%,#fffdf2ed 100%)}
+ .story-realm-gate>div:last-child{width:65%;padding:13px 12px 13px 3px}
+ .story-realm-gate h2{font-size:1.15rem}
+ .story-realm-gate h3{font-size:.85rem}
+ .story-realm-gate p{font-size:.72rem}
+ .story-realm-gate b{padding:7px 9px;font-size:.72rem}
+}

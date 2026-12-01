@@ -49,7 +49,7 @@ export function scenicMap(book, completed, points) {
         : book.realm === "fairy"
           ? "#f0c16c"
           : "#78dab7";
-  return `<svg viewBox="0 0 1000 680" class="story-map-art detailed-map" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><svg viewBox="${a.x} ${a.y} ${a.w} ${a.h}" width="1000" height="680" preserveAspectRatio="xMidYMid slice"><image href="${a.src}" width="${a.iw}" height="${a.ih}"/></svg><g class="story-map-lights">${[
+  return `<svg viewBox="0 0 1000 680" class="story-map-art detailed-map" preserveAspectRatio="none" aria-hidden="true"><svg viewBox="${a.x} ${a.y} ${a.w} ${a.h}" width="1000" height="680" preserveAspectRatio="xMidYMid slice"><image href="${a.src}" width="${a.iw}" height="${a.ih}"/></svg><g class="story-map-lights">${[
     [18, 87],
     [78, 82],
     [53, 44],
