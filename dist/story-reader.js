@@ -11,7 +11,7 @@ import {
 import {
   storyEditions,
   readerGlossary,
-} from "./story-reader-content.js?v=fairy-storybook-20261201-r1";
+} from "./story-reader-content.js?v=fairy-storybook-20261201-r2";
 import { storyReaderAudio } from "./story-reader-audio.js?v=fairy-storybook-20261201-r1";
 import { storyAudio } from "./story-audio.js";
 import { readerProgress } from "./story-reader-state.js?v=kids-levels-20261130-r1";

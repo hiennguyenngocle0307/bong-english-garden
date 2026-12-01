@@ -270,6 +270,46 @@ export const storyEditions = {
 
 };
 
+// Full-page picture-book art and numbered story beats for the classic fairy tales.
+const fairyPagePanels = {
+  cinderella: [
+    ["1. A Wish for the Ball ✨", "1. Ước mơ đến dạ hội", "Cinderella works in a warm kitchen while a royal invitation arrives.", "Lọ Lem làm việc trong căn bếp ấm cúng khi thiệp mời hoàng gia được gửi đến.", [["kitchen", "nhà bếp"], ["invitation", "thiệp mời"]]],
+    ["2. A Fairy Godmother 🪄", "2. Bà tiên đỡ đầu", "A kind fairy arrives with a glowing wand and helps Cinderella prepare.", "Bà tiên tốt bụng xuất hiện cùng cây đũa phép phát sáng và giúp Lọ Lem chuẩn bị.", [["fairy", "bà tiên"], ["wand", "đũa phép"]]],
+    ["3. The Midnight Carriage 🎃", "3. Cỗ xe lúc nửa đêm", "A pumpkin becomes a carriage. Cinderella remembers the midnight warning.", "Quả bí ngô hóa thành cỗ xe. Lọ Lem nhớ lời dặn về lúc nửa đêm.", [["carriage", "xe ngựa"], ["midnight", "nửa đêm"]]],
+    ["4. A Dance at the Palace 💃", "4. Điệu nhảy trong cung điện", "Cinderella and the prince dance beneath the palace lights.", "Lọ Lem và hoàng tử khiêu vũ dưới ánh đèn cung điện.", [["palace", "cung điện"], ["dance", "điệu nhảy"]]],
+    ["5. The Glass Slipper 👠", "5. Chiếc giày thủy tinh", "The prince finds the slipper, and it fits Cinderella just right.", "Hoàng tử tìm được chiếc giày, và nó vừa khít chân Lọ Lem.", [["slipper", "chiếc giày"], ["fits", "vừa vặn"]]],
+    ["6. A New Beginning 🏰", "6. Một khởi đầu mới", "Cinderella tells her story and chooses a kind, welcoming home.", "Lọ Lem kể câu chuyện của mình và chọn mái nhà tử tế, luôn chào đón mọi người.", [["chooses", "lựa chọn"], ["welcome", "chào đón"]]],
+  ],
+  "rose-castle": [
+    ["1. A Castle Under a Spell 🏰", "1. Lâu đài bị phù phép", "Belle visits an enchanted castle and meets a lonely Beast.", "Belle đến lâu đài bị phù phép và gặp Beast cô đơn.", [["castle", "lâu đài"], ["guest", "vị khách"]]],
+    ["2. The Enchanted Rose 🌹", "2. Bông hồng phép thuật", "A rose loses one petal at a time beneath its glass cover.", "Bông hồng rụng từng cánh bên dưới chiếc chuông kính.", [["rose", "bông hồng"], ["petal", "cánh hoa"]]],
+    ["3. Learning to Listen 💬", "3. Học cách lắng nghe", "Belle asks Beast to speak kindly. Beast listens and tries again.", "Belle đề nghị Beast nói tử tế. Beast lắng nghe và thử lại.", [["kindly", "một cách tử tế"], ["listen", "lắng nghe"]]],
+    ["4. Books and Shared Meals 📚", "4. Đọc sách và cùng dùng bữa", "Belle and Beast share books and meals. Beast lets Belle visit her father.", "Belle và Beast cùng đọc sách, dùng bữa. Beast để Belle đến thăm cha.", [["share", "chia sẻ"], ["father", "cha"]]],
+    ["5. Belle Comes Back 💛", "5. Belle quay trở lại", "Belle returns to the castle and tells Beast that she cares.", "Belle quay lại lâu đài và nói với Beast rằng cô quan tâm đến bạn.", [["returns", "trở lại"], ["cares", "quan tâm"]]],
+    ["6. Kindness Blooms 🌸", "6. Lòng tốt nở hoa", "The spell lifts. Belle and Beast celebrate kindness and a fresh start.", "Lời nguyền tan biến. Belle và Beast mừng lòng tốt cùng khởi đầu mới.", [["kindness", "lòng tốt"], ["celebrate", "ăn mừng"]]],
+  ],
+  "sleeping-beauty": [
+    ["1. A Gift for Aurora 🎁", "1. Món quà cho Aurora", "Fairies bring bright gifts to baby Aurora in the royal nursery.", "Các bà tiên mang quà rực rỡ đến phòng em bé Aurora trong cung điện.", [["fairies", "các bà tiên"], ["gift", "món quà"]]],
+    ["2. A Spindle and a Promise 🪄", "2. Con thoi và lời hứa", "A spindle brings a sleeping spell. A kind fairy promises to help.", "Con thoi tạo ra lời nguyền ngủ. Bà tiên tốt bụng hứa sẽ giúp.", [["spindle", "con thoi"], ["promise", "lời hứa"]]],
+    ["3. The Quiet Forest 🌲", "3. Khu rừng yên tĩnh", "Aurora rests safely while friendly fairies watch nearby.", "Aurora nghỉ ngơi an toàn, các bà tiên tốt bụng ở gần trông nom.", [["forest", "khu rừng"], ["safely", "an toàn"]]],
+    ["4. A Brave Friend Arrives 🐎", "4. Người bạn dũng cảm đến", "A brave prince follows a safe path through the forest.", "Hoàng tử dũng cảm đi theo lối an toàn xuyên khu rừng.", [["brave", "dũng cảm"], ["path", "lối đi"]]],
+    ["5. Aurora Wakes 🌤️", "5. Aurora tỉnh giấc", "The spell ends. Aurora wakes, and her friends welcome her.", "Phép thuật kết thúc. Aurora tỉnh giấc, các bạn vui mừng đón cô.", [["wakes", "tỉnh giấc"], ["welcome", "chào đón"]]],
+    ["6. A Kingdom in Bloom 🌷", "6. Vương quốc nở hoa", "Aurora and her friends explore the sunny garden together.", "Aurora và các bạn cùng khám phá khu vườn ngập nắng.", [["kingdom", "vương quốc"], ["garden", "khu vườn"]]],
+  ],
+};
+for (const [storyId, panels] of Object.entries(fairyPagePanels)) {
+  storyEditions[storyId].pages.forEach((pg, index) => {
+    const [title, titleVi, alt, altVi, vocabulary] = panels[index];
+    Object.assign(pg, {
+      sectionTitle: [title, titleVi],
+      image: `assets/fairy-stories/${storyId}-page-${index + 1}.svg`,
+      imageAlt: [alt, altVi],
+      storyCharacter: storyId === "rose-castle" ? "Belle & Beast" : storyId === "cinderella" ? "Cinderella & Fairy Godmother" : "Aurora & the Fairies",
+      vocabulary,
+    });
+  });
+}
+
 // Token meanings are reviewed for the senses used in these reader editions.
 const glossaryRows = `
 a an|một
