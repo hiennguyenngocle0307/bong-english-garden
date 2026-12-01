@@ -14,7 +14,9 @@ for name,target,source,kind in [('story-reader-levels.json',readers,base['reader
  for level in ['a1','b1']:
   out=target.setdefault(level,{})
   for id,d in data.get(level,{}).items():
-   assert id in source,id
+   if id not in source:
+    if opts.partial:continue
+    assert id in source,id
    if kind=='reader' and not d.get('pages') and opts.partial:continue
    if kind=='reader':
     assert len(d['pages'])==len(source[id]['pages']),id+' pages'

@@ -1,8 +1,8 @@
-import {placeDialogues} from './world-dialogues.js';
+import {placeDialogues} from './world-dialogues.js?v=world-expansion-20261201-r1';
 import {sanitizeTalkRecord,talkChoiceOrder,talkText} from './world-talk-state.js';
 import {createRecordingStore} from './speaking-recordings.js';
-import {buddySVG,teamMembers} from './world-adventure-state.js';
-import {worldIcon} from './world-icons.js';
+import {buddySVG,teamMembers} from './world-adventure-state.js?v=world-expansion-20261201-r1';
+import {worldIcon} from './world-icons.js?v=world-expansion-20261201-r1';
 export function createWorldTalk(ctx){
  const e=ctx.escapeHTML,store=ctx.recordings||createRecordingStore();let root=null,room=null,bank=null,state=null,view=0,hint=false,notice='',blob=null,url=null,recorder=null,stream=null,pending=false,timer=null,interval=null,started=0;
  const key=()=>`worldtalk-${room.id}-${state.cursor}/audio`,reply=()=>state.turns[state.cursor],question=()=>bank.turns[state.cursor];

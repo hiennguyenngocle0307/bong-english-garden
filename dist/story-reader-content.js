@@ -39,35 +39,23 @@ export const storyEditions = {
     ],
   },
   "snow-white": {
-    title: ["Snow White and the Forest Cottage", "Bạch Tuyết và ngôi nhà trong rừng"], colour: "#F25A76",
+    title: ["Snow White and the Magic Mirror", "Bạch Tuyết và chiếc gương thần"], colour: "#F25A76",
     pages: [
-      page("Snow White lives with a queen who wants to control her life. One day, the queen sends her away from the castle.", "Bạch Tuyết sống với một hoàng hậu muốn kiểm soát cuộc sống của cô. Một ngày nọ, hoàng hậu đuổi cô khỏi lâu đài.", "snow-white", "queen", "hoàng hậu"),
-      page("A kind guide helps Snow White reach the forest safely. She finds a little cottage and waits to meet the people who live there.", "Một người dẫn đường tốt bụng giúp Bạch Tuyết đến rừng an toàn. Cô tìm thấy ngôi nhà nhỏ và chờ gặp những người sống ở đó.", "snow-white", "cottage", "ngôi nhà nhỏ"),
-      page("Seven miners welcome Snow White into their home. Together, they agree to share the work, the meals and their stories.", "Bảy người thợ mỏ chào đón Bạch Tuyết vào nhà. Họ cùng đồng ý chia sẻ công việc, bữa ăn và những câu chuyện.", "snow-white", "miners", "những người thợ mỏ"),
-      page("The queen arrives in disguise and offers an enchanted apple. Snow White takes a bite and falls into a deep magical sleep.", "Hoàng hậu cải trang đến và đưa một quả táo bị phù phép. Bạch Tuyết cắn một miếng rồi chìm vào giấc ngủ sâu do phép thuật.", "snow-white", "apple", "quả táo"),
-      page("The miners stay near their sleeping friend. As helpers gently move her bed, the apple piece slips free, and Snow White wakes.", "Các thợ mỏ ở bên người bạn đang ngủ. Khi những người giúp đỡ nhẹ nhàng chuyển giường, miếng táo rơi ra và Bạch Tuyết tỉnh lại.", "snow-white", "wakes", "tỉnh dậy"),
-      page("Snow White thanks the friends who cared for her. She chooses a safe home and a future where she can make her own decisions.", "Bạch Tuyết cảm ơn những người bạn đã chăm sóc mình. Cô chọn một mái nhà an toàn và tương lai được tự quyết định.", "snow-white", "safe", "an toàn"),
+      { ...page("Once upon a time, kind Princess Snow White lived in a bright castle. Her Queen had a magic mirror. “Mirror, mirror, who is the fairest?” she asked. The mirror named Snow White.", "Ngày xửa ngày xưa, Công chúa Bạch Tuyết tốt bụng sống trong lâu đài rực rỡ. Hoàng hậu có một chiếc gương thần. “Gương thần ơi, ai xinh đẹp nhất?” bà hỏi. Gương gọi tên Bạch Tuyết.", "snow-white", "mirror", "chiếc gương"), sectionTitle: ["1. The Magic Mirror 🪞👑", "1. Chiếc gương thần"], image: "assets/snow-white/page-1.svg", imageAlt: ["Snow White stands in a sunny castle hall as the Queen talks to a glowing magic mirror.", "Bạch Tuyết đứng trong sảnh lâu đài rực nắng khi Hoàng hậu hỏi chiếc gương thần phát sáng."], storyCharacter: "Snow White & the Queen", vocabulary: [["castle", "lâu đài"], ["mirror", "chiếc gương thần"]] },
+      { ...page("The jealous Queen sent a huntsman to the forest. He was kind and let Snow White go. She walked past tall trees and friendly animals. At last, she found a little cottage.", "Hoàng hậu ghen tị sai một người thợ săn đưa Bạch Tuyết vào rừng. Ông tốt bụng và để cô đi. Cô bước qua những cây cao và các con vật thân thiện. Cuối cùng, cô tìm thấy một ngôi nhà nhỏ.", "snow-white", "forest", "khu rừng"), sectionTitle: ["2. Escape into the Forest 🌲🦌", "2. Trốn vào khu rừng"], image: "assets/snow-white/page-2.svg", imageAlt: ["Snow White follows a flower path through a friendly forest toward a tiny cottage.", "Bạch Tuyết đi theo lối hoa trong khu rừng thân thiện đến ngôi nhà nhỏ."], storyCharacter: "Snow White & the Huntsman", vocabulary: [["forest", "khu rừng"], ["cottage", "ngôi nhà nhỏ"]] },
+      { ...page("Inside, she saw seven little chairs, bowls and beds. Seven friendly dwarfs came home from the mountain. “You may stay with us,” they said. Snow White made a warm bowl of soup.", "Bên trong, cô nhìn thấy bảy chiếc ghế, bát và giường nhỏ. Bảy chú lùn thân thiện từ trên núi trở về. “Bạn có thể ở lại với chúng tôi,” họ nói. Bạch Tuyết nấu một bát súp ấm.", "snow-white", "dwarfs", "những chú lùn"), sectionTitle: ["3. The Seven Dwarfs ⛏️💎", "3. Bảy chú lùn"], image: "assets/snow-white/page-3.svg", imageAlt: ["Snow White shares soup with seven cheerful dwarfs in their cosy cottage.", "Bạch Tuyết cùng bảy chú lùn vui vẻ ăn súp trong ngôi nhà ấm cúng."], storyCharacter: "Snow White & the Seven Dwarfs", vocabulary: [["dwarfs", "những chú lùn"], ["mountain", "ngọn núi"]] },
+      { ...page("The Queen dressed like a kind seller and brought a shiny red apple. She knocked on the cottage door. Snow White took one bite and fell into a magic sleep. The dwarfs hurried to help.", "Hoàng hậu cải trang thành một người bán hàng hiền lành và mang theo quả táo đỏ bóng. Bà gõ cửa ngôi nhà. Bạch Tuyết cắn một miếng rồi chìm vào giấc ngủ phép thuật. Các chú lùn vội đến giúp.", "snow-white", "apple", "quả táo"), sectionTitle: ["4. The Poisoned Apple 🍎🧙‍♀️", "4. Quả táo có độc"], image: "assets/snow-white/page-4.svg", imageAlt: ["The disguised Queen offers Snow White a bright red apple at the cottage door.", "Hoàng hậu cải trang đưa Bạch Tuyết quả táo đỏ tươi trước cửa nhà."], storyCharacter: "Snow White & the Queen", vocabulary: [["apple", "quả táo"], ["sleep", "giấc ngủ"]] },
+      { ...page("The friends stayed beside Snow White. A kind prince arrived on a white horse. His gentle kiss broke the spell, and Snow White woke up. She chose a safe home with her friends. They lived happily ever after!", "Các bạn ở bên Bạch Tuyết. Một hoàng tử hiền lành cưỡi ngựa trắng đến. Nụ hôn nhẹ nhàng của chàng phá tan lời nguyền, và Bạch Tuyết tỉnh dậy. Cô chọn ngôi nhà an toàn bên những người bạn. Họ sống hạnh phúc mãi mãi!", "snow-white", "woke", "tỉnh dậy"), sectionTitle: ["5. Kind Friends and a New Beginning 💖🏰", "5. Những người bạn tốt và khởi đầu mới"], image: "assets/snow-white/page-5.svg", imageAlt: ["Snow White wakes among her friends as a prince arrives through a flower-filled forest.", "Bạch Tuyết tỉnh dậy bên bạn bè khi hoàng tử đến giữa khu rừng đầy hoa."], storyCharacter: "Snow White, friends & the Prince", vocabulary: [["prince", "hoàng tử"], ["horse", "ngựa"]], dialogue: [
+        { speaker: ["The Prince", "Hoàng tử"], en: "Are you safe now?", vi: "Bây giờ nàng đã an toàn chưa?" },
+        { speaker: ["Snow White", "Bạch Tuyết"], en: "Yes. My friends helped me.", vi: "Vâng. Bạn bè đã giúp thiếp." },
+        { speaker: ["The Prince", "Hoàng tử"], en: "What will you choose?", vi: "Nàng sẽ chọn điều gì?" },
+        { speaker: ["Snow White", "Bạch Tuyết"], en: "A safe home with my friends.", vi: "Một ngôi nhà an toàn bên bạn bè." },
+      ] },
     ],
     questions: [
-      question("Where does Snow White find friends?", "Bạch Tuyết tìm thấy bạn bè ở đâu?", [["In a forest cottage", "Trong ngôi nhà nhỏ ở rừng"], ["On the moon", "Trên Mặt Trăng"], ["Inside a carriage", "Trong xe ngựa"]], 0, "Seven miners welcome Snow White into their forest cottage.", "Bảy thợ mỏ chào đón Bạch Tuyết trong ngôi nhà ở rừng."),
-      question("What makes Snow White sleep?", "Điều gì khiến Bạch Tuyết ngủ?", [["A quiet story", "Một câu chuyện êm dịu"], ["An enchanted apple", "Quả táo bị phù phép"], ["A warm meal", "Một bữa ăn ấm nóng"]], 1, "Snow White falls asleep after a bite of the enchanted apple.", "Bạch Tuyết ngủ sau khi cắn một miếng táo bị phù phép."),
-      question("What do her friends do?", "Các bạn của cô làm gì?", [["They leave her alone", "Họ bỏ cô lại một mình"], ["They hide her home", "Họ giấu ngôi nhà của cô"], ["They stay and care for her", "Họ ở lại và chăm sóc cô"]], 2, "The miners stay near Snow White while she sleeps.", "Các thợ mỏ ở bên Bạch Tuyết khi cô ngủ."),
-    ],
-  },
-  rapunzel: {
-    title: ["Rapunzel Beyond the Tower", "Rapunzel bước ra khỏi ngọn tháp"], colour: "#B975F2",
-    pages: [
-      page("Rapunzel grows up in a tower with no door. Gothel keeps her there, but Rapunzel dreams of discovering the world outside.", "Rapunzel lớn lên trong ngọn tháp không có cửa. Gothel giữ cô ở đó, nhưng Rapunzel mơ khám phá thế giới bên ngoài.", "rapunzel", "tower", "ngọn tháp"),
-      page("Rapunzel has very long hair and loves to sing by the window. A prince hears her song and asks to visit.", "Rapunzel có mái tóc rất dài và thích hát bên cửa sổ. Một hoàng tử nghe tiếng hát và xin đến thăm.", "rapunzel", "window", "cửa sổ"),
-      page("Rapunzel lets down her hair so the prince can climb up. They talk about the world and plan to leave the tower together.", "Rapunzel thả tóc xuống để hoàng tử leo lên. Họ trò chuyện về thế giới và lên kế hoạch cùng rời ngọn tháp.", "rapunzel", "plan", "kế hoạch"),
-      page("Gothel discovers their plan and takes Rapunzel far away. Rapunzel keeps singing, and the prince travels through the land to find her.", "Gothel phát hiện kế hoạch và đưa Rapunzel đi xa. Rapunzel vẫn hát, còn hoàng tử đi khắp miền đất để tìm cô.", "rapunzel", "find", "tìm thấy"),
-      page("One day, the prince hears a familiar song. He follows the sound and finds Rapunzel, who is free from the tower at last.", "Một ngày, hoàng tử nghe bài hát quen thuộc. Chàng đi theo tiếng hát và tìm thấy Rapunzel, người cuối cùng đã thoát khỏi ngọn tháp.", "rapunzel", "free", "tự do"),
-      page("Rapunzel chooses to travel with her friend and build a new home. Now she can open her own door and explore.", "Rapunzel chọn đi cùng bạn và xây mái nhà mới. Giờ cô có thể tự mở cửa nhà mình và khám phá.", "rapunzel", "explore", "khám phá"),
-    ],
-    questions: [
-      question("What does Rapunzel want?", "Rapunzel muốn điều gì?", [["To stay alone forever", "Ở một mình mãi mãi"], ["To hide every window", "Che mọi cửa sổ"], ["To explore the outside world", "Khám phá thế giới bên ngoài"]], 2, "Rapunzel dreams of discovering the world outside her tower.", "Rapunzel mơ khám phá thế giới bên ngoài ngọn tháp."),
-      question("How does the prince find Rapunzel again?", "Hoàng tử tìm lại Rapunzel bằng cách nào?", [["He follows a carriage", "Chàng đi theo xe ngựa"], ["He hears her song", "Chàng nghe tiếng hát của cô"], ["He reads a menu", "Chàng đọc thực đơn"]], 1, "The prince hears Rapunzel singing and follows the sound.", "Hoàng tử nghe Rapunzel hát và đi theo tiếng hát."),
-      question("What changes for Rapunzel at the end?", "Điều gì thay đổi với Rapunzel ở cuối truyện?", [["She can choose and explore", "Cô được lựa chọn và khám phá"], ["She loses every friend", "Cô mất mọi người bạn"], ["She must close every door", "Cô phải đóng mọi cánh cửa"]], 0, "Rapunzel is free to choose a new home and explore.", "Rapunzel được tự do chọn nhà mới và khám phá."),
+      question("What does the Queen use?", "Hoàng hậu dùng gì?", [["A magic mirror", "Một chiếc gương thần"], ["A blue boat", "Một chiếc thuyền xanh"], ["A flower basket", "Một giỏ hoa"]], 0, "The Queen asks her magic mirror a question.", "Hoàng hậu hỏi chiếc gương thần."),
+      question("Where does Snow White find a cottage?", "Bạch Tuyết tìm thấy ngôi nhà nhỏ ở đâu?", [["In the forest", "Trong khu rừng"], ["On the sea", "Trên biển"], ["On a star", "Trên một ngôi sao"]], 0, "Snow White walks through the forest and finds a cottage.", "Bạch Tuyết đi qua khu rừng và tìm thấy một ngôi nhà nhỏ."),
+      question("What helps Snow White wake up?", "Điều gì giúp Bạch Tuyết tỉnh dậy?", [["Her friends stay and help", "Các bạn ở bên và giúp cô"], ["The Queen hides the cottage", "Hoàng hậu giấu ngôi nhà"], ["The dwarfs leave", "Các chú lùn rời đi"]], 0, "Her friends stay near her, and the spell ends.", "Các bạn ở bên cô và lời nguyền được hóa giải."),
     ],
   },
   "sleeping-beauty": {
@@ -1431,7 +1419,17 @@ path paths|lối đi; lối mòn
 you|bạn; con
 đi|đi
 định|định trong lời gốc tiếng Việt
-`;
+
+castle|lâu đài
+mirror|gương thần
+woke|tỉnh dậy
+huntsman|người thợ săn
+dwarfs|những chú lùn
+mountain|ngọn núi
+seller|người bán hàng
+sleep|giấc ngủ
+horse|ngựa
+woke|tỉnh dậy`;
 
 export const readerGlossary = Object.fromEntries(
   glossaryRows.trim().split("\n").flatMap((row) => {

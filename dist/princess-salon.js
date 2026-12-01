@@ -1,5 +1,5 @@
 import {salonLevels,salonShops,salonColours,salonGifts,makeSalonRun,salonQuestion,salonProgress,sanitizeSalonState,salonChoices} from './salon-game-state.js';
-import {worldIcon} from './world-icons.js';
+import {worldIcon} from './world-icons.js?v=world-expansion-20261201-r1';
 import {princessPortrait,nailHand,petPortrait,stickerSVG} from './salon-art.js';
 const giftNames={star:['Golden star','Ngôi sao vàng'],flower:['Magic flower','Bông hoa phép thuật'],heart:['Kind heart','Trái tim dịu dàng'],polish:['Pink polish','Lọ nail hồng'],butterfly:['Butterfly','Bướm tím'],crown:['Princess crown','Vương miện'],bow:['Pretty bow','Chiếc nơ xinh'],moon:['Little moon','Mặt trăng nhỏ'],rainbow:['Rainbow','Cầu vồng'],paw:['Happy paw','Dấu chân vui'],kitten:['Fluffy kitten','Mèo con mềm mại'],bunny:['Sweet bunny','Thỏ nhỏ đáng yêu']};
 export function createPrincessSalon(ctx){

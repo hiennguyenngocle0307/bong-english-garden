@@ -262,257 +262,120 @@ export const readerLevelContent = {
   "snow-white": {
    "pages": [
     {
-     "en": "Snow White lives in a castle. The queen tells her to leave. She must find another home.",
-     "vi": "Bạch Tuyết sống trong lâu đài. Hoàng hậu bảo cô ra đi. Cô phải tìm nhà khác.",
+     "en": "Snow White lives in a castle. The Queen has a magic mirror. It says Snow White is the fairest.",
+     "vi": "Bạch Tuyết sống trong lâu đài. Hoàng hậu có gương thần. Gương nói Bạch Tuyết xinh đẹp nhất.",
      "key": [
-      "queen",
-      "hoàng hậu"
+      "mirror",
+      "gương thần"
      ]
     },
     {
-     "en": "A kind man helps Snow White. He shows her a forest path. She finds a little house.",
-     "vi": "Một người tốt bụng giúp Bạch Tuyết. Người ấy chỉ cô lối rừng. Cô tìm thấy ngôi nhà nhỏ.",
+     "en": "The kind huntsman lets Snow White go. “Find a safe home,” he says. “Thank you!” she says. She walks in the forest and finds a small cottage.",
+     "vi": "Người thợ săn tốt bụng để Bạch Tuyết đi. “Hãy tìm một ngôi nhà an toàn,” ông nói. “Cháu cảm ơn!” cô đáp. Cô bước trong rừng và tìm thấy một ngôi nhà nhỏ.",
      "key": [
-      "house",
-      "ngôi nhà"
+      "forest",
+      "khu rừng"
      ]
     },
     {
-     "en": "Seven miners live in the house. They ask Snow White to stay. They share food and work.",
-     "vi": "Bảy thợ mỏ sống trong nhà. Họ mời Bạch Tuyết ở lại. Họ chia sẻ thức ăn và công việc.",
+     "en": "Seven miners come home. They share food. “May I stay?” asks Snow White. “Yes, welcome!” say the dwarfs. She makes warm soup.",
+     "vi": "Bảy người thợ mỏ về nhà. Họ chia sẻ thức ăn. “Tôi ở lại được không?” Bạch Tuyết hỏi. “Được, chào mừng bạn!” các chú lùn đáp. Cô nấu súp ấm.",
      "key": [
-      "share",
-      "chia sẻ"
+      "miners",
+      "những người thợ mỏ"
      ]
     },
     {
-     "en": "The queen brings a magic apple. Snow White takes one small bite. Now she is fast asleep.",
-     "vi": "Hoàng hậu mang một quả táo phép thuật. Bạch Tuyết cắn một miếng nhỏ. Giờ cô ngủ rất say.",
+     "en": "The Queen brings a red apple. Snow White takes one bite. She falls into a magic sleep.",
+     "vi": "Hoàng hậu mang quả táo đỏ. Bạch Tuyết cắn một miếng. Cô chìm vào giấc ngủ phép thuật.",
      "key": [
       "apple",
       "quả táo"
      ]
     },
     {
-     "en": "Her friends stay by her bed. They gently move the bed. The apple piece falls out and she wakes.",
-     "vi": "Các bạn ở bên giường cô. Họ nhẹ nhàng chuyển giường. Miếng táo rơi ra và cô tỉnh dậy.",
+     "en": "Her friends stay near her. A kind prince arrives. “Are you safe?” he asks. “Yes, my friends help me,” she says. The spell ends, and Snow White wakes.",
+     "vi": "Các bạn ở bên cô. Một hoàng tử hiền lành đến. “Nàng an toàn chứ?” chàng hỏi. “Vâng, bạn bè giúp thiếp,” cô đáp. Lời nguyền tan biến và Bạch Tuyết tỉnh dậy.",
      "key": [
       "wakes",
       "tỉnh dậy"
      ]
-    },
-    {
-     "en": "Snow White thanks all her friends. They help her feel safe. Now she chooses her own home.",
-     "vi": "Bạch Tuyết cảm ơn tất cả bạn bè. Họ giúp cô thấy an toàn. Giờ cô tự chọn nhà mình.",
-     "key": [
-      "safe",
-      "an toàn"
-     ]
     }
    ],
    "questions": [
     {
      "q": [
-      "Where does Snow White find friends?",
-      "Bạch Tuyết tìm thấy bạn ở đâu?"
+      "What does the Queen have?",
+      "Hoàng hậu có gì?"
      ],
      "options": [
       [
-       "In a forest house",
-       "Trong nhà ở rừng"
+       "A magic mirror",
+       "Một chiếc gương thần"
       ],
       [
-       "On the Moon",
-       "Trên Mặt Trăng"
+       "A blue hat",
+       "Một chiếc mũ xanh"
       ],
       [
-       "In a carriage",
-       "Trong xe ngựa"
+       "A little boat",
+       "Một chiếc thuyền nhỏ"
       ]
      ],
      "correct": 0,
      "explanation": [
-      "Seven miners share their house with her.",
-      "Bảy thợ mỏ chia sẻ nhà với cô."
+      "The Queen has a magic mirror.",
+      "Hoàng hậu có một chiếc gương thần."
      ]
     },
     {
      "q": [
-      "What makes Snow White sleep?",
-      "Điều gì khiến Bạch Tuyết ngủ?"
+      "Where does Snow White find a small home?",
+      "Bạch Tuyết tìm thấy ngôi nhà nhỏ ở đâu?"
      ],
      "options": [
       [
-       "A quiet story",
-       "Truyện êm dịu"
+       "In the forest",
+       "Trong khu rừng"
       ],
       [
-       "A magic apple",
-       "Táo phép thuật"
+       "On the sea",
+       "Trên biển"
       ],
       [
-       "A warm meal",
-       "Bữa ăn ấm"
-      ]
-     ],
-     "correct": 1,
-     "explanation": [
-      "She eats the magic apple.",
-      "Cô ăn táo phép thuật."
-     ]
-    },
-    {
-     "q": [
-      "What do her friends do?",
-      "Các bạn của cô làm gì?"
-     ],
-     "options": [
-      [
-       "They leave her alone",
-       "Họ bỏ cô một mình"
-      ],
-      [
-       "They hide her house",
-       "Họ giấu nhà cô"
-      ],
-      [
-       "They stay and help",
-       "Họ ở lại giúp"
-      ]
-     ],
-     "correct": 2,
-     "explanation": [
-      "Her friends stay by her bed.",
-      "Các bạn ở bên giường cô."
-     ]
-    }
-   ]
-  },
-  "rapunzel": {
-   "pages": [
-    {
-     "en": "Rapunzel lives in a tall tower. There is no door here. Gothel keeps her far from everyone.",
-     "vi": "Rapunzel sống trong tháp cao. Ở đây không có cửa ra vào. Gothel giữ cô xa mọi người.",
-     "key": [
-      "tower",
-      "ngọn tháp"
-     ]
-    },
-    {
-     "en": "Rapunzel sings by her window. A prince hears her lovely song. He asks to visit her.",
-     "vi": "Rapunzel hát bên cửa sổ. Hoàng tử nghe bài hát êm ái. Chàng xin đến thăm cô.",
-     "key": [
-      "song",
-      "bài hát"
-     ]
-    },
-    {
-     "en": "She lets her long hair down. The prince climbs up to her. They plan to leave together.",
-     "vi": "Cô thả mái tóc dài xuống. Hoàng tử leo lên chỗ cô. Họ định cùng rời đi.",
-     "key": [
-      "hair",
-      "tóc"
-     ]
-    },
-    {
-     "en": "Gothel learns about their plan. She takes Rapunzel far away. The prince goes to find her.",
-     "vi": "Gothel biết kế hoạch của họ. Bà đưa Rapunzel đi xa. Hoàng tử lên đường tìm cô.",
-     "key": [
-      "find",
-      "tìm"
-     ]
-    },
-    {
-     "en": "The prince hears Rapunzel sing again. He follows her familiar song. At last the friends meet again.",
-     "vi": "Hoàng tử lại nghe Rapunzel hát. Chàng đi theo bài hát quen. Cuối cùng hai bạn gặp lại.",
-     "key": [
-      "friends",
-      "những người bạn"
-     ]
-    },
-    {
-     "en": "Rapunzel can leave the tower now. She chooses a new home. She opens her door and explores.",
-     "vi": "Giờ Rapunzel có thể rời tháp. Cô chọn nhà mới. Cô mở cửa và khám phá.",
-     "key": [
-      "door",
-      "cánh cửa"
-     ]
-    }
-   ],
-   "questions": [
-    {
-     "q": [
-      "What does Rapunzel want?",
-      "Rapunzel muốn gì?"
-     ],
-     "options": [
-      [
-       "To stay alone",
-       "Ở một mình"
-      ],
-      [
-       "To hide the windows",
-       "Che cửa sổ"
-      ],
-      [
-       "To see the outside world",
-       "Xem thế giới ngoài kia"
-      ]
-     ],
-     "correct": 2,
-     "explanation": [
-      "She wants to leave her tower.",
-      "Cô muốn rời tháp."
-     ]
-    },
-    {
-     "q": [
-      "What helps the prince find her?",
-      "Điều gì giúp hoàng tử tìm cô?"
-     ],
-     "options": [
-      [
-       "A horse and carriage",
-       "Ngựa và xe"
-      ],
-      [
-       "Her familiar song",
-       "Bài hát quen của cô"
-      ],
-      [
-       "A dinner menu",
-       "Thực đơn bữa tối"
-      ]
-     ],
-     "correct": 1,
-     "explanation": [
-      "He hears her song again.",
-      "Chàng lại nghe bài hát của cô."
-     ]
-    },
-    {
-     "q": [
-      "What can Rapunzel do now?",
-      "Giờ Rapunzel có thể làm gì?"
-     ],
-     "options": [
-      [
-       "Choose and see new places",
-       "Lựa chọn và xem nơi mới"
-      ],
-      [
-       "Lose all her friends",
-       "Mất hết bạn"
-      ],
-      [
-       "Close every door",
-       "Đóng mọi cửa"
+       "In a cloud",
+       "Trong đám mây"
       ]
      ],
      "correct": 0,
      "explanation": [
-      "She can choose her own home.",
-      "Cô có thể tự chọn nhà mình."
+      "Snow White finds a cottage in the forest.",
+      "Bạch Tuyết tìm thấy ngôi nhà nhỏ trong rừng."
+     ]
+    },
+    {
+     "q": [
+      "Who stays beside Snow White?",
+      "Ai ở bên Bạch Tuyết?"
+     ],
+     "options": [
+      [
+       "Her friends",
+       "Các bạn của cô"
+      ],
+      [
+       "The mirror",
+       "Chiếc gương"
+      ],
+      [
+       "A sea turtle",
+       "Một chú rùa biển"
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "Her friends stay near her.",
+      "Các bạn ở bên cô."
      ]
     }
    ]
@@ -2473,257 +2336,120 @@ export const readerLevelContent = {
   "snow-white": {
    "pages": [
     {
-     "en": "Snow White lives with a queen who wants to control every part of her life in the castle. When the queen sends her away, Snow White must look for a place where she can feel safe.",
-     "vi": "Bạch Tuyết sống cùng hoàng hậu muốn kiểm soát mọi phần cuộc sống trong lâu đài. Khi bị đuổi đi, cô phải tìm nơi mình có thể cảm thấy an toàn.",
+     "en": "Princess Snow White lives in a bright castle. Her stepmother, the Queen, asks a magic mirror who is the fairest of all. The mirror names Snow White.",
+     "vi": "Công chúa Bạch Tuyết sống trong lâu đài rực rỡ. Mẹ kế của cô, Hoàng hậu, hỏi gương thần ai là người xinh đẹp nhất. Gương gọi tên Bạch Tuyết.",
      "key": [
-      "safe",
-      "an toàn"
+      "mirror",
+      "gương thần"
      ]
     },
     {
-     "en": "A kind forest guide helps Snow White reach a quiet path among the trees instead of leaving her lost. She discovers a small cottage, but waits to meet its owners because it is someone else's home.",
-     "vi": "Người dẫn đường rừng tốt bụng giúp Bạch Tuyết đến lối yên tĩnh giữa cây, không để cô lạc. Cô thấy nhà nhỏ nhưng chờ gặp chủ vì đó là nhà của người khác.",
+     "en": "The jealous Queen sends a huntsman to the forest. He feels sorry for Snow White and lets her go. “Find a safe place,” he says. “Thank you,” she replies. She follows a flower path to a cottage.",
+     "vi": "Hoàng hậu ghen tị sai người thợ săn đưa Bạch Tuyết vào rừng. Ông thương cô và để cô đi. “Hãy tìm nơi an toàn,” ông nói. “Cảm ơn ông,” cô đáp. Cô theo lối hoa đến ngôi nhà nhỏ.",
      "key": [
-      "cottage",
-      "ngôi nhà nhỏ"
+      "forest",
+      "khu rừng"
      ]
     },
     {
-     "en": "Seven miners welcome Snow White after they hear that she needs a safe place to stay. Together they agree how to share meals and work, so everyone has a part in caring for their home.",
-     "vi": "Bảy thợ mỏ chào đón Bạch Tuyết khi biết cô cần nơi an toàn ở lại. Họ cùng thống nhất chia bữa ăn và công việc để ai cũng góp phần chăm ngôi nhà.",
+     "en": "Seven miners return from the mountain and find Snow White. “May I stay here?” she asks. “Yes, welcome!” they reply. They share the work, and she prepares warm soup.",
+     "vi": "Bảy người thợ mỏ từ trên núi trở về và tìm thấy Bạch Tuyết. “Tôi có thể ở lại đây không?” cô hỏi. “Được, chào mừng bạn!” họ đáp. Họ chia sẻ công việc và cô nấu súp ấm.",
      "key": [
       "share",
       "chia sẻ"
      ]
     },
     {
-     "en": "The queen returns in disguise because she still wants power over Snow White, and she brings an enchanted apple. After Snow White takes a bite, the magic sends her into a deep sleep beside her worried friends.",
-     "vi": "Hoàng hậu cải trang trở lại vì vẫn muốn kiểm soát Bạch Tuyết, mang theo táo bị phù phép. Sau một miếng cắn, phép thuật khiến cô ngủ sâu bên những người bạn lo lắng.",
+     "en": "The Queen returns in a disguise and offers a bright red apple. Snow White takes one bite and falls into a deep enchanted sleep. Her friends stay close and look after her.",
+     "vi": "Hoàng hậu cải trang quay lại và đưa ra quả táo đỏ tươi. Bạch Tuyết cắn một miếng rồi chìm vào giấc ngủ sâu do phép thuật. Các bạn ở gần và chăm sóc cô.",
      "key": [
       "disguise",
-      "sự cải trang"
+      "cải trang"
      ]
     },
     {
-     "en": "The miners remain near Snow White because they do not want their sleeping friend to be alone. When helpers gently move her bed, a piece of apple slips free, and she opens her eyes again.",
-     "vi": "Các thợ mỏ ở bên Bạch Tuyết vì không muốn bạn đang ngủ phải một mình. Khi người giúp nhẹ nhàng chuyển giường, miếng táo tuột ra và cô lại mở mắt.",
+     "en": "A kind prince arrives, and the spell finally breaks. “Are you safe now?” he asks. “Yes, my friends helped me,” Snow White replies. She chooses a safe home and a hopeful new beginning.",
+     "vi": "Một hoàng tử tốt bụng đến và lời nguyền cuối cùng được hóa giải. “Giờ nàng đã an toàn chưa?” chàng hỏi. “Vâng, bạn bè đã giúp tôi,” Bạch Tuyết đáp. Cô chọn ngôi nhà an toàn và khởi đầu mới đầy hy vọng.",
      "key": [
-      "helpers",
-      "những người giúp đỡ"
-     ]
-    },
-    {
-     "en": "Snow White thanks the friends who stayed with her, and their care helps her feel safe again. She chooses a home and a future for herself, because having support should also leave room for her own decisions.",
-     "vi": "Bạch Tuyết cảm ơn các bạn đã ở bên, và sự chăm sóc giúp cô lại thấy an toàn. Cô tự chọn mái nhà và tương lai vì được hỗ trợ vẫn cần có chỗ cho quyết định riêng.",
-     "key": [
-      "decisions",
-      "những quyết định"
+      "safe",
+      "an toàn"
      ]
     }
    ],
    "questions": [
     {
      "q": [
-      "Where does Snow White find friends?",
-      "Bạch Tuyết tìm thấy bạn bè ở đâu?"
+      "What does the mirror tell the Queen?",
+      "Gương nói với Hoàng hậu điều gì?"
      ],
      "options": [
       [
-       "In a forest cottage",
-       "Trong ngôi nhà nhỏ ở rừng"
+       "Snow White is the fairest.",
+       "Bạch Tuyết là người xinh đẹp nhất."
       ],
       [
-       "On the moon",
-       "Trên Mặt Trăng"
+       "The cottage is empty.",
+       "Ngôi nhà nhỏ đang trống."
       ],
       [
-       "Inside a carriage",
-       "Trong xe ngựa"
+       "The mountain is near.",
+       "Ngọn núi ở gần."
       ]
      ],
      "correct": 0,
      "explanation": [
-      "Seven miners welcome Snow White into their forest cottage.",
-      "Bảy thợ mỏ chào đón Bạch Tuyết trong ngôi nhà ở rừng."
+      "The mirror names Snow White as the fairest.",
+      "Gương gọi Bạch Tuyết là người xinh đẹp nhất."
      ]
     },
     {
      "q": [
-      "What makes Snow White sleep?",
-      "Điều gì khiến Bạch Tuyết ngủ?"
+      "How do the miners welcome Snow White?",
+      "Những người thợ mỏ chào đón Bạch Tuyết thế nào?"
      ],
      "options": [
       [
-       "A quiet story",
-       "Một câu chuyện êm dịu"
+       "They share their home and work.",
+       "Họ cùng chia sẻ ngôi nhà và công việc."
       ],
       [
-       "An enchanted apple",
-       "Quả táo bị phù phép"
+       "They hide the path.",
+       "Họ giấu lối đi."
       ],
       [
-       "A warm meal",
-       "Một bữa ăn ấm nóng"
-      ]
-     ],
-     "correct": 1,
-     "explanation": [
-      "Snow White falls asleep after a bite of the enchanted apple.",
-      "Bạch Tuyết ngủ sau khi cắn một miếng táo bị phù phép."
-     ]
-    },
-    {
-     "q": [
-      "What do her friends do?",
-      "Các bạn của cô làm gì?"
-     ],
-     "options": [
-      [
-       "They leave her alone",
-       "Họ bỏ cô lại một mình"
-      ],
-      [
-       "They hide her home",
-       "Họ giấu ngôi nhà của cô"
-      ],
-      [
-       "They stay and care for her",
-       "Họ ở lại và chăm sóc cô"
-      ]
-     ],
-     "correct": 2,
-     "explanation": [
-      "The miners stay near Snow White while she sleeps.",
-      "Các thợ mỏ ở bên Bạch Tuyết khi cô ngủ."
-     ]
-    }
-   ]
-  },
-  "rapunzel": {
-   "pages": [
-    {
-     "en": "Rapunzel grows up in a tall tower without a door, while Gothel keeps her away from other people. She can see the world through her window, but she dreams of discovering its roads and villages herself.",
-     "vi": "Rapunzel lớn lên trong tháp cao không có cửa ra vào, còn Gothel giữ cô xa mọi người. Cô nhìn thế giới qua cửa sổ nhưng mơ tự khám phá những con đường và làng xóm.",
-     "key": [
-      "window",
-      "cửa sổ"
-     ]
-    },
-    {
-     "en": "Rapunzel often sings beside the window because music makes the lonely tower feel less quiet. A prince hears her voice from below and asks to visit, giving her someone new to talk with about the outside world.",
-     "vi": "Rapunzel thường hát bên cửa sổ vì âm nhạc khiến tháp cô đơn bớt lặng. Hoàng tử nghe tiếng cô từ dưới và xin thăm, cho cô một người mới trò chuyện về thế giới ngoài kia.",
-     "key": [
-      "voice",
-      "giọng nói; tiếng hát"
-     ]
-    },
-    {
-     "en": "When Rapunzel lowers her very long hair, the prince climbs up so they can speak together. Their conversations lead to a plan to leave the tower, because Rapunzel wants to choose a different life beyond its walls.",
-     "vi": "Khi Rapunzel thả tóc rất dài xuống, hoàng tử leo lên để trò chuyện. Những cuộc nói chuyện dẫn đến kế hoạch rời tháp vì cô muốn chọn cuộc sống khác bên ngoài các bức tường.",
-     "key": [
-      "plan",
-      "kế hoạch"
-     ]
-    },
-    {
-     "en": "Gothel discovers their plan and takes Rapunzel far away, but she cannot make Rapunzel forget her wish for freedom. While Rapunzel keeps singing in her new surroundings, the prince travels from place to place looking for her.",
-     "vi": "Gothel phát hiện kế hoạch và đưa Rapunzel đi xa, nhưng không thể khiến cô quên mong muốn tự do. Khi Rapunzel vẫn hát ở nơi mới, hoàng tử đi từ nơi này sang nơi khác tìm cô.",
-     "key": [
-      "freedom",
-      "sự tự do"
-     ]
-    },
-    {
-     "en": "One day the prince hears a song that he knows very well, although he cannot yet see its singer. He follows the familiar sound until he finds Rapunzel, and their long search ends in a joyful meeting.",
-     "vi": "Một ngày hoàng tử nghe bài hát rất quen, dù chưa thấy người hát. Chàng đi theo âm thanh quen đến khi tìm được Rapunzel, và cuộc tìm kiếm dài kết thúc bằng buổi gặp vui mừng.",
-     "key": [
-      "familiar",
-      "quen thuộc"
-     ]
-    },
-    {
-     "en": "Rapunzel chooses to travel with her friend and make a new home, where she can decide when to open the door. After so many days inside the tower, she is ready to ask questions and explore freely.",
-     "vi": "Rapunzel chọn đi cùng bạn và tạo nhà mới, nơi cô tự quyết lúc mở cửa. Sau bao ngày trong tháp, cô sẵn sàng hỏi và tự do khám phá.",
-     "key": [
-      "freely",
-      "một cách tự do"
-     ]
-    }
-   ],
-   "questions": [
-    {
-     "q": [
-      "What does Rapunzel want?",
-      "Rapunzel muốn điều gì?"
-     ],
-     "options": [
-      [
-       "To stay alone forever",
-       "Ở một mình mãi mãi"
-      ],
-      [
-       "To hide every window",
-       "Che mọi cửa sổ"
-      ],
-      [
-       "To explore the outside world",
-       "Khám phá thế giới bên ngoài"
-      ]
-     ],
-     "correct": 2,
-     "explanation": [
-      "Rapunzel dreams of discovering the world outside her tower.",
-      "Rapunzel mơ khám phá thế giới bên ngoài ngọn tháp."
-     ]
-    },
-    {
-     "q": [
-      "How does the prince find Rapunzel again?",
-      "Hoàng tử tìm lại Rapunzel bằng cách nào?"
-     ],
-     "options": [
-      [
-       "He follows a carriage",
-       "Chàng đi theo xe ngựa"
-      ],
-      [
-       "He hears her song",
-       "Chàng nghe tiếng hát của cô"
-      ],
-      [
-       "He reads a menu",
-       "Chàng đọc thực đơn"
-      ]
-     ],
-     "correct": 1,
-     "explanation": [
-      "The prince hears Rapunzel singing and follows the sound.",
-      "Hoàng tử nghe Rapunzel hát và đi theo tiếng hát."
-     ]
-    },
-    {
-     "q": [
-      "What changes for Rapunzel at the end?",
-      "Điều gì thay đổi với Rapunzel ở cuối truyện?"
-     ],
-     "options": [
-      [
-       "She can choose and explore",
-       "Cô được lựa chọn và khám phá"
-      ],
-      [
-       "She loses every friend",
-       "Cô mất mọi người bạn"
-      ],
-      [
-       "She must close every door",
-       "Cô phải đóng mọi cánh cửa"
+       "They take her apple.",
+       "Họ lấy quả táo của cô."
       ]
      ],
      "correct": 0,
      "explanation": [
-      "Rapunzel is free to choose a new home and explore.",
-      "Rapunzel được tự do chọn nhà mới và khám phá."
+      "The miners welcome her and share the work.",
+      "Những người thợ mỏ chào đón cô và cùng chia sẻ công việc."
+     ]
+    },
+    {
+     "q": [
+      "How does the story end?",
+      "Câu chuyện kết thúc thế nào?"
+     ],
+     "options": [
+      [
+       "Snow White wakes and chooses a safe home.",
+       "Bạch Tuyết tỉnh dậy và chọn ngôi nhà an toàn."
+      ],
+      [
+       "The Queen hides the mirror.",
+       "Hoàng hậu giấu chiếc gương."
+      ],
+      [
+       "The miners leave the cottage.",
+       "Những người thợ mỏ rời ngôi nhà."
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "Snow White wakes and chooses a safe new beginning.",
+      "Bạch Tuyết tỉnh dậy và chọn một khởi đầu an toàn mới."
      ]
     }
    ]

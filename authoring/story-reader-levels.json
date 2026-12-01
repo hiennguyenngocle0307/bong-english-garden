@@ -261,128 +261,120 @@
     "snow-white": {
       "pages": [
         {
-          "en": "Snow White lives in a castle. The queen tells her to leave. She must find another home.",
-          "vi": "Bạch Tuyết sống trong lâu đài. Hoàng hậu bảo cô ra đi. Cô phải tìm nhà khác.",
+          "en": "Snow White lives in a castle. The Queen has a magic mirror. It says Snow White is the fairest.",
+          "vi": "Bạch Tuyết sống trong lâu đài. Hoàng hậu có gương thần. Gương nói Bạch Tuyết xinh đẹp nhất.",
           "key": [
-            "queen",
-            "hoàng hậu"
+            "mirror",
+            "gương thần"
           ]
         },
         {
-          "en": "A kind man helps Snow White. He shows her a forest path. She finds a little house.",
-          "vi": "Một người tốt bụng giúp Bạch Tuyết. Người ấy chỉ cô lối rừng. Cô tìm thấy ngôi nhà nhỏ.",
+          "en": "The kind huntsman lets Snow White go. “Find a safe home,” he says. “Thank you!” she says. She walks in the forest and finds a small cottage.",
+          "vi": "Người thợ săn tốt bụng để Bạch Tuyết đi. “Hãy tìm một ngôi nhà an toàn,” ông nói. “Cháu cảm ơn!” cô đáp. Cô bước trong rừng và tìm thấy một ngôi nhà nhỏ.",
           "key": [
-            "house",
-            "ngôi nhà"
+            "forest",
+            "khu rừng"
           ]
         },
         {
-          "en": "Seven miners live in the house. They ask Snow White to stay. They share food and work.",
-          "vi": "Bảy thợ mỏ sống trong nhà. Họ mời Bạch Tuyết ở lại. Họ chia sẻ thức ăn và công việc.",
+          "en": "Seven miners come home. They share food. “May I stay?” asks Snow White. “Yes, welcome!” say the dwarfs. She makes warm soup.",
+          "vi": "Bảy người thợ mỏ về nhà. Họ chia sẻ thức ăn. “Tôi ở lại được không?” Bạch Tuyết hỏi. “Được, chào mừng bạn!” các chú lùn đáp. Cô nấu súp ấm.",
           "key": [
-            "share",
-            "chia sẻ"
+            "miners",
+            "những người thợ mỏ"
           ]
         },
         {
-          "en": "The queen brings a magic apple. Snow White takes one small bite. Now she is fast asleep.",
-          "vi": "Hoàng hậu mang một quả táo phép thuật. Bạch Tuyết cắn một miếng nhỏ. Giờ cô ngủ rất say.",
+          "en": "The Queen brings a red apple. Snow White takes one bite. She falls into a magic sleep.",
+          "vi": "Hoàng hậu mang quả táo đỏ. Bạch Tuyết cắn một miếng. Cô chìm vào giấc ngủ phép thuật.",
           "key": [
             "apple",
             "quả táo"
           ]
         },
         {
-          "en": "Her friends stay by her bed. They gently move the bed. The apple piece falls out and she wakes.",
-          "vi": "Các bạn ở bên giường cô. Họ nhẹ nhàng chuyển giường. Miếng táo rơi ra và cô tỉnh dậy.",
+          "en": "Her friends stay near her. A kind prince arrives. “Are you safe?” he asks. “Yes, my friends help me,” she says. The spell ends, and Snow White wakes.",
+          "vi": "Các bạn ở bên cô. Một hoàng tử hiền lành đến. “Nàng an toàn chứ?” chàng hỏi. “Vâng, bạn bè giúp thiếp,” cô đáp. Lời nguyền tan biến và Bạch Tuyết tỉnh dậy.",
           "key": [
             "wakes",
             "tỉnh dậy"
-          ]
-        },
-        {
-          "en": "Snow White thanks all her friends. They help her feel safe. Now she chooses her own home.",
-          "vi": "Bạch Tuyết cảm ơn tất cả bạn bè. Họ giúp cô thấy an toàn. Giờ cô tự chọn nhà mình.",
-          "key": [
-            "safe",
-            "an toàn"
           ]
         }
       ],
       "questions": [
         {
           "q": [
-            "Where does Snow White find friends?",
-            "Bạch Tuyết tìm thấy bạn ở đâu?"
+            "What does the Queen have?",
+            "Hoàng hậu có gì?"
           ],
           "options": [
             [
-              "In a forest house",
-              "Trong nhà ở rừng"
+              "A magic mirror",
+              "Một chiếc gương thần"
             ],
             [
-              "On the Moon",
-              "Trên Mặt Trăng"
+              "A blue hat",
+              "Một chiếc mũ xanh"
             ],
             [
-              "In a carriage",
-              "Trong xe ngựa"
+              "A little boat",
+              "Một chiếc thuyền nhỏ"
             ]
           ],
           "correct": 0,
           "explanation": [
-            "Seven miners share their house with her.",
-            "Bảy thợ mỏ chia sẻ nhà với cô."
+            "The Queen has a magic mirror.",
+            "Hoàng hậu có một chiếc gương thần."
           ]
         },
         {
           "q": [
-            "What makes Snow White sleep?",
-            "Điều gì khiến Bạch Tuyết ngủ?"
+            "Where does Snow White find a small home?",
+            "Bạch Tuyết tìm thấy ngôi nhà nhỏ ở đâu?"
           ],
           "options": [
             [
-              "A quiet story",
-              "Truyện êm dịu"
+              "In the forest",
+              "Trong khu rừng"
             ],
             [
-              "A magic apple",
-              "Táo phép thuật"
+              "On the sea",
+              "Trên biển"
             ],
             [
-              "A warm meal",
-              "Bữa ăn ấm"
+              "In a cloud",
+              "Trong đám mây"
             ]
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": [
-            "She eats the magic apple.",
-            "Cô ăn táo phép thuật."
+            "Snow White finds a cottage in the forest.",
+            "Bạch Tuyết tìm thấy ngôi nhà nhỏ trong rừng."
           ]
         },
         {
           "q": [
-            "What do her friends do?",
-            "Các bạn của cô làm gì?"
+            "Who stays beside Snow White?",
+            "Ai ở bên Bạch Tuyết?"
           ],
           "options": [
             [
-              "They leave her alone",
-              "Họ bỏ cô một mình"
+              "Her friends",
+              "Các bạn của cô"
             ],
             [
-              "They hide her house",
-              "Họ giấu nhà cô"
+              "The mirror",
+              "Chiếc gương"
             ],
             [
-              "They stay and help",
-              "Họ ở lại giúp"
+              "A sea turtle",
+              "Một chú rùa biển"
             ]
           ],
-          "correct": 2,
+          "correct": 0,
           "explanation": [
-            "Her friends stay by her bed.",
-            "Các bạn ở bên giường cô."
+            "Her friends stay near her.",
+            "Các bạn ở bên cô."
           ]
         }
       ]
@@ -2472,128 +2464,120 @@
     "snow-white": {
       "pages": [
         {
-          "en": "Snow White lives with a queen who wants to control every part of her life in the castle. When the queen sends her away, Snow White must look for a place where she can feel safe.",
-          "vi": "Bạch Tuyết sống cùng hoàng hậu muốn kiểm soát mọi phần cuộc sống trong lâu đài. Khi bị đuổi đi, cô phải tìm nơi mình có thể cảm thấy an toàn.",
+          "en": "Princess Snow White lives in a bright castle. Her stepmother, the Queen, asks a magic mirror who is the fairest of all. The mirror names Snow White.",
+          "vi": "Công chúa Bạch Tuyết sống trong lâu đài rực rỡ. Mẹ kế của cô, Hoàng hậu, hỏi gương thần ai là người xinh đẹp nhất. Gương gọi tên Bạch Tuyết.",
           "key": [
-            "safe",
-            "an toàn"
+            "mirror",
+            "gương thần"
           ]
         },
         {
-          "en": "A kind forest guide helps Snow White reach a quiet path among the trees instead of leaving her lost. She discovers a small cottage, but waits to meet its owners because it is someone else's home.",
-          "vi": "Người dẫn đường rừng tốt bụng giúp Bạch Tuyết đến lối yên tĩnh giữa cây, không để cô lạc. Cô thấy nhà nhỏ nhưng chờ gặp chủ vì đó là nhà của người khác.",
+          "en": "The jealous Queen sends a huntsman to the forest. He feels sorry for Snow White and lets her go. “Find a safe place,” he says. “Thank you,” she replies. She follows a flower path to a cottage.",
+          "vi": "Hoàng hậu ghen tị sai người thợ săn đưa Bạch Tuyết vào rừng. Ông thương cô và để cô đi. “Hãy tìm nơi an toàn,” ông nói. “Cảm ơn ông,” cô đáp. Cô theo lối hoa đến ngôi nhà nhỏ.",
           "key": [
-            "cottage",
-            "ngôi nhà nhỏ"
+            "forest",
+            "khu rừng"
           ]
         },
         {
-          "en": "Seven miners welcome Snow White after they hear that she needs a safe place to stay. Together they agree how to share meals and work, so everyone has a part in caring for their home.",
-          "vi": "Bảy thợ mỏ chào đón Bạch Tuyết khi biết cô cần nơi an toàn ở lại. Họ cùng thống nhất chia bữa ăn và công việc để ai cũng góp phần chăm ngôi nhà.",
+          "en": "Seven miners return from the mountain and find Snow White. “May I stay here?” she asks. “Yes, welcome!” they reply. They share the work, and she prepares warm soup.",
+          "vi": "Bảy người thợ mỏ từ trên núi trở về và tìm thấy Bạch Tuyết. “Tôi có thể ở lại đây không?” cô hỏi. “Được, chào mừng bạn!” họ đáp. Họ chia sẻ công việc và cô nấu súp ấm.",
           "key": [
             "share",
             "chia sẻ"
           ]
         },
         {
-          "en": "The queen returns in disguise because she still wants power over Snow White, and she brings an enchanted apple. After Snow White takes a bite, the magic sends her into a deep sleep beside her worried friends.",
-          "vi": "Hoàng hậu cải trang trở lại vì vẫn muốn kiểm soát Bạch Tuyết, mang theo táo bị phù phép. Sau một miếng cắn, phép thuật khiến cô ngủ sâu bên những người bạn lo lắng.",
+          "en": "The Queen returns in a disguise and offers a bright red apple. Snow White takes one bite and falls into a deep enchanted sleep. Her friends stay close and look after her.",
+          "vi": "Hoàng hậu cải trang quay lại và đưa ra quả táo đỏ tươi. Bạch Tuyết cắn một miếng rồi chìm vào giấc ngủ sâu do phép thuật. Các bạn ở gần và chăm sóc cô.",
           "key": [
             "disguise",
-            "sự cải trang"
+            "cải trang"
           ]
         },
         {
-          "en": "The miners remain near Snow White because they do not want their sleeping friend to be alone. When helpers gently move her bed, a piece of apple slips free, and she opens her eyes again.",
-          "vi": "Các thợ mỏ ở bên Bạch Tuyết vì không muốn bạn đang ngủ phải một mình. Khi người giúp nhẹ nhàng chuyển giường, miếng táo tuột ra và cô lại mở mắt.",
+          "en": "A kind prince arrives, and the spell finally breaks. “Are you safe now?” he asks. “Yes, my friends helped me,” Snow White replies. She chooses a safe home and a hopeful new beginning.",
+          "vi": "Một hoàng tử tốt bụng đến và lời nguyền cuối cùng được hóa giải. “Giờ nàng đã an toàn chưa?” chàng hỏi. “Vâng, bạn bè đã giúp tôi,” Bạch Tuyết đáp. Cô chọn ngôi nhà an toàn và khởi đầu mới đầy hy vọng.",
           "key": [
-            "helpers",
-            "những người giúp đỡ"
-          ]
-        },
-        {
-          "en": "Snow White thanks the friends who stayed with her, and their care helps her feel safe again. She chooses a home and a future for herself, because having support should also leave room for her own decisions.",
-          "vi": "Bạch Tuyết cảm ơn các bạn đã ở bên, và sự chăm sóc giúp cô lại thấy an toàn. Cô tự chọn mái nhà và tương lai vì được hỗ trợ vẫn cần có chỗ cho quyết định riêng.",
-          "key": [
-            "decisions",
-            "những quyết định"
+            "safe",
+            "an toàn"
           ]
         }
       ],
       "questions": [
         {
           "q": [
-            "Where does Snow White find friends?",
-            "Bạch Tuyết tìm thấy bạn bè ở đâu?"
+            "What does the mirror tell the Queen?",
+            "Gương nói với Hoàng hậu điều gì?"
           ],
           "options": [
             [
-              "In a forest cottage",
-              "Trong ngôi nhà nhỏ ở rừng"
+              "Snow White is the fairest.",
+              "Bạch Tuyết là người xinh đẹp nhất."
             ],
             [
-              "On the moon",
-              "Trên Mặt Trăng"
+              "The cottage is empty.",
+              "Ngôi nhà nhỏ đang trống."
             ],
             [
-              "Inside a carriage",
-              "Trong xe ngựa"
+              "The mountain is near.",
+              "Ngọn núi ở gần."
             ]
           ],
           "correct": 0,
           "explanation": [
-            "Seven miners welcome Snow White into their forest cottage.",
-            "Bảy thợ mỏ chào đón Bạch Tuyết trong ngôi nhà ở rừng."
+            "The mirror names Snow White as the fairest.",
+            "Gương gọi Bạch Tuyết là người xinh đẹp nhất."
           ]
         },
         {
           "q": [
-            "What makes Snow White sleep?",
-            "Điều gì khiến Bạch Tuyết ngủ?"
+            "How do the miners welcome Snow White?",
+            "Những người thợ mỏ chào đón Bạch Tuyết thế nào?"
           ],
           "options": [
             [
-              "A quiet story",
-              "Một câu chuyện êm dịu"
+              "They share their home and work.",
+              "Họ cùng chia sẻ ngôi nhà và công việc."
             ],
             [
-              "An enchanted apple",
-              "Quả táo bị phù phép"
+              "They hide the path.",
+              "Họ giấu lối đi."
             ],
             [
-              "A warm meal",
-              "Một bữa ăn ấm nóng"
+              "They take her apple.",
+              "Họ lấy quả táo của cô."
             ]
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": [
-            "Snow White falls asleep after a bite of the enchanted apple.",
-            "Bạch Tuyết ngủ sau khi cắn một miếng táo bị phù phép."
+            "The miners welcome her and share the work.",
+            "Những người thợ mỏ chào đón cô và cùng chia sẻ công việc."
           ]
         },
         {
           "q": [
-            "What do her friends do?",
-            "Các bạn của cô làm gì?"
+            "How does the story end?",
+            "Câu chuyện kết thúc thế nào?"
           ],
           "options": [
             [
-              "They leave her alone",
-              "Họ bỏ cô lại một mình"
+              "Snow White wakes and chooses a safe home.",
+              "Bạch Tuyết tỉnh dậy và chọn ngôi nhà an toàn."
             ],
             [
-              "They hide her home",
-              "Họ giấu ngôi nhà của cô"
+              "The Queen hides the mirror.",
+              "Hoàng hậu giấu chiếc gương."
             ],
             [
-              "They stay and care for her",
-              "Họ ở lại và chăm sóc cô"
+              "The miners leave the cottage.",
+              "Những người thợ mỏ rời ngôi nhà."
             ]
           ],
-          "correct": 2,
+          "correct": 0,
           "explanation": [
-            "The miners stay near Snow White while she sleeps.",
-            "Các thợ mỏ ở bên Bạch Tuyết khi cô ngủ."
+            "Snow White wakes and chooses a safe new beginning.",
+            "Bạch Tuyết tỉnh dậy và chọn một khởi đầu an toàn mới."
           ]
         }
       ]

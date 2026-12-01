@@ -1,6 +1,6 @@
-import {storyLevel,levelControl,readerForLevel,missionForLevel,missionAudio} from './story-levels.js?v=kids-levels-20261130-r1';
-import {storyLevelAudio} from './story-level-audio.js?v=kids-levels-20261130-r1';
-import {levelGlossary} from './story-level-content.js?v=kids-levels-20261130-r1';
+import {storyLevel,levelControl,readerForLevel,missionForLevel,missionAudio} from './story-levels.js?v=snow-white-reader-20261201-r1';
+import {storyLevelAudio} from './story-level-audio.js?v=snow-white-reader-20261201-r1';
+import {levelGlossary} from './story-level-content.js?v=snow-white-reader-20261201-r1';
 import { extraReaderGlossary } from "./story-extra-glossary.js?v=kids-levels-20261130-r1";
 import { oppositeGlossary } from "./story-opposites.js?v=kids-levels-20261130-r1";
 import { extendedOppositeGlossary } from "./story-opposites-extra.js?v=opposites-150-20261201-r1";
@@ -11,8 +11,8 @@ import {
 import {
   storyEditions,
   readerGlossary,
-} from "./story-reader-content.js?v=fairy-journey-20261201-r2";
-import { storyReaderAudio } from "./story-reader-audio.js?v=fairy-journey-20261201-r2";
+} from "./story-reader-content.js?v=fairy-storybook-20261201-r1";
+import { storyReaderAudio } from "./story-reader-audio.js?v=fairy-storybook-20261201-r1";
 import { storyAudio } from "./story-audio.js";
 import { readerProgress } from "./story-reader-state.js?v=kids-levels-20261130-r1";
 import { createReaderMedia } from "./story-reader-media.js?v=kids-levels-20261130-r1";
@@ -152,14 +152,14 @@ export function createStoryReader(ctx) {
   }
   function textPage() {
     const p = page();
-    return `<div class="reader-story-lines">${readingSentences(p.en)
+    return `${p.sectionTitle ? `<h2 class="reader-story-heading" lang="en">${e(p.sectionTitle[0])}</h2>${showVi && p.sectionTitle[1] ? `<p class="reader-story-heading-vi" lang="vi">${e(p.sectionTitle[1])}</p>` : ""}` : ""}<div class="reader-story-lines">${readingSentences(p.en)
       .map(
         (line, i) =>
           `<p lang="en" data-reader-line="${i}">${readerWords(line, { translation: p.vi, keyword: p.key?.[0] || "", keywords: (p.vocabulary || []).map((item) => Array.isArray(item) ? item[0] : item) })}<button class="reader-line-listen" data-action="reader-line" data-index="${i}" aria-label="Nghe câu ${i + 1}">♫</button></p>`,
       )
       .join(
         "",
-      )}</div>${showVi ? `<p class="reader-page-vi" lang="vi">${e(p.vi)}</p>` : ""}`;
+      )}</div>${showVi ? `<p class="reader-page-vi" lang="vi">${e(p.vi)}</p>` : ""}${p.dialogue?.length ? `<details class="reader-mini-dialogue"><summary>🎭 Thử hội thoại 4 câu · Chạm ♫ để nghe</summary><div class="reader-mini-dialogue-lines">${p.dialogue.map((line, i) => `<article><b>${e(line.speaker?.[0] || "Friend")}</b><span lang="en">${readerWords(line.en, { translation: line.vi })}</span>${showVi ? `<small lang="vi">${e(line.vi)}</small>` : ""}<button data-action="reader-dialogue-line" data-index="${i}" aria-label="Nghe câu của ${e(line.speaker?.[0] || "friend")}">♫</button></article>`).join("")}</div></details>` : ""}`;
   }
   function render() {
     if (!source) return;
@@ -219,7 +219,7 @@ export function createStoryReader(ctx) {
   }
   function vocabularyIcon(word) {
     const icons = {
-      ivy: "🌿", gate: "🚪", key: "🗝️", path: "🪨", dew: "💧", rose: "🌹", petal: "🌸", bee: "🐝", nectar: "🍯", fountain: "⛲", bloom: "🌷",
+      ivy: "🌿", gate: "🚪", key: "🗝️", path: "🪨", dew: "💧", rose: "🌹", petal: "🌸", bee: "🐝", nectar: "🍯", fountain: "⛲", bloom: "🌷", castle: "🏰", mirror: "🪞", princess: "👸", queen: "👑", huntsman: "🏹", dwarfs: "⛏️", miners: "⛏️", mountain: "⛰️", apple: "🍎", sleep: "😴", prince: "🤴", horse: "🐎", woke: "🌤️",
       woods: "🌲", forest: "🌲", house: "🏡", cottage: "🏡", bear: "🐻", bears: "🐻", porridge: "🥣", bowl: "🥣", bed: "🛏️", garden: "🌼",
       dinosaur: "🦕", footprints: "🐾", ocean: "🌊", planet: "🪐", star: "⭐", doraemon: "🔵", friendship: "🤝",
     };
@@ -363,6 +363,14 @@ export function createStoryReader(ctx) {
     }
     if (name === "reader-line") {
       await readPage(Number(b.dataset.index), true);
+      return;
+    }
+    if (name === "reader-dialogue-line") {
+      const line = page().dialogue?.[Number(b.dataset.index)];
+      if (!line) return;
+      stopListen();
+      ctx.stopOtherAudio?.();
+      await media.speak(line.en, "en", { rate: speed });
       return;
     }
     if (name === "reader-original-audio" && source.mission) {

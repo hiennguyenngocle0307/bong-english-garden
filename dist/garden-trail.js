@@ -1,4 +1,4 @@
-import {placeDialogues} from './world-dialogues.js';
+import {placeDialogues} from './world-dialogues.js?v=world-expansion-20261201-r1';
 const stops = ['🌷','🦋','🌳','🍓','⛲','🐇','🍄','🏡'];
 const names = ['Cổng hoa','Đồi bướm','Cây cổ thụ','Vườn dâu','Đài phun nước','Nhà thỏ','Rừng nấm','Nhà của Bông'];
 const prizes = ['🌻','🦄','🌈','👑'];

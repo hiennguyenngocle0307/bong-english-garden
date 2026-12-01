@@ -1,7 +1,7 @@
-import {journeyChapters,journeyQuests,journeyDiscoveries,chapterFor,questFor,questStatus,questReason,regionOpen,chapterNeeds,questReady,discoveryOpen,discoveryDone} from './world-journey.js';
-import {worldRooms} from './world-map.js';
-import {worldIcon} from './world-icons.js';
-import {buddySVG} from './world-adventure-state.js';
+import {journeyChapters,journeyQuests,journeyDiscoveries,chapterFor,questFor,questStatus,questReason,regionOpen,chapterNeeds,questReady,discoveryOpen,discoveryDone} from './world-journey.js?v=world-expansion-20261201-r1';
+import {worldRooms} from './world-map.js?v=world-expansion-20261201-r1';
+import {worldIcon} from './world-icons.js?v=world-expansion-20261201-r1';
+import {buddySVG} from './world-adventure-state.js?v=world-expansion-20261201-r1';
 export function createJourneyView(ctx){const e=ctx.escapeHTML,j=()=>ctx.state(),a=()=>ctx.adventure(),root=()=>document.querySelector('#world-panel');
  const room=id=>worldRooms.find(r=>r.id===id),coins=id=>a().missions[id]?10:40;
  function header(title,eyebrow='HÀNH TRÌNH KHÁM PHÁ'){return `<section class="world-room-panel journey-panel" role="dialog" aria-modal="true" aria-labelledby="world-panel-title"><header><div><span>${e(eyebrow)}</span><h2 id="world-panel-title">${e(title)}</h2></div><button class="secondary" data-action="world-close">Về bản đồ</button></header>`}

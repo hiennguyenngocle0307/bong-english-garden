@@ -45,5 +45,15 @@ const art={
 
 };
 function badge(body,index){const accents=['#f4e6f3','#edf3f7','#f5ebe7','#edf4ee'];const colour=accents[index%accents.length];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><ellipse cx="50" cy="89" rx="34" ry="6" fill="#665077" opacity=".14"/>${rect(8,13,84,77,22,'#c4add8',ink,2)}${rect(8,6,84,77,22,colour,ink,2)}${rect(13,11,74,67,17,'none',white,1.6)}<path d="M20 28Q22 15 39 15" fill="none" stroke="#fffdfd" stroke-width="4" stroke-linecap="round" opacity=".9"/>${body}<path d="M20 78Q50 88 79 77" fill="none" stroke="#d3bfdc" stroke-width="2" stroke-linecap="round" opacity=".7"/>${jewel(85,15,3.1)}</svg>`}
+Object.assign(art,{
+ fabric_shop:()=>rect(25,42,50,36,4,'#f9dfbb')+path('M20 43 50 22 80 43Z',rose)+path('M35 50V76m15-26V76m15-26V76','none',ink,3)+rect(31,49,10,17,2,sky)+rect(45,49,10,20,2,lilac)+rect(59,49,10,16,2,mint)+flower(50,34),
+ tailor_shop:()=>rect(27,34,46,45,3,cream)+line(37,42,37,74,ink,3)+line(63,42,63,74,ink,3)+path('M33 43Q50 33 67 43L59 53H41Z',rose)+path('M43 53v21m14-21v21','none',sky,4)+jewel(50,32,5),
+ fitting_room:()=>rect(30,26,40,54,4,'#ddecf4')+path('M27 30Q50 16 73 30M31 29v48m38-48v48','none',ink,3)+circle(50,48,13,'#ffd8bb')+path('M38 68q12-17 24 0v8H38z',lilac)+gloss('M38 32Q50 25 61 31'),
+ market_stall:()=>rect(23,47,54,30,3,cream)+path('M21 49h58l-7-19H28z',rose)+path('M29 31v18m14-18v18m14-18v18m14-18v18','none',cream,5)+rect(34,56,32,8,3,gold)+flower(50,70),
+ harbor_gate:()=>path('M25 77V46Q50 17 75 46V77','none',sky,10)+path('M31 75V47Q50 25 69 47V75','none',cream,4)+path('M24 57H76','none',ink,3)+circle(50,32,5,gold)+path('M17 80q16-8 33 0t33 0','none',sky,4),
+ lighthouse:()=>rect(38,40,24,41,5,cream)+path('M34 43h32l-5-10H39z',rose)+rect(42,23,16,13,3,sky)+path('M34 25 50 13 66 25z',gold)+path('M40 52h20m-20 12h20','none',rose,4)+line(25,28,7,18,gold,3)+line(75,28,93,18,gold,3)+circle(50,47,3,rose,ink,1),
+ tide_pools:()=>path('M19 65Q33 40 49 63T80 59L74 79H24Z',sky)+circle(50,51,18,'#b9dfe8')+path('M38 54q12-10 24 0m-18-4v8m12-8v8','none',ink,2)+circle(50,51,4,rose)+flower(28,35,'#7cc7aa'),
+ beach_cleanup:()=>path('M25 78Q32 59 40 78M47 78Q54 59 62 78M68 78Q75 59 82 78','none',mint,5)+path('M30 47 70 47 64 71H36Z',gold)+path('M38 48V31h23v17','none',ink,3)+path('M40 34h19m-16 6h16','none',rose,3)+jewel(74,32,5,sky)
+});
 const ids=Object.keys(art);
 export function worldIcon(id){const key=Object.hasOwn(art,id)?id:'memory';return badge(art[key](),ids.indexOf(key))}

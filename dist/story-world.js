@@ -8,7 +8,7 @@ import {
   readerWords,
   readingSentences,
   readerEditions,
-} from "./story-reader.js?v=fairy-journey-20261201-r2";
+} from "./story-reader.js?v=fairy-storybook-20261201-r1";
 import { createPictureActivities } from "./story-picture-activities.js?v=opposites-150-20261201-r1";
 import {
   blockStoryAvatar,
