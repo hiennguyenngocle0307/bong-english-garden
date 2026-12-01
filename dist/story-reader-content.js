@@ -246,6 +246,22 @@ export const storyEditions = {
       question("What helps the seed grow?", "Điều gì giúp hạt giống lớn lên?", [["Suitable care and patience", "Chăm sóc phù hợp và kiên nhẫn"], ["Pulling the shoot every day", "Kéo mầm cây mỗi ngày"], ["Hiding it in a shoe", "Giấu hạt trong giày"]], 0, "The team follows the care card and watches patiently.", "Cả nhóm làm theo thẻ chăm sóc và kiên nhẫn quan sát."),
     ],
   },
+  "secret-garden": {
+    title: ["Bông and the Secret Garden", "Bông và khu vườn bí mật"], colour: "#A96BB8",
+    pages: [
+      { ...page("At sunset, Bông finds a silver key under a blue flower. A kind Fairy Godmother waits beside a gate covered in ivy.", "Lúc hoàng hôn, Bông tìm thấy chìa khóa bạc dưới một bông hoa xanh. Bà tiên đỡ đầu hiền hậu chờ bên cánh cổng phủ thường xuân.", "fairy-godmother", "ivy", "cây thường xuân"), image: "assets/secret-garden/page-1.svg", imageAlt: ["Bông and a Fairy Godmother meet beside a glowing ivy gate at sunset.", "Bông và bà tiên đỡ đầu gặp nhau bên cánh cổng thường xuân phát sáng lúc hoàng hôn."], storyCharacter: "Bông & Fairy Godmother" },
+      { ...page("“May I explore the garden, please?” asks Bông. The fairy smiles. “Yes, follow the path and walk gently.”", "Bông hỏi: “Cháu khám phá khu vườn được không ạ?” Bà tiên mỉm cười. “Được, con đi theo lối mòn và bước nhẹ nhàng nhé.”", "fairy-godmother", "path", "lối đi; lối mòn"), image: "assets/secret-garden/page-2.svg", imageAlt: ["Bông and the fairy follow a winding garden path through bright flowers.", "Bông cùng bà tiên theo con đường uốn quanh những khóm hoa rực rỡ."], storyCharacter: "Bông & Fairy Godmother" },
+      { ...page("Morning dew shines on the rose petals. Bông sees Pip, a little bee, flying to a blue flower.", "Sương sớm lấp lánh trên cánh hoa hồng. Bông nhìn thấy Pip, một chú ong nhỏ, bay đến bông hoa xanh.", "fairy-godmother", "dew", "sương; giọt sương"), image: "assets/secret-garden/page-3.svg", imageAlt: ["A little bee flies above a blue flower while dew shines on the garden roses.", "Chú ong nhỏ bay trên bông hoa xanh, còn sương lấp lánh trên hoa hồng."], storyCharacter: "Pip the bee" },
+      { ...page("Pip looks for nectar in the blue flower. Bông watches from the path, and the fairy explains how bees visit flowers.", "Pip tìm mật hoa trong bông hoa xanh. Bông quan sát từ lối đi, còn bà tiên giải thích cách ong ghé thăm hoa.", "fairy-godmother", "nectar", "mật hoa"), image: "assets/secret-garden/page-4.svg", imageAlt: ["Bông watches a bee collect nectar from a flower without touching it.", "Bông ngắm ong lấy mật hoa mà không chạm vào chú ong."], storyCharacter: "Pip & Bông" },
+      { ...page("The fountain is quiet. Bông and the fairy clear fallen leaves from its water channel, then ask the gardener to check it.", "Đài phun nước im lìm. Bông và bà tiên dọn lá rụng khỏi rãnh nước, rồi nhờ người làm vườn kiểm tra.", "fairy-godmother", "fountain", "đài phun nước"), image: "assets/secret-garden/page-5.svg", imageAlt: ["Bông and the fairy gently clear leaves beside the moonlit garden fountain.", "Bông và bà tiên nhẹ nhàng dọn lá cạnh đài phun nước dưới trăng."], storyCharacter: "Bông & Fairy Godmother" },
+      { ...page("At moonrise, the water trickles again and the flowers bloom. Bông rings a little silver bell and promises to visit the garden again.", "Khi trăng lên, nước lại róc rách và hoa nở rộ. Bông rung chiếc chuông bạc nhỏ và hứa sẽ quay lại khu vườn.", "fairy-godmother", "bloom", "nở hoa; hoa nở"), image: "assets/secret-garden/page-6.svg", imageAlt: ["The secret garden blooms beside its sparkling fountain under the moon.", "Khu vườn bí mật nở hoa bên đài phun nước lấp lánh dưới trăng."], storyCharacter: "Bông & Fairy Godmother" },
+    ],
+    questions: [
+      question("Who welcomes Bông into the garden?", "Ai chào đón Bông vào khu vườn?", [["The Fairy Godmother", "Bà tiên đỡ đầu"], ["A school bus driver", "Bác tài xe buýt"], ["A sleepy dragon", "Một chú rồng đang ngủ"]], 0, "The Fairy Godmother welcomes Bông at the ivy gate.", "Bà tiên đỡ đầu chào đón Bông ở cổng thường xuân."),
+      question("What does Pip look for in a flower?", "Pip tìm gì trong bông hoa?", [["A silver key", "Chìa khóa bạc"], ["Nectar", "Mật hoa"], ["A garden map", "Bản đồ vườn"]], 1, "Pip visits the flower to look for nectar.", "Pip ghé bông hoa để tìm mật."),
+      question("How do Bông and the fairy help the quiet fountain?", "Bông và bà tiên giúp đài phun nước im lìm thế nào?", [["They clear fallen leaves and ask the gardener to check it", "Họ dọn lá rụng và nhờ người làm vườn kiểm tra"], ["They pull every flower out", "Họ nhổ hết hoa"], ["They close the garden gate", "Họ đóng cổng vườn"]], 0, "They gently clear the water channel and ask the gardener for help.", "Họ nhẹ nhàng dọn rãnh nước và nhờ người làm vườn giúp."),
+    ],
+  },
 };
 
 // Token meanings are reviewed for the senses used in these reader editions.
@@ -1369,6 +1385,16 @@ workers|người lao động
 workshop|xưởng
 wozniak|Wozniak
 writer|người viết; nhà văn
+bee bees|ong
+bloom blooms|nở hoa; hoa nở
+dew|sương; giọt sương
+fountain|đài phun nước
+ivy|cây thường xuân
+key keys|chìa khóa
+lantern|đèn lồng
+moonrise|lúc trăng lên
+nectar|mật hoa
+path paths|lối đi; lối mòn
 you|bạn; con
 đi|đi
 định|định trong lời gốc tiếng Việt

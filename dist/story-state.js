@@ -1,4 +1,4 @@
-import { storyBooks } from "./story-content.js?v=kids-levels-20261130-r1";
+import { storyBooks } from "./story-content.js?v=fairy-secret-garden-20261201-r1";
 import {
   sanitizeLearning,
   readingScore,

@@ -83,7 +83,14 @@ export const castlePoints = [
   [74, 24],
 ];
 export function storyPoints(book) {
-  return book.id === "great-lives"
+  return book.id === "secret-garden"
+    ? [
+        [20, 69],
+        [38, 47],
+        [60, 67],
+        [79, 40],
+      ]
+    : book.id === "great-lives"
     ? book.missions.map((_, i) => [
         12 + (i % 5) * 19,
         25 + Math.floor(i / 5) * 18,

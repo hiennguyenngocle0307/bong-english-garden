@@ -1,4 +1,4 @@
-// Authored bilingual adventures and sourced biography lessons.
+// Authored bilingual stories and sourced biographical lessons.
 export const storyBooks = [
  {
   "id": "rose-castle",
@@ -5137,6 +5137,376 @@ export const storyBooks = [
    }
   ],
   "realm": "fairy"
+ },
+ {
+  "id": "secret-garden",
+  "title": [
+   "Bông and the Secret Garden",
+   "Bông và khu vườn bí mật"
+  ],
+  "cast": "Bông · Fairy Godmother · Pip the bee · garden friends",
+  "art": 0,
+  "colour": "#a96bb8",
+  "intro": [
+   "A silver key leads Bông to a hidden garden. With a kind Fairy Godmother, she follows the path, helps a bee and brings a quiet fountain back to life. Read the story, learn garden words and talk with the characters.",
+   "Chiếc chìa khóa bạc dẫn Bông đến khu vườn bí mật. Cùng bà tiên đỡ đầu hiền hậu, Bông theo lối đi, giúp một chú ong và làm đài phun nước yên ắng hoạt động trở lại. Con đọc truyện, học từ về khu vườn và trò chuyện với các nhân vật."
+  ],
+  "missions": [
+   {
+    "id": "secret-silver-gate",
+    "title": [
+     "The silver key and ivy gate",
+     "Chìa khóa bạc và cổng thường xuân"
+    ],
+    "npc": "Fairy Godmother",
+    "story": [
+     "At sunset, Bông finds a silver key under a blue flower. A kind Fairy Godmother appears beside an old gate covered in ivy and invites Bông to explore.",
+     "Lúc hoàng hôn, Bông tìm thấy chìa khóa bạc dưới bông hoa xanh. Bà tiên đỡ đầu hiền hậu xuất hiện bên cánh cổng cũ phủ thường xuân và mời Bông khám phá."
+    ],
+    "fact": [
+     "Ivy is a climbing plant. Its leaves can cover a wall or gate.",
+     "Thường xuân là cây leo. Lá cây có thể phủ lên tường hoặc cổng."
+    ],
+    "build": [
+     "Ivy gate",
+     "Cổng thường xuân"
+    ],
+    "quiz": {
+     "q": [
+      "What does the silver key open?",
+      "Chìa khóa bạc mở gì?"
+     ],
+     "options": [
+      [
+       "A garden gate",
+       "Cổng khu vườn"
+      ],
+      [
+       "A school bus",
+       "Xe buýt trường học"
+      ],
+      [
+       "A bowl of soup",
+       "Bát súp"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "secret-silver-gate-0",
+      "prompt": [
+       "Greet the Fairy Godmother and ask to explore.",
+       "Con chào bà tiên và xin phép khám phá."
+      ],
+      "model": [
+       "Good evening, Fairy Godmother. May I explore the garden, please?",
+       "Cháu chào bà tiên. Cháu khám phá khu vườn được không ạ?"
+      ],
+      "reply": [
+       "Of course, Bông. Here is the silver key. Let us open the gate together.",
+       "Được chứ, Bông. Chìa khóa bạc đây. Chúng ta cùng mở cổng nhé."
+      ]
+     },
+     {
+      "id": "secret-silver-gate-1",
+      "prompt": [
+       "Ask what the silver key opens.",
+       "Con hỏi chìa khóa bạc mở gì."
+      ],
+      "model": [
+       "What does the silver key open? I would like to see what is behind the gate.",
+       "Chìa khóa bạc mở gì ạ? Cháu muốn xem phía sau cánh cổng."
+      ],
+      "reply": [
+       "It opens the ivy gate. The garden is a quiet place, so we will walk gently.",
+       "Nó mở cổng thường xuân. Khu vườn yên tĩnh nên chúng ta sẽ đi nhẹ nhàng."
+      ]
+     },
+     {
+      "id": "secret-silver-gate-2",
+      "prompt": [
+       "Tell the fairy what you notice beside the gate.",
+       "Con kể bà tiên nghe điều con nhìn thấy cạnh cổng."
+      ],
+      "model": [
+       "I can see ivy leaves and a blue flower. I feel excited to explore the secret garden.",
+       "Cháu thấy lá thường xuân và một bông hoa xanh. Cháu rất háo hức khám phá khu vườn bí mật."
+      ],
+      "reply": [
+       "The blue flower marks our first stop. Would you like to follow the path with me?",
+       "Bông hoa xanh đánh dấu điểm dừng đầu tiên. Con muốn cùng ta đi theo lối mòn không?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "secret-petal-path",
+    "title": [
+     "The path of rose petals",
+     "Lối đi hoa hồng"
+    ],
+    "npc": "Fairy Godmother",
+    "story": [
+     "Inside the gate, a path curves between roses. Morning dew shines on the petals. Bông follows the garden map and walks around the flower beds.",
+     "Sau cánh cổng, con đường uốn quanh những bụi hồng. Sương sớm lấp lánh trên cánh hoa. Bông xem bản đồ rồi đi vòng quanh các luống hoa."
+    ],
+    "fact": [
+     "A path helps visitors walk through a garden without stepping on the flower beds.",
+     "Lối đi giúp khách dạo vườn mà không giẫm lên luống hoa."
+    ],
+    "build": [
+     "Rose-petal walkway",
+     "Lối đi cánh hồng"
+    ],
+    "quiz": {
+     "q": [
+      "Why does Bông stay on the path?",
+      "Vì sao Bông đi trên lối mòn?"
+     ],
+     "options": [
+      [
+       "To protect the flower beds",
+       "Để bảo vệ luống hoa"
+      ],
+      [
+       "To hide the garden map",
+       "Để giấu bản đồ vườn"
+      ],
+      [
+       "To step on every rose",
+       "Để giẫm lên hoa hồng"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "secret-petal-path-0",
+      "prompt": [
+       "Ask the fairy how to find the fountain.",
+       "Con hỏi bà tiên đường đến đài phun nước."
+      ],
+      "model": [
+       "Which way should I go to find the fountain? I can follow the garden map.",
+       "Cháu đi đường nào để đến đài phun nước ạ? Cháu có thể xem bản đồ vườn."
+      ],
+      "reply": [
+       "Follow the golden stones until you see the blue flower, then turn left.",
+       "Con đi theo những viên đá vàng đến bông hoa xanh rồi rẽ trái nhé."
+      ]
+     },
+     {
+      "id": "secret-petal-path-1",
+      "prompt": [
+       "Give a simple direction to the rose arch.",
+       "Con chỉ đường đơn giản đến vòm hoa hồng."
+      ],
+      "model": [
+       "Walk along the path and turn left at the blue flower. The rose arch is beside the pond.",
+       "Đi theo lối mòn rồi rẽ trái ở bông hoa xanh. Vòm hồng ở cạnh hồ."
+      ],
+      "reply": [
+       "You found the rose arch. The path keeps our steps away from the flowers.",
+       "Con tìm được vòm hồng rồi. Lối mòn giúp mình không giẫm lên hoa."
+      ]
+     },
+     {
+      "id": "secret-petal-path-2",
+      "prompt": [
+       "Describe the dew on a flower without touching it.",
+       "Con tả giọt sương trên hoa mà không chạm vào."
+      ],
+      "model": [
+       "The dew is bright and tiny. I can look closely and keep the flower safe.",
+       "Giọt sương nhỏ và sáng lấp lánh. Cháu có thể ngắm gần mà vẫn giữ hoa an toàn."
+      ],
+      "reply": [
+       "That is a lovely description. Dew is a tiny drop of water on a cool surface.",
+       "Con tả thật hay. Sương là những giọt nước nhỏ trên bề mặt mát."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "secret-bee-orchard",
+    "title": [
+     "Pip the bee and the blue flower",
+     "Ong Pip và bông hoa xanh"
+    ],
+    "npc": "Fairy Godmother",
+    "story": [
+     "A little bee hums above a blue flower. Bông watches quietly while the fairy explains how bees visit flowers to collect nectar.",
+     "Một chú ong nhỏ vo ve trên bông hoa xanh. Bông lặng lẽ quan sát khi bà tiên kể ong ghé hoa để lấy mật."
+    ],
+    "fact": [
+     "Bees collect nectar from flowers. As they visit, they can help move pollen between flowers.",
+     "Ong lấy mật hoa. Khi ghé thăm, chúng có thể giúp chuyển phấn hoa giữa các bông."
+    ],
+    "build": [
+     "Bee-friendly flower bed",
+     "Luống hoa thân thiện với ong"
+    ],
+    "quiz": {
+     "q": [
+      "What is Pip looking for in the flower?",
+      "Pip đang tìm gì trong hoa?"
+     ],
+     "options": [
+      [
+       "Nectar",
+       "Mật hoa"
+      ],
+      [
+       "A silver key",
+       "Chìa khóa bạc"
+      ],
+      [
+       "A garden map",
+       "Bản đồ vườn"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "secret-bee-orchard-0",
+      "prompt": [
+       "Ask the fairy how Bông can help the bee safely.",
+       "Con hỏi bà tiên cách giúp ong an toàn."
+      ],
+      "model": [
+       "How can I help Pip safely? I will watch and give the bee plenty of space.",
+       "Cháu có thể giúp Pip an toàn thế nào ạ? Cháu sẽ quan sát và để ong có nhiều khoảng trống."
+      ],
+      "reply": [
+       "You are helping by staying calm and leaving Pip space. We never need to touch a bee.",
+       "Con giúp bằng cách bình tĩnh và để Pip có chỗ. Mình không cần chạm vào ong."
+      ]
+     },
+     {
+      "id": "secret-bee-orchard-1",
+      "prompt": [
+       "Describe what the bee is doing.",
+       "Con tả chú ong đang làm gì."
+      ],
+      "model": [
+       "Pip is flying around the blue flower. The bee is looking for nectar.",
+       "Pip bay quanh bông hoa xanh. Chú ong đang tìm mật hoa."
+      ],
+      "reply": [
+       "Yes, Pip is visiting the flower. Bees gather nectar and can carry pollen to another flower.",
+       "Đúng rồi, Pip đang ghé thăm hoa. Ong lấy mật và có thể mang phấn đến bông khác."
+      ]
+     },
+     {
+      "id": "secret-bee-orchard-2",
+      "prompt": [
+       "Suggest a kind place for more bees to visit.",
+       "Con gợi ý nơi tử tế để nhiều ong ghé thăm."
+      ],
+      "model": [
+       "We can plant more flowers in a quiet corner. The bees can visit while we look from the path.",
+       "Chúng ta có thể trồng thêm hoa ở góc yên tĩnh. Ong ghé thăm, còn mình ngắm từ lối đi."
+      ],
+      "reply": [
+       "A quiet flower bed is a thoughtful idea. We can choose plants that bloom in different seasons.",
+       "Luống hoa yên tĩnh là ý hay. Ta có thể chọn cây nở hoa vào các mùa khác nhau."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "secret-moon-fountain",
+    "title": [
+     "The moon garden fountain",
+     "Đài phun nước vườn trăng"
+    ],
+    "npc": "Fairy Godmother",
+    "story": [
+     "The old fountain is dry and the garden looks sleepy. Bông and the fairy clear fallen leaves from the little water channel. At moonrise, the flowers open and the fountain trickles again.",
+     "Đài phun nước cũ đã khô, khu vườn trông buồn ngủ. Bông và bà tiên dọn lá rụng khỏi rãnh nước nhỏ. Khi trăng lên, hoa nở và đài phun nước róc rách trở lại."
+    ],
+    "fact": [
+     "Plants need suitable water and light to grow. Some flowers open at night, but not every flower does.",
+     "Cây cần lượng nước và ánh sáng phù hợp để lớn lên. Một số hoa nở ban đêm, nhưng không phải hoa nào cũng vậy."
+    ],
+    "build": [
+     "Moonflower fountain",
+     "Đài phun nước hoa trăng"
+    ],
+    "quiz": {
+     "q": [
+      "What helps the garden plants grow?",
+      "Điều gì giúp cây trong vườn lớn lên?"
+     ],
+     "options": [
+      [
+       "Suitable water and light",
+       "Nước và ánh sáng phù hợp"
+      ],
+      [
+       "A pile of dry leaves",
+       "Một đống lá khô"
+      ],
+      [
+       "A closed garden gate",
+       "Cánh cổng đóng kín"
+      ]
+     ],
+     "correct": 0
+    },
+    "turns": [
+     {
+      "id": "secret-moon-fountain-0",
+      "prompt": [
+       "Tell the fairy what the dry fountain needs.",
+       "Con nói bà tiên đài phun nước khô cần gì."
+      ],
+      "model": [
+       "The little water channel is blocked by leaves. We can clear them gently and ask an adult to check the fountain.",
+       "Rãnh nước nhỏ bị lá chắn. Ta có thể nhẹ nhàng dọn lá rồi nhờ người lớn kiểm tra đài phun nước."
+      ],
+      "reply": [
+       "Good noticing, Bông. Let us ask the gardener to check the water safely.",
+       "Con quan sát giỏi lắm. Chúng ta nhờ người làm vườn kiểm tra nước an toàn nhé."
+      ]
+     },
+     {
+      "id": "secret-moon-fountain-1",
+      "prompt": [
+       "Explain how your team can share the garden work.",
+       "Con giải thích đội mình chia việc chăm vườn thế nào."
+      ],
+      "model": [
+       "I can collect fallen leaves, and you can check the water channel. We can work together and stay away from the thorns.",
+       "Cháu gom lá rụng, còn bà kiểm tra rãnh nước. Ta cùng làm và tránh xa gai."
+      ],
+      "reply": [
+       "You have a helpful plan. We can share the work and keep our hands away from the thorns.",
+       "Con có kế hoạch hữu ích. Ta cùng chia việc và tránh chạm vào gai."
+      ]
+     },
+     {
+      "id": "secret-moon-fountain-2",
+      "prompt": [
+       "Retell how the secret garden wakes up.",
+       "Con kể lại khu vườn bí mật thức dậy thế nào."
+      ],
+      "model": [
+       "We followed the path, watched a bee and cleared the leaves. Then the fountain flowed and the flowers opened in the moonlight.",
+       "Chúng cháu đi theo lối mòn, ngắm ong rồi dọn lá. Sau đó đài phun nước chảy và hoa nở dưới ánh trăng."
+      ],
+      "reply": [
+       "The garden woke because everyone cared for it. I will keep a lantern lit for your next visit.",
+       "Khu vườn thức dậy vì mọi người cùng chăm sóc. Ta sẽ thắp đèn chờ con quay lại."
+      ]
+     }
+    ]
+   }
+  ],
+  "realm": "fairy",
+  "freeOrder": false
  },
  {
   "id": "great-lives",

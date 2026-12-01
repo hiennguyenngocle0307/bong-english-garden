@@ -1,6 +1,8 @@
 """Extend the original mission IDs without invalidating saved progress."""
 import json
 from pathlib import Path
+target=Path(__file__).parent/'dist/story-content.js'
+published=target.read_text(encoding='utf-8') if target.exists() else ''
 import build_story_content as base
 
 books=base.books
@@ -31,6 +33,83 @@ home_rows=[
 for id,title,build,fact,q,options,correct,turns in home_rows:
     base.scene(id,title,'Building friends','Bông and the team plan the next part of a home, share ideas and build together. Every room grows from a new conversation.~Bông và đội lên kế hoạch phần nhà tiếp theo, chia sẻ ý và cùng xây. Mỗi phòng lớn lên từ một cuộc trò chuyện mới.',fact,build,q,options,correct,turns)
 books[-1]['realm']='fairy'
+
+base.book('secret-garden','Bông and the Secret Garden','Bông và khu vườn bí mật','Bông · Fairy Godmother · Pip the bee · garden friends',0,'#a96bb8','A silver key leads Bông to a hidden garden. With a kind Fairy Godmother, she follows the path, helps a bee and brings a quiet fountain back to life. Read the story, learn garden words and talk with the characters.~Chiếc chìa khóa bạc dẫn Bông đến khu vườn bí mật. Cùng bà tiên đỡ đầu hiền hậu, Bông theo lối đi, giúp một chú ong và làm đài phun nước yên ắng hoạt động trở lại. Con đọc truyện, học từ về khu vườn và trò chuyện với các nhân vật.')
+
+def secret_garden_scene(id,title,npc,story,fact,build,quiz,turns,replies):
+    base.scene(id,title,npc,story,fact,build,quiz[0],quiz[1],quiz[2],turns)
+    for turn,reply in zip(books[-1]['missions'][-1]['turns'],replies):
+        turn['reply']=base.pair(reply)
+
+secret_garden_scene(
+ 'secret-silver-gate','The silver key and ivy gate~Chìa khóa bạc và cổng thường xuân','Fairy Godmother',
+ 'At sunset, Bông finds a silver key under a blue flower. A kind Fairy Godmother appears beside an old gate covered in ivy and invites Bông to explore.~Lúc hoàng hôn, Bông tìm thấy chìa khóa bạc dưới bông hoa xanh. Bà tiên đỡ đầu hiền hậu xuất hiện bên cánh cổng cũ phủ thường xuân và mời Bông khám phá.',
+ 'Ivy is a climbing plant. Its leaves can cover a wall or gate.~Thường xuân là cây leo. Lá cây có thể phủ lên tường hoặc cổng.',
+ 'Ivy gate~Cổng thường xuân',
+ ('What does the silver key open?~Chìa khóa bạc mở gì?',['A garden gate~Cổng khu vườn','A school bus~Xe buýt trường học','A bowl of soup~Bát súp'],0),
+ [
+  ('Greet the Fairy Godmother and ask to explore.~Con chào bà tiên và xin phép khám phá.','Good evening, Fairy Godmother. May I explore the garden, please?~Cháu chào bà tiên. Cháu khám phá khu vườn được không ạ?'),
+  ('Ask what the silver key opens.~Con hỏi chìa khóa bạc mở gì.','What does the silver key open? I would like to see what is behind the gate.~Chìa khóa bạc mở gì ạ? Cháu muốn xem phía sau cánh cổng.'),
+  ('Tell the fairy what you notice beside the gate.~Con kể bà tiên nghe điều con nhìn thấy cạnh cổng.','I can see ivy leaves and a blue flower. I feel excited to explore the secret garden.~Cháu thấy lá thường xuân và một bông hoa xanh. Cháu rất háo hức khám phá khu vườn bí mật.'),
+ ],
+ [
+  'Of course, Bông. Here is the silver key. Let us open the gate together.~Được chứ, Bông. Chìa khóa bạc đây. Chúng ta cùng mở cổng nhé.',
+  'It opens the ivy gate. The garden is a quiet place, so we will walk gently.~Nó mở cổng thường xuân. Khu vườn yên tĩnh nên chúng ta sẽ đi nhẹ nhàng.',
+  'The blue flower marks our first stop. Would you like to follow the path with me?~Bông hoa xanh đánh dấu điểm dừng đầu tiên. Con muốn cùng ta đi theo lối mòn không?',
+ ])
+
+secret_garden_scene(
+ 'secret-petal-path','The path of rose petals~Lối đi hoa hồng','Fairy Godmother',
+ 'Inside the gate, a path curves between roses. Morning dew shines on the petals. Bông follows the garden map and walks around the flower beds.~Sau cánh cổng, con đường uốn quanh những bụi hồng. Sương sớm lấp lánh trên cánh hoa. Bông xem bản đồ rồi đi vòng quanh các luống hoa.',
+ 'A path helps visitors walk through a garden without stepping on the flower beds.~Lối đi giúp khách dạo vườn mà không giẫm lên luống hoa.',
+ 'Rose-petal walkway~Lối đi cánh hồng',
+ ('Why does Bông stay on the path?~Vì sao Bông đi trên lối mòn?',['To protect the flower beds~Để bảo vệ luống hoa','To hide the garden map~Để giấu bản đồ vườn','To step on every rose~Để giẫm lên hoa hồng'],0),
+ [
+  ('Ask the fairy how to find the fountain.~Con hỏi bà tiên đường đến đài phun nước.','Which way should I go to find the fountain? I can follow the garden map.~Cháu đi đường nào để đến đài phun nước ạ? Cháu có thể xem bản đồ vườn.'),
+  ('Give a simple direction to the rose arch.~Con chỉ đường đơn giản đến vòm hoa hồng.','Walk along the path and turn left at the blue flower. The rose arch is beside the pond.~Đi theo lối mòn rồi rẽ trái ở bông hoa xanh. Vòm hồng ở cạnh hồ.'),
+  ('Describe the dew on a flower without touching it.~Con tả giọt sương trên hoa mà không chạm vào.','The dew is bright and tiny. I can look closely and keep the flower safe.~Giọt sương nhỏ và sáng lấp lánh. Cháu có thể ngắm gần mà vẫn giữ hoa an toàn.'),
+ ],
+ [
+  'Follow the golden stones until you see the blue flower, then turn left.~Con đi theo những viên đá vàng đến bông hoa xanh rồi rẽ trái nhé.',
+  'You found the rose arch. The path keeps our steps away from the flowers.~Con tìm được vòm hồng rồi. Lối mòn giúp mình không giẫm lên hoa.',
+  'That is a lovely description. Dew is a tiny drop of water on a cool surface.~Con tả thật hay. Sương là những giọt nước nhỏ trên bề mặt mát.',
+ ])
+
+secret_garden_scene(
+ 'secret-bee-orchard','Pip the bee and the blue flower~Ong Pip và bông hoa xanh','Fairy Godmother',
+ 'A little bee hums above a blue flower. Bông watches quietly while the fairy explains how bees visit flowers to collect nectar.~Một chú ong nhỏ vo ve trên bông hoa xanh. Bông lặng lẽ quan sát khi bà tiên kể ong ghé hoa để lấy mật.',
+ 'Bees collect nectar from flowers. As they visit, they can help move pollen between flowers.~Ong lấy mật hoa. Khi ghé thăm, chúng có thể giúp chuyển phấn hoa giữa các bông.',
+ 'Bee-friendly flower bed~Luống hoa thân thiện với ong',
+ ('What is Pip looking for in the flower?~Pip đang tìm gì trong hoa?',['Nectar~Mật hoa','A silver key~Chìa khóa bạc','A garden map~Bản đồ vườn'],0),
+ [
+  ('Ask the fairy how Bông can help the bee safely.~Con hỏi bà tiên cách giúp ong an toàn.','How can I help Pip safely? I will watch and give the bee plenty of space.~Cháu có thể giúp Pip an toàn thế nào ạ? Cháu sẽ quan sát và để ong có nhiều khoảng trống.'),
+  ('Describe what the bee is doing.~Con tả chú ong đang làm gì.','Pip is flying around the blue flower. The bee is looking for nectar.~Pip bay quanh bông hoa xanh. Chú ong đang tìm mật hoa.'),
+  ('Suggest a kind place for more bees to visit.~Con gợi ý nơi tử tế để nhiều ong ghé thăm.','We can plant more flowers in a quiet corner. The bees can visit while we look from the path.~Chúng ta có thể trồng thêm hoa ở góc yên tĩnh. Ong ghé thăm, còn mình ngắm từ lối đi.'),
+ ],
+ [
+  'You are helping by staying calm and leaving Pip space. We never need to touch a bee.~Con giúp bằng cách bình tĩnh và để Pip có chỗ. Mình không cần chạm vào ong.',
+  'Yes, Pip is visiting the flower. Bees gather nectar and can carry pollen to another flower.~Đúng rồi, Pip đang ghé thăm hoa. Ong lấy mật và có thể mang phấn đến bông khác.',
+  'A quiet flower bed is a thoughtful idea. We can choose plants that bloom in different seasons.~Luống hoa yên tĩnh là ý hay. Ta có thể chọn cây nở hoa vào các mùa khác nhau.',
+ ])
+
+secret_garden_scene(
+ 'secret-moon-fountain','The moon garden fountain~Đài phun nước vườn trăng','Fairy Godmother',
+ 'The old fountain is dry and the garden looks sleepy. Bông and the fairy clear fallen leaves from the little water channel. At moonrise, the flowers open and the fountain trickles again.~Đài phun nước cũ đã khô, khu vườn trông buồn ngủ. Bông và bà tiên dọn lá rụng khỏi rãnh nước nhỏ. Khi trăng lên, hoa nở và đài phun nước róc rách trở lại.',
+ 'Plants need suitable water and light to grow. Some flowers open at night, but not every flower does.~Cây cần lượng nước và ánh sáng phù hợp để lớn lên. Một số hoa nở ban đêm, nhưng không phải hoa nào cũng vậy.',
+ 'Moonflower fountain~Đài phun nước hoa trăng',
+ ('What helps the garden plants grow?~Điều gì giúp cây trong vườn lớn lên?',['Suitable water and light~Nước và ánh sáng phù hợp','A pile of dry leaves~Một đống lá khô','A closed garden gate~Cánh cổng đóng kín'],0),
+ [
+  ('Tell the fairy what the dry fountain needs.~Con nói bà tiên đài phun nước khô cần gì.','The little water channel is blocked by leaves. We can clear them gently and ask an adult to check the fountain.~Rãnh nước nhỏ bị lá chắn. Ta có thể nhẹ nhàng dọn lá rồi nhờ người lớn kiểm tra đài phun nước.'),
+  ('Explain how your team can share the garden work.~Con giải thích đội mình chia việc chăm vườn thế nào.','I can collect fallen leaves, and you can check the water channel. We can work together and stay away from the thorns.~Cháu gom lá rụng, còn bà kiểm tra rãnh nước. Ta cùng làm và tránh xa gai.'),
+  ('Retell how the secret garden wakes up.~Con kể lại khu vườn bí mật thức dậy thế nào.','We followed the path, watched a bee and cleared the leaves. Then the fountain flowed and the flowers opened in the moonlight.~Chúng cháu đi theo lối mòn, ngắm ong rồi dọn lá. Sau đó đài phun nước chảy và hoa nở dưới ánh trăng.'),
+ ],
+ [
+  'Good noticing, Bông. Let us ask the gardener to check the water safely.~Con quan sát giỏi lắm. Chúng ta nhờ người làm vườn kiểm tra nước an toàn nhé.',
+  'You have a helpful plan. We can share the work and keep our hands away from the thorns.~Con có kế hoạch hữu ích. Ta cùng chia việc và tránh chạm vào gai.',
+  'The garden woke because everyone cared for it. I will keep a lantern lit for your next visit.~Khu vườn thức dậy vì mọi người cùng chăm sóc. Ta sẽ thắp đèn chờ con quay lại.',
+ ])
+books[-1]['realm']='fairy'
+books[-1]['freeOrder']=False
 
 # Each entry has an attributed life sketch, a new interview question, a checked
 # contribution and an open reflection. Replies are lesson reconstructions, not quotes.
@@ -69,9 +148,35 @@ for i,p in enumerate(people):
     m=books[-1]['missions'][-1];m['person']=p['id'];m['born']=p['born'];m['role']=p['role'];m['sources']=[{'label':name+' · biography source','url':p['source']}];m['turns'][0]['reply']=p['reply'];m['turns'][1]['reply']=['Many people contribute to discoveries. Keep asking who helped and what evidence supports a claim.','Nhiều người góp sức cho khám phá. Con tiếp tục hỏi ai giúp và bằng chứng nào ủng hộ nhận định.']
 books[-1]['realm']='lives';books[-1]['freeOrder']=True
 
-assert len(books)==13
+# Preserve the richer published missions and replies. The legacy builders do
+# not author every field in the current 15 worlds, so merge only new books and
+# replace this story's own generated entry on subsequent builds.
+prefix='export const storyBooks = '
+if prefix in published:
+    start=published.index(prefix)+len(prefix)
+    existing_books=json.loads(published[start:published.rfind(';')])
+    generated={book['id']:book for book in books}
+    new_book=generated.get('secret-garden')
+    merged=[]
+    seen=set()
+    for existing in existing_books:
+        if existing['id']=='secret-garden' and new_book:
+            merged.append(new_book)
+        else:
+            merged.append(existing)
+        seen.add(existing['id'])
+        if existing['id']=='princess-home' and 'secret-garden' not in seen and new_book:
+            merged.append(new_book)
+            seen.add('secret-garden')
+    for generated_book in books:
+        if generated_book['id'] not in seen:
+            merged.append(generated_book)
+            seen.add(generated_book['id'])
+    books=merged
+
+assert len(books)==16
 missions=[m for b in books for m in b['missions']]
-assert len(missions)==76
-assert len({t['prompt'][0] for m in missions for t in m['turns']})==228
-Path('dist/story-content.js').write_text('// Authored bilingual stories and sourced biographical lessons.\nexport const storyBooks = '+json.dumps(books,ensure_ascii=False,indent=1)+';\n')
-print('13 books in 3 separate realms; 76 missions, 228 distinct speaking prompts, 20 sourced lives.')
+assert len(missions)==92
+assert len({t['prompt'][0] for m in missions for t in m['turns']})==276
+target.write_text('// Authored bilingual stories and sourced biographical lessons.\nexport const storyBooks = '+json.dumps(books,ensure_ascii=False,indent=1)+';\n')
+print('16 books across the story realms; 92 missions, 276 distinct speaking prompts, 20 sourced lives.')

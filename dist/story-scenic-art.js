@@ -41,7 +41,39 @@ export function sceneSpec(book) {
     ih: extra ? 941 : 1024,
   };
 }
+
+function secretGardenMap(completed, points) {
+  const pins = points.map(([x, y], i) => completed.includes("secret-" + ["silver-gate", "petal-path", "bee-orchard", "moon-fountain"][i])
+    ? `<g class="story-built map-built-marker" transform="translate(${x * 10} ${y * 6.8 + 18})"><ellipse rx="44" ry="12" fill="#a96bb899"/><path d="M-21-9 0-21 23-10 1 4Z" fill="#ffe5a2"/><path d="M-21-9v21L1 25V4Z" fill="#d9b16e"/><path d="M1 4v21l22-13v-22Z" fill="#fff0b8"/><path d="M0-43V-13m0-30h20l-6 7 6 7H0" fill="#a96bb8" stroke="#8b7254" stroke-width="1.5"/></g>`
+    : `<g class="map-planned-marker" transform="translate(${x * 10} ${y * 6.8 + 18})"><ellipse rx="38" ry="13" fill="#fff4d8aa" stroke="#9c6aa8" stroke-width="2" stroke-dasharray="4 5"/><path d="M-7-8 0-19 7-8 18-5 8 2 10 14 0 7-10 14-8 2-18-5Z" fill="#fff0b2" stroke="#9c6aa8" stroke-width="1.5"/></g>`).join("");
+  return `<svg viewBox="0 0 1000 680" class="story-map-art detailed-map secret-garden-map" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="secret-sky" x2="0" y2="1"><stop stop-color="#9ce4f2"/><stop offset=".63" stop-color="#f9d9f0"/><stop offset="1" stop-color="#ffecb8"/></linearGradient>
+      <linearGradient id="secret-grass" x2="0" y2="1"><stop stop-color="#9bdc98"/><stop offset="1" stop-color="#438d72"/></linearGradient>
+      <linearGradient id="secret-path" x2="0" y2="1"><stop stop-color="#ffe4a1"/><stop offset="1" stop-color="#dfa96a"/></linearGradient>
+      <filter id="secret-glow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect width="1000" height="680" fill="url(#secret-sky)"/>
+    <circle cx="820" cy="92" r="49" fill="#fff3bb"/><circle cx="820" cy="92" r="76" fill="#fff3bb" opacity=".28"/>
+    <path d="M0 295 120 150l95 110 134-175 142 185 126-152 129 170 101-121 153 125v150H0Z" fill="#8ea8bb" opacity=".55"/>
+    <path d="M0 365q176-102 343-12 187-117 357-7 171-94 300-4v338H0Z" fill="url(#secret-grass)"/>
+    <path d="M0 500q178-83 355 4 180-105 352-7 159-84 293-1v195H0Z" fill="#69bd81"/>
+    <path d="M200 478C224 410 319 414 380 350s62-112 116-137" fill="none" stroke="#4b956d" stroke-width="39" stroke-linecap="round" opacity=".8"/>
+    <path d="M200 478C246 570 414 603 496 509s-31-153-7-218 132-72 200-54 74 69 105 39" fill="none" stroke="url(#secret-path)" stroke-width="100" stroke-linecap="round"/>
+    <path d="M200 478C246 570 414 603 496 509s-31-153-7-218 132-72 200-54 74 69 105 39" fill="none" stroke="#fff3c4" stroke-width="4" stroke-dasharray="2 19" stroke-linecap="round" opacity=".9"/>
+    <g transform="translate(135 367)"><path d="M0 110V42q0-81 66-81t66 81v68Z" fill="#c07bb2" stroke="#fff1d2" stroke-width="9"/><path d="M25 110V44q0-48 41-48t41 48v66Z" fill="#544778" stroke="#f8d9ea" stroke-width="6"/><path d="M65 110V46" stroke="#e8c293" stroke-width="7"/><path d="M-6 14q27-56 58-39m75 10q31-44 49-8" fill="none" stroke="#387c62" stroke-width="14" stroke-linecap="round"/><g fill="#6dbd80"><ellipse cx="8" cy="-22" rx="16" ry="8" transform="rotate(-30 8 -22)"/><ellipse cx="160" cy="-21" rx="16" ry="8" transform="rotate(25 160 -21)"/></g></g>
+    <g transform="translate(498 115)"><path d="M0 78V10h75v68Z" fill="#fff0d8" stroke="#fff9ee" stroke-width="5"/><path d="m-10 13 47-46 48 46Z" fill="#a96bb8" stroke="#fce6b9" stroke-width="5"/><path d="M27 45h20v33H27Z" fill="#765180"/><path d="M10 28h13v17H10Zm42 0h13v17H52Z" fill="#9be3e8"/></g>
+    <g transform="translate(780 272)"><ellipse cx="0" cy="26" rx="79" ry="31" fill="#53b8cf" stroke="#e6fbf5" stroke-width="7"/><ellipse cx="0" cy="19" rx="55" ry="14" fill="#c2eff0"/><path d="M0 12V-76m0 35q-36-32-32-57 31 8 32 42m2 20q36-35 31-58-32 9-31 45" fill="none" stroke="#70d5df" stroke-width="10" stroke-linecap="round"/><circle cx="0" cy="-78" r="10" fill="#fff9c6" filter="url(#secret-glow)"/></g>
+    <g fill="none" stroke="#387d61" stroke-width="10" stroke-linecap="round"><path d="M45 514q17-75 45-98m863 95q-27-79-52-103m-777 180q21-50 39-59m677 43q-8-49-26-69"/></g>
+    <g fill="#62b879"><ellipse cx="77" cy="410" rx="22" ry="10" transform="rotate(-30 77 410)"/><ellipse cx="122" cy="432" rx="22" ry="10" transform="rotate(30 122 432)"/><ellipse cx="892" cy="412" rx="23" ry="10" transform="rotate(-30 892 412)"/><ellipse cx="932" cy="439" rx="23" ry="10" transform="rotate(30 932 439)"/><ellipse cx="191" cy="580" rx="20" ry="9"/><ellipse cx="863" cy="565" rx="21" ry="9"/></g>
+    <g filter="url(#secret-glow)"><circle cx="280" cy="330" r="7" fill="#fff8b7"/><circle cx="461" cy="405" r="6" fill="#fff8b7"/><circle cx="640" cy="473" r="6" fill="#fff8b7"/><circle cx="712" cy="198" r="7" fill="#fff8b7"/></g>
+    ${pins}
+    <g class="story-map-birds" fill="none" stroke="#fffdf0" stroke-width="4" stroke-linecap="round"><path d="M92 117q9-12 18 0 9-12 18 0"/><path d="M170 84q8-10 16 0 8-10 16 0"/><path d="M865 164q8-11 16 0 8-11 16 0"/></g>
+  </svg>`;
+}
+
 export function scenicMap(book, completed, points) {
+  if (book.id === "secret-garden") return secretGardenMap(completed, points.slice(0, book.missions.length));
   const a = sceneSpec(book),
     palette =
       book.realm === "doraemon"

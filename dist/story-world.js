@@ -8,7 +8,7 @@ import {
   readerWords,
   readingSentences,
   readerEditions,
-} from "./story-reader.js?v=kids-levels-20261130-r1";
+} from "./story-reader.js?v=fairy-secret-garden-20261201-r1";
 import { createPictureActivities } from "./story-picture-activities.js?v=kids-levels-20261130-r1";
 import {
   blockStoryAvatar,
@@ -37,17 +37,17 @@ import {
   createStoryCompanion,
   buddyKinds,
   buddyColours,
-} from "./story-state.js?v=kids-levels-20261130-r1";
+} from "./story-state.js?v=fairy-secret-garden-20261201-r1";
 import {
   storyAvatar,
   storyCompanionArt,
   storyMapArt,
   storyPoints,
-} from "./story-art.js?v=kids-levels-20261130-r1";
+} from "./story-art.js?v=fairy-secret-garden-20261201-r1";
 import {
   sceneSpec,
   storyCastleArt,
-} from "./story-scenic-art.js?v=kids-levels-20261130-r1";
+} from "./story-scenic-art.js?v=fairy-secret-garden-20261201-r1";
 import {
   renderLifeLesson,
   renderSpelling,
@@ -257,7 +257,7 @@ export function createStoryWorld(ctx) {
   function hub() {
     const realm = storyRealms.find((r) => r.id === state.realm),
       catalogue = storyBooks.filter((b) => b.realm === state.realm);
-    return `<section class="story-hub"><div class="story-hub-heading"><div><span class="story-eyebrow">ĐI DẠO · GẶP NHÂN VẬT · TRÒ CHUYỆN · XÂY THẾ GIỚI</span><h1>${screen === "hub" ? "Con muốn đi đâu<br>hôm nay?" : e(realm.vi)}</h1><p>${screen === "hub" ? "Four worlds, endless curiosity." : e(realm.en)}<span lang="vi">${screen === "hub" ? "Cổ tích, Doraemon, tiểu sử và thế giới Bông có cánh cửa riêng. Con chọn chuyến đi của mình nhé." : e(realm.copy)}</span></p>${screen !== "hub" ? '<button data-action="story-hub">Chọn một thế giới khác</button>' : ""}</div><div class="story-hero-avatar">${storyAvatar(state)}<span>${e(state.profile.name)} & đội khám phá</span></div></div>${resumeCard()}<div class="story-learning-launchers"><button data-action="story-read-library"><b>📖 Sách mở của Bông</b><span>17 truyện · chạm từ · nghe & kể</span></button><button data-action="story-picture"><b>✦ Học qua tranh</b><span>Tìm đồ · dán nhãn · gõ từ</span></button><button data-action="story-opposites"><b>↔ 100 thẻ trái nghĩa</b><span>Ghép cặp · nghe · dùng trong câu</span></button></div>${
+    return `<section class="story-hub"><div class="story-hub-heading"><div><span class="story-eyebrow">ĐI DẠO · GẶP NHÂN VẬT · TRÒ CHUYỆN · XÂY THẾ GIỚI</span><h1>${screen === "hub" ? "Con muốn đi đâu<br>hôm nay?" : e(realm.vi)}</h1><p>${screen === "hub" ? "Four worlds, endless curiosity." : e(realm.en)}<span lang="vi">${screen === "hub" ? "Cổ tích, Doraemon, tiểu sử và thế giới Bông có cánh cửa riêng. Con chọn chuyến đi của mình nhé." : e(realm.copy)}</span></p>${screen !== "hub" ? '<button data-action="story-hub">Chọn một thế giới khác</button>' : ""}</div><div class="story-hero-avatar">${storyAvatar(state)}<span>${e(state.profile.name)} & đội khám phá</span></div></div>${resumeCard()}<div class="story-learning-launchers"><button data-action="story-read-library"><b>📖 Sách mở của Bông</b><span>18 truyện · chạm từ · nghe & kể</span></button><button data-action="story-picture"><b>✦ Học qua tranh</b><span>Tìm đồ · dán nhãn · gõ từ</span></button><button data-action="story-opposites"><b>↔ 100 thẻ trái nghĩa</b><span>Ghép cặp · nghe · dùng trong câu</span></button></div>${
       screen === "hub"
         ? `<div class="story-realm-grid">${storyRealms
             .map((r) => {
