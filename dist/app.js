@@ -5,7 +5,7 @@ import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
 import {createStoryWorld} from './story-world.js?v=kids-levels-20261130-r1';
 import {sanitizeStoryState} from './story-state.js?v=kids-levels-20261130-r1';
-import {createPrincessWorld} from './princess-world.js?v=kids-levels-20261130-r1';
+import {createPrincessWorld} from './princess-world.js?v=forest99-20261201-r1';
 import {createPrincessSalon} from './princess-salon.js';
 import {sanitizeSalonState} from './salon-game-state.js';
 import {sanitizeWorldState} from './world-map.js';
