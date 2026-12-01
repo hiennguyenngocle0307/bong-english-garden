@@ -1,5 +1,6 @@
-import { storyAvatar } from "./story-avatar.js?v=speech-20261130-r1";
+import { storyAvatar } from "./story-avatar.js?v=kids-levels-20261130-r1";
 // Painted game portrait atlases, with distinct vector fallbacks for the wider cast.
+let portraitSerial=0;
 export function castPortrait(id) {
   const explorer = ["doraemon", "nobita", "shizuka", "gian", "suneo"].indexOf(
     id,
@@ -12,7 +13,11 @@ export function castPortrait(id) {
       [1265, 0, 540, 724],
       [1810, 0, 362, 724],
     ];
-    return `<svg class="story-cast-portrait story-painted-portrait cast-${id}" viewBox="${rects[explorer].join(" ")}" aria-hidden="true"><image href="assets/story-doraemon-portraits-v2.png" width="2172" height="724"/></svg>`;
+    // The original sheet has a raised hand crossing the first rectangular crop.
+    // Clip the neighboring hand, while keeping Doraemon's own lower right paw.
+    const mask = id==='doraemon'?'M0 95H450V470H470V724H0Z':id==='nobita'?'M460 0H850V724H490V470H460Z':`M${rects[explorer][0]} ${rects[explorer][1]}h${rects[explorer][2]}v${rects[explorer][3]}h-${rects[explorer][2]}Z`,
+      clip='story-portrait-'+id+'-'+(++portraitSerial);
+    return `<svg class="story-cast-portrait story-painted-portrait cast-${id}" viewBox="${rects[explorer].join(" ")}" preserveAspectRatio="xMidYMax meet" overflow="hidden" aria-hidden="true"><defs><clipPath id="${clip}" clipPathUnits="userSpaceOnUse"><path d="${mask}"/></clipPath></defs><image clip-path="url(#${clip})" href="assets/story-doraemon-portraits-v2.png" width="2172" height="724"/></svg>`;
   }
 
   const royal = [

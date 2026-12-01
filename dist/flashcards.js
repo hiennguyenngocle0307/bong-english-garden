@@ -1,4 +1,4 @@
-import {flashcardIllustration} from './flashcard-art.js?v=speech-20261130-r1';
+import {flashcardIllustration} from './flashcard-art.js?v=kids-levels-20261130-r1';
 const LEVELS={starters:'Starters',movers:'Movers',flyers:'Flyers'};
 const normalize=s=>String(s??'').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();
 const fallbackExamples=`

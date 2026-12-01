@@ -1,8 +1,8 @@
-import { storyBooks } from "./story-content.js?v=speech-20261130-r1";
+import { storyBooks } from "./story-content.js?v=kids-levels-20261130-r1";
 import {
   sanitizeLearning,
   readingScore,
-} from "./story-learning.js?v=speech-20261130-r1";
+} from "./story-learning.js?v=kids-levels-20261130-r1";
 export { storyBooks };
 export const storyMissions = storyBooks.flatMap((b) => b.missions);
 export const storyMission = (id) => storyMissions.find((m) => m.id === id);
@@ -499,6 +499,7 @@ export function storyTotals(s) {
     recordings: s.completed.length * 3,
   };
 }
+export const storyMinimumSeconds = turn => turn?.level==='a1'?1.5:3;
 export function sanitizeStoryState(raw = {}) {
   raw = raw && typeof raw === "object" ? raw : {};
   const completed = [];
@@ -647,6 +648,7 @@ export function sanitizeStoryState(raw = {}) {
             : m.turns[i].model[0],
         transcript: valid && typeof a.transcript === 'string' ? a.transcript.slice(0,4000) : '',
         speechError: valid && typeof a.speechError === 'string' ? a.speechError.slice(0,60) : '',
+        level: ["a1","a2","b1"].includes(a.level) ? a.level : "a2",
         clip: valid ? key : "",
         seconds: valid ? seconds : 0,
         bytes: valid ? bytes : 0,
@@ -655,7 +657,7 @@ export function sanitizeStoryState(raw = {}) {
           valid &&
           a.confirmed === true &&
           a.heard === true &&
-          seconds >= 3 &&
+          seconds >= storyMinimumSeconds(a) &&
           bytes >= 800,
         local: a.local === true,
         voice: a.voice === true,
@@ -707,6 +709,7 @@ export function storyWork(s, id) {
     turn: 0,
     turns: m.turns.map((t) => ({
       text: t.model[0],
+      level: "a2",
       transcript: "",
       speechError: "",
       clip: "",
@@ -735,9 +738,9 @@ export function storyReady(s, id, proof = []) {
       (t) =>
         t.confirmed &&
         t.heard &&
-        t.seconds >= 3 &&
+        t.seconds >= storyMinimumSeconds(t) &&
         t.bytes >= 800 &&
-        t.text.trim().split(/\s+/).length >= 3 &&
+        t.text.trim().split(/\s+/).length >= (t.level==='a1'?1:3) &&
         proof.includes(t.clip),
     )
   );

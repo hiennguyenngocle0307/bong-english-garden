@@ -1,4 +1,4 @@
-import { localMusicTracks } from "./music-library.js?v=speech-20261130-r1";
+import { localMusicTracks } from "./music-library.js?v=kids-levels-20261130-r1";
 import {
   requestedSongs,
   createMusicFileStore,
@@ -6,7 +6,7 @@ import {
   cleanMusicMetadata,
   newMusicMetadata,
   personalMusicLimit,
-} from "./music-files.js?v=speech-20261130-r1";
+} from "./music-files.js?v=kids-levels-20261130-r1";
 export const musicTracks = localMusicTracks;
 const aliases = {
   tacos: "carefree",

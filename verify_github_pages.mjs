@@ -5,12 +5,14 @@ import path from 'node:path';
 import http from 'node:http';
 import {parseHTML} from 'linkedom';
 import {buildLessonPptx} from './dist/lesson-pptx.js';
+import {storyLevelAudio} from './dist/story-level-audio.js';
 
 const root=path.resolve('dist'), prefix='/bong-english-garden/';
 const publicBase='https://hiennguyenngocle0307.github.io'+prefix;
 const html=await fs.readFile(path.join(root,'index.html'),'utf8');
 const {document}=parseHTML(html);
 const paths=new Set(['index.html','.nojekyll']);
+for(const clip of Object.values(storyLevelAudio))paths.add(clip.src);
 for(const node of document.querySelectorAll('script[src],link[href]')){
  const src=node.getAttribute('src')||node.getAttribute('href');
  if(!/^(?:data:|https?:)/.test(src))paths.add(src);

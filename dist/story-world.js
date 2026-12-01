@@ -1,16 +1,19 @@
+import {storyLevel,levelControl,missionForLevel,missionAudio,missionNarration} from './story-levels.js?v=kids-levels-20261130-r1';
+import {questLevelContent} from './story-level-content.js?v=kids-levels-20261130-r1';
+import {readerProgress} from './story-reader-state.js?v=kids-levels-20261130-r1';
 import {createLiveSpeech,speechNotice} from './live-speech.js';
 import {speechFeedbackHTML} from './speech-feedback.js';
 import {
   createStoryReader,
   readerWords,
   readerEditions,
-} from "./story-reader.js?v=speech-20261130-r1";
-import { createPictureActivities } from "./story-picture-activities.js?v=speech-20261130-r1";
+} from "./story-reader.js?v=kids-levels-20261130-r1";
+import { createPictureActivities } from "./story-picture-activities.js?v=kids-levels-20261130-r1";
 import {
   blockStoryAvatar,
   storyLifePortrait,
   storyHomeArt,
-} from "./story-block-art.js?v=speech-20261130-r1";
+} from "./story-block-art.js?v=kids-levels-20261130-r1";
 import {
   storyBooks,
   storyBook,
@@ -24,6 +27,7 @@ import {
   storyTotals,
   storyStatus,
   storyWork,
+  storyMinimumSeconds,
   claimStoryMission,
   purchaseStoryGood,
   storyRealms,
@@ -32,35 +36,35 @@ import {
   createStoryCompanion,
   buddyKinds,
   buddyColours,
-} from "./story-state.js?v=speech-20261130-r1";
+} from "./story-state.js?v=kids-levels-20261130-r1";
 import {
   storyAvatar,
   storyCompanionArt,
   storyMapArt,
   storyPoints,
-} from "./story-art.js?v=speech-20261130-r1";
+} from "./story-art.js?v=kids-levels-20261130-r1";
 import {
   sceneSpec,
   storyCastleArt,
-} from "./story-scenic-art.js?v=speech-20261130-r1";
+} from "./story-scenic-art.js?v=kids-levels-20261130-r1";
 import {
   renderLifeLesson,
   renderSpelling,
   storyAudioPanel,
   portraitCredit,
-} from "./story-learning-ui.js?v=speech-20261130-r1";
+} from "./story-learning-ui.js?v=kids-levels-20261130-r1";
 import {
   readingScore,
   spellingScenes,
   checkSpelling,
   normalizeSpelling,
-} from "./story-learning.js?v=speech-20261130-r1";
-import { storyAudio } from "./story-audio.js?v=speech-20261130-r1";
-import { wordContexts } from "./story-word-contexts.js?v=speech-20261130-r1";
+} from "./story-learning.js?v=kids-levels-20261130-r1";
+import { storyAudio } from "./story-audio.js?v=kids-levels-20261130-r1";
+import { wordContexts } from "./story-word-contexts.js?v=kids-levels-20261130-r1";
 import {
   storyZoomLevels,
   storyCameraTransform,
-} from "./story-camera.js?v=speech-20261130-r1";
+} from "./story-camera.js?v=kids-levels-20261130-r1";
 import { createRecordingStore } from "./speaking-recordings.js";
 
 export function createStoryWorld(ctx) {
@@ -130,6 +134,7 @@ export function createStoryWorld(ctx) {
     character: storyCompanionArt,
     photo: storyLifePortrait,
     npcId,
+    levelChanged:()=>{for(const b of document.querySelectorAll('[data-action="story-level"]'))b.setAttribute("aria-pressed",String(b.dataset.level===storyLevel(state.learning)))},
     missionAnswer: (m, answers) => {
       const w = storyWork(state, m.id);
       w.read = true;
@@ -200,7 +205,7 @@ export function createStoryWorld(ctx) {
         .map(([id, d]) => {
           const b = storyBook(id) || storyBooks[0],
             pg = d.pages[0],
-            p = state.learning.readers[id];
+            p = readerProgress(state.learning,id,storyLevel(state.learning));
           return `<button data-action="story-open-book" data-book="${id}" style="--reader-colour:${d.colour}"><div class="reader-library-art">${pg.image ? `<img src="${pg.image}" alt="${e(pg.imageAlt?.[1] || d.title[1])}" loading="lazy">` : art(b)}<span>${pg.image ? "" : storyCompanionArt(pg.character || "luna")}</span></div><h3>${e(d.title[0])}</h3><p>${e(d.title[1])}</p><small>${d.pages.length} trang · ${p?.seen.length || 0} trang đã mở${d.credits ? " · Truyện mở" : ""}</small></button>`;
         })
         .join(
@@ -305,7 +310,7 @@ export function createStoryWorld(ctx) {
       })
       .join(
         "",
-      )}<div class="story-actors" id="story-actors" style="left:${position.x}%;top:${position.y}%"><div class="story-followers">${state.team.map((id) => `<div title="${e(companionName(state, id))}">${storyCompanionArt(id, state.customCompanions)}<small>${e(companionName(state, id))}</small></div>`).join("")}</div><div class="story-player">${storyAvatar(state)}<b>${e(state.profile.name)}</b></div></div></div></div></div><div class="story-touch-pad" aria-label="Nút di chuyển"><button data-action="story-walk" data-x="0" data-y="-5" aria-label="Đi lên">▲</button><button data-action="story-walk" data-x="-5" data-y="0" aria-label="Đi trái">◀</button><button data-action="story-walk" data-x="0" data-y="5" aria-label="Đi xuống">▼</button><button data-action="story-walk" data-x="5" data-y="0" aria-label="Đi phải">▶</button></div><button id="story-interact" class="story-interact" data-action="story-interact">E · Gặp nhân vật</button><div class="story-map-hint"><span>Bấm đường để đi · Mũi tên / W A S D · Chọn ngôi nhà để gặp bạn</span><div class="story-map-tools"><button data-action="story-map-zoom">Phóng to · ${state.ui.zoom}×</button><button data-action="story-map-overview">Toàn cảnh</button></div><button data-action="story-team">${state.team.length} bạn chạy cùng</button></div></div><aside class="story-mission-card">${book.id === "bong-castle" ? `<div class="story-castle-mini"><b>LÂU ĐÀI CỦA CON · ${count}/6 PHẦN</b>${storyCastleArt(state.completed, state.home)}</div>` : art(book, "story-map-thumb")}<span class="story-eyebrow">${next ? "NHIỆM VỤ TIẾP THEO" : "MỘT CÂU CHUYỆN ĐÃ HOÀN THÀNH"}</span><h2>${e(next?.title[1] || "Thế giới của con đã bừng sáng!")}</h2><p lang="en">${e(next?.title[0] || "Your story world is complete.")}</p><p>${e(next?.npc || book.cast)}</p><div class="story-mission-steps"><span><b>1</b> Nghe truyện EN / VI</span><span><b>2</b> Trả lời đúng để mở nhiệm vụ</span><span><b>3</b> Thu 3 câu trả lời</span><span><b>✦</b> Xây công trình & nhận xu</span></div><button class="story-primary" data-action="${next ? "story-place" : "story-journal"}" ${next ? `data-mission="${next.id}"` : ""}>${next ? "Đến gặp " + e(next.npc) : "Mở nhật ký của con"}</button><button class="story-secondary" data-action="story-wardrobe">Trang trí nhân vật</button>${book.realm === "bong" ? '<button class="story-primary" data-action="story-spelling">⌨ Gõ từ & nhớ lâu</button>' : ""}${["princess-home", "bong-castle"].includes(book.id) ? '<button data-action="story-house">Xây & phối màu nhà / lâu đài</button>' : ""}${book.freeOrder ? `<label class="story-person-picker">Con muốn gặp ai?<select id="story-person-choice">${book.missions.map((m) => `<option value="${m.id}">${e(m.npc)}</option>`).join("")}</select><button data-action="story-person-go">Đến phỏng vấn</button></label>` : ""}<p class="story-small">Mỗi công trình có câu hỏi riêng. Nhiệm vụ đã xong được lưu để xem lại truyện và nghe giọng con.</p></aside></section>`;
+      )}<div class="story-actors ${position.x<35?'companions-right':''}" id="story-actors" style="left:${position.x}%;top:${position.y}%"><div class="story-followers">${state.team.map((id) => `<div title="${e(companionName(state, id))}">${storyCompanionArt(id, state.customCompanions)}<small>${e(companionName(state, id))}</small></div>`).join("")}</div><div class="story-player">${storyAvatar(state)}<b>${e(state.profile.name)}</b></div></div></div></div></div><div class="story-touch-pad" aria-label="Nút di chuyển"><button data-action="story-walk" data-x="0" data-y="-5" aria-label="Đi lên">▲</button><button data-action="story-walk" data-x="-5" data-y="0" aria-label="Đi trái">◀</button><button data-action="story-walk" data-x="0" data-y="5" aria-label="Đi xuống">▼</button><button data-action="story-walk" data-x="5" data-y="0" aria-label="Đi phải">▶</button></div><button id="story-interact" class="story-interact" data-action="story-interact">E · Gặp nhân vật</button><div class="story-map-hint"><span>Bấm đường để đi · Mũi tên / W A S D · Chọn ngôi nhà để gặp bạn</span><div class="story-map-tools"><button data-action="story-map-zoom">Phóng to · ${state.ui.zoom}×</button><button data-action="story-map-overview">Toàn cảnh</button></div><button data-action="story-team">${state.team.length} bạn chạy cùng</button></div></div><aside class="story-mission-card">${book.id === "bong-castle" ? `<div class="story-castle-mini"><b>LÂU ĐÀI CỦA CON · ${count}/6 PHẦN</b>${storyCastleArt(state.completed, state.home)}</div>` : art(book, "story-map-thumb")}<span class="story-eyebrow">${next ? "NHIỆM VỤ TIẾP THEO" : "MỘT CÂU CHUYỆN ĐÃ HOÀN THÀNH"}</span><h2>${e(next?.title[1] || "Thế giới của con đã bừng sáng!")}</h2><p lang="en">${e(next?.title[0] || "Your story world is complete.")}</p><p>${e(next?.npc || book.cast)}</p><div class="story-mission-steps"><span><b>1</b> Nghe truyện EN / VI</span><span><b>2</b> Trả lời đúng để mở nhiệm vụ</span><span><b>3</b> Thu 3 câu trả lời</span><span><b>✦</b> Xây công trình & nhận xu</span></div><button class="story-primary" data-action="${next ? "story-place" : "story-journal"}" ${next ? `data-mission="${next.id}"` : ""}>${next ? "Đến gặp " + e(next.npc) : "Mở nhật ký của con"}</button><button class="story-secondary" data-action="story-wardrobe">Trang trí nhân vật</button>${book.realm === "bong" ? '<button class="story-primary" data-action="story-spelling">⌨ Gõ từ & nhớ lâu</button>' : ""}${["princess-home", "bong-castle"].includes(book.id) ? '<button data-action="story-house">Xây & phối màu nhà / lâu đài</button>' : ""}${book.freeOrder ? `<label class="story-person-picker">Con muốn gặp ai?<select id="story-person-choice">${book.missions.map((m) => `<option value="${m.id}">${e(m.npc)}</option>`).join("")}</select><button data-action="story-person-go">Đến phỏng vấn</button></label>` : ""}<p class="story-small">Mỗi công trình có câu hỏi riêng. Nhiệm vụ đã xong được lưu để xem lại truyện và nghe giọng con.</p></aside></section>`;
   }
   function castStrip() {
     const ids =
@@ -348,6 +353,11 @@ export function createStoryWorld(ctx) {
       )}${state.realm === "bong" ? '<button class="story-spelling-entrance" data-action="story-spelling"><strong>⌨</strong><b>Gõ từ & nhớ lâu</b></button>' : ""}</nav>`;
   }
   function castGreeting(c) {
+    if(storyLevel(state.learning)==='a1'){
+      const name=c.name.split('·')[0].trim(),things={doraemon:['Let us see a dinosaur!','Mình cùng xem khủng long nhé!'],nobita:['Can you help me?','Bạn giúp mình nhé?'],shizuka:['Let us read a book.','Mình cùng đọc sách nhé.'],gian:['We can help our friends.','Mình có thể giúp các bạn.'],suneo:['Look at my picture!','Nhìn bức tranh của mình này!'],belle:['I like books. Do you?','Mình thích sách. Bạn cũng thích chứ?'],elsa:['Look at the snow!','Nhìn tuyết này!']};
+      const line=things[c.id]||['Let us read and play.','Mình cùng đọc và chơi nhé.'];
+      return [`Hi! I am ${name}. ${line[0]}`,`Chào bạn! Mình là ${name}. ${line[1]}`];
+    }
     const lines = {
       doraemon: [
         "Our team is ready! Shall we investigate a dinosaur clue, visit the ocean or explore space?",
@@ -402,9 +412,11 @@ export function createStoryWorld(ctx) {
     );
   }
   async function playNarration(id, lang = "en") {
-    const a = storyAudio[id + "-" + (lang === "vi" ? "vi" : "en")],
+    const level=storyLevel(state.learning),mission=missionForLevel(storyMission(id),level),language=lang === "vi" ? "vi" : "en",
+      a = missionAudio(mission,language),
       audio = $("#story-narration");
-    if (!a || !audio) return;
+    if(!a){window.speechSynthesis?.cancel();voice(missionNarration(mission,language),language);return}
+    if (!audio) return;
     ctx.music.hold("Nhạc tạm nghỉ để Bông nghe truyện MP3.");
     window.speechSynthesis?.cancel();
     audio.pause();
@@ -615,6 +627,7 @@ export function createStoryWorld(ctx) {
     const actor = $("#story-actors");
     if (!actor) return;
     actor.classList.add("walking");
+    actor.classList.toggle("companions-right",position.x<35);
     actor.style.left = position.x + "%";
     actor.style.top = position.y + "%";
     $("#story-map")?.focus();
@@ -775,7 +788,7 @@ export function createStoryWorld(ctx) {
       return;
     }
     cancelMedia();
-    mission = m;
+    mission = missionForLevel(m,storyLevel(state.learning));
     state.ui.activeMission = m.id;
     lifeTab = state.learning.reading[id]?.tab || "story";
     readingQuestion = state.learning.reading[id]?.question || 0;
@@ -835,14 +848,14 @@ export function createStoryWorld(ctx) {
     else if (phase === "unlocked")
       task = `<div class="story-quest-unlocked"><span class="story-unlock-key">🗝</span><span class="story-eyebrow">QUESTION SOLVED · CÂU TRẢ LỜI ĐÚNG</span>${pair(["A new building quest is unlocked!", "Con đã mở nhiệm vụ xây dựng mới!"], "h2")}${pair(mission.build, "h3")}<p>Giờ con trò chuyện 3 lượt cùng ${e(mission.npc)}. Xong nhiệm vụ, công trình mới xuất hiện và con nhận 60 xu.</p><button class="story-primary" data-action="story-accept-quest">Nhận nhiệm vụ · Bắt đầu nói</button></div>`;
     else
-      task = `<div class="story-speaking"><nav class="story-turns" aria-label="Ba lượt luyện nói">${mission.turns.map((_, i) => `<button data-action="story-turn" data-index="${i}" aria-pressed="${index === i}" ${recording || (i > 0 && !w.turns.slice(0, i).every((t) => t.confirmed)) ? "disabled" : ""}>${w.turns[i].confirmed ? "✓ " : ""}Lượt ${i + 1}</button>`).join("")}</nav><div class="story-speaking-prompt">${pair(t.prompt, "h3")}<button data-action="story-listen" data-kind="prompt" data-lang="en" ${recording ? "disabled" : ""}>♫ Nghe câu hỏi</button></div><details open class="story-model"><summary>Gợi ý câu nói · English / Tiếng Việt</summary><span>MẪU THAM KHẢO · CON CÓ THỂ THAY Ý RIÊNG</span>${pair(t.model)}<button data-action="story-listen" data-kind="model" data-lang="en" ${recording ? "disabled" : ""}>♫ Nghe mẫu để tập nói</button></details><details class="story-own-script"><summary>Con muốn sửa mẫu thành lời riêng?</summary><label class="story-script-label" for="story-script">Con tập nói theo mẫu, hoặc sửa thành lời của mình</label><textarea id="story-script" rows="2" maxlength="2800" ${recording ? "disabled" : ""}>${e(r.text)}</textarea></details><div class="story-record-controls"><button class="story-primary" data-action="story-record" ${recording ? "disabled" : ""}>${r.clip ? "🎙 Thu lại câu này" : "🎙 Bắt đầu ghi âm"}</button><button class="story-stop" data-action="story-stop" ${recorder?.state === "recording" ? "" : "disabled"}>■ Dừng thu</button><span id="story-record-clock">${recorder?.state === "recording" ? "Đang thu" : "3–120 giây / lượt"}</span></div><p class="story-status ${recording ? "is-recording" : ""}" id="story-status" role="status">${e(notice || "Nghe mẫu, ghi âm, rồi nghe hết bản thu để chốt lượt nói.")}</p><div id="story-clip"></div><div class="story-speaking-footer"><span>${w.turns.filter((a) => a.confirmed).length}/3 bản thu đã chốt</span>${ready ? '<button class="story-primary" data-action="story-claim">✦ Xây công trình & nhận 60 xu</button>' : '<button class="story-secondary" id="story-confirm" data-action="story-use-clip" ' + (r.clip && !recording ? "" : "disabled") + ">" + (r.heard ? "Dùng bản thu này" : "▶ Nghe & dùng bản thu") + "</button>"}</div>${freeSpeechHTML(r,recording)}<details class="story-ai"><summary>Góp ý AI nâng cao · tùy chọn API của mẹ</summary><p>Con có thể hoàn thành nhiệm vụ bằng bản thu trên thiết bị. Chỉ bấm gửi AI khi mẹ muốn dùng API có phí riêng.</p><button data-action="story-transcribe" ${r.clip && !recording && !aiBusy ? "" : "disabled"}>${aiBusy ? "Đang xử lý…" : "Chuyển bản thu thành chữ"}</button>${transcript ? `<label>Bông và mẹ kiểm tra đúng lời con nói<textarea id="story-transcript" maxlength="4000" rows="3">${e(transcript)}</textarea></label><label><input type="checkbox" id="story-transcript-confirmed"> Bản chữ đúng với lời con nói</label><button data-action="story-assess" ${aiBusy ? "disabled" : ""}>Góp ý từ bản chữ đã kiểm tra</button>` : ""}${feedback ? `<div class="story-feedback"><p>${e(feedback.summary_vi)}</p><p lang="en">${e(feedback.corrected_english)}</p><p>${e(feedback.next_step_vi)}</p><small>Góp ý nội dung bản chữ; không phải điểm phát âm.</small></div>` : ""}</details></div>`;
+      task = `<div class="story-speaking"><nav class="story-turns" aria-label="Ba lượt luyện nói">${mission.turns.map((_, i) => `<button data-action="story-turn" data-index="${i}" aria-pressed="${index === i}" ${recording || (i > 0 && !w.turns.slice(0, i).every((t) => t.confirmed)) ? "disabled" : ""}>${w.turns[i].confirmed ? "✓ " : ""}Lượt ${i + 1}</button>`).join("")}</nav><div class="story-speaking-prompt">${pair(t.prompt, "h3")}<button data-action="story-listen" data-kind="prompt" data-lang="en" ${recording ? "disabled" : ""}>♫ Nghe câu hỏi</button></div><details open class="story-model"><summary>Gợi ý câu nói · English / Tiếng Việt</summary><span>MẪU THAM KHẢO · CON CÓ THỂ THAY Ý RIÊNG</span>${pair(t.model)}<button data-action="story-listen" data-kind="model" data-lang="en" ${recording ? "disabled" : ""}>♫ Nghe mẫu để tập nói</button></details><details class="story-own-script"><summary>Con muốn sửa mẫu thành lời riêng?</summary><label class="story-script-label" for="story-script">Con tập nói theo mẫu, hoặc sửa thành lời của mình</label><textarea id="story-script" rows="2" maxlength="2800" ${recording ? "disabled" : ""}>${e(turnScript(r,index))}</textarea></details><div class="story-record-controls"><button class="story-primary" data-action="story-record" ${recording ? "disabled" : ""}>${r.clip ? "🎙 Thu lại câu này" : "🎙 Bắt đầu ghi âm"}</button><button class="story-stop" data-action="story-stop" ${recorder?.state === "recording" ? "" : "disabled"}>■ Dừng thu</button><span id="story-record-clock">${recorder?.state === "recording" ? "Đang thu" : mission.level==='a1'?"Một câu ngắn · tối đa 2 phút":"3–120 giây / lượt"}</span></div><p class="story-status ${recording ? "is-recording" : ""}" id="story-status" role="status">${e(notice || "Nghe mẫu, ghi âm, rồi nghe hết bản thu để chốt lượt nói.")}</p><div id="story-clip"></div><div class="story-speaking-footer"><span>${w.turns.filter((a) => a.confirmed).length}/3 bản thu đã chốt</span>${ready ? '<button class="story-primary" data-action="story-claim">✦ Xây công trình & nhận 60 xu</button>' : '<button class="story-secondary" id="story-confirm" data-action="story-use-clip" ' + (r.clip && !recording ? "" : "disabled") + ">" + (r.heard ? "Dùng bản thu này" : "▶ Nghe & dùng bản thu") + "</button>"}</div>${freeSpeechHTML(r,recording)}<details class="story-ai"><summary>Góp ý AI nâng cao · tùy chọn API của mẹ</summary><p>Con có thể hoàn thành nhiệm vụ bằng bản thu trên thiết bị. Chỉ bấm gửi AI khi mẹ muốn dùng API có phí riêng.</p><button data-action="story-transcribe" ${r.clip && !recording && !aiBusy ? "" : "disabled"}>${aiBusy ? "Đang xử lý…" : "Chuyển bản thu thành chữ"}</button>${transcript ? `<label>Bông và mẹ kiểm tra đúng lời con nói<textarea id="story-transcript" maxlength="4000" rows="3">${e(transcript)}</textarea></label><label><input type="checkbox" id="story-transcript-confirmed"> Bản chữ đúng với lời con nói</label><button data-action="story-assess" ${aiBusy ? "disabled" : ""}>Góp ý từ bản chữ đã kiểm tra</button>` : ""}${feedback ? `<div class="story-feedback"><p>${e(feedback.summary_vi)}</p><p lang="en">${e(feedback.corrected_english)}</p><p>${e(feedback.next_step_vi)}</p><small>Góp ý nội dung bản chữ; không phải điểm phát âm.</small></div>` : ""}</details></div>`;
     if (dialogueReply)
       task =
         `<div class="story-npc-reply reader-compact-reply"><div class="story-reaction-sparkles" aria-hidden="true">✦ ♡ ✧</div><span>${e(mission.npc)} · LƯỢT ${dialogueReply.turn + 1}/3 · CÙNG ĐỘI TRÒ CHUYỆN</span>${pair(dialogueReply.text)}<button data-action="story-listen-reply">♫ Nghe lời đáp</button></div>` +
         task;
     layer(
       mission.title[1],
-      `<div class="story-task-layout"><aside class="story-task-scene">${art(book)}<div class="story-npc">${mission.person ? storyLifePortrait(mission) : storyCompanionArt(npcId(mission.npc))}<span>${e(mission.npc)}</span>${mission.person ? `<small class="story-life-born">Born / Sinh: ${mission.person === "newton" ? "1642/1643" : mission.born}</small>${portraitCredit(mission)}` : ""}</div><div class="story-build-tag"><small>CÔNG TRÌNH CON SẼ XÂY</small>${pair(mission.build, "h3")}<span>3 lượt nói mới · +60 xu</span></div></aside><section class="story-task-work"><nav class="story-phase-nav"><button data-action="story-task-step" data-phase="read" aria-pressed="${phase === "read" && lifeTab !== "test"}">📖 Đọc truyện</button><button data-action="story-task-step" data-phase="quiz" aria-pressed="${phase === "quiz" || (phase === "read" && lifeTab === "test")}">✦ Hỏi đáp</button><button data-action="story-task-step" data-phase="speak" aria-pressed="${phase === "speak"}" ${!w.read || w.quiz !== mission.quiz.correct || (mission.reading && readingScore(state, mission) !== 3) ? "disabled" : ""}>🎙 Nói & xây</button><button data-action="story-open-mission-reader">Sách lật · chạm từ</button></nav>${task}</section></div>`,
+      `<div class="story-task-layout"><aside class="story-task-scene">${art(book)}<div class="story-npc">${mission.person ? storyLifePortrait(mission) : storyCompanionArt(npcId(mission.npc))}<span>${e(mission.npc)}</span>${mission.person ? `<small class="story-life-born">Born / Sinh: ${mission.person === "newton" ? "1642/1643" : mission.born}</small>${portraitCredit(mission)}` : ""}</div><div class="story-build-tag"><small>CÔNG TRÌNH CON SẼ XÂY</small>${pair(mission.build, "h3")}<span>3 lượt nói mới · +60 xu</span></div></aside><section class="story-task-work">${levelControl("story-level",storyLevel(state.learning),recording)}<nav class="story-phase-nav"><button data-action="story-task-step" data-phase="read" aria-pressed="${phase === "read" && lifeTab !== "test"}">📖 Đọc truyện</button><button data-action="story-task-step" data-phase="quiz" aria-pressed="${phase === "quiz" || (phase === "read" && lifeTab === "test")}">✦ Hỏi đáp</button><button data-action="story-task-step" data-phase="speak" aria-pressed="${phase === "speak"}" ${!w.read || w.quiz !== mission.quiz.correct || (mission.reading && readingScore(state, mission) !== 3) ? "disabled" : ""}>🎙 Nói & xây</button><button data-action="story-open-mission-reader">Sách lật · chạm từ</button></nav>${task}</section></div>`,
       "story-task-panel" +
         (mission.person && phase === "read" ? " life-reading-panel" : ""),
     );
@@ -853,7 +866,11 @@ export function createStoryWorld(ctx) {
     });
     const freeText=$("#story-live-transcript");
     if(freeText)freeText.oninput=()=>{if(recording)return;answer().transcript=freeText.value.slice(0,4000);persist();$("#story-basic-feedback").innerHTML=speechFeedbackHTML(answer().transcript)};
-    if (phase === "speak" && r.clip && !recording && !dialogueReply) loadClip();
+    if (phase === "speak" && r.clip && !recording) loadClip();
+  }
+  function turnScript(r,index){
+    const base=storyMission(mission.id),models=[base.turns[index].model[0],...['a1','b1'].map(l=>questLevelContent[l]?.[mission.id]?.turns[index]?.model[0])];
+    return !r.text||models.includes(r.text)?mission.turns[index].model[0]:r.text;
   }
   function freeSpeechHTML(r,recording){
     const text=recording?liveDraft:r.transcript||'';
@@ -1010,15 +1027,15 @@ export function createStoryWorld(ctx) {
           });
         if (
           captureError ||
-          seconds < 3 ||
+          seconds < storyMinimumSeconds({level:mission.level}) ||
           blob.size < 800 ||
           blob.size > 12 * 1024 * 1024 ||
           (voiceChecked && voicePeak < 0.012)
         ) {
           pending = false;
           notice =
-            seconds < 3
-              ? "Bản thu hơi ngắn. Con thử nói đủ ý trong ít nhất 3 giây nhé."
+            seconds < storyMinimumSeconds({level:mission.level})
+              ? (mission.level==='a1'?"Con thử nói một câu ngắn trọn ý nhé.":"Bản thu hơi ngắn. Con thử nói đủ ý trong ít nhất 3 giây nhé.")
               : "Chưa nhận được tiếng rõ trong bản thu. Mẹ kiểm tra micro rồi con thử lại nhé.";
           showMission();
           return;
@@ -1031,6 +1048,7 @@ export function createStoryWorld(ctx) {
         work().turns[i] = {
           ...work().turns[i],
           clip: key,
+          level:mission.level,
           transcript: recognized.text,
           speechError: recognized.error,
           seconds,
@@ -1247,6 +1265,7 @@ export function createStoryWorld(ctx) {
   }
   async function visit(m) {
     closePanel();
+    m=missionForLevel(m,storyLevel(state.learning));
     const epoch = view;
     layer(
       m.title[1],
@@ -1318,7 +1337,8 @@ export function createStoryWorld(ctx) {
             mode: "speaking",
             confirmed: true,
             text: transcript,
-            level: "starters",
+            level: mission.level?.toUpperCase()||"A1",
+            audience: "children aged 8–10",
             task: mission.turns[work().turn].prompt[0],
             pattern: mission.turns[work().turn].model[0],
             title: mission.title[0],
@@ -1417,6 +1437,11 @@ export function createStoryWorld(ctx) {
     ) {
       ctx.toast("Con dừng thu trước khi đổi hoạt động nhé.");
       return;
+    }
+    if(name==='story-level'&&['a1','a2','b1'].includes(b.dataset.level)){
+      cancelMedia();state.learning.storyLevel=b.dataset.level;
+      if(mission)mission=missionForLevel(storyMission(mission.id),b.dataset.level);
+      dialogueReply=null;persist();paint();if(mission)showMission();return;
     }
     if (name === "story-stop") {
       if (recorder?.state === "recording") recorder.stop();
@@ -1669,7 +1694,7 @@ export function createStoryWorld(ctx) {
       return;
     }
     if (name === "story-visit-listen") {
-      const m = storyMission(b.dataset.mission);
+      const m = missionForLevel(storyMission(b.dataset.mission),storyLevel(state.learning));
       if (m && state.completed.includes(m.id))
         voice(m.story[b.dataset.lang === "vi" ? 1 : 0], b.dataset.lang);
       return;
@@ -1699,7 +1724,7 @@ export function createStoryWorld(ctx) {
       const m = storyMission(b.dataset.mission);
       if (m?.reading) {
         cancelMedia();
-        mission = m;
+        mission = missionForLevel(m,storyLevel(state.learning));
         lifeTab = "test";
         readingQuestion = 0;
         phase = "read";
@@ -1875,7 +1900,7 @@ export function createStoryWorld(ctx) {
     } else if (name === "story-confirm") {
       const r = answer(),
         blob = await store.get(r.clip);
-      if (!r.heard || r.seconds < 3 || !blob?.size) {
+      if (!r.heard || r.seconds < storyMinimumSeconds(r) || !blob?.size) {
         notice = "Con nói đủ ý, nghe hết bản thu rồi chốt nhé. ";
         showMission();
         return;

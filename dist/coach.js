@@ -3,7 +3,7 @@ import {speechFeedbackHTML} from './speech-feedback.js';
 import {createWritingRevision,writingCorrections,quickWritingFeedback} from './writing-revision.js';
 import {sanitizePracticeFeedback} from './practice-memory.js';
 import {createBongTutor} from './bong-tutor.js';
-import {createSpeakingInterview} from './speaking-interview.js?v=speech-20261130-r1';
+import {createSpeakingInterview} from './speaking-interview.js?v=kids-levels-20261130-r1';
 import {feedbackScore} from './speaking-score.js';
 import {createSceneTrainer} from './scene-trainer.js';
 import {lessonAudioCache} from './audio-cache.js';

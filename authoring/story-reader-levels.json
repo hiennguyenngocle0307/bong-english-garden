@@ -1,0 +1,4563 @@
+{
+  "a1": {
+    "rose-castle": {
+      "pages": [
+        {
+          "en": "Belle comes to a castle. She wants to help her father. Beast meets her at the door.",
+          "vi": "Belle đến một lâu đài. Cô muốn giúp cha. Beast gặp cô ở cửa.",
+          "key": [
+            "door",
+            "cánh cửa"
+          ]
+        },
+        {
+          "en": "A magic rose is here. Its red petals slowly fall. Beast must learn to love someone.",
+          "vi": "Có một bông hồng phép thuật ở đây. Những cánh đỏ từ từ rơi. Beast phải học cách yêu thương một người.",
+          "key": [
+            "rose",
+            "hoa hồng"
+          ]
+        },
+        {
+          "en": "Beast tells people what to do. Belle asks for kind words. Now he stops and listens.",
+          "vi": "Beast bảo mọi người phải làm gì. Belle đề nghị nói lời tử tế. Giờ bạn dừng lại và lắng nghe.",
+          "key": [
+            "listens",
+            "lắng nghe"
+          ]
+        },
+        {
+          "en": "They read and eat together. Belle wants to see her father. Beast lets her go home.",
+          "vi": "Hai người cùng đọc sách và ăn. Belle muốn gặp cha. Beast để cô về nhà.",
+          "key": [
+            "read",
+            "đọc"
+          ]
+        },
+        {
+          "en": "Belle comes back to Beast. She cares for him very much. The last rose petal falls.",
+          "vi": "Belle trở lại với Beast. Cô rất quan tâm đến bạn. Cánh hồng cuối cùng rơi xuống.",
+          "key": [
+            "back",
+            "trở lại"
+          ]
+        },
+        {
+          "en": "Belle tells Beast she loves him. The bad magic goes away. He is a prince again.",
+          "vi": "Belle nói với Beast rằng cô yêu bạn. Phép thuật xấu tan đi. Bạn lại là hoàng tử.",
+          "key": [
+            "prince",
+            "hoàng tử"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Beast learn?",
+            "Beast học điều gì?"
+          ],
+          "options": [
+            [
+              "To hide books",
+              "Giấu sách"
+            ],
+            [
+              "To listen and care",
+              "Lắng nghe và quan tâm"
+            ],
+            [
+              "To give more orders",
+              "Ra thêm lệnh"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "He listens and uses kind words.",
+            "Bạn lắng nghe và dùng lời tử tế."
+          ]
+        },
+        {
+          "q": [
+            "What brings Belle back?",
+            "Điều gì đưa Belle trở lại?"
+          ],
+          "options": [
+            [
+              "She cares about Beast",
+              "Cô quan tâm đến Beast"
+            ],
+            [
+              "She wants the glass",
+              "Cô muốn kính"
+            ],
+            [
+              "She loses a shoe",
+              "Cô mất giày"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Belle comes back because she cares.",
+            "Belle trở lại vì quan tâm đến bạn."
+          ]
+        },
+        {
+          "q": [
+            "What happens at the end?",
+            "Cuối truyện có chuyện gì?"
+          ],
+          "options": [
+            [
+              "The books go away",
+              "Sách biến mất"
+            ],
+            [
+              "Belle forgets her father",
+              "Belle quên cha"
+            ],
+            [
+              "The bad magic ends",
+              "Phép xấu kết thúc"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Beast is a prince again.",
+            "Beast lại là hoàng tử."
+          ]
+        }
+      ]
+    },
+    "cinderella": {
+      "pages": [
+        {
+          "en": "Cinderella works at home all day. Her family goes to a ball. She wants to go too.",
+          "vi": "Lọ Lem làm việc ở nhà cả ngày. Gia đình cô đi dự dạ hội. Cô cũng muốn đi.",
+          "key": [
+            "home",
+            "nhà"
+          ]
+        },
+        {
+          "en": "A kind fairy comes to help. She makes a dress and carriage. Cinderella gets two glass shoes.",
+          "vi": "Một bà tiên tốt bụng đến giúp. Bà tạo váy và xe ngựa. Lọ Lem có hai chiếc giày thủy tinh.",
+          "key": [
+            "shoes",
+            "giày"
+          ]
+        },
+        {
+          "en": "The fairy tells her the time. The magic ends at midnight. Cinderella thanks her and goes.",
+          "vi": "Bà tiên nhắc cô về thời gian. Phép thuật hết lúc nửa đêm. Lọ Lem cảm ơn rồi đi.",
+          "key": [
+            "midnight",
+            "nửa đêm"
+          ]
+        },
+        {
+          "en": "Cinderella dances with the prince. Then the clock says midnight. She runs and loses one shoe.",
+          "vi": "Lọ Lem khiêu vũ cùng hoàng tử. Rồi đồng hồ điểm nửa đêm. Cô chạy đi và mất một chiếc giày.",
+          "key": [
+            "clock",
+            "đồng hồ"
+          ]
+        },
+        {
+          "en": "The prince looks for his friend. Cinderella tries the glass shoe. It fits her foot well.",
+          "vi": "Hoàng tử đi tìm người bạn. Lọ Lem thử chiếc giày thủy tinh. Giày vừa chân cô.",
+          "key": [
+            "foot",
+            "bàn chân"
+          ]
+        },
+        {
+          "en": "Cinderella has the other shoe. She tells the prince her story. She chooses a new home.",
+          "vi": "Lọ Lem có chiếc giày còn lại. Cô kể hoàng tử nghe chuyện mình. Cô chọn một mái nhà mới.",
+          "key": [
+            "story",
+            "câu chuyện"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "Who helps Cinderella go?",
+            "Ai giúp Lọ Lem đi?"
+          ],
+          "options": [
+            [
+              "The palace clock",
+              "Đồng hồ cung điện"
+            ],
+            [
+              "A forest bird",
+              "Chim rừng"
+            ],
+            [
+              "A kind fairy",
+              "Bà tiên tốt bụng"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "The fairy gives her clothes and shoes.",
+            "Bà tiên cho cô quần áo và giày."
+          ]
+        },
+        {
+          "q": [
+            "What makes Cinderella leave?",
+            "Điều gì khiến Lọ Lem ra về?"
+          ],
+          "options": [
+            [
+              "The magic ends at midnight",
+              "Phép hết lúc nửa đêm"
+            ],
+            [
+              "The music is quiet",
+              "Nhạc nhỏ quá"
+            ],
+            [
+              "She wants a bird",
+              "Cô muốn chim"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "She remembers when the magic ends.",
+            "Cô nhớ khi nào phép thuật kết thúc."
+          ]
+        },
+        {
+          "q": [
+            "What helps the prince find her?",
+            "Điều gì giúp hoàng tử tìm cô?"
+          ],
+          "options": [
+            [
+              "A book of maps",
+              "Sách bản đồ"
+            ],
+            [
+              "The glass shoe",
+              "Chiếc giày thủy tinh"
+            ],
+            [
+              "A small seed",
+              "Hạt nhỏ"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "The glass shoe fits Cinderella.",
+            "Giày thủy tinh vừa chân Lọ Lem."
+          ]
+        }
+      ]
+    },
+    "snow-white": {
+      "pages": [
+        {
+          "en": "Snow White lives in a castle. The queen tells her to leave. She must find another home.",
+          "vi": "Bạch Tuyết sống trong lâu đài. Hoàng hậu bảo cô ra đi. Cô phải tìm nhà khác.",
+          "key": [
+            "queen",
+            "hoàng hậu"
+          ]
+        },
+        {
+          "en": "A kind man helps Snow White. He shows her a forest path. She finds a little house.",
+          "vi": "Một người tốt bụng giúp Bạch Tuyết. Người ấy chỉ cô lối rừng. Cô tìm thấy ngôi nhà nhỏ.",
+          "key": [
+            "house",
+            "ngôi nhà"
+          ]
+        },
+        {
+          "en": "Seven miners live in the house. They ask Snow White to stay. They share food and work.",
+          "vi": "Bảy thợ mỏ sống trong nhà. Họ mời Bạch Tuyết ở lại. Họ chia sẻ thức ăn và công việc.",
+          "key": [
+            "share",
+            "chia sẻ"
+          ]
+        },
+        {
+          "en": "The queen brings a magic apple. Snow White takes one small bite. Now she is fast asleep.",
+          "vi": "Hoàng hậu mang một quả táo phép thuật. Bạch Tuyết cắn một miếng nhỏ. Giờ cô ngủ rất say.",
+          "key": [
+            "apple",
+            "quả táo"
+          ]
+        },
+        {
+          "en": "Her friends stay by her bed. They gently move the bed. The apple piece falls out and she wakes.",
+          "vi": "Các bạn ở bên giường cô. Họ nhẹ nhàng chuyển giường. Miếng táo rơi ra và cô tỉnh dậy.",
+          "key": [
+            "wakes",
+            "tỉnh dậy"
+          ]
+        },
+        {
+          "en": "Snow White thanks all her friends. They help her feel safe. Now she chooses her own home.",
+          "vi": "Bạch Tuyết cảm ơn tất cả bạn bè. Họ giúp cô thấy an toàn. Giờ cô tự chọn nhà mình.",
+          "key": [
+            "safe",
+            "an toàn"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "Where does Snow White find friends?",
+            "Bạch Tuyết tìm thấy bạn ở đâu?"
+          ],
+          "options": [
+            [
+              "In a forest house",
+              "Trong nhà ở rừng"
+            ],
+            [
+              "On the Moon",
+              "Trên Mặt Trăng"
+            ],
+            [
+              "In a carriage",
+              "Trong xe ngựa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Seven miners share their house with her.",
+            "Bảy thợ mỏ chia sẻ nhà với cô."
+          ]
+        },
+        {
+          "q": [
+            "What makes Snow White sleep?",
+            "Điều gì khiến Bạch Tuyết ngủ?"
+          ],
+          "options": [
+            [
+              "A quiet story",
+              "Truyện êm dịu"
+            ],
+            [
+              "A magic apple",
+              "Táo phép thuật"
+            ],
+            [
+              "A warm meal",
+              "Bữa ăn ấm"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "She eats the magic apple.",
+            "Cô ăn táo phép thuật."
+          ]
+        },
+        {
+          "q": [
+            "What do her friends do?",
+            "Các bạn của cô làm gì?"
+          ],
+          "options": [
+            [
+              "They leave her alone",
+              "Họ bỏ cô một mình"
+            ],
+            [
+              "They hide her house",
+              "Họ giấu nhà cô"
+            ],
+            [
+              "They stay and help",
+              "Họ ở lại giúp"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Her friends stay by her bed.",
+            "Các bạn ở bên giường cô."
+          ]
+        }
+      ]
+    },
+    "rapunzel": {
+      "pages": [
+        {
+          "en": "Rapunzel lives in a tall tower. There is no door here. Gothel keeps her far from everyone.",
+          "vi": "Rapunzel sống trong tháp cao. Ở đây không có cửa ra vào. Gothel giữ cô xa mọi người.",
+          "key": [
+            "tower",
+            "ngọn tháp"
+          ]
+        },
+        {
+          "en": "Rapunzel sings by her window. A prince hears her lovely song. He asks to visit her.",
+          "vi": "Rapunzel hát bên cửa sổ. Hoàng tử nghe bài hát êm ái. Chàng xin đến thăm cô.",
+          "key": [
+            "song",
+            "bài hát"
+          ]
+        },
+        {
+          "en": "She lets her long hair down. The prince climbs up to her. They plan to leave together.",
+          "vi": "Cô thả mái tóc dài xuống. Hoàng tử leo lên chỗ cô. Họ định cùng rời đi.",
+          "key": [
+            "hair",
+            "tóc"
+          ]
+        },
+        {
+          "en": "Gothel learns about their plan. She takes Rapunzel far away. The prince goes to find her.",
+          "vi": "Gothel biết kế hoạch của họ. Bà đưa Rapunzel đi xa. Hoàng tử lên đường tìm cô.",
+          "key": [
+            "find",
+            "tìm"
+          ]
+        },
+        {
+          "en": "The prince hears Rapunzel sing again. He follows her familiar song. At last the friends meet again.",
+          "vi": "Hoàng tử lại nghe Rapunzel hát. Chàng đi theo bài hát quen. Cuối cùng hai bạn gặp lại.",
+          "key": [
+            "friends",
+            "những người bạn"
+          ]
+        },
+        {
+          "en": "Rapunzel can leave the tower now. She chooses a new home. She opens her door and explores.",
+          "vi": "Giờ Rapunzel có thể rời tháp. Cô chọn nhà mới. Cô mở cửa và khám phá.",
+          "key": [
+            "door",
+            "cánh cửa"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Rapunzel want?",
+            "Rapunzel muốn gì?"
+          ],
+          "options": [
+            [
+              "To stay alone",
+              "Ở một mình"
+            ],
+            [
+              "To hide the windows",
+              "Che cửa sổ"
+            ],
+            [
+              "To see the outside world",
+              "Xem thế giới ngoài kia"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "She wants to leave her tower.",
+            "Cô muốn rời tháp."
+          ]
+        },
+        {
+          "q": [
+            "What helps the prince find her?",
+            "Điều gì giúp hoàng tử tìm cô?"
+          ],
+          "options": [
+            [
+              "A horse and carriage",
+              "Ngựa và xe"
+            ],
+            [
+              "Her familiar song",
+              "Bài hát quen của cô"
+            ],
+            [
+              "A dinner menu",
+              "Thực đơn bữa tối"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "He hears her song again.",
+            "Chàng lại nghe bài hát của cô."
+          ]
+        },
+        {
+          "q": [
+            "What can Rapunzel do now?",
+            "Giờ Rapunzel có thể làm gì?"
+          ],
+          "options": [
+            [
+              "Choose and see new places",
+              "Lựa chọn và xem nơi mới"
+            ],
+            [
+              "Lose all her friends",
+              "Mất hết bạn"
+            ],
+            [
+              "Close every door",
+              "Đóng mọi cửa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "She can choose her own home.",
+            "Cô có thể tự chọn nhà mình."
+          ]
+        }
+      ]
+    },
+    "sleeping-beauty": {
+      "pages": [
+        {
+          "en": "Baby Aurora lives in a castle. Fairies bring gifts for her. One angry fairy makes bad magic.",
+          "vi": "Em bé Aurora sống trong lâu đài. Các nàng tiên mang quà đến. Một tiên giận dữ tạo phép xấu.",
+          "key": [
+            "gifts",
+            "quà"
+          ]
+        },
+        {
+          "en": "A kind fairy helps the baby. She changes the bad magic. Aurora will sleep and wake again.",
+          "vi": "Một tiên tốt bụng giúp em bé. Nàng thay đổi phép xấu. Aurora sẽ ngủ rồi thức dậy.",
+          "key": [
+            "sleep",
+            "ngủ"
+          ]
+        },
+        {
+          "en": "Aurora grows and finds a wheel. It is for making thread. She touches it and falls asleep.",
+          "vi": "Aurora lớn lên và thấy bánh quay. Nó dùng làm sợi chỉ. Cô chạm vào rồi ngủ thiếp.",
+          "key": [
+            "wheel",
+            "bánh xe"
+          ]
+        },
+        {
+          "en": "Everyone in the castle sleeps too. Roses grow around the walls. The fairies watch over their friends.",
+          "vi": "Mọi người trong lâu đài cũng ngủ. Hoa hồng mọc quanh tường. Các nàng tiên trông nom bạn bè.",
+          "key": [
+            "roses",
+            "hoa hồng"
+          ]
+        },
+        {
+          "en": "A hundred years go by. Then the long sleep ends. A prince comes and everyone wakes.",
+          "vi": "Một trăm năm trôi qua. Rồi giấc ngủ dài kết thúc. Hoàng tử đến và mọi người tỉnh dậy.",
+          "key": [
+            "wakes",
+            "tỉnh dậy"
+          ]
+        },
+        {
+          "en": "Aurora opens the garden gate. Her friends enjoy the new morning. She wants to see the world.",
+          "vi": "Aurora mở cổng vườn. Các bạn vui đón buổi sáng mới. Cô muốn ngắm nhìn thế giới.",
+          "key": [
+            "morning",
+            "buổi sáng"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does the kind fairy do?",
+            "Nàng tiên tốt bụng làm gì?"
+          ],
+          "options": [
+            [
+              "Closes the garden forever",
+              "Đóng vườn mãi mãi"
+            ],
+            [
+              "Changes the magic to sleep",
+              "Đổi phép thành giấc ngủ"
+            ],
+            [
+              "Takes away every gift",
+              "Lấy hết quà"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Aurora will sleep and wake again.",
+            "Aurora sẽ ngủ rồi lại thức."
+          ]
+        },
+        {
+          "q": [
+            "Who sleeps with Aurora?",
+            "Ai ngủ cùng Aurora?"
+          ],
+          "options": [
+            [
+              "Everyone in the castle",
+              "Mọi người trong lâu đài"
+            ],
+            [
+              "A forest bird",
+              "Một chim rừng"
+            ],
+            [
+              "Only the prince",
+              "Chỉ hoàng tử"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The whole castle goes to sleep.",
+            "Cả lâu đài ngủ."
+          ]
+        },
+        {
+          "q": [
+            "What happens when sleep ends?",
+            "Khi giấc ngủ hết có chuyện gì?"
+          ],
+          "options": [
+            [
+              "The castle goes away",
+              "Lâu đài biến mất"
+            ],
+            [
+              "Roses turn to glass",
+              "Hồng thành thủy tinh"
+            ],
+            [
+              "Aurora and friends wake",
+              "Aurora và bạn tỉnh dậy"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Everyone wakes after a hundred years.",
+            "Mọi người tỉnh sau một trăm năm."
+          ]
+        }
+      ]
+    },
+    "elsa-palace": {
+      "pages": [
+        {
+          "en": "Elsa can make snow and ice. Anna is her little sister. Elsa worries about her strong magic.",
+          "vi": "Elsa có thể tạo tuyết và băng. Anna là em gái cô. Elsa lo về phép thuật mạnh.",
+          "key": [
+            "snow",
+            "tuyết"
+          ]
+        },
+        {
+          "en": "Now Elsa is the new queen. Everyone sees her ice magic. She feels afraid and goes away.",
+          "vi": "Giờ Elsa là nữ hoàng mới. Mọi người thấy phép băng của cô. Cô sợ và ra đi.",
+          "key": [
+            "queen",
+            "nữ hoàng"
+          ]
+        },
+        {
+          "en": "Elsa builds a palace of ice. Snow falls all through summer. Anna goes to bring her home.",
+          "vi": "Elsa xây cung điện bằng băng. Tuyết rơi suốt mùa hè. Anna đi đưa chị về nhà.",
+          "key": [
+            "ice",
+            "băng"
+          ]
+        },
+        {
+          "en": "Anna finds her sister's ice palace. Elsa still feels very afraid. Her magic hurts Anna by accident.",
+          "vi": "Anna tìm thấy cung điện băng của chị. Elsa vẫn rất sợ. Phép thuật vô tình làm Anna bị thương.",
+          "key": [
+            "palace",
+            "cung điện"
+          ]
+        },
+        {
+          "en": "Anna needs help from someone loving. But she protects her sister first. Her loving choice breaks the magic.",
+          "vi": "Anna cần một người yêu thương giúp. Nhưng cô bảo vệ chị trước. Lựa chọn yêu thương phá phép thuật.",
+          "key": [
+            "sister",
+            "chị em gái"
+          ]
+        },
+        {
+          "en": "Elsa sees what love can do. It helps her use her magic. Summer comes and friends come home.",
+          "vi": "Elsa hiểu tình thương làm được gì. Nó giúp cô dùng phép thuật. Mùa hè về và bạn bè về nhà.",
+          "key": [
+            "love",
+            "tình yêu thương"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Anna want for Elsa?",
+            "Anna muốn gì cho Elsa?"
+          ],
+          "options": [
+            [
+              "To hide her books",
+              "Giấu sách của chị"
+            ],
+            [
+              "To take her shoes",
+              "Lấy giày của chị"
+            ],
+            [
+              "To bring her home",
+              "Đưa chị về nhà"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Anna goes to find her sister.",
+            "Anna đi tìm chị."
+          ]
+        },
+        {
+          "q": [
+            "What breaks the cold magic?",
+            "Điều gì phá phép lạnh?"
+          ],
+          "options": [
+            [
+              "Anna protects her sister",
+              "Anna bảo vệ chị"
+            ],
+            [
+              "Anna builds a tower",
+              "Anna xây tháp"
+            ],
+            [
+              "Elsa hides a rose",
+              "Elsa giấu hoa hồng"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Anna makes a loving choice.",
+            "Anna lựa chọn yêu thương."
+          ]
+        },
+        {
+          "q": [
+            "What helps Elsa use magic?",
+            "Điều gì giúp Elsa dùng phép?"
+          ],
+          "options": [
+            [
+              "More and more books",
+              "Thêm nhiều sách"
+            ],
+            [
+              "Love for her sister",
+              "Tình thương với em"
+            ],
+            [
+              "More and more fear",
+              "Thêm nhiều sợ hãi"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Love helps her use her magic.",
+            "Tình thương giúp cô dùng phép thuật."
+          ]
+        }
+      ]
+    },
+    "pocahontas-river": {
+      "pages": [
+        {
+          "en": "This is a made-up story. Pocahontas walks by the river. Her animal friends walk with her.",
+          "vi": "Đây là một câu chuyện tưởng tượng. Pocahontas đi bên sông. Các bạn động vật cùng đi.",
+          "key": [
+            "river",
+            "dòng sông"
+          ]
+        },
+        {
+          "en": "Branches cover the little river path. Her friends want to go on. Pocahontas stops and looks carefully.",
+          "vi": "Cành cây phủ lối nhỏ bên sông. Các bạn muốn đi tiếp. Pocahontas dừng và nhìn kỹ.",
+          "key": [
+            "path",
+            "lối đi"
+          ]
+        },
+        {
+          "en": "A small nest is there. Pocahontas does not touch it. She asks everyone to walk around it.",
+          "vi": "Có một chiếc tổ nhỏ ở đó. Pocahontas không chạm vào tổ. Cô đề nghị mọi người đi vòng.",
+          "key": [
+            "nest",
+            "cái tổ"
+          ]
+        },
+        {
+          "en": "They find another wide forest path. They walk away from the nest. Birds sing and leaves move.",
+          "vi": "Họ tìm được lối rừng rộng khác. Họ đi xa chiếc tổ. Chim hót và lá lay động.",
+          "key": [
+            "birds",
+            "chim"
+          ]
+        },
+        {
+          "en": "The friends rest by the water. Pocahontas shares a small snack. They take their things when leaving.",
+          "vi": "Các bạn nghỉ bên mặt nước. Pocahontas chia đồ ăn nhẹ. Họ mang theo đồ khi rời đi.",
+          "key": [
+            "snack",
+            "đồ ăn nhẹ"
+          ]
+        },
+        {
+          "en": "They go home with their story. They watch animals and give space. This helps the little forest friends.",
+          "vi": "Họ mang câu chuyện về nhà. Họ quan sát và chừa chỗ cho động vật. Điều này giúp các bạn rừng nhỏ.",
+          "key": [
+            "animals",
+            "động vật"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What kind of story is this?",
+            "Đây là truyện gì?"
+          ],
+          "options": [
+            [
+              "A made-up forest story",
+              "Truyện rừng tưởng tượng"
+            ],
+            [
+              "A real person's life",
+              "Cuộc đời người thật"
+            ],
+            [
+              "A book about rockets",
+              "Sách về tên lửa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "This story is made up.",
+            "Đây là truyện tưởng tượng."
+          ]
+        },
+        {
+          "q": [
+            "What makes them walk around?",
+            "Điều gì khiến họ đi vòng?"
+          ],
+          "options": [
+            [
+              "A lost glass shoe",
+              "Giày kính thất lạc"
+            ],
+            [
+              "A small animal nest",
+              "Tổ động vật nhỏ"
+            ],
+            [
+              "A sleeping castle",
+              "Lâu đài đang ngủ"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "They give the nest space.",
+            "Họ chừa chỗ cho tổ."
+          ]
+        },
+        {
+          "q": [
+            "What helps the forest animals?",
+            "Điều gì giúp động vật rừng?"
+          ],
+          "options": [
+            [
+              "Running through the branches",
+              "Chạy qua cành cây"
+            ],
+            [
+              "Taking the nest home",
+              "Mang tổ về"
+            ],
+            [
+              "Watching and giving space",
+              "Quan sát và chừa chỗ"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "They look carefully and stay back.",
+            "Họ nhìn kỹ và ở xa."
+          ]
+        }
+      ]
+    },
+    "princess-home": {
+      "pages": [
+        {
+          "en": "Bông wants a home for friends. Luna brings some big white paper. They draw the new home together.",
+          "vi": "Bông muốn làm nhà cho bạn bè. Luna mang giấy trắng to. Hai bạn cùng vẽ ngôi nhà mới.",
+          "key": [
+            "paper",
+            "giấy"
+          ]
+        },
+        {
+          "en": "Bông asks what the friends want. Some friends want books and quiet. Some friends want space to play.",
+          "vi": "Bông hỏi các bạn muốn gì. Có bạn muốn sách và yên tĩnh. Có bạn muốn chỗ chơi.",
+          "key": [
+            "play",
+            "chơi"
+          ]
+        },
+        {
+          "en": "Belle puts books on a shelf. The shelf is nice and low. Everyone can reach the books easily.",
+          "vi": "Belle đặt sách lên kệ. Kệ thấp và dễ dùng. Ai cũng lấy sách dễ dàng.",
+          "key": [
+            "books",
+            "sách"
+          ]
+        },
+        {
+          "en": "Tiana brings fruit to the kitchen. Bông asks what each friend wants. Everyone washes their hands before eating.",
+          "vi": "Tiana mang trái cây vào bếp. Bông hỏi từng bạn muốn gì. Mọi người rửa tay trước ăn.",
+          "key": [
+            "fruit",
+            "trái cây"
+          ]
+        },
+        {
+          "en": "Rain comes before the friends arrive. Luna helps Bông move the game. They can play inside the house.",
+          "vi": "Mưa đến trước lúc các bạn tới. Luna giúp Bông chuyển trò chơi. Họ có thể chơi trong nhà.",
+          "key": [
+            "rain",
+            "mưa"
+          ]
+        },
+        {
+          "en": "The friends come into the house. They read and play together. Everyone has a place they like.",
+          "vi": "Các bạn vào nhà. Họ cùng đọc và chơi. Ai cũng có một chỗ mình thích.",
+          "key": [
+            "together",
+            "cùng nhau"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Bông want to learn?",
+            "Bông muốn biết gì?"
+          ],
+          "options": [
+            [
+              "Her own ideas only",
+              "Chỉ ý của mình"
+            ],
+            [
+              "What her friends need",
+              "Các bạn cần gì"
+            ],
+            [
+              "When friends will leave",
+              "Khi nào bạn về"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "She asks what each friend wants.",
+            "Bông hỏi từng bạn muốn gì."
+          ]
+        },
+        {
+          "q": [
+            "What do they do in rain?",
+            "Họ làm gì khi mưa?"
+          ],
+          "options": [
+            [
+              "Hide all the books",
+              "Giấu hết sách"
+            ],
+            [
+              "Stop all the visits",
+              "Hủy hết buổi thăm"
+            ],
+            [
+              "Move the game inside",
+              "Chuyển trò chơi vào nhà"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "They can play inside the house.",
+            "Họ có thể chơi trong nhà."
+          ]
+        },
+        {
+          "q": [
+            "What makes the home friendly?",
+            "Điều gì khiến nhà thân thiện?"
+          ],
+          "options": [
+            [
+              "Everyone has a place",
+              "Ai cũng có chỗ"
+            ],
+            [
+              "Only Bông may read",
+              "Chỉ Bông được đọc"
+            ],
+            [
+              "Friends must stay outside",
+              "Bạn phải ở ngoài"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Everyone can find a place they like.",
+            "Ai cũng tìm được chỗ mình thích."
+          ]
+        }
+      ]
+    },
+    "bong-castle": {
+      "pages": [
+        {
+          "en": "Bông and Mulan make a castle. It is for a story day. They ask friends which rooms they want.",
+          "vi": "Bông và Mulan làm lâu đài. Lâu đài dành cho ngày kể chuyện. Hai bạn hỏi các bạn muốn phòng nào.",
+          "key": [
+            "castle",
+            "lâu đài"
+          ]
+        },
+        {
+          "en": "Rapunzel wants a room for art. Belle wants a room for books. Bông draws them beside a garden.",
+          "vi": "Rapunzel muốn phòng vẽ. Belle muốn phòng sách. Bông vẽ chúng bên vườn.",
+          "key": [
+            "garden",
+            "khu vườn"
+          ]
+        },
+        {
+          "en": "Their first paper tower leans over. Mulan asks everyone to stop. They make the bottom much wider.",
+          "vi": "Tháp giấy đầu tiên bị nghiêng. Mulan đề nghị mọi người dừng. Họ làm phần chân rộng hơn nhiều.",
+          "key": [
+            "tower",
+            "ngọn tháp"
+          ]
+        },
+        {
+          "en": "Jasmine makes a little garden path. Ariel paints a blue paper river. Bông helps choose the bridge place.",
+          "vi": "Jasmine làm lối vườn nhỏ. Ariel vẽ sông xanh trên giấy. Bông giúp chọn chỗ đặt cầu.",
+          "key": [
+            "bridge",
+            "cây cầu"
+          ]
+        },
+        {
+          "en": "Tiana makes a pretend dinner. Belle makes signs for the door. Everyone helps a friend finish their work.",
+          "vi": "Tiana làm bữa ăn giả. Belle làm biển ở cửa. Ai cũng giúp bạn xong việc.",
+          "key": [
+            "helps",
+            "giúp"
+          ]
+        },
+        {
+          "en": "The friends come on story day. Bông shows them the finished castle. Everyone is happy they worked together.",
+          "vi": "Các bạn đến vào ngày kể chuyện. Bông dẫn xem lâu đài hoàn thành. Ai cũng vui vì cùng làm.",
+          "key": [
+            "friends",
+            "những người bạn"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What helps them choose rooms?",
+            "Điều gì giúp họ chọn phòng?"
+          ],
+          "options": [
+            [
+              "A little glass shoe",
+              "Chiếc giày kính nhỏ"
+            ],
+            [
+              "Keeping all ideas secret",
+              "Giữ kín ý tưởng"
+            ],
+            [
+              "Asking and sharing ideas",
+              "Hỏi và chia sẻ ý"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "They ask friends what they want.",
+            "Họ hỏi các bạn muốn gì."
+          ]
+        },
+        {
+          "q": [
+            "What fixes the leaning tower?",
+            "Điều gì sửa được tháp nghiêng?"
+          ],
+          "options": [
+            [
+              "A much wider bottom",
+              "Phần chân rộng hơn nhiều"
+            ],
+            [
+              "More and more water",
+              "Thêm nhiều nước"
+            ],
+            [
+              "Lots of fruit",
+              "Nhiều trái cây"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "A wide bottom helps it stand.",
+            "Chân rộng giúp tháp đứng."
+          ]
+        },
+        {
+          "q": [
+            "What helps finish the castle?",
+            "Điều gì giúp xong lâu đài?"
+          ],
+          "options": [
+            [
+              "One friend does everything",
+              "Một bạn làm hết"
+            ],
+            [
+              "Everyone helps a friend",
+              "Ai cũng giúp bạn"
+            ],
+            [
+              "Nobody uses the plan",
+              "Không ai dùng kế hoạch"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Everyone does a job and helps.",
+            "Ai cũng làm một việc và giúp."
+          ]
+        }
+      ]
+    },
+    "dino-world": {
+      "pages": [
+        {
+          "en": "Doraemon makes a pretend dinosaur world. Nobita brings his small new notebook. Shizuka asks what they can learn.",
+          "vi": "Doraemon tạo thế giới khủng long giả. Nobita mang sổ tay nhỏ mới. Shizuka hỏi có thể học gì.",
+          "key": [
+            "dinosaur",
+            "khủng long"
+          ]
+        },
+        {
+          "en": "Nobita looks at the dinosaur footprints. He wants to know about walking. Everyone stays on the marked path.",
+          "vi": "Nobita nhìn dấu chân khủng long. Bạn muốn biết về cách đi. Mọi người ở trên lối đánh dấu.",
+          "key": [
+            "footprints",
+            "dấu chân"
+          ]
+        },
+        {
+          "en": "Gian sees big and small footprints. Shizuka finds out how big. Nobita draws the shapes he sees.",
+          "vi": "Gian thấy dấu chân to và nhỏ. Shizuka đo xem to bao nhiêu. Nobita vẽ hình mình thấy.",
+          "key": [
+            "draws",
+            "vẽ"
+          ]
+        },
+        {
+          "en": "Suneo finds a fossil with words. The words help the friends learn. Fossils tell us about old animals.",
+          "vi": "Suneo thấy hóa thạch có chú thích. Chú thích giúp các bạn học. Hóa thạch cho biết về động vật xưa.",
+          "key": [
+            "fossil",
+            "hóa thạch"
+          ]
+        },
+        {
+          "en": "Nobita draws his dinosaur in purple. But the words say no colour. Purple is just his own idea.",
+          "vi": "Nobita vẽ khủng long màu tím. Nhưng chú thích không nói màu. Màu tím chỉ là ý tưởng bạn.",
+          "key": [
+            "purple",
+            "màu tím"
+          ]
+        },
+        {
+          "en": "The friends take their notebook back. They show it at school. They say what they really saw.",
+          "vi": "Các bạn mang sổ tay về. Họ giới thiệu ở trường. Họ nói điều mình thực sự thấy.",
+          "key": [
+            "notebook",
+            "sổ tay"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What do the friends learn about?",
+            "Các bạn học về gì?"
+          ],
+          "options": [
+            [
+              "Dinosaurs from long ago",
+              "Khủng long thời xưa"
+            ],
+            [
+              "Making a cake",
+              "Làm bánh"
+            ],
+            [
+              "Making glass shoes",
+              "Làm giày kính"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "They look at dinosaur footprints and fossils.",
+            "Họ xem dấu chân và hóa thạch khủng long."
+          ]
+        },
+        {
+          "q": [
+            "What do the words NOT tell?",
+            "Chú thích KHÔNG nói điều gì?"
+          ],
+          "options": [
+            [
+              "The notebook is lost",
+              "Sổ tay bị mất"
+            ],
+            [
+              "The dinosaur's colour",
+              "Màu của khủng long"
+            ],
+            [
+              "All dinosaurs are purple",
+              "Mọi khủng long đều tím"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Purple is Nobita's own idea.",
+            "Màu tím là ý riêng Nobita."
+          ]
+        },
+        {
+          "q": [
+            "What do they show at school?",
+            "Họ giới thiệu gì ở trường?"
+          ],
+          "options": [
+            [
+              "A real dinosaur",
+              "Khủng long thật"
+            ],
+            [
+              "A magic glass shoe",
+              "Giày kính phép thuật"
+            ],
+            [
+              "Their learning notebook",
+              "Sổ tay học tập"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "They show their notebook to friends.",
+            "Họ cho các bạn xem sổ tay."
+          ]
+        }
+      ]
+    },
+    "ocean-world": {
+      "pages": [
+        {
+          "en": "Doraemon has a little game boat. It goes deep under the water. His friends watch animals through a window.",
+          "vi": "Doraemon có tàu nhỏ trong trò chơi. Tàu xuống sâu dưới nước. Các bạn ngắm động vật qua cửa sổ.",
+          "key": [
+            "window",
+            "cửa sổ"
+          ]
+        },
+        {
+          "en": "Small fish swim near the coral. Shizuka draws the fish she sees. Nobita counts them through the window.",
+          "vi": "Cá nhỏ bơi gần san hô. Shizuka vẽ cá mình thấy. Nobita đếm qua cửa sổ.",
+          "key": [
+            "fish",
+            "cá"
+          ]
+        },
+        {
+          "en": "A turtle swims up past them. It needs to breathe some air. It goes to the water's top.",
+          "vi": "Một con rùa bơi lên qua họ. Nó cần thở không khí. Nó lên mặt nước.",
+          "key": [
+            "air",
+            "không khí"
+          ]
+        },
+        {
+          "en": "Nobita wants to follow the turtle. Shizuka asks him to stay back. The turtle needs space to swim.",
+          "vi": "Nobita muốn theo con rùa. Shizuka đề nghị ở xa. Rùa cần chỗ để bơi.",
+          "key": [
+            "turtle",
+            "rùa"
+          ]
+        },
+        {
+          "en": "They see a plastic bag nearby. A game tool picks it up. Now it cannot bother the animals.",
+          "vi": "Họ thấy túi nhựa gần đó. Dụng cụ trò chơi nhặt túi lên. Giờ túi không làm phiền động vật.",
+          "key": [
+            "bag",
+            "cái túi"
+          ]
+        },
+        {
+          "en": "They show their pictures at school. Watch the sea animals with care. Give them space and remove rubbish.",
+          "vi": "Họ giới thiệu tranh ở trường. Hãy cẩn thận quan sát động vật biển. Chừa chỗ và dọn rác đi.",
+          "key": [
+            "sea",
+            "biển"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does the turtle need above?",
+            "Rùa cần gì ở phía trên?"
+          ],
+          "options": [
+            [
+              "A new storybook",
+              "Sách truyện mới"
+            ],
+            [
+              "A little glass shoe",
+              "Giày kính nhỏ"
+            ],
+            [
+              "Air to breathe",
+              "Không khí để thở"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "The turtle comes up for air.",
+            "Rùa ngoi lên lấy không khí."
+          ]
+        },
+        {
+          "q": [
+            "What do they do for the turtle?",
+            "Họ làm gì cho rùa?"
+          ],
+          "options": [
+            [
+              "Stay back and give space",
+              "Ở xa và chừa chỗ"
+            ],
+            [
+              "Hold its little tail",
+              "Giữ đuôi nhỏ"
+            ],
+            [
+              "Swim close behind it",
+              "Bơi sát sau rùa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "They give the turtle space to swim.",
+            "Họ chừa chỗ cho rùa bơi."
+          ]
+        },
+        {
+          "q": [
+            "What is their sea message?",
+            "Thông điệp về biển là gì?"
+          ],
+          "options": [
+            [
+              "Take all animals home",
+              "Mang hết vật về"
+            ],
+            [
+              "Watch and help the sea",
+              "Quan sát và giúp biển"
+            ],
+            [
+              "Put plastic in water",
+              "Bỏ nhựa xuống nước"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Watch animals and keep rubbish away.",
+            "Quan sát động vật và giữ sạch rác."
+          ]
+        }
+      ]
+    },
+    "space-world": {
+      "pages": [
+        {
+          "en": "Doraemon starts a pretend Moon game. Nobita and Shizuka get ready. They check their suits before leaving.",
+          "vi": "Doraemon mở trò chơi Mặt Trăng giả. Nobita và Shizuka chuẩn bị. Họ kiểm tra bộ đồ trước đi.",
+          "key": [
+            "Moon",
+            "Mặt Trăng"
+          ]
+        },
+        {
+          "en": "Nobita sees circles in the ground. Shizuka looks in their guide book. The circles are called Moon craters.",
+          "vi": "Nobita thấy vòng tròn trên đất. Shizuka xem sách hướng dẫn. Những vòng đó là miệng hố Mặt Trăng.",
+          "key": [
+            "craters",
+            "miệng hố"
+          ]
+        },
+        {
+          "en": "They need their map to go. Nobita looks inside his small bag. But the map is not there.",
+          "vi": "Họ cần bản đồ để đi. Nobita nhìn vào túi nhỏ. Nhưng bản đồ không ở đó.",
+          "key": [
+            "map",
+            "bản đồ"
+          ]
+        },
+        {
+          "en": "Nobita tells his friends the problem. He does not leave them alone. Doraemon asks everyone to stop first.",
+          "vi": "Nobita kể các bạn nghe vấn đề. Bạn không tự rời nhóm. Doraemon đề nghị mọi người dừng trước.",
+          "key": [
+            "stop",
+            "dừng"
+          ]
+        },
+        {
+          "en": "Shizuka remembers the big model rocket. The friends go back there together. Their map is on a bench.",
+          "vi": "Shizuka nhớ tên lửa mô hình to. Các bạn cùng quay lại đó. Bản đồ ở trên ghế dài.",
+          "key": [
+            "bench",
+            "ghế dài"
+          ]
+        },
+        {
+          "en": "They find the way back safely. Nobita tells everyone what he learns. Ask friends and stay together.",
+          "vi": "Họ tìm đường về an toàn. Nobita kể điều bạn học được. Hãy hỏi bạn và ở cùng nhau.",
+          "key": [
+            "together",
+            "cùng nhau"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What is the problem?",
+            "Vấn đề là gì?"
+          ],
+          "options": [
+            [
+              "The Moon is fruit",
+              "Mặt Trăng là trái cây"
+            ],
+            [
+              "Their map is missing",
+              "Bản đồ bị mất"
+            ],
+            [
+              "A turtle is asleep",
+              "Rùa đang ngủ"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Nobita cannot find the map.",
+            "Nobita không tìm thấy bản đồ."
+          ]
+        },
+        {
+          "q": [
+            "What helps them find it?",
+            "Điều gì giúp họ tìm lại?"
+          ],
+          "options": [
+            [
+              "Going off alone",
+              "Tự đi một mình"
+            ],
+            [
+              "Asking no more questions",
+              "Không hỏi thêm"
+            ],
+            [
+              "Remembering and going back together",
+              "Nhớ lại và cùng quay lại"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "They return to the model rocket.",
+            "Họ trở lại tên lửa mô hình."
+          ]
+        },
+        {
+          "q": [
+            "What does Nobita learn?",
+            "Nobita học điều gì?"
+          ],
+          "options": [
+            [
+              "Ask and stay together",
+              "Hỏi và ở cùng nhau"
+            ],
+            [
+              "Hide every little mistake",
+              "Giấu mọi lỗi nhỏ"
+            ],
+            [
+              "Leave friends far behind",
+              "Bỏ bạn lại xa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "He asks friends instead of leaving.",
+            "Bạn hỏi bạn bè thay vì rời đi."
+          ]
+        }
+      ]
+    },
+    "ice-age": {
+      "pages": [
+        {
+          "en": "Doraemon starts a pretend snow trip. The friends wear warm clothes. Momo the mammoth shows the way.",
+          "vi": "Doraemon mở chuyến đi tuyết giả. Các bạn mặc đồ ấm. Ma mút Momo dẫn đường.",
+          "key": [
+            "mammoth",
+            "ma mút"
+          ]
+        },
+        {
+          "en": "Momo points to some big footprints. They go across the white snow. Nobita draws their wide steps.",
+          "vi": "Momo chỉ những dấu chân lớn. Chúng đi ngang tuyết trắng. Nobita vẽ các bước rộng.",
+          "key": [
+            "snow",
+            "tuyết"
+          ]
+        },
+        {
+          "en": "They see a big mammoth picture. Mammoths are like elephants from long ago. No real mammoths live today.",
+          "vi": "Họ xem tranh ma mút lớn. Ma mút giống voi thời xa xưa. Nay không còn ma mút thật.",
+          "key": [
+            "elephants",
+            "voi"
+          ]
+        },
+        {
+          "en": "A snowstorm starts in the game. Momo finds a safe little shelter. The friends go inside and wait.",
+          "vi": "Bão tuyết bắt đầu trong trò chơi. Momo tìm nơi trú nhỏ an toàn. Các bạn vào trong và chờ.",
+          "key": [
+            "shelter",
+            "nơi trú"
+          ]
+        },
+        {
+          "en": "Shizuka looks at the valley map. She checks Nobita's drawing with it. Then the storm ends at last.",
+          "vi": "Shizuka xem bản đồ thung lũng. Bạn so bản vẽ Nobita với nó. Rồi cuối cùng bão cũng hết.",
+          "key": [
+            "storm",
+            "cơn bão"
+          ]
+        },
+        {
+          "en": "They follow the map back home. They make a poster for school. Momo is only a story friend.",
+          "vi": "Họ theo bản đồ về nhà. Họ làm áp phích cho trường. Momo chỉ là bạn trong truyện.",
+          "key": [
+            "poster",
+            "áp phích"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What do we learn about mammoths?",
+            "Chúng mình biết gì về ma mút?"
+          ],
+          "options": [
+            [
+              "They live in classrooms",
+              "Chúng sống trong lớp"
+            ],
+            [
+              "They are sea fish",
+              "Chúng là cá biển"
+            ],
+            [
+              "Elephant cousins from long ago",
+              "Họ hàng voi thời xa xưa"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Mammoths are like elephants from long ago.",
+            "Ma mút giống voi thời xa xưa."
+          ]
+        },
+        {
+          "q": [
+            "Where do they wait in snow?",
+            "Họ chờ ở đâu khi bão tuyết?"
+          ],
+          "options": [
+            [
+              "Together in a shelter",
+              "Cùng nhau ở nơi trú"
+            ],
+            [
+              "Alone by the river",
+              "Một mình bên sông"
+            ],
+            [
+              "Far from their friends",
+              "Xa các bạn"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Momo takes them to a safe shelter.",
+            "Momo đưa họ tới nơi trú an toàn."
+          ]
+        },
+        {
+          "q": [
+            "What is Momo on the poster?",
+            "Trên áp phích, Momo là gì?"
+          ],
+          "options": [
+            [
+              "A real school pet",
+              "Thú cưng thật ở trường"
+            ],
+            [
+              "A made-up story friend",
+              "Bạn truyện tưởng tượng"
+            ],
+            [
+              "A real living elephant",
+              "Con voi thật còn sống"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Momo is only in their story.",
+            "Momo chỉ có trong truyện của họ."
+          ]
+        }
+      ]
+    },
+    "great-lives": {
+      "pages": [
+        {
+          "en": "Atlas brings Bông a small notebook. They choose a book about someone. They write one question before reading.",
+          "vi": "Atlas mang cho Bông sổ tay nhỏ. Hai bạn chọn sách về một người. Họ viết một câu hỏi trước đọc.",
+          "key": [
+            "question",
+            "câu hỏi"
+          ]
+        },
+        {
+          "en": "Bông sees a date in the book. Where does this date come from? Atlas shows a link to check.",
+          "vi": "Bông thấy ngày tháng trong sách. Ngày tháng này từ đâu đến? Atlas chỉ đường dẫn để kiểm tra.",
+          "key": [
+            "date",
+            "ngày tháng"
+          ]
+        },
+        {
+          "en": "They open the link and read. They check the name and date. A good museum can help them.",
+          "vi": "Họ mở đường dẫn và đọc. Họ kiểm tra tên và ngày tháng. Bảo tàng tốt có thể giúp.",
+          "key": [
+            "name",
+            "tên"
+          ]
+        },
+        {
+          "en": "Bông makes up a little talk. Atlas writes that it is pretend. The person does not really say it.",
+          "vi": "Bông nghĩ ra cuộc trò chuyện nhỏ. Atlas ghi rằng nó là giả tưởng. Nhân vật không thực sự nói vậy.",
+          "key": [
+            "pretend",
+            "giả tưởng"
+          ]
+        },
+        {
+          "en": "One question still has no answer. They say they do not know. They keep it and read more.",
+          "vi": "Một câu hỏi vẫn chưa có đáp án. Họ nói mình chưa biết. Họ giữ lại và đọc thêm.",
+          "key": [
+            "answer",
+            "câu trả lời"
+          ]
+        },
+        {
+          "en": "Bông shows the notebook to friends. It has facts and more questions. Everyone can read and check together.",
+          "vi": "Bông cho các bạn xem sổ. Sổ có thông tin và câu hỏi mới. Mọi người có thể cùng đọc, kiểm tra.",
+          "key": [
+            "check",
+            "kiểm tra"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What do they check online?",
+            "Họ kiểm tra gì qua đường dẫn?"
+          ],
+          "options": [
+            [
+              "The name and date",
+              "Tên và ngày tháng"
+            ],
+            [
+              "A new made-up birthday",
+              "Ngày sinh mới bịa"
+            ],
+            [
+              "A hidden storybook",
+              "Sách truyện bị giấu"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "They check what the book says.",
+            "Họ kiểm tra điều sách nói."
+          ]
+        },
+        {
+          "q": [
+            "What is their made-up talk?",
+            "Cuộc trò chuyện họ nghĩ ra là gì?"
+          ],
+          "options": [
+            [
+              "The person's real words",
+              "Lời thật của nhân vật"
+            ],
+            [
+              "A little pretend talk",
+              "Cuộc nói chuyện giả tưởng"
+            ],
+            [
+              "A real checked date",
+              "Ngày thật đã kiểm tra"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "They say the talk is pretend.",
+            "Họ nói cuộc trò chuyện là giả tưởng."
+          ]
+        },
+        {
+          "q": [
+            "What happens to their last question?",
+            "Câu hỏi cuối của họ ra sao?"
+          ],
+          "options": [
+            [
+              "They make up answers",
+              "Họ bịa câu trả lời"
+            ],
+            [
+              "They hide every book",
+              "Họ giấu mọi sách"
+            ],
+            [
+              "They keep it and read",
+              "Họ giữ lại và đọc"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "They do not know the answer yet.",
+            "Họ chưa biết câu trả lời."
+          ]
+        }
+      ]
+    },
+    "bong-town": {
+      "pages": [
+        {
+          "en": "Bông eats breakfast with Bunny. They talk about a school plant. An adult helps them pack their bags.",
+          "vi": "Bông ăn sáng với Bunny. Họ nói về cây ở trường. Người lớn giúp xếp đồ vào túi.",
+          "key": [
+            "breakfast",
+            "bữa sáng"
+          ]
+        },
+        {
+          "en": "At school, they get a seed. The teacher gives them a pot. Bông asks what the plant needs.",
+          "vi": "Ở trường, họ nhận hạt giống. Cô giáo đưa cho cái chậu. Bông hỏi cây cần gì.",
+          "key": [
+            "seed",
+            "hạt giống"
+          ]
+        },
+        {
+          "en": "Bunny reads the little care card. They put soil in the pot. They plant the seed and water it.",
+          "vi": "Bunny đọc thẻ chăm cây nhỏ. Họ cho đất vào chậu. Họ gieo hạt rồi tưới.",
+          "key": [
+            "soil",
+            "đất trồng"
+          ]
+        },
+        {
+          "en": "Bông looks at the pot daily. Nobody digs the little seed up. They draw any changes each morning.",
+          "vi": "Bông xem chậu hằng ngày. Không ai đào hạt nhỏ lên. Họ vẽ thay đổi mỗi sáng.",
+          "key": [
+            "morning",
+            "buổi sáng"
+          ]
+        },
+        {
+          "en": "A little green shoot comes up. Bông wants to touch it. Bunny asks her to watch gently instead.",
+          "vi": "Mầm xanh nhỏ nhú lên. Bông muốn chạm vào. Bunny đề nghị chỉ nhẹ nhàng quan sát.",
+          "key": [
+            "green",
+            "xanh lá"
+          ]
+        },
+        {
+          "en": "The class shares its plant pictures. Bông tells the family at home. Care and time help plants grow.",
+          "vi": "Cả lớp chia sẻ tranh cây. Bông kể gia đình ở nhà. Chăm sóc và thời gian giúp cây lớn.",
+          "key": [
+            "grow",
+            "lớn lên"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Bông ask first?",
+            "Đầu tiên Bông hỏi gì?"
+          ],
+          "options": [
+            [
+              "Where is the shoe",
+              "Giày ở đâu"
+            ],
+            [
+              "What the plant needs",
+              "Cây cần gì"
+            ],
+            [
+              "Who lives on the Moon",
+              "Ai sống trên Mặt Trăng"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "She asks what the plant needs.",
+            "Bông hỏi cây cần gì."
+          ]
+        },
+        {
+          "q": [
+            "What do they do each morning?",
+            "Mỗi sáng họ làm gì?"
+          ],
+          "options": [
+            [
+              "Dig the seed up",
+              "Đào hạt lên"
+            ],
+            [
+              "Stop watching the pot",
+              "Ngừng xem chậu"
+            ],
+            [
+              "Draw in their notebook",
+              "Vẽ vào sổ"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "They draw the changes they see.",
+            "Họ vẽ thay đổi nhìn thấy."
+          ]
+        },
+        {
+          "q": [
+            "What helps their seed grow?",
+            "Điều gì giúp hạt lớn?"
+          ],
+          "options": [
+            [
+              "Good care and time",
+              "Chăm tốt và thời gian"
+            ],
+            [
+              "Pulling the green shoot",
+              "Kéo mầm xanh"
+            ],
+            [
+              "Hiding it in shoes",
+              "Giấu hạt trong giày"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "They care for it and wait.",
+            "Họ chăm sóc rồi chờ."
+          ]
+        }
+      ]
+    },
+    "open-anansi-wisdom": {
+      "pages": [
+        {
+          "en": "This old story has a god. His name is Nyame. He keeps all wisdom in a pot.",
+          "vi": "Truyện xưa có một vị thần. Tên thần là Nyame. Thần giữ mọi trí khôn trong bình.",
+          "key": [
+            "pot",
+            "chiếc bình"
+          ]
+        },
+        {
+          "en": "Nyame gives Anansi the clay pot. Anansi looks inside it each day. He learns many useful new things.",
+          "vi": "Nyame trao Anansi bình đất sét. Anansi nhìn vào mỗi ngày. Bạn học nhiều điều mới hữu ích.",
+          "key": [
+            "learns",
+            "học"
+          ]
+        },
+        {
+          "en": "Anansi wants the pot for himself. He ties it to his front. Climbing a tree is hard now.",
+          "vi": "Anansi muốn giữ bình cho riêng mình. Bạn buộc bình trước bụng. Giờ leo cây rất khó.",
+          "key": [
+            "tree",
+            "cây"
+          ]
+        },
+        {
+          "en": "His son watches from the ground. He says to move the pot. Anansi tries it on his back.",
+          "vi": "Con trai nhìn từ dưới đất. Cậu bảo chuyển chiếc bình. Anansi thử đặt bình sau lưng.",
+          "key": [
+            "son",
+            "con trai"
+          ]
+        },
+        {
+          "en": "Anansi is high in the tree. His son has a better idea. He feels angry and throws the pot.",
+          "vi": "Anansi ở cao trên cây. Con trai có ý tưởng hay hơn. Bạn giận và ném chiếc bình.",
+          "key": [
+            "angry",
+            "giận"
+          ]
+        },
+        {
+          "en": "The pot breaks on the ground. Now everyone can share the wisdom. They learn to make useful things.",
+          "vi": "Bình vỡ trên mặt đất. Giờ mọi người cùng chia sẻ trí khôn. Họ học làm những thứ hữu ích.",
+          "key": [
+            "share",
+            "chia sẻ"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Anansi want to keep?",
+            "Anansi muốn giữ điều gì?"
+          ],
+          "options": [
+            [
+              "A school football",
+              "Bóng đá ở trường"
+            ],
+            [
+              "All the wisdom",
+              "Tất cả trí khôn"
+            ],
+            [
+              "A basket of oranges",
+              "Giỏ cam"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "He wants the wisdom for himself.",
+            "Bạn muốn trí khôn cho riêng mình."
+          ]
+        },
+        {
+          "q": [
+            "Who has a useful idea?",
+            "Ai có ý tưởng hữu ích?"
+          ],
+          "options": [
+            [
+              "A taxi driver",
+              "Người lái taxi"
+            ],
+            [
+              "A school coach",
+              "Huấn luyện viên trường"
+            ],
+            [
+              "His young son",
+              "Cậu con trai nhỏ"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "His son helps Anansi move the pot.",
+            "Con trai giúp Anansi chuyển chiếc bình."
+          ]
+        },
+        {
+          "q": [
+            "What happens to the wisdom?",
+            "Trí khôn được dùng thế nào?"
+          ],
+          "options": [
+            [
+              "Everyone can share it",
+              "Ai cũng chia sẻ được"
+            ],
+            [
+              "It stays hidden forever",
+              "Nó bị giấu mãi"
+            ],
+            [
+              "Only Anansi uses it",
+              "Chỉ Anansi dùng"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The pot breaks and everyone can learn.",
+            "Bình vỡ và mọi người được học."
+          ]
+        }
+      ]
+    },
+    "open-khalai-plants": {
+      "pages": [
+        {
+          "en": "This little girl's name is Khalai. She is seven years old. Her name means the good one.",
+          "vi": "Cô bé này tên là Khalai. Bạn bảy tuổi. Tên bạn nghĩa là người tốt.",
+          "key": [
+            "name",
+            "tên"
+          ]
+        },
+        {
+          "en": "Khalai wakes and sees her tree. She talks to the orange tree. She asks for big ripe oranges.",
+          "vi": "Khalai thức dậy và thấy cây. Bạn trò chuyện với cây cam. Bạn xin những quả cam to chín.",
+          "key": [
+            "oranges",
+            "quả cam"
+          ]
+        },
+        {
+          "en": "Khalai walks to school each morning. She sees grass by the path. She asks it to stay green.",
+          "vi": "Khalai đi bộ đến trường mỗi sáng. Bạn thấy cỏ bên đường. Bạn mong cỏ luôn xanh.",
+          "key": [
+            "grass",
+            "cỏ"
+          ]
+        },
+        {
+          "en": "Now Khalai walks past some flowers. She asks them to keep growing. She wants flowers for her hair.",
+          "vi": "Giờ Khalai đi ngang hoa. Bạn mong hoa tiếp tục lớn. Bạn muốn cài hoa lên tóc.",
+          "key": [
+            "flowers",
+            "hoa"
+          ]
+        },
+        {
+          "en": "At school, Khalai sees another tree. She asks for big strong branches. Friends can read in its shade.",
+          "vi": "Ở trường, Khalai thấy cây khác. Bạn mong cây có cành to khỏe. Các bạn đọc dưới bóng mát.",
+          "key": [
+            "shade",
+            "bóng mát"
+          ]
+        },
+        {
+          "en": "Plants make a wall around school. Khalai talks to this green hedge. She wants it to keep everyone safe.",
+          "vi": "Cây tạo tường quanh trường. Khalai nói với hàng rào xanh. Bạn mong nó giữ mọi người an toàn.",
+          "key": [
+            "hedge",
+            "hàng rào cây"
+          ]
+        },
+        {
+          "en": "Khalai comes back home from school. She visits the orange tree again. Are the oranges ripe yet today?",
+          "vi": "Khalai từ trường về nhà. Bạn lại đến thăm cây cam. Hôm nay cam đã chín chưa nhỉ?",
+          "key": [
+            "tree",
+            "cây"
+          ]
+        },
+        {
+          "en": "The oranges are still green today. Khalai cannot eat them just yet. She will visit the tree tomorrow.",
+          "vi": "Hôm nay cam vẫn xanh. Khalai vẫn chưa thể ăn. Bạn sẽ thăm cây ngày mai.",
+          "key": [
+            "tomorrow",
+            "ngày mai"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Khalai do outside?",
+            "Khalai làm gì ngoài trời?"
+          ],
+          "options": [
+            [
+              "Talks to the plants",
+              "Trò chuyện với cây"
+            ],
+            [
+              "Hides a clay pot",
+              "Giấu bình đất sét"
+            ],
+            [
+              "Rides in a rocket",
+              "Đi tên lửa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "She talks to grass and flowers.",
+            "Bạn trò chuyện với cỏ và hoa."
+          ]
+        },
+        {
+          "q": [
+            "What are big branches good for?",
+            "Cành to có ích làm gì?"
+          ],
+          "options": [
+            [
+              "Hiding all the books",
+              "Giấu hết sách"
+            ],
+            [
+              "Making a glass shoe",
+              "Làm giày kính"
+            ],
+            [
+              "Reading in the shade",
+              "Đọc dưới bóng mát"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Friends can read under the tree.",
+            "Các bạn đọc dưới tán cây."
+          ]
+        },
+        {
+          "q": [
+            "What will Khalai do tomorrow?",
+            "Khalai làm gì ngày mai?"
+          ],
+          "options": [
+            [
+              "Throw the tree away",
+              "Vứt cây đi"
+            ],
+            [
+              "Visit the tree again",
+              "Lại thăm cây"
+            ],
+            [
+              "Stop going to school",
+              "Ngừng đi học"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "The oranges are green, so she waits.",
+            "Cam còn xanh nên bạn chờ."
+          ]
+        }
+      ]
+    }
+  },
+  "b1": {
+    "rose-castle": {
+      "pages": [
+        {
+          "en": "Belle arrives at an enchanted castle because her father needs help. Beast lives there, but he has forgotten how to welcome visitors and make them feel comfortable in his home.",
+          "vi": "Belle đến lâu đài bị phù phép vì cha cần giúp. Beast sống ở đó, nhưng bạn đã quên cách chào đón khách và giúp họ thấy dễ chịu trong nhà mình.",
+          "key": [
+            "visitors",
+            "khách ghé thăm"
+          ]
+        },
+        {
+          "en": "A magic rose stands under a glass cover, and its petals are slowly falling. Before the last petal drops, Beast must learn to love someone and receive love, or the castle's curse will remain.",
+          "vi": "Hoa hồng phép thuật nằm dưới nắp kính, và cánh đang rơi dần. Trước khi cánh cuối rụng, Beast phải học yêu thương và được yêu thương, nếu không lời nguyền lâu đài vẫn còn.",
+          "key": [
+            "petals",
+            "cánh hoa"
+          ]
+        },
+        {
+          "en": "Beast first speaks as if everyone must follow his orders, but Belle asks for kinder words. When he begins to listen instead, their days together become easier because both friends can explain what they need.",
+          "vi": "Ban đầu Beast nói như thể mọi người phải theo lệnh, nhưng Belle đề nghị lời tử tế hơn. Khi bạn bắt đầu lắng nghe, những ngày bên nhau dễ chịu hơn vì cả hai được nói nhu cầu.",
+          "key": [
+            "listen",
+            "lắng nghe"
+          ]
+        },
+        {
+          "en": "Books and shared meals help Belle and Beast become friends, but Belle still misses her father. Beast feels sad when she asks to leave, yet he lets her go because caring includes respecting her choice.",
+          "vi": "Sách và bữa ăn chung giúp Belle và Beast thành bạn, nhưng Belle vẫn nhớ cha. Beast buồn khi cô xin về, song bạn để cô đi vì quan tâm cũng là tôn trọng lựa chọn.",
+          "key": [
+            "choice",
+            "lựa chọn"
+          ]
+        },
+        {
+          "en": "Belle chooses to return because Beast has become important to her, not because anyone orders her back. When she tells him that she loves him, the rose's final petal drops to the floor.",
+          "vi": "Belle chọn trở lại vì Beast đã trở nên quan trọng với cô, không phải vì bị ra lệnh. Khi cô nói yêu bạn, cánh hồng cuối cùng rơi xuống sàn.",
+          "key": [
+            "return",
+            "trở lại"
+          ]
+        },
+        {
+          "en": "The curse finally lifts, and Beast becomes a prince again while the castle fills with joy. Belle and her friends celebrate, knowing that patient listening and freedom helped their friendship grow into something stronger.",
+          "vi": "Lời nguyền cuối cùng được hóa giải, Beast lại thành hoàng tử, và lâu đài đầy niềm vui. Belle cùng bạn bè ăn mừng, hiểu rằng kiên nhẫn lắng nghe và tự do giúp tình bạn bền chặt hơn.",
+          "key": [
+            "friendship",
+            "tình bạn"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Beast learn?",
+            "Beast học được điều gì?"
+          ],
+          "options": [
+            [
+              "To hide every book",
+              "Giấu mọi cuốn sách"
+            ],
+            [
+              "To listen and care",
+              "Lắng nghe và quan tâm"
+            ],
+            [
+              "To give more orders",
+              "Ra thêm mệnh lệnh"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Beast learns to listen, speak kindly and care about Belle.",
+            "Beast học cách lắng nghe, nói tử tế và quan tâm đến Belle."
+          ]
+        },
+        {
+          "q": [
+            "Why does Belle return?",
+            "Vì sao Belle trở lại?"
+          ],
+          "options": [
+            [
+              "She cares about Beast",
+              "Cô quan tâm đến Beast"
+            ],
+            [
+              "She wants the glass cover",
+              "Cô muốn chiếc nắp kính"
+            ],
+            [
+              "She loses a shoe",
+              "Cô mất một chiếc giày"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Belle returns because she cares about Beast.",
+            "Belle trở lại vì cô quan tâm đến Beast."
+          ]
+        },
+        {
+          "q": [
+            "What happens at the end?",
+            "Điều gì xảy ra ở cuối truyện?"
+          ],
+          "options": [
+            [
+              "The castle loses its books",
+              "Lâu đài mất hết sách"
+            ],
+            [
+              "Belle forgets her father",
+              "Belle quên cha mình"
+            ],
+            [
+              "The curse lifts",
+              "Lời nguyền được hóa giải"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "The curse lifts, and Beast becomes a prince again.",
+            "Lời nguyền được hóa giải, và Beast lại thành hoàng tử."
+          ]
+        }
+      ]
+    },
+    "cinderella": {
+      "pages": [
+        {
+          "en": "Cinderella works hard at home while her stepfamily prepares for a royal ball at the palace. She wishes she could enjoy the music too, but nobody has helped her get ready to go.",
+          "vi": "Lọ Lem vất vả làm việc nhà trong khi gia đình kế chuẩn bị dự dạ hội cung điện. Cô cũng ước được nghe nhạc, nhưng chưa ai giúp cô chuẩn bị để đi.",
+          "key": [
+            "ball",
+            "dạ hội"
+          ]
+        },
+        {
+          "en": "A fairy godmother offers help when she hears Cinderella's wish, and magic fills the quiet evening. Soon a carriage waits outside, while a new dress and two glass slippers are ready for the journey.",
+          "vi": "Bà tiên đỡ đầu ngỏ ý giúp khi nghe ước muốn của Lọ Lem, và phép thuật tràn vào buổi tối yên tĩnh. Chẳng mấy chốc xe ngựa đợi ngoài, còn váy và đôi giày kính sẵn sàng.",
+          "key": [
+            "carriage",
+            "xe ngựa"
+          ]
+        },
+        {
+          "en": "Before Cinderella leaves, the fairy explains that every bit of magic will end at midnight. Cinderella listens carefully because remembering the time matters, then thanks her helper and travels towards the brightly lit palace.",
+          "vi": "Trước khi Lọ Lem đi, bà tiên giải thích mọi phép thuật hết lúc nửa đêm. Cô nghe kỹ vì nhớ thời gian rất quan trọng, rồi cảm ơn người giúp và đến cung điện sáng đèn.",
+          "key": [
+            "midnight",
+            "nửa đêm"
+          ]
+        },
+        {
+          "en": "Cinderella and the prince enjoy dancing, but they also have a happy conversation during the ball. When the clock strikes midnight, she remembers the warning and rushes away, leaving one glass slipper behind her.",
+          "vi": "Lọ Lem và hoàng tử thích khiêu vũ, đồng thời vui vẻ trò chuyện trong dạ hội. Khi đồng hồ điểm nửa đêm, cô nhớ lời nhắc và chạy vội, để lại một chiếc giày thủy tinh.",
+          "key": [
+            "slipper",
+            "chiếc giày"
+          ]
+        },
+        {
+          "en": "The prince searches for the guest he enjoyed meeting, using the glass slipper as a clue. When Cinderella asks to try it, the shoe fits her foot, and the search finally reaches its answer.",
+          "vi": "Hoàng tử tìm vị khách mình thích gặp, dùng chiếc giày làm manh mối. Khi Lọ Lem xin thử, giày vừa chân cô, và cuộc tìm kiếm cuối cùng có đáp án.",
+          "key": [
+            "clue",
+            "manh mối"
+          ]
+        },
+        {
+          "en": "Cinderella brings out the other slipper, so the prince can hear her story and understand what happened. She chooses a new life at the palace, where people listen to her ideas and respect her voice.",
+          "vi": "Lọ Lem đưa chiếc giày còn lại ra để hoàng tử nghe câu chuyện và hiểu việc đã xảy ra. Cô chọn cuộc sống mới ở cung điện, nơi mọi người nghe ý tưởng và tôn trọng tiếng nói của cô.",
+          "key": [
+            "voice",
+            "tiếng nói"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "Who helps Cinderella go to the ball?",
+            "Ai giúp Lọ Lem đến dạ hội?"
+          ],
+          "options": [
+            [
+              "The palace clock",
+              "Chiếc đồng hồ cung điện"
+            ],
+            [
+              "A forest bird",
+              "Một chú chim rừng"
+            ],
+            [
+              "A fairy godmother",
+              "Bà tiên đỡ đầu"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "The fairy godmother makes a carriage and a dress.",
+            "Bà tiên đỡ đầu tạo xe ngựa và váy."
+          ]
+        },
+        {
+          "q": [
+            "Why does Cinderella leave quickly?",
+            "Vì sao Lọ Lem rời đi vội vã?"
+          ],
+          "options": [
+            [
+              "The magic ends at midnight",
+              "Phép thuật hết lúc nửa đêm"
+            ],
+            [
+              "The music is too quiet",
+              "Âm nhạc quá nhỏ"
+            ],
+            [
+              "She wants to find a bird",
+              "Cô muốn tìm một chú chim"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The fairy says that the magic ends at midnight.",
+            "Bà tiên nói phép thuật hết hiệu lực lúc nửa đêm."
+          ]
+        },
+        {
+          "q": [
+            "What helps the prince find Cinderella?",
+            "Điều gì giúp hoàng tử tìm được Lọ Lem?"
+          ],
+          "options": [
+            [
+              "A book of maps",
+              "Một cuốn sách bản đồ"
+            ],
+            [
+              "The glass slipper",
+              "Chiếc giày thủy tinh"
+            ],
+            [
+              "A garden seed",
+              "Một hạt giống trong vườn"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "The glass slipper fits Cinderella, and she has the other one.",
+            "Chiếc giày thủy tinh vừa chân Lọ Lem, và cô có chiếc còn lại."
+          ]
+        }
+      ]
+    },
+    "snow-white": {
+      "pages": [
+        {
+          "en": "Snow White lives with a queen who wants to control every part of her life in the castle. When the queen sends her away, Snow White must look for a place where she can feel safe.",
+          "vi": "Bạch Tuyết sống cùng hoàng hậu muốn kiểm soát mọi phần cuộc sống trong lâu đài. Khi bị đuổi đi, cô phải tìm nơi mình có thể cảm thấy an toàn.",
+          "key": [
+            "safe",
+            "an toàn"
+          ]
+        },
+        {
+          "en": "A kind forest guide helps Snow White reach a quiet path among the trees instead of leaving her lost. She discovers a small cottage, but waits to meet its owners because it is someone else's home.",
+          "vi": "Người dẫn đường rừng tốt bụng giúp Bạch Tuyết đến lối yên tĩnh giữa cây, không để cô lạc. Cô thấy nhà nhỏ nhưng chờ gặp chủ vì đó là nhà của người khác.",
+          "key": [
+            "cottage",
+            "ngôi nhà nhỏ"
+          ]
+        },
+        {
+          "en": "Seven miners welcome Snow White after they hear that she needs a safe place to stay. Together they agree how to share meals and work, so everyone has a part in caring for their home.",
+          "vi": "Bảy thợ mỏ chào đón Bạch Tuyết khi biết cô cần nơi an toàn ở lại. Họ cùng thống nhất chia bữa ăn và công việc để ai cũng góp phần chăm ngôi nhà.",
+          "key": [
+            "share",
+            "chia sẻ"
+          ]
+        },
+        {
+          "en": "The queen returns in disguise because she still wants power over Snow White, and she brings an enchanted apple. After Snow White takes a bite, the magic sends her into a deep sleep beside her worried friends.",
+          "vi": "Hoàng hậu cải trang trở lại vì vẫn muốn kiểm soát Bạch Tuyết, mang theo táo bị phù phép. Sau một miếng cắn, phép thuật khiến cô ngủ sâu bên những người bạn lo lắng.",
+          "key": [
+            "disguise",
+            "sự cải trang"
+          ]
+        },
+        {
+          "en": "The miners remain near Snow White because they do not want their sleeping friend to be alone. When helpers gently move her bed, a piece of apple slips free, and she opens her eyes again.",
+          "vi": "Các thợ mỏ ở bên Bạch Tuyết vì không muốn bạn đang ngủ phải một mình. Khi người giúp nhẹ nhàng chuyển giường, miếng táo tuột ra và cô lại mở mắt.",
+          "key": [
+            "helpers",
+            "những người giúp đỡ"
+          ]
+        },
+        {
+          "en": "Snow White thanks the friends who stayed with her, and their care helps her feel safe again. She chooses a home and a future for herself, because having support should also leave room for her own decisions.",
+          "vi": "Bạch Tuyết cảm ơn các bạn đã ở bên, và sự chăm sóc giúp cô lại thấy an toàn. Cô tự chọn mái nhà và tương lai vì được hỗ trợ vẫn cần có chỗ cho quyết định riêng.",
+          "key": [
+            "decisions",
+            "những quyết định"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "Where does Snow White find friends?",
+            "Bạch Tuyết tìm thấy bạn bè ở đâu?"
+          ],
+          "options": [
+            [
+              "In a forest cottage",
+              "Trong ngôi nhà nhỏ ở rừng"
+            ],
+            [
+              "On the moon",
+              "Trên Mặt Trăng"
+            ],
+            [
+              "Inside a carriage",
+              "Trong xe ngựa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Seven miners welcome Snow White into their forest cottage.",
+            "Bảy thợ mỏ chào đón Bạch Tuyết trong ngôi nhà ở rừng."
+          ]
+        },
+        {
+          "q": [
+            "What makes Snow White sleep?",
+            "Điều gì khiến Bạch Tuyết ngủ?"
+          ],
+          "options": [
+            [
+              "A quiet story",
+              "Một câu chuyện êm dịu"
+            ],
+            [
+              "An enchanted apple",
+              "Quả táo bị phù phép"
+            ],
+            [
+              "A warm meal",
+              "Một bữa ăn ấm nóng"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Snow White falls asleep after a bite of the enchanted apple.",
+            "Bạch Tuyết ngủ sau khi cắn một miếng táo bị phù phép."
+          ]
+        },
+        {
+          "q": [
+            "What do her friends do?",
+            "Các bạn của cô làm gì?"
+          ],
+          "options": [
+            [
+              "They leave her alone",
+              "Họ bỏ cô lại một mình"
+            ],
+            [
+              "They hide her home",
+              "Họ giấu ngôi nhà của cô"
+            ],
+            [
+              "They stay and care for her",
+              "Họ ở lại và chăm sóc cô"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "The miners stay near Snow White while she sleeps.",
+            "Các thợ mỏ ở bên Bạch Tuyết khi cô ngủ."
+          ]
+        }
+      ]
+    },
+    "rapunzel": {
+      "pages": [
+        {
+          "en": "Rapunzel grows up in a tall tower without a door, while Gothel keeps her away from other people. She can see the world through her window, but she dreams of discovering its roads and villages herself.",
+          "vi": "Rapunzel lớn lên trong tháp cao không có cửa ra vào, còn Gothel giữ cô xa mọi người. Cô nhìn thế giới qua cửa sổ nhưng mơ tự khám phá những con đường và làng xóm.",
+          "key": [
+            "window",
+            "cửa sổ"
+          ]
+        },
+        {
+          "en": "Rapunzel often sings beside the window because music makes the lonely tower feel less quiet. A prince hears her voice from below and asks to visit, giving her someone new to talk with about the outside world.",
+          "vi": "Rapunzel thường hát bên cửa sổ vì âm nhạc khiến tháp cô đơn bớt lặng. Hoàng tử nghe tiếng cô từ dưới và xin thăm, cho cô một người mới trò chuyện về thế giới ngoài kia.",
+          "key": [
+            "voice",
+            "giọng nói; tiếng hát"
+          ]
+        },
+        {
+          "en": "When Rapunzel lowers her very long hair, the prince climbs up so they can speak together. Their conversations lead to a plan to leave the tower, because Rapunzel wants to choose a different life beyond its walls.",
+          "vi": "Khi Rapunzel thả tóc rất dài xuống, hoàng tử leo lên để trò chuyện. Những cuộc nói chuyện dẫn đến kế hoạch rời tháp vì cô muốn chọn cuộc sống khác bên ngoài các bức tường.",
+          "key": [
+            "plan",
+            "kế hoạch"
+          ]
+        },
+        {
+          "en": "Gothel discovers their plan and takes Rapunzel far away, but she cannot make Rapunzel forget her wish for freedom. While Rapunzel keeps singing in her new surroundings, the prince travels from place to place looking for her.",
+          "vi": "Gothel phát hiện kế hoạch và đưa Rapunzel đi xa, nhưng không thể khiến cô quên mong muốn tự do. Khi Rapunzel vẫn hát ở nơi mới, hoàng tử đi từ nơi này sang nơi khác tìm cô.",
+          "key": [
+            "freedom",
+            "sự tự do"
+          ]
+        },
+        {
+          "en": "One day the prince hears a song that he knows very well, although he cannot yet see its singer. He follows the familiar sound until he finds Rapunzel, and their long search ends in a joyful meeting.",
+          "vi": "Một ngày hoàng tử nghe bài hát rất quen, dù chưa thấy người hát. Chàng đi theo âm thanh quen đến khi tìm được Rapunzel, và cuộc tìm kiếm dài kết thúc bằng buổi gặp vui mừng.",
+          "key": [
+            "familiar",
+            "quen thuộc"
+          ]
+        },
+        {
+          "en": "Rapunzel chooses to travel with her friend and make a new home, where she can decide when to open the door. After so many days inside the tower, she is ready to ask questions and explore freely.",
+          "vi": "Rapunzel chọn đi cùng bạn và tạo nhà mới, nơi cô tự quyết lúc mở cửa. Sau bao ngày trong tháp, cô sẵn sàng hỏi và tự do khám phá.",
+          "key": [
+            "freely",
+            "một cách tự do"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Rapunzel want?",
+            "Rapunzel muốn điều gì?"
+          ],
+          "options": [
+            [
+              "To stay alone forever",
+              "Ở một mình mãi mãi"
+            ],
+            [
+              "To hide every window",
+              "Che mọi cửa sổ"
+            ],
+            [
+              "To explore the outside world",
+              "Khám phá thế giới bên ngoài"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Rapunzel dreams of discovering the world outside her tower.",
+            "Rapunzel mơ khám phá thế giới bên ngoài ngọn tháp."
+          ]
+        },
+        {
+          "q": [
+            "How does the prince find Rapunzel again?",
+            "Hoàng tử tìm lại Rapunzel bằng cách nào?"
+          ],
+          "options": [
+            [
+              "He follows a carriage",
+              "Chàng đi theo xe ngựa"
+            ],
+            [
+              "He hears her song",
+              "Chàng nghe tiếng hát của cô"
+            ],
+            [
+              "He reads a menu",
+              "Chàng đọc thực đơn"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "The prince hears Rapunzel singing and follows the sound.",
+            "Hoàng tử nghe Rapunzel hát và đi theo tiếng hát."
+          ]
+        },
+        {
+          "q": [
+            "What changes for Rapunzel at the end?",
+            "Điều gì thay đổi với Rapunzel ở cuối truyện?"
+          ],
+          "options": [
+            [
+              "She can choose and explore",
+              "Cô được lựa chọn và khám phá"
+            ],
+            [
+              "She loses every friend",
+              "Cô mất mọi người bạn"
+            ],
+            [
+              "She must close every door",
+              "Cô phải đóng mọi cánh cửa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Rapunzel is free to choose a new home and explore.",
+            "Rapunzel được tự do chọn nhà mới và khám phá."
+          ]
+        }
+      ]
+    },
+    "sleeping-beauty": {
+      "pages": [
+        {
+          "en": "When Princess Aurora is born, the castle welcomes fairies who bring gifts for the new baby and her family. However, one angry fairy places a spell on a spinning wheel, changing what should have been a happy day.",
+          "vi": "Khi công chúa Aurora ra đời, lâu đài đón các tiên mang quà cho em bé và gia đình. Tuy nhiên, một tiên giận dữ đặt lời nguyền lên bánh quay sợi, làm đổi ngày đáng lẽ vui ấy.",
+          "key": [
+            "gifts",
+            "quà tặng"
+          ]
+        },
+        {
+          "en": "A kind fairy cannot remove every part of the spell, but she can change what it will do. Aurora will fall into a long sleep, and the fairy promises that the princess and castle will eventually wake again.",
+          "vi": "Nàng tiên tốt không xóa hết lời nguyền nhưng có thể đổi tác dụng. Aurora sẽ ngủ dài, và nàng hứa công chúa cùng lâu đài cuối cùng sẽ lại thức.",
+          "key": [
+            "spell",
+            "lời nguyền"
+          ]
+        },
+        {
+          "en": "Years later, Aurora discovers a spinning wheel in a quiet room and wonders how it works. When she touches its spindle, the waiting spell begins, and she falls asleep before she can learn anything more about the wheel.",
+          "vi": "Nhiều năm sau, Aurora tìm thấy bánh quay sợi trong phòng yên và thắc mắc nó hoạt động ra sao. Khi chạm trục quay, lời nguyền bắt đầu, và cô ngủ trước khi biết thêm.",
+          "key": [
+            "spindle",
+            "trục quay sợi"
+          ]
+        },
+        {
+          "en": "The sleeping magic spreads through the castle, so Aurora's friends and everyone around her fall asleep too. While roses grow around the walls, the fairies keep watch because they know this long silence will not last forever.",
+          "vi": "Phép ngủ lan khắp lâu đài khiến bạn bè Aurora cùng mọi người ngủ theo. Khi hồng mọc quanh tường, các tiên trông nom vì biết sự im lặng dài này không kéo dài mãi.",
+          "key": [
+            "roses",
+            "hoa hồng"
+          ]
+        },
+        {
+          "en": "A hundred years pass before the sleeping spell reaches its end and the quiet castle begins to wake. A prince arrives as Aurora opens her eyes, while all her friends discover that their long rest is finally over.",
+          "vi": "Một trăm năm qua trước lúc phép ngủ kết thúc và lâu đài yên lặng thức giấc. Hoàng tử đến khi Aurora mở mắt, còn các bạn nhận ra giấc nghỉ dài cuối cùng đã hết.",
+          "key": [
+            "hundred",
+            "một trăm"
+          ]
+        },
+        {
+          "en": "Aurora opens the garden gates because she wants to welcome the new morning and discover what has changed. With friends beside her, she can take her time, ask questions and begin exploring the world beyond the castle again.",
+          "vi": "Aurora mở cổng vườn vì muốn đón sáng mới và tìm hiểu điều đã thay đổi. Có bạn bên cạnh, cô có thể thong thả, đặt câu hỏi và bắt đầu khám phá lại ngoài lâu đài.",
+          "key": [
+            "exploring",
+            "khám phá"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "How does the kind fairy help Aurora?",
+            "Nàng tiên tốt bụng giúp Aurora thế nào?"
+          ],
+          "options": [
+            [
+              "She closes the garden forever",
+              "Nàng đóng vườn mãi mãi"
+            ],
+            [
+              "She changes the spell to sleep",
+              "Nàng đổi lời nguyền thành giấc ngủ"
+            ],
+            [
+              "She takes every gift away",
+              "Nàng lấy đi mọi món quà"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "The kind fairy changes the spell to a long sleep.",
+            "Nàng tiên tốt bụng đổi lời nguyền thành giấc ngủ dài."
+          ]
+        },
+        {
+          "q": [
+            "Who sleeps with Aurora?",
+            "Ai ngủ cùng Aurora?"
+          ],
+          "options": [
+            [
+              "Everyone in the castle",
+              "Mọi người trong lâu đài"
+            ],
+            [
+              "Only a forest bird",
+              "Chỉ một chú chim rừng"
+            ],
+            [
+              "Only the visiting prince",
+              "Chỉ hoàng tử đến thăm"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The whole castle sleeps while the fairies keep watch.",
+            "Cả lâu đài ngủ trong khi các nàng tiên trông nom."
+          ]
+        },
+        {
+          "q": [
+            "What happens when the spell ends?",
+            "Điều gì xảy ra khi phép thuật kết thúc?"
+          ],
+          "options": [
+            [
+              "The castle disappears",
+              "Lâu đài biến mất"
+            ],
+            [
+              "The roses become glass",
+              "Hoa hồng biến thành thủy tinh"
+            ],
+            [
+              "Aurora and her friends wake",
+              "Aurora và các bạn thức giấc"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Aurora and all her friends wake after a hundred years.",
+            "Aurora và tất cả bạn bè thức giấc sau một trăm năm."
+          ]
+        }
+      ]
+    },
+    "elsa-palace": {
+      "pages": [
+        {
+          "en": "Elsa can create snow and ice with her hands, but her strong magic also makes her worried about hurting someone. She loves her younger sister Anna, although fear sometimes keeps her from sharing how she really feels.",
+          "vi": "Elsa tạo tuyết và băng bằng tay, nhưng phép mạnh khiến cô lo làm ai đó bị thương. Cô yêu em Anna, dù nỗi sợ đôi lúc ngăn cô nói cảm xúc thật.",
+          "key": [
+            "fear",
+            "nỗi sợ"
+          ]
+        },
+        {
+          "en": "When Elsa becomes queen, the people discover her secret magic, and she feels frightened by their surprise. She leaves the kingdom to build an ice palace because being alone seems easier than facing everyone's questions and worries.",
+          "vi": "Khi Elsa thành nữ hoàng, mọi người biết phép bí mật, và cô sợ trước sự ngạc nhiên. Cô rời vương quốc xây cung điện băng vì một mình có vẻ dễ hơn đối diện câu hỏi và lo lắng.",
+          "key": [
+            "kingdom",
+            "vương quốc"
+          ]
+        },
+        {
+          "en": "Snow covers the kingdom even though it should be summer, so Anna decides to search for her sister. She travels through the cold because she wants Elsa to come home and believes they can face the problem together.",
+          "vi": "Tuyết phủ vương quốc dù lẽ ra là hè, nên Anna quyết tìm chị. Cô đi qua giá lạnh vì muốn Elsa về và tin họ có thể cùng đối diện vấn đề.",
+          "key": [
+            "summer",
+            "mùa hè"
+          ]
+        },
+        {
+          "en": "Anna reaches the ice palace and tries to explain that Elsa does not have to face everything alone. However, Elsa is still afraid, and a magical accident leaves Anna needing a true act of love to help her.",
+          "vi": "Anna đến cung điện băng, cố giải thích Elsa không cần đối diện mọi thứ một mình. Tuy nhiên, Elsa vẫn sợ, và tai nạn phép thuật khiến Anna cần hành động yêu thương thật lòng giúp mình.",
+          "key": [
+            "accident",
+            "tai nạn"
+          ]
+        },
+        {
+          "en": "Anna needs help herself, but she sees that her sister also needs protection and chooses to stand with her. That brave, loving choice breaks the cold spell around Anna, showing that love can appear through what someone does.",
+          "vi": "Anna cũng cần giúp nhưng thấy chị cần bảo vệ và chọn ở bên chị. Lựa chọn yêu thương can đảm phá phép lạnh quanh Anna, cho thấy tình thương thể hiện qua việc làm.",
+          "key": [
+            "protection",
+            "sự bảo vệ"
+          ]
+        },
+        {
+          "en": "Elsa finally understands that love can guide her magic instead of fear controlling every choice she makes. She brings summer back to the kingdom, and the sisters welcome friends home because they have learned to face difficulties together.",
+          "vi": "Elsa hiểu tình thương có thể dẫn phép thay vì để sợ hãi kiểm soát lựa chọn. Cô mang hè về vương quốc, và chị em đón bạn về nhà vì đã biết cùng đối diện khó khăn.",
+          "key": [
+            "difficulties",
+            "những khó khăn"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "Why does Anna look for Elsa?",
+            "Vì sao Anna đi tìm Elsa?"
+          ],
+          "options": [
+            [
+              "To hide her books",
+              "Để giấu sách của chị"
+            ],
+            [
+              "To take her shoes",
+              "Để lấy giày của chị"
+            ],
+            [
+              "To bring her home",
+              "Để đưa chị về nhà"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Anna travels to find Elsa and ask her to come home.",
+            "Anna lên đường tìm Elsa và mời chị về nhà."
+          ]
+        },
+        {
+          "q": [
+            "What helps break the cold spell?",
+            "Điều gì giúp phá bỏ phép lạnh?"
+          ],
+          "options": [
+            [
+              "Anna protects her sister",
+              "Anna bảo vệ chị gái"
+            ],
+            [
+              "Anna builds a tower",
+              "Anna xây ngọn tháp"
+            ],
+            [
+              "Elsa hides a rose",
+              "Elsa giấu bông hồng"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Anna makes a loving choice to protect Elsa.",
+            "Anna lựa chọn yêu thương để bảo vệ Elsa."
+          ]
+        },
+        {
+          "q": [
+            "What does Elsa learn about her magic?",
+            "Elsa học được gì về phép thuật của mình?"
+          ],
+          "options": [
+            [
+              "Books make it disappear",
+              "Sách khiến phép thuật biến mất"
+            ],
+            [
+              "Love can guide it",
+              "Tình yêu thương có thể dẫn dắt nó"
+            ],
+            [
+              "It needs more fear",
+              "Nó cần thêm sợ hãi"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Elsa understands that love can guide her magic.",
+            "Elsa hiểu tình yêu thương có thể dẫn dắt phép thuật."
+          ]
+        }
+      ]
+    },
+    "pocahontas-river": {
+      "pages": [
+        {
+          "en": "This adventure uses Pocahontas as a fictional animated character, so it is not a story about a real person's life. She and her animal friends set off beside a river because they want to find a peaceful path.",
+          "vi": "Chuyến đi dùng Pocahontas như nhân vật hoạt hình hư cấu, nên không kể đời người thật. Cô cùng bạn động vật lên đường bên sông vì muốn tìm lối yên bình.",
+          "key": [
+            "river",
+            "dòng sông"
+          ]
+        },
+        {
+          "en": "Pocahontas notices that fallen branches cover part of the river path, while her friends are ready to hurry onwards. She stops to look more closely because a quick glance may miss something small among the leaves and sticks.",
+          "vi": "Pocahontas nhận ra cành rơi phủ một phần lối sông, còn các bạn định vội đi tiếp. Cô dừng nhìn kỹ vì nhìn lướt có thể bỏ sót thứ nhỏ giữa lá và cành.",
+          "key": [
+            "branches",
+            "cành cây"
+          ]
+        },
+        {
+          "en": "When Pocahontas looks between the branches, she discovers a small nest that would be easy to disturb by accident. She asks her friends to give it space and look for another route, because their walk can wait a moment.",
+          "vi": "Nhìn giữa cành, Pocahontas phát hiện tổ nhỏ dễ bị vô tình làm phiền. Cô đề nghị chừa chỗ và tìm lối khác vì cuộc đi bộ có thể chờ một lát.",
+          "key": [
+            "nest",
+            "cái tổ"
+          ]
+        },
+        {
+          "en": "The friends choose a wider path away from the nest, and soon everyone is walking comfortably again. Because they slow down, they begin to notice birds singing above them and leaves turning gently in the breeze beside the river.",
+          "vi": "Các bạn chọn lối rộng cách tổ và sớm lại đi thoải mái. Vì chậm lại, họ bắt đầu nhận ra chim hót trên đầu và lá nhẹ xoay trong gió bên sông.",
+          "key": [
+            "breeze",
+            "gió nhẹ"
+          ]
+        },
+        {
+          "en": "Near the water, Pocahontas finds a comfortable place where the friends can sit, rest and share a small snack. Before leaving, they gather all their things because enjoying a place also means taking care of what they leave behind.",
+          "vi": "Gần nước, Pocahontas tìm chỗ dễ chịu để các bạn ngồi nghỉ và chia đồ ăn nhẹ. Trước đi, họ thu hết đồ vì thích một nơi cũng nghĩa là chăm chút thứ để lại.",
+          "key": [
+            "gather",
+            "thu gom"
+          ]
+        },
+        {
+          "en": "The friends return home with a story about a small nest and a choice that changed their walk. They learn that watching carefully and giving animals space can make an ordinary adventure kinder without making it less interesting.",
+          "vi": "Các bạn về nhà với chuyện chiếc tổ và lựa chọn làm đổi buổi đi. Họ biết quan sát kỹ và chừa chỗ cho động vật khiến chuyến đi thường ngày tử tế hơn mà không kém thú vị.",
+          "key": [
+            "carefully",
+            "một cách cẩn thận"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What kind of story is this?",
+            "Đây là loại truyện gì?"
+          ],
+          "options": [
+            [
+              "A fictional woodland adventure",
+              "Chuyến phiêu lưu trong rừng hư cấu"
+            ],
+            [
+              "A biography of a real person",
+              "Tiểu sử một người có thật"
+            ],
+            [
+              "A guide to building rockets",
+              "Hướng dẫn chế tạo tên lửa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The first page calls this a fictional animated story.",
+            "Trang đầu gọi đây là truyện hoạt hình hư cấu."
+          ]
+        },
+        {
+          "q": [
+            "Why do the friends take another path?",
+            "Vì sao các bạn chọn lối khác?"
+          ],
+          "options": [
+            [
+              "To find a glass slipper",
+              "Để tìm giày thủy tinh"
+            ],
+            [
+              "To give the nest space",
+              "Để giữ khoảng cách với chiếc tổ"
+            ],
+            [
+              "To wake a sleeping castle",
+              "Để đánh thức lâu đài đang ngủ"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Pocahontas asks them to go around the nest.",
+            "Pocahontas đề nghị các bạn đi vòng qua chiếc tổ."
+          ]
+        },
+        {
+          "q": [
+            "What helps the woodland animals?",
+            "Điều gì giúp các động vật trong rừng?"
+          ],
+          "options": [
+            [
+              "Rushing through the branches",
+              "Vội lao qua cành cây"
+            ],
+            [
+              "Taking the nest home",
+              "Mang tổ về nhà"
+            ],
+            [
+              "Looking carefully and giving space",
+              "Quan sát kỹ và giữ khoảng cách"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "The friends notice the nest and leave space around it.",
+            "Các bạn nhận ra chiếc tổ và chừa khoảng trống quanh nó."
+          ]
+        }
+      ]
+    },
+    "princess-home": {
+      "pages": [
+        {
+          "en": "Bông wants to create a little dream home where visiting friends can feel welcome, so Luna brings paper for a plan. Before they begin choosing colours or furniture, they draw the rooms together and imagine how people will use them.",
+          "vi": "Bông muốn tạo nhà mơ ước nhỏ đón bạn thoải mái, nên Luna mang giấy vẽ kế hoạch. Trước chọn màu hay đồ đạc, hai bạn cùng vẽ phòng và hình dung cách mọi người dùng.",
+          "key": [
+            "rooms",
+            "những căn phòng"
+          ]
+        },
+        {
+          "en": "Bông asks each friend what would help them feel comfortable, because everyone enjoys a home in a different way. Some friends want a quiet corner for books, while others hope there will be enough open space for games.",
+          "vi": "Bông hỏi từng bạn điều gì giúp dễ chịu vì mỗi người thích nhà theo cách khác. Có bạn muốn góc sách yên, còn bạn khác mong có đủ khoảng trống để chơi.",
+          "key": [
+            "comfortable",
+            "thoải mái"
+          ]
+        },
+        {
+          "en": "Belle helps Bông arrange the books on a low shelf so every visitor can reach something they want to read. They also leave a wide path to the corner, because a welcoming room should be easy to move through.",
+          "vi": "Belle giúp Bông xếp sách kệ thấp để khách nào cũng lấy được thứ muốn đọc. Hai bạn chừa đường rộng tới góc vì phòng chào đón cần dễ đi lại.",
+          "key": [
+            "shelf",
+            "cái kệ"
+          ]
+        },
+        {
+          "en": "Tiana brings a tray of fruit into the kitchen while Bông gets ready to welcome the first hungry visitors. Bông asks before choosing anyone's snack, and everyone washes their hands because sharing food begins with care for one another.",
+          "vi": "Tiana mang khay quả vào bếp khi Bông chuẩn bị đón những bạn đói đầu tiên. Bông hỏi trước chọn món cho ai, và mọi người rửa tay vì chia đồ ăn bắt đầu bằng quan tâm nhau.",
+          "key": [
+            "snack",
+            "đồ ăn nhẹ"
+          ]
+        },
+        {
+          "en": "Rain starts just before the guests arrive, but Bông and Luna do not give up their welcome game. They move it indoors and prepare a dry spot for wet shoes, so their friends can still join in comfortably.",
+          "vi": "Mưa bắt đầu trước lúc khách đến, nhưng Bông và Luna không bỏ trò chào đón. Hai bạn chuyển vào nhà, chuẩn bị chỗ khô để giày ướt để bạn bè vẫn thoải mái tham gia.",
+          "key": [
+            "indoors",
+            "trong nhà"
+          ]
+        },
+        {
+          "en": "Soon the new home fills with friends who read, play and share ideas in the places they helped choose. Bông feels happy because the house is more than a drawing now: everyone can find somewhere they belong.",
+          "vi": "Chẳng mấy chốc nhà mới đầy bạn đọc, chơi và chia sẻ ý tại chỗ mình góp chọn. Bông vui vì nhà giờ hơn một bức vẽ: ai cũng tìm được nơi thuộc về.",
+          "key": [
+            "belong",
+            "thuộc về"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "Why does Bông ask the friends questions?",
+            "Vì sao Bông hỏi các bạn?"
+          ],
+          "options": [
+            [
+              "To choose everything alone",
+              "Để tự chọn mọi thứ"
+            ],
+            [
+              "To learn what they need",
+              "Để biết các bạn cần gì"
+            ],
+            [
+              "To make them leave",
+              "Để khiến các bạn ra về"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Bông asks what helps each friend feel comfortable.",
+            "Bông hỏi điều gì giúp từng bạn thấy dễ chịu."
+          ]
+        },
+        {
+          "q": [
+            "What do Bông and Luna do when rain begins?",
+            "Bông và Luna làm gì khi trời mưa?"
+          ],
+          "options": [
+            [
+              "They hide all the books",
+              "Hai bạn giấu hết sách"
+            ],
+            [
+              "They cancel every visit",
+              "Hai bạn hủy mọi cuộc ghé thăm"
+            ],
+            [
+              "They move the game inside",
+              "Hai bạn chuyển trò chơi vào trong"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "They move the welcome game inside before the guests arrive.",
+            "Hai bạn chuyển trò chào đón vào trong trước khi khách đến."
+          ]
+        },
+        {
+          "q": [
+            "What makes this home welcoming?",
+            "Điều gì khiến ngôi nhà chào đón mọi người?"
+          ],
+          "options": [
+            [
+              "Everyone has a place",
+              "Ai cũng có chỗ của mình"
+            ],
+            [
+              "Only Bông may read",
+              "Chỉ Bông được đọc"
+            ],
+            [
+              "Friends must stay outside",
+              "Các bạn phải ở ngoài"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The home has space for different needs and ideas.",
+            "Ngôi nhà có chỗ cho những nhu cầu và ý tưởng khác nhau."
+          ]
+        }
+      ]
+    },
+    "bong-castle": {
+      "pages": [
+        {
+          "en": "Bông and Mulan plan a pretend castle for a story festival, but they want the whole group to help shape it. Before building anything, they ask their friends which rooms would make the castle a place everyone could enjoy.",
+          "vi": "Bông và Mulan lên kế hoạch lâu đài giả cho hội truyện, nhưng muốn cả nhóm góp ý. Trước xây, hai bạn hỏi phòng nào sẽ khiến lâu đài thành nơi ai cũng thích.",
+          "key": [
+            "festival",
+            "lễ hội"
+          ]
+        },
+        {
+          "en": "Rapunzel suggests an art room where people can paint, while Belle asks for a library full of different books. Bông adds both to the drawing and saves a space for a garden, because their castle can hold several ideas.",
+          "vi": "Rapunzel đề xuất phòng vẽ, còn Belle muốn thư viện đầy sách khác nhau. Bông thêm cả hai vào bản vẽ và dành chỗ vườn vì lâu đài có thể chứa nhiều ý tưởng.",
+          "key": [
+            "library",
+            "thư viện"
+          ]
+        },
+        {
+          "en": "The first cardboard tower leans to one side, so Mulan asks the builders to stop before adding anything else. Together they make its base wider and stronger, discovering that fixing a problem can be part of building something good.",
+          "vi": "Tháp bìa đầu tiên nghiêng nên Mulan đề nghị dừng trước khi thêm gì nữa. Họ cùng làm chân rộng chắc hơn, nhận ra sửa vấn đề có thể là một phần của việc xây điều tốt.",
+          "key": [
+            "base",
+            "phần chân đế"
+          ]
+        },
+        {
+          "en": "Jasmine creates a garden path while Ariel paints a river on a large piece of paper for the castle grounds. They ask Bông where the pretend bridge should go, because they want the rooms and garden to connect easily.",
+          "vi": "Jasmine làm lối vườn khi Ariel vẽ sông trên giấy lớn cho khuôn viên. Họ hỏi Bông chỗ cây cầu giả vì muốn phòng và vườn nối nhau dễ dàng.",
+          "key": [
+            "connect",
+            "kết nối"
+          ]
+        },
+        {
+          "en": "Tiana prepares a pretend feast, and Belle writes welcome signs while the festival gets closer and closer. Each builder chooses a job and helps someone else finish, because a shared castle needs more than one person's effort to become ready.",
+          "vi": "Tiana chuẩn bị tiệc giả, Belle viết biển chào khi lễ hội đến gần. Mỗi người chọn việc rồi giúp người khác xong vì lâu đài chung cần công sức nhiều người để sẵn sàng.",
+          "key": [
+            "effort",
+            "công sức"
+          ]
+        },
+        {
+          "en": "At the festival, Bông guides visitors through the finished castle and points out the rooms her friends suggested. Everyone celebrates because their home grew from shared ideas, patient repairs and the small helpful jobs that brought all those ideas together.",
+          "vi": "Ở lễ hội, Bông dẫn khách qua lâu đài hoàn thành, chỉ các phòng bạn đề xuất. Mọi người ăn mừng vì nhà lớn lên từ ý chung, sửa chữa kiên nhẫn và việc nhỏ hữu ích kết nối chúng.",
+          "key": [
+            "repairs",
+            "những việc sửa chữa"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "How does the team choose the castle rooms?",
+            "Cả đội chọn các phòng thế nào?"
+          ],
+          "options": [
+            [
+              "They copy a shoe",
+              "Họ chép theo chiếc giày"
+            ],
+            [
+              "They keep every idea secret",
+              "Họ giữ kín mọi ý tưởng"
+            ],
+            [
+              "They ask and share ideas",
+              "Họ hỏi và chia sẻ ý tưởng"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Bông and Mulan ask the team which rooms everyone would enjoy.",
+            "Bông và Mulan hỏi cả đội thích những phòng nào."
+          ]
+        },
+        {
+          "q": [
+            "How do they fix the leaning tower?",
+            "Họ sửa ngọn tháp nghiêng thế nào?"
+          ],
+          "options": [
+            [
+              "They make a wider base",
+              "Họ làm chân tháp rộng hơn"
+            ],
+            [
+              "They add more water",
+              "Họ thêm nước"
+            ],
+            [
+              "They hide it under fruit",
+              "Họ giấu nó dưới trái cây"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The team stops and makes the tower base wider and stronger.",
+            "Cả đội dừng lại rồi làm chân tháp rộng và chắc hơn."
+          ]
+        },
+        {
+          "q": [
+            "What helps them finish the castle?",
+            "Điều gì giúp họ hoàn thành lâu đài?"
+          ],
+          "options": [
+            [
+              "One person does every job",
+              "Một người làm mọi việc"
+            ],
+            [
+              "Everyone helps a teammate",
+              "Ai cũng giúp đồng đội"
+            ],
+            [
+              "Nobody follows a plan",
+              "Không ai theo kế hoạch"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Each builder chooses a job and helps a teammate.",
+            "Mỗi người xây dựng chọn việc và giúp đồng đội."
+          ]
+        }
+      ]
+    },
+    "dino-world": {
+      "pages": [
+        {
+          "en": "Doraemon opens a pretend dinosaur world because the friends need ideas for a school project about the past. Nobita brings a notebook, while Shizuka asks everyone to choose a question so their visit will have a clear purpose.",
+          "vi": "Doraemon mở thế giới khủng long giả vì các bạn cần ý cho dự án quá khứ. Nobita mang sổ, còn Shizuka đề nghị chọn câu hỏi để chuyến thăm có mục đích rõ.",
+          "key": [
+            "notebook",
+            "sổ tay"
+          ]
+        },
+        {
+          "en": "Nobita wants to discover how dinosaurs moved, so the friends follow a marked path towards some model footprints. They look without touching the display, because the shapes may give them clues if they take time to notice the details.",
+          "vi": "Nobita muốn khám phá khủng long đi thế nào nên các bạn theo đường đánh dấu tới dấu chân mô hình. Họ không chạm vì hình dáng có thể cho manh mối nếu dành thời gian nhìn chi tiết.",
+          "key": [
+            "footprints",
+            "dấu chân"
+          ]
+        },
+        {
+          "en": "Gian notices that the footprints are not all the same size, and he points out the largest ones to Shizuka. While she measures the models, Nobita draws the shapes they can actually see instead of adding things they only guess.",
+          "vi": "Gian thấy dấu chân không cùng cỡ và chỉ dấu lớn nhất cho Shizuka. Khi bạn đo mô hình, Nobita vẽ hình thực thấy thay vì thêm điều chỉ đoán.",
+          "key": [
+            "measures",
+            "đo"
+          ]
+        },
+        {
+          "en": "At the next display, Suneo reads a label beside a fossil and shares what it says with the group. They learn that fossils give clues about living things from long ago, but each clue still needs careful questions and checking.",
+          "vi": "Ở khu kế, Suneo đọc nhãn bên hóa thạch rồi chia sẻ với nhóm. Họ biết hóa thạch cho manh mối về sinh vật xưa nhưng mỗi manh mối vẫn cần câu hỏi cẩn thận và kiểm tra.",
+          "key": [
+            "fossil",
+            "hóa thạch"
+          ]
+        },
+        {
+          "en": "Nobita enjoys drawing a purple dinosaur, but he checks the display to see whether its colour is explained anywhere. When he finds no answer, he marks purple as his own idea, so readers will not mistake imagination for something observed.",
+          "vi": "Nobita thích vẽ khủng long tím nhưng xem trưng bày có giải thích màu không. Khi không thấy đáp án, bạn ghi tím là ý riêng để người đọc không nhầm tưởng tượng với điều quan sát.",
+          "key": [
+            "imagination",
+            "trí tưởng tượng"
+          ]
+        },
+        {
+          "en": "Back at school, the friends show their notebook and explain which details came from the displays and which were imagined. Doraemon helps them answer their classmates, because a good learning story can include questions as well as things already discovered.",
+          "vi": "Về trường, các bạn giới thiệu sổ, giải thích chi tiết từ trưng bày và chi tiết tưởng tượng. Doraemon giúp trả lời bạn lớp vì câu chuyện học tốt có cả câu hỏi lẫn điều đã khám phá.",
+          "key": [
+            "discovered",
+            "đã khám phá"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What is the team learning about?",
+            "Cả đội đang tìm hiểu điều gì?"
+          ],
+          "options": [
+            [
+              "Dinosaurs and clues from the past",
+              "Khủng long và manh mối từ quá khứ"
+            ],
+            [
+              "How to bake a cake",
+              "Cách nướng bánh"
+            ],
+            [
+              "How to make glass shoes",
+              "Cách làm giày thủy tinh"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The friends study dinosaur footprints and a fossil display.",
+            "Các bạn tìm hiểu dấu chân khủng long và trưng bày hóa thạch."
+          ]
+        },
+        {
+          "q": [
+            "Why does Nobita mark the purple colour as his idea?",
+            "Vì sao Nobita ghi màu tím là ý tưởng của mình?"
+          ],
+          "options": [
+            [
+              "All dinosaurs were purple",
+              "Mọi khủng long đều màu tím"
+            ],
+            [
+              "The label does not explain the colour",
+              "Nhãn không giải thích màu sắc"
+            ],
+            [
+              "Shizuka loses the notebook",
+              "Shizuka làm mất sổ"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "The display gives no answer about that colour.",
+            "Trưng bày không đưa ra câu trả lời về màu đó."
+          ]
+        },
+        {
+          "q": [
+            "What do the friends share at school?",
+            "Các bạn chia sẻ gì ở trường?"
+          ],
+          "options": [
+            [
+              "A real dinosaur",
+              "Một khủng long thật"
+            ],
+            [
+              "A magic slipper",
+              "Một chiếc giày phép thuật"
+            ],
+            [
+              "Their learning notebook",
+              "Sổ tay học tập của mình"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "The team shares its notebook of clues and ideas.",
+            "Cả đội chia sẻ sổ tay ghi manh mối và ý tưởng."
+          ]
+        }
+      ]
+    },
+    "ocean-world": {
+      "pages": [
+        {
+          "en": "Doraemon invites Nobita and Shizuka into a pretend submarine because their class is learning about life beneath the sea. Through its wide window, they can observe animals without stepping into the water or getting too close to their homes.",
+          "vi": "Doraemon mời Nobita và Shizuka vào tàu ngầm giả vì lớp tìm hiểu sự sống dưới biển. Qua cửa rộng, họ quan sát động vật không cần xuống nước hay tới quá gần nhà chúng.",
+          "key": [
+            "submarine",
+            "tàu ngầm"
+          ]
+        },
+        {
+          "en": "Small fish move together near a reef, and Shizuka begins drawing the shapes she can see through the window. Nobita counts carefully instead of guessing, because some fish disappear behind the coral before he can be sure they are there.",
+          "vi": "Cá nhỏ bơi cùng gần rạn, và Shizuka vẽ hình thấy qua cửa. Nobita đếm kỹ thay vì đoán vì có cá khuất sau san hô trước khi bạn chắc nó ở đó.",
+          "key": [
+            "reef",
+            "rạn san hô"
+          ]
+        },
+        {
+          "en": "A sea turtle passes the submarine and swims upwards, which makes Nobita wonder where it is going in such a hurry. Doraemon explains that turtles breathe air, so this animal must reach the surface even though it spends time underwater.",
+          "vi": "Rùa biển qua tàu rồi bơi lên, khiến Nobita thắc mắc đi đâu mà vội. Doraemon giải thích rùa thở không khí nên phải tới mặt nước dù dành thời gian dưới nước.",
+          "key": [
+            "surface",
+            "mặt nước"
+          ]
+        },
+        {
+          "en": "Nobita wants to follow the turtle closely because he is excited about seeing it, but Shizuka asks him to stay back. She explains that the best view is not always the nearest one when an animal needs room to swim.",
+          "vi": "Nobita muốn theo sát vì hào hứng thấy rùa, nhưng Shizuka đề nghị ở xa. Bạn giải thích góc nhìn tốt không phải lúc nào cũng gần nhất khi con vật cần chỗ bơi.",
+          "key": [
+            "closely",
+            "ở gần; sát"
+          ]
+        },
+        {
+          "en": "The friends spot a plastic bag floating in their pretend sea, where it does not belong among the animals. They use a game tool to collect it carefully, because helping the ocean should also avoid disturbing the creatures living nearby.",
+          "vi": "Các bạn thấy túi nhựa nổi trong biển giả, nơi nó không thuộc về giữa động vật. Họ dùng dụng cụ trò chơi nhặt kỹ vì giúp biển cũng cần tránh làm phiền sinh vật gần đó.",
+          "key": [
+            "floating",
+            "đang nổi"
+          ]
+        },
+        {
+          "en": "Back in class, the friends use their drawings to explain what they learned about turtles, fish and the sea. Their message is simple because anyone can begin with it: watch carefully, give animals space and keep rubbish out of the water.",
+          "vi": "Về lớp, các bạn dùng tranh giải thích điều học về rùa, cá và biển. Thông điệp đơn giản để ai cũng bắt đầu được: quan sát kỹ, chừa chỗ và giữ rác khỏi nước.",
+          "key": [
+            "rubbish",
+            "rác"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "Why does the turtle swim to the surface?",
+            "Vì sao rùa bơi lên mặt nước?"
+          ],
+          "options": [
+            [
+              "To read a book",
+              "Để đọc sách"
+            ],
+            [
+              "To find a glass shoe",
+              "Để tìm giày thủy tinh"
+            ],
+            [
+              "To breathe air",
+              "Để thở không khí"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Doraemon explains that sea turtles breathe air.",
+            "Doraemon giải thích rùa biển thở không khí."
+          ]
+        },
+        {
+          "q": [
+            "How do the friends respect the turtle?",
+            "Các bạn tôn trọng rùa thế nào?"
+          ],
+          "options": [
+            [
+              "They stay back and give space",
+              "Họ ở xa và chừa khoảng trống"
+            ],
+            [
+              "They hold its tail",
+              "Họ giữ đuôi rùa"
+            ],
+            [
+              "They chase it closely",
+              "Họ đuổi sát rùa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Shizuka suggests staying back so the turtle can swim freely.",
+            "Shizuka đề nghị ở xa để rùa có thể bơi tự do."
+          ]
+        },
+        {
+          "q": [
+            "What is the main message of their project?",
+            "Thông điệp chính của dự án là gì?"
+          ],
+          "options": [
+            [
+              "Take every animal home",
+              "Mang mọi con vật về nhà"
+            ],
+            [
+              "Observe and care for the sea",
+              "Quan sát và chăm sóc biển"
+            ],
+            [
+              "Put more plastic in the sea",
+              "Bỏ thêm nhựa xuống biển"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Their message is to observe animals respectfully and keep rubbish out.",
+            "Thông điệp là quan sát động vật với sự tôn trọng và giữ biển sạch rác."
+          ]
+        }
+      ]
+    },
+    "space-world": {
+      "pages": [
+        {
+          "en": "Doraemon starts a pretend Moon mission, but the friends must prepare before exploring any part of their new game world. Nobita and Shizuka check their spacesuits and learn the team signals, because clear messages will help them work together later.",
+          "vi": "Doraemon bắt đầu nhiệm vụ Mặt Trăng giả nhưng các bạn cần chuẩn bị trước khám phá. Nobita và Shizuka kiểm tra đồ vũ trụ, học tín hiệu nhóm vì thông điệp rõ sẽ giúp phối hợp sau.",
+          "key": [
+            "signals",
+            "tín hiệu"
+          ]
+        },
+        {
+          "en": "On the model Moon, Nobita notices round marks in the ground and wonders how they should describe them in their report. Shizuka opens their guide and learns that the marks are craters, giving everyone a useful word for the shapes.",
+          "vi": "Trên Mặt Trăng mô hình, Nobita thấy vết tròn và thắc mắc miêu tả trong báo cáo thế nào. Shizuka mở sách, biết đó là miệng hố, cho mọi người từ hữu ích gọi hình ấy.",
+          "key": [
+            "craters",
+            "miệng hố"
+          ]
+        },
+        {
+          "en": "The friends need their map to reach the pretend base, so Nobita opens his bag to check the next part of their route. He searches between the other things, but the map is missing and he cannot remember packing it.",
+          "vi": "Các bạn cần bản đồ tới căn cứ giả nên Nobita mở túi kiểm tra đoạn đường tiếp. Bạn tìm giữa đồ khác nhưng bản đồ mất, và bạn không nhớ đã xếp nó vào.",
+          "key": [
+            "missing",
+            "bị thất lạc"
+          ]
+        },
+        {
+          "en": "Nobita feels worried about losing the map, but he tells his friends instead of leaving to search on his own. Doraemon asks everyone to stop and remember their last steps, because sharing the problem gives the group more ideas.",
+          "vi": "Nobita lo mất bản đồ nhưng kể bạn bè thay vì tự rời đi tìm. Doraemon đề nghị dừng và nhớ bước vừa qua vì chia sẻ vấn đề cho nhóm thêm ý.",
+          "key": [
+            "sharing",
+            "chia sẻ"
+          ]
+        },
+        {
+          "en": "Shizuka remembers seeing the map near the model rocket before their walk began, so the friends return there together. They find it on a bench and check the route again, feeling glad that nobody wandered away from the group alone.",
+          "vi": "Shizuka nhớ thấy bản đồ cạnh tên lửa trước khi đi nên cả nhóm cùng quay lại. Họ tìm trên ghế, kiểm tra đường lần nữa, vui vì không ai tự đi xa nhóm.",
+          "key": [
+            "route",
+            "tuyến đường"
+          ]
+        },
+        {
+          "en": "The friends reach the base and finish their Moon report with both discoveries and a lesson about their missing map. Nobita writes that asking for help and staying together can make a changed plan much easier to manage.",
+          "vi": "Các bạn tới căn cứ, xong báo cáo với khám phá và bài học bản đồ mất. Nobita viết nhờ giúp và ở cùng có thể khiến kế hoạch đổi dễ xử lý hơn nhiều.",
+          "key": [
+            "manage",
+            "xử lý"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What problem does Nobita notice?",
+            "Nobita nhận ra vấn đề gì?"
+          ],
+          "options": [
+            [
+              "The Moon is made of fruit",
+              "Mặt Trăng làm bằng trái cây"
+            ],
+            [
+              "The team map is missing",
+              "Bản đồ của đội bị thất lạc"
+            ],
+            [
+              "The sea turtle is asleep",
+              "Rùa biển đang ngủ"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Nobita opens his bag and cannot find the map.",
+            "Nobita mở túi nhưng không tìm thấy bản đồ."
+          ]
+        },
+        {
+          "q": [
+            "How does the team solve the problem?",
+            "Cả đội giải quyết vấn đề thế nào?"
+          ],
+          "options": [
+            [
+              "Everyone walks away alone",
+              "Mọi người tự đi một mình"
+            ],
+            [
+              "They stop asking questions",
+              "Họ ngừng đặt câu hỏi"
+            ],
+            [
+              "They remember and return together",
+              "Họ nhớ lại và cùng quay lại"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Shizuka remembers the rocket, and the team returns together.",
+            "Shizuka nhớ tên lửa, rồi cả đội cùng quay lại."
+          ]
+        },
+        {
+          "q": [
+            "What lesson does Nobita add?",
+            "Nobita thêm bài học gì?"
+          ],
+          "options": [
+            [
+              "Ask for help and stay together",
+              "Nhờ giúp đỡ và ở cùng nhau"
+            ],
+            [
+              "Hide every mistake",
+              "Giấu mọi sai sót"
+            ],
+            [
+              "Leave friends behind",
+              "Bỏ các bạn lại"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Nobita learns to ask for help when the plan changes.",
+            "Nobita học cách nhờ giúp đỡ khi kế hoạch thay đổi."
+          ]
+        }
+      ]
+    },
+    "ice-age": {
+      "pages": [
+        {
+          "en": "Doraemon invites the friends into an imaginary Ice Age valley, where a mammoth named Momo will guide their adventure. They put on warm clothes before following him, because even a pretend journey is more enjoyable when everyone feels ready.",
+          "vi": "Doraemon mời bạn tới thung lũng Kỷ Băng Hà tưởng tượng, nơi ma mút Momo dẫn chuyến đi. Họ mặc đồ ấm trước theo vì cả chuyến giả cũng vui hơn khi ai cũng sẵn sàng.",
+          "key": [
+            "imaginary",
+            "tưởng tượng"
+          ]
+        },
+        {
+          "en": "Momo points to deep footprints across the snow, and Nobita begins drawing the trail while Shizuka studies the distance between steps. The friends compare what they notice because a large footprint can raise several questions, not just one quick answer.",
+          "vi": "Momo chỉ dấu chân sâu trên tuyết, Nobita vẽ lối dấu khi Shizuka xem khoảng bước. Họ so điều nhận thấy vì dấu lớn có thể gợi nhiều câu hỏi chứ không chỉ đáp án nhanh.",
+          "key": [
+            "trail",
+            "lối dấu chân"
+          ]
+        },
+        {
+          "en": "A display shows a mammoth with long hair and curved tusks, which helps the friends notice features they might have missed. Doraemon explains that mammoths were relatives of elephants, but these real animals are now extinct rather than living nearby.",
+          "vi": "Trưng bày cho thấy ma mút lông dài ngà cong, giúp nhận nét có thể bỏ sót. Doraemon giải thích ma mút là họ voi nhưng động vật thật này đã tuyệt chủng, không sống gần đó.",
+          "key": [
+            "extinct",
+            "đã tuyệt chủng"
+          ]
+        },
+        {
+          "en": "A pretend snowstorm suddenly hides the path in the game, so the friends cannot continue following the footprints safely. Momo leads them to a marked shelter, where everyone waits together instead of rushing into a place they can no longer see.",
+          "vi": "Bão tuyết giả bất chợt che lối trong game nên họ không theo dấu an toàn được nữa. Momo dẫn tới nơi trú đánh dấu, cả nhóm chờ thay vì lao tới nơi không nhìn rõ.",
+          "key": [
+            "shelter",
+            "nơi trú"
+          ]
+        },
+        {
+          "en": "Inside the shelter, Shizuka compares Nobita's drawing with the valley map because she wants to check their way back before moving again. When the game storm ends, the friends follow the marked route together and leave the valley calmly.",
+          "vi": "Trong nơi trú, Shizuka so bản vẽ Nobita với bản đồ vì muốn kiểm tra đường về trước đi. Khi bão game hết, các bạn cùng theo tuyến đánh dấu và bình tĩnh rời thung lũng.",
+          "key": [
+            "compares",
+            "so sánh"
+          ]
+        },
+        {
+          "en": "Back in class, the friends thank Momo in their poster but clearly label him as an imaginary story guide. They keep that adventure separate from the museum facts, because readers should know which details describe real mammoths and which are pretend.",
+          "vi": "Về lớp, các bạn cảm ơn Momo trên áp phích nhưng ghi rõ là người dẫn truyện tưởng tượng. Họ tách chuyến đi với thông tin bảo tàng vì người đọc cần biết chi tiết nào thật, nào giả.",
+          "key": [
+            "separate",
+            "tách riêng"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What do the friends learn about real mammoths?",
+            "Các bạn biết điều gì về ma mút thật?"
+          ],
+          "options": [
+            [
+              "They live in every classroom",
+              "Chúng sống trong mọi lớp học"
+            ],
+            [
+              "They are small sea fish",
+              "Chúng là cá biển nhỏ"
+            ],
+            [
+              "They are extinct relatives of elephants",
+              "Chúng là họ hàng đã tuyệt chủng của voi"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "The display explains that mammoths were relatives of elephants.",
+            "Trưng bày giải thích ma mút là họ hàng của voi."
+          ]
+        },
+        {
+          "q": [
+            "What does the team do during the game storm?",
+            "Cả đội làm gì khi có bão trong trò chơi?"
+          ],
+          "options": [
+            [
+              "They wait together in a shelter",
+              "Họ cùng chờ ở nơi trú"
+            ],
+            [
+              "They run away alone",
+              "Họ tự chạy đi một mình"
+            ],
+            [
+              "They throw away the map",
+              "Họ vứt bản đồ đi"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Momo leads them to a marked shelter to wait.",
+            "Momo dẫn họ đến nơi trú có đánh dấu để chờ."
+          ]
+        },
+        {
+          "q": [
+            "How do they describe Momo on the poster?",
+            "Họ miêu tả Momo trên áp phích thế nào?"
+          ],
+          "options": [
+            [
+              "A real pet at school",
+              "Thú cưng thật ở trường"
+            ],
+            [
+              "An imaginary story guide",
+              "Bạn dẫn truyện tưởng tượng"
+            ],
+            [
+              "A living elephant from the museum",
+              "Voi sống từ bảo tàng"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "They label Momo as imaginary and keep real facts separate.",
+            "Họ ghi Momo là tưởng tượng và phân biệt với thông tin thật."
+          ]
+        }
+      ]
+    },
+    "great-lives": {
+      "pages": [
+        {
+          "en": "Atlas brings Bông a notebook because they want to explore the lives of real people without losing their questions along the way. They choose a biography and write one thing they hope to learn before opening the first page.",
+          "vi": "Atlas mang sổ vì hai bạn muốn khám phá đời người thật mà không quên câu hỏi. Họ chọn tiểu sử, viết điều mong học trước mở trang đầu.",
+          "key": [
+            "biography",
+            "tiểu sử"
+          ]
+        },
+        {
+          "en": "Bông notices a date in the biography and asks how the writer knows it is correct rather than guessed. Atlas points to a source link beside the fact, because good information should give readers a way to check it.",
+          "vi": "Bông thấy ngày tháng trong tiểu sử, hỏi người viết biết đúng chứ không đoán bằng cách nào. Atlas chỉ nguồn cạnh thông tin vì thông tin tốt cần cho người đọc cách kiểm tra.",
+          "key": [
+            "source",
+            "nguồn thông tin"
+          ]
+        },
+        {
+          "en": "They open the source and compare the person's name and date with the information printed in their biography. A reliable museum or archive can help, but Atlas reminds Bông to read carefully instead of trusting a page simply because it looks interesting.",
+          "vi": "Họ mở nguồn, so tên và ngày với tiểu sử. Bảo tàng hay kho lưu trữ đáng tin có thể giúp, nhưng Atlas nhắc đọc kỹ thay vì tin chỉ vì trang trông thú vị.",
+          "key": [
+            "reliable",
+            "đáng tin cậy"
+          ]
+        },
+        {
+          "en": "Bông enjoys imagining a conversation with the person, because asking questions makes the life story feel closer and more interesting. Atlas labels their dialogue as pretend so nobody mistakes newly invented words for a quotation that the person really said.",
+          "vi": "Bông thích tưởng tượng trò chuyện vì hỏi làm câu chuyện cuộc đời gần và thú vị hơn. Atlas ghi lời thoại giả tưởng để không ai nhầm lời mới nghĩ với trích dẫn nhân vật thực nói.",
+          "key": [
+            "quotation",
+            "lời trích dẫn"
+          ]
+        },
+        {
+          "en": "One question still has no clear answer, although Bông has read the page carefully and checked the source with Atlas. Instead of inventing something to fill the space, they write that they do not know yet and keep looking.",
+          "vi": "Một câu hỏi vẫn chưa rõ dù Bông đọc kỹ, kiểm tra nguồn cùng Atlas. Thay vì bịa để lấp chỗ, hai bạn ghi chưa biết và tiếp tục tìm.",
+          "key": [
+            "inventing",
+            "bịa ra"
+          ]
+        },
+        {
+          "en": "Bông shares the notebook with its checked facts, source links and questions that are still waiting for more reading. Atlas celebrates their curiosity because learning about a real life means being interested enough to wonder and patient enough to check.",
+          "vi": "Bông chia sẻ sổ có thông tin đã kiểm, nguồn và câu hỏi còn cần đọc thêm. Atlas mừng sự tò mò vì học đời thật cần đủ quan tâm để hỏi và đủ kiên nhẫn để kiểm.",
+          "key": [
+            "curiosity",
+            "sự ham tìm hiểu"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "Why do Bông and Atlas open the source?",
+            "Vì sao Bông và Atlas mở nguồn?"
+          ],
+          "options": [
+            [
+              "To check the name and date",
+              "Để kiểm tra tên và ngày tháng"
+            ],
+            [
+              "To invent a new birthday",
+              "Để bịa ngày sinh mới"
+            ],
+            [
+              "To hide the biography",
+              "Để giấu tiểu sử"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "They use the source to check a fact in the biography.",
+            "Hai bạn dùng nguồn để kiểm tra thông tin trong tiểu sử."
+          ]
+        },
+        {
+          "q": [
+            "How should they label an imagined conversation?",
+            "Hai bạn nên ghi cuộc trò chuyện tưởng tượng là gì?"
+          ],
+          "options": [
+            [
+              "A recorded quotation",
+              "Trích dẫn được ghi lại"
+            ],
+            [
+              "Pretend dialogue",
+              "Lời thoại giả tưởng"
+            ],
+            [
+              "A checked date",
+              "Ngày tháng đã kiểm tra"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Imagined words are pretend dialogue, not a recorded quotation.",
+            "Lời tưởng tượng là lời thoại giả tưởng, không phải trích dẫn được ghi lại."
+          ]
+        },
+        {
+          "q": [
+            "What do they do with an unanswered question?",
+            "Hai bạn làm gì với câu hỏi chưa có lời đáp?"
+          ],
+          "options": [
+            [
+              "They make up an answer",
+              "Họ bịa câu trả lời"
+            ],
+            [
+              "They remove every source",
+              "Họ xóa mọi nguồn"
+            ],
+            [
+              "They save it for more reading",
+              "Họ giữ lại để đọc thêm"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Bông writes that they do not know yet and keeps the question.",
+            "Bông ghi rằng hai bạn chưa biết và giữ lại câu hỏi."
+          ]
+        }
+      ]
+    },
+    "bong-town": {
+      "pages": [
+        {
+          "en": "At breakfast, Bông tells Bunny that the class is starting a garden project, and both friends feel excited about growing something. With an adult's help, they pack a snack and notebook because they will need energy and a place for observations.",
+          "vi": "Trong bữa sáng, Bông kể Bunny lớp bắt đầu dự án vườn, hai bạn hào hứng trồng thứ gì đó. Nhờ người lớn, họ xếp đồ ăn và sổ vì cần năng lượng cùng chỗ ghi quan sát.",
+          "key": [
+            "observations",
+            "điều quan sát được"
+          ]
+        },
+        {
+          "en": "At school, the teacher gives each group a seed and a pot, but Bông does not start planting straight away. She first asks what this particular plant needs, because choosing its place will be easier when she understands its care.",
+          "vi": "Ở trường, cô cho mỗi nhóm hạt và chậu nhưng Bông không gieo ngay. Bông hỏi cây cụ thể cần gì trước vì hiểu cách chăm sẽ giúp chọn chỗ dễ hơn.",
+          "key": [
+            "seed",
+            "hạt giống"
+          ]
+        },
+        {
+          "en": "Bunny reads the care card while the friends prepare suitable soil and make room for their seed in the pot. They add the recommended amount of water because helping a plant means following its needs, not simply pouring in as much as possible.",
+          "vi": "Bunny đọc thẻ khi các bạn chuẩn bị đất phù hợp, tạo chỗ cho hạt. Họ thêm lượng nước được khuyên vì giúp cây là theo nhu cầu, không chỉ đổ thật nhiều.",
+          "key": [
+            "soil",
+            "đất trồng"
+          ]
+        },
+        {
+          "en": "For several days, Bông checks the pot each morning but leaves the seed in the soil instead of digging it up. The group draws any changes in the notebook, because small observations will help them remember how their plant began.",
+          "vi": "Trong vài ngày, Bông xem chậu mỗi sáng nhưng để hạt trong đất, không đào. Nhóm vẽ mọi thay đổi vào sổ vì quan sát nhỏ giúp nhớ cây bắt đầu thế nào.",
+          "key": [
+            "changes",
+            "những thay đổi"
+          ]
+        },
+        {
+          "en": "A green shoot finally appears above the soil, and Bông feels excited enough to reach out and touch it. Bunny suggests watching gently instead, because the tiny new plant needs room and time to grow without being pulled or handled.",
+          "vi": "Mầm xanh cuối cùng xuất hiện trên đất khiến Bông hào hứng muốn chạm. Bunny đề nghị nhẹ nhàng nhìn vì cây nhỏ cần chỗ và thời gian lớn, không bị kéo hay cầm.",
+          "key": [
+            "shoot",
+            "mầm cây"
+          ]
+        },
+        {
+          "en": "The class shares drawings of the growing plant, and everyone can see how much has changed since planting day. At home, Bông explains that questions, patient waiting and suitable care helped their tiny seed become something new that the whole group could enjoy.",
+          "vi": "Lớp chia sẻ tranh cây lớn, ai cũng thấy đổi nhiều từ ngày trồng. Ở nhà, Bông giải thích hỏi, chờ kiên nhẫn và chăm phù hợp giúp hạt nhỏ thành điều mới cả nhóm cùng thích.",
+          "key": [
+            "patient",
+            "kiên nhẫn"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Bông ask before planting?",
+            "Bông hỏi gì trước khi trồng?"
+          ],
+          "options": [
+            [
+              "Where is the glass slipper?",
+              "Giày thủy tinh ở đâu?"
+            ],
+            [
+              "What does this plant need?",
+              "Cây này cần gì?"
+            ],
+            [
+              "Who lives on the Moon?",
+              "Ai sống trên Mặt Trăng?"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Bông asks what this plant needs before choosing its place.",
+            "Bông hỏi cây cần gì trước khi chọn chỗ đặt cây."
+          ]
+        },
+        {
+          "q": [
+            "How does the team record changes?",
+            "Cả nhóm ghi lại thay đổi thế nào?"
+          ],
+          "options": [
+            [
+              "They dig up the seed daily",
+              "Họ đào hạt lên mỗi ngày"
+            ],
+            [
+              "They stop looking at the pot",
+              "Họ ngừng nhìn chậu"
+            ],
+            [
+              "They draw in a notebook",
+              "Họ vẽ vào sổ tay"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "The team draws the changes each morning in its notebook.",
+            "Mỗi sáng, cả nhóm vẽ những thay đổi vào sổ."
+          ]
+        },
+        {
+          "q": [
+            "What helps the seed grow?",
+            "Điều gì giúp hạt giống lớn lên?"
+          ],
+          "options": [
+            [
+              "Suitable care and patience",
+              "Chăm sóc phù hợp và kiên nhẫn"
+            ],
+            [
+              "Pulling the shoot every day",
+              "Kéo mầm cây mỗi ngày"
+            ],
+            [
+              "Hiding it in a shoe",
+              "Giấu hạt trong giày"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The team follows the care card and watches patiently.",
+            "Cả nhóm làm theo thẻ chăm sóc và kiên nhẫn quan sát."
+          ]
+        }
+      ]
+    },
+    "open-anansi-wisdom": {
+      "pages": [
+        {
+          "en": "In this Ghanaian folktale, people have not yet learned to grow crops, weave cloth or make iron tools for daily life. The sky god Nyame keeps all the world's wisdom in a clay pot, where nobody else can use it.",
+          "vi": "Trong truyện dân gian Ghana này, người chưa biết trồng, dệt hay làm dụng cụ sắt hằng ngày. Thần trời Nyame giữ mọi trí khôn trong bình đất sét, nơi không ai khác dùng được.",
+          "key": [
+            "wisdom",
+            "trí khôn"
+          ]
+        },
+        {
+          "en": "One day Nyame decides to give the pot of wisdom to Anansi, who discovers something new each time he looks inside. Anansi feels excited because the clay pot holds so many useful things that he has never known before.",
+          "vi": "Một ngày Nyame quyết trao bình trí khôn cho Anansi, người khám phá điều mới mỗi lần nhìn vào. Anansi hào hứng vì bình có nhiều điều hữu ích bạn chưa từng biết.",
+          "key": [
+            "discovers",
+            "khám phá"
+          ]
+        },
+        {
+          "en": "Anansi wants to keep all the wisdom for himself, so he plans to hide the pot at the top of a tall tree. He ties it to his stomach with thread, but climbing becomes difficult because the pot bumps his knees.",
+          "vi": "Anansi muốn giữ mọi trí khôn nên định giấu bình trên cây cao. Bạn dùng tơ buộc trước bụng nhưng leo khó vì bình va đầu gối.",
+          "key": [
+            "thread",
+            "sợi tơ"
+          ]
+        },
+        {
+          "en": "Anansi's young son watches from the ground and suggests tying the pot behind him instead of carrying it against his stomach. When Anansi tries putting it on his back, climbing becomes much easier, although the idea came from a child.",
+          "vi": "Con trai nhỏ nhìn từ đất, gợi ý buộc bình phía sau thay vì sát bụng. Khi Anansi thử trên lưng, leo dễ hơn nhiều dù ý đến từ trẻ nhỏ.",
+          "key": [
+            "suggests",
+            "gợi ý"
+          ]
+        },
+        {
+          "en": "Anansi reaches the top of the tree, but he cannot stop thinking about how his son solved the problem so easily. He believes he should have all the wisdom, and his anger makes him throw the clay pot down.",
+          "vi": "Anansi lên ngọn cây nhưng không ngừng nghĩ con giải quyết dễ thế nào. Bạn cho mình nên có mọi trí khôn, và cơn giận khiến bạn ném bình xuống.",
+          "key": [
+            "anger",
+            "cơn giận"
+          ]
+        },
+        {
+          "en": "The pot breaks into pieces on the ground, and the wisdom inside is no longer hidden from the rest of the world. Now everyone can share it, which is how this folktale explains people learning farming, weaving and other useful skills.",
+          "vi": "Bình vỡ thành mảnh dưới đất, trí khôn không còn bị giấu khỏi thế giới. Giờ ai cũng chia sẻ được; truyện dân gian giải thích người học trồng trọt, dệt và kỹ năng hữu ích như vậy.",
+          "key": [
+            "skills",
+            "kỹ năng"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Anansi want to keep for himself?",
+            "Anansi muốn giữ điều gì cho riêng mình?"
+          ],
+          "options": [
+            [
+              "A school football",
+              "Quả bóng của trường"
+            ],
+            [
+              "All the wisdom",
+              "Tất cả trí khôn"
+            ],
+            [
+              "A basket of oranges",
+              "Một giỏ cam"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Anansi wants to hide the pot and keep all its wisdom for himself.",
+            "Anansi muốn giấu chiếc bình và giữ tất cả trí khôn trong đó cho riêng mình."
+          ]
+        },
+        {
+          "q": [
+            "Who gives Anansi a useful idea?",
+            "Ai đưa ra ý tưởng hữu ích cho Anansi?"
+          ],
+          "options": [
+            [
+              "A taxi driver",
+              "Người lái taxi"
+            ],
+            [
+              "A school coach",
+              "Huấn luyện viên ở trường"
+            ],
+            [
+              "His young son",
+              "Cậu con trai nhỏ"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "His son suggests tying the pot to his back, and climbing becomes easier.",
+            "Con trai đề nghị buộc bình sau lưng, và việc leo cây trở nên dễ hơn."
+          ]
+        },
+        {
+          "q": [
+            "What happens to the wisdom at the end?",
+            "Cuối truyện, điều gì xảy ra với trí khôn?"
+          ],
+          "options": [
+            [
+              "Everyone can share it",
+              "Mọi người có thể cùng chia sẻ"
+            ],
+            [
+              "It stays hidden forever",
+              "Nó bị giấu mãi mãi"
+            ],
+            [
+              "Only Anansi can use it",
+              "Chỉ Anansi được dùng"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "The pot breaks, and the wisdom becomes free for everyone to share.",
+            "Chiếc bình vỡ, và trí khôn được tự do để mọi người cùng chia sẻ."
+          ]
+        }
+      ]
+    },
+    "open-khalai-plants": {
+      "pages": [
+        {
+          "en": "Khalai is seven years old, and her name means the good one in her language, Lubukusu, which is part of her everyday life. As we follow her day, we discover how often she notices and talks to the plants around her.",
+          "vi": "Khalai bảy tuổi, tên nghĩa là người tốt trong tiếng Lubukusu, ngôn ngữ hằng ngày của bạn. Theo một ngày, ta thấy bạn thường nhận ra và trò chuyện với cây cỏ quanh mình thế nào.",
+          "key": [
+            "language",
+            "ngôn ngữ"
+          ]
+        },
+        {
+          "en": "When Khalai wakes up, she goes to talk to the orange tree because she hopes it will grow big and strong. She asks it for plenty of ripe oranges, imagining the fruit that she and her family might enjoy later.",
+          "vi": "Khi thức, Khalai tới nói với cây cam vì mong nó lớn khỏe. Bạn xin nhiều cam chín, hình dung quả mà mình cùng gia đình có thể thích sau này.",
+          "key": [
+            "ripe",
+            "chín"
+          ]
+        },
+        {
+          "en": "On the way to school, Khalai notices the grass beside the path and stops to speak to it as if it can listen. She hopes it will become even greener and stay fresh, because she does not want it to dry up.",
+          "vi": "Trên đường trường, Khalai thấy cỏ bên lối và dừng nói như thể cỏ nghe được. Bạn mong cỏ xanh hơn, tươi lâu vì không muốn nó khô.",
+          "key": [
+            "grass",
+            "cỏ"
+          ]
+        },
+        {
+          "en": "Khalai passes wild flowers growing beside her route, and she takes a moment to admire their colours before continuing to school. She asks them to keep blooming because she likes imagining how the flowers would look tucked into her hair.",
+          "vi": "Khalai đi ngang hoa dại bên đường, dành một lát ngắm màu rồi tới trường. Bạn mong hoa tiếp tục nở vì thích hình dung hoa cài lên tóc sẽ ra sao.",
+          "key": [
+            "blooming",
+            "nở hoa"
+          ]
+        },
+        {
+          "en": "At school, Khalai talks to the tree in the middle of the grounds, where her friends have space to gather. She asks it to grow large branches because a shady place would make reading outdoors more comfortable for everyone.",
+          "vi": "Ở trường, Khalai nói với cây giữa sân, nơi bạn bè có chỗ tụ họp. Bạn mong cây có cành to vì chỗ mát sẽ khiến đọc ngoài trời dễ chịu hơn cho mọi người.",
+          "key": [
+            "branches",
+            "cành cây"
+          ]
+        },
+        {
+          "en": "Khalai also stops beside the hedge that grows around her school, forming a green wall near the gate and buildings. She asks it to become strong because she hopes it will help keep the children safe while they learn and play.",
+          "vi": "Khalai cũng dừng bên hàng rào cây quanh trường, tạo tường xanh gần cổng và nhà. Bạn mong nó khỏe vì hy vọng giúp giữ trẻ an toàn khi học, chơi.",
+          "key": [
+            "hedge",
+            "hàng rào cây"
+          ]
+        },
+        {
+          "en": "After school, Khalai returns home and visits the orange tree again because she remembers the request she made that morning. She looks at the fruit and asks whether the oranges are ripe yet, hoping there might be something ready to eat.",
+          "vi": "Sau học, Khalai về thăm cây cam vì nhớ lời xin sáng. Bạn nhìn quả, hỏi đã chín chưa, hy vọng có thứ sẵn ăn.",
+          "key": [
+            "request",
+            "lời đề nghị"
+          ]
+        },
+        {
+          "en": "The oranges are still green, so Khalai sighs because the fruit she wants is not ready just yet. However, she says she will visit the tree tomorrow, keeping her hope that another day may bring a ripe orange for her.",
+          "vi": "Cam vẫn xanh nên Khalai thở dài vì quả muốn chưa sẵn. Tuy vậy, bạn nói sẽ thăm ngày mai, giữ hy vọng ngày khác có cam chín cho mình.",
+          "key": [
+            "tomorrow",
+            "ngày mai"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": [
+            "What does Khalai do on her way to school?",
+            "Khalai làm gì trên đường đến trường?"
+          ],
+          "options": [
+            [
+              "She talks to plants",
+              "Bạn trò chuyện với cây cỏ"
+            ],
+            [
+              "She hides a clay pot",
+              "Bạn giấu bình đất sét"
+            ],
+            [
+              "She rides in a rocket",
+              "Bạn đi tên lửa"
+            ]
+          ],
+          "correct": 0,
+          "explanation": [
+            "Khalai talks to grass and flowers on her way to school.",
+            "Khalai trò chuyện với cỏ và hoa trên đường đến trường."
+          ]
+        },
+        {
+          "q": [
+            "Why does Khalai want big branches at school?",
+            "Vì sao Khalai muốn cây ở trường có cành lớn?"
+          ],
+          "options": [
+            [
+              "To keep all books hidden",
+              "Để giấu hết sách"
+            ],
+            [
+              "To make a glass slipper",
+              "Để làm giày thủy tinh"
+            ],
+            [
+              "To read under the shade",
+              "Để đọc sách dưới bóng mát"
+            ]
+          ],
+          "correct": 2,
+          "explanation": [
+            "Khalai asks for big branches so the children can read in the shade.",
+            "Khalai mong cây có cành lớn để các bạn đọc sách dưới bóng mát."
+          ]
+        },
+        {
+          "q": [
+            "What does Khalai decide when the oranges are still green?",
+            "Khalai quyết định gì khi cam vẫn còn xanh?"
+          ],
+          "options": [
+            [
+              "To throw away the tree",
+              "Vứt bỏ cây"
+            ],
+            [
+              "To visit the tree tomorrow",
+              "Đến thăm cây vào ngày mai"
+            ],
+            [
+              "To stop going to school",
+              "Ngừng đến trường"
+            ]
+          ],
+          "correct": 1,
+          "explanation": [
+            "Khalai says she will see the orange tree tomorrow.",
+            "Khalai nói sẽ gặp lại cây cam vào ngày mai."
+          ]
+        }
+      ]
+    }
+  },
+  "glossary": {
+    "admire": "ngắm nhìn và yêu thích",
+    "amount": "lượng",
+    "anger": "cơn giận",
+    "anyone's": "của bất kỳ ai",
+    "anywhere": "ở bất cứ đâu",
+    "appear": "xuất hiện",
+    "believes": "tin rằng",
+    "better": "tốt hơn; hay hơn",
+    "bit": "một chút; một phần nhỏ",
+    "bother": "làm phiền",
+    "brightly": "rực sáng",
+    "bumps": "va vào",
+    "called": "được gọi là",
+    "calmly": "một cách bình tĩnh",
+    "carrying": "mang; mang theo",
+    "circles": "những vòng tròn",
+    "classrooms": "các phòng học",
+    "climbs": "leo",
+    "closer": "gần hơn",
+    "continue": "tiếp tục",
+    "controlling": "kiểm soát",
+    "conversations": "những cuộc trò chuyện",
+    "cousins": "anh chị em họ; họ hàng trong bài",
+    "dances": "khiêu vũ",
+    "decides": "quyết định",
+    "difficulties": "những khó khăn",
+    "displays": "các khu hoặc vật trưng bày",
+    "drops": "rơi; rụng",
+    "effort": "công sức",
+    "else's": "của người khác",
+    "energy": "năng lượng",
+    "enjoyable": "thú vị; đem lại niềm vui",
+    "enjoying": "tận hưởng; yêu thích",
+    "eventually": "cuối cùng; rồi cũng",
+    "excited": "hào hứng",
+    "explores": "khám phá",
+    "facing": "đối diện",
+    "fallen": "đã rơi xuống",
+    "falling": "đang rơi",
+    "farming": "việc trồng trọt; làm nông",
+    "features": "đặc điểm",
+    "fill": "lấp đầy",
+    "final": "cuối cùng",
+    "fixes": "sửa được",
+    "fixing": "sửa chữa",
+    "floating": "đang nổi",
+    "folktale": "truyện dân gian",
+    "forming": "tạo thành",
+    "frightened": "sợ hãi",
+    "games": "các trò chơi",
+    "ghanaian": "thuộc Ghana",
+    "girl's": "của cô bé",
+    "glad": "vui mừng",
+    "glance": "cái nhìn lướt qua",
+    "grounds": "khuôn viên",
+    "guessed": "được đoán; đã đoán",
+    "handled": "bị cầm nắm",
+    "hoping": "hy vọng",
+    "however": "tuy nhiên",
+    "hurry": "sự vội vã; vội đi",
+    "hurting": "làm đau",
+    "hurts": "làm đau",
+    "indoors": "trong nhà",
+    "invented": "được bịa ra; được nghĩ ra",
+    "inventing": "bịa ra; nghĩ ra",
+    "joy": "niềm vui",
+    "joyful": "vui mừng",
+    "kinder": "tử tế hơn",
+    "knowing": "biết; hiểu rằng",
+    "known": "đã biết",
+    "labels": "ghi nhãn; ghi rõ",
+    "largest": "lớn nhất",
+    "less": "ít hơn; kém hơn",
+    "likes": "thích",
+    "listens": "lắng nghe",
+    "lit": "được thắp sáng",
+    "lonely": "cô đơn",
+    "losing": "làm mất",
+    "lovely": "êm ái; đáng yêu",
+    "lowers": "hạ xuống",
+    "man": "người đàn ông",
+    "manage": "xử lý",
+    "meeting": "cuộc gặp; gặp gỡ",
+    "messages": "các thông điệp",
+    "miss": "bỏ sót",
+    "nearest": "gần nhất",
+    "newly": "mới",
+    "nobita's": "của Nobita",
+    "online": "trên mạng",
+    "onwards": "tiếp về phía trước",
+    "outdoors": "ngoài trời",
+    "owners": "những người chủ",
+    "particular": "cụ thể; riêng biệt",
+    "picks": "nhặt; lấy",
+    "plenty": "nhiều khi đi với of",
+    "pouring": "đổ nước",
+    "printed": "được in",
+    "pulled": "bị kéo",
+    "recommended": "được khuyên; được hướng dẫn",
+    "remain": "vẫn còn",
+    "request": "lời đề nghị",
+    "roads": "những con đường",
+    "rose's": "của bông hồng",
+    "rushes": "vội đi; chạy vội",
+    "search": "cuộc tìm kiếm; tìm kiếm",
+    "seems": "có vẻ",
+    "silence": "sự im lặng",
+    "since": "kể từ",
+    "singer": "người hát",
+    "sings": "hát",
+    "sister's": "của chị hoặc em gái",
+    "solved": "đã giải quyết",
+    "soon": "chẳng mấy chốc",
+    "speaks": "nói",
+    "spreads": "lan ra",
+    "starting": "bắt đầu",
+    "sticks": "cành cây nhỏ; que",
+    "straight": "ngay khi đi với away; thẳng",
+    "suddenly": "đột nhiên",
+    "suggested": "đã đề xuất",
+    "sure": "chắc chắn",
+    "surprise": "sự ngạc nhiên",
+    "surroundings": "khung cảnh xung quanh",
+    "throws": "ném",
+    "ties": "buộc",
+    "tries": "thử",
+    "tucked": "được cài; được nhét gọn",
+    "until": "cho đến khi",
+    "upwards": "hướng lên trên",
+    "wandered": "đã đi lang thang",
+    "warning": "lời nhắc; lời cảnh báo",
+    "water's": "của mặt nước",
+    "weaving": "việc dệt vải",
+    "windows": "những cửa sổ",
+    "wish": "điều ước; ước muốn",
+    "world's": "của thế giới",
+    "worried": "lo lắng"
+  }
+}

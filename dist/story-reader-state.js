@@ -1,4 +1,4 @@
-import { oppositePairs } from "./story-picture-data.js?v=speech-20261130-r1";
+import { oppositePairs } from "./story-picture-data.js?v=kids-levels-20261130-r1";
 import { storyBooks } from "./story-content.js";
 const ids = new Set(
   storyBooks
@@ -26,7 +26,8 @@ export function sanitizeReaderProgress(raw = {}) {
   const out = {};
   if (!raw || typeof raw !== "object") return out;
   for (const [id, r] of Object.entries(raw)) {
-    if (!ids.has(id) || !r || typeof r !== "object") continue;
+    const baseId=id.replace(/~(?:a1|b1)$/,'');
+    if (!ids.has(baseId) || (id!==baseId&&!/~(?:a1|b1)$/.test(id)) || !r || typeof r !== "object") continue;
     const takes = {};
     for (const [key, t] of Object.entries(r.takes || {})) {
       if (
@@ -34,7 +35,7 @@ export function sanitizeReaderProgress(raw = {}) {
         !t ||
         typeof t.clip !== "string" ||
         !new RegExp(
-          "^reader-" + id + "-(?:p[0-9]{1,2}|retell)-[0-9]{13}/audio$",
+          "^reader-" + baseId + "-(?:p[0-9]{1,2}|retell)-[0-9]{13}/audio$",
         ).test(t.clip)
       )
         continue;
@@ -77,7 +78,8 @@ export function sanitizeReaderProgress(raw = {}) {
   }
   return out;
 }
-export function readerProgress(learning, id) {
+export function readerProgress(learning, id, level='a2') {
+  if(['a1','b1'].includes(level))id+='~'+level;
   learning.readers ??= {};
   return (learning.readers[id] ??= {
     page: 0,

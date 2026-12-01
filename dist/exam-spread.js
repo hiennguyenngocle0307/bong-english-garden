@@ -1,4 +1,4 @@
-import { examSpreadCrops, examWordBanks } from "./exam-spread-data.js?v=speech-20261130-r1";
+import { examSpreadCrops, examWordBanks } from "./exam-spread-data.js?v=kids-levels-20261130-r1";
 export const wantsExamSplit = (mode, part) =>
   mode === "listening"
     ? part === 2

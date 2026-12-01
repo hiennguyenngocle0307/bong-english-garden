@@ -1,9 +1,9 @@
 import {
   pictureScenes,
   oppositePairs,
-} from "./story-picture-data.js?v=speech-20261130-r1";
-import { pictureAnswer } from "./story-picture-state.js?v=speech-20261130-r1";
-import { oppositeArt } from "./story-opposite-art.js?v=speech-20261130-r1";
+} from "./story-picture-data.js?v=kids-levels-20261130-r1";
+import { pictureAnswer } from "./story-picture-state.js?v=kids-levels-20261130-r1";
+import { oppositeArt } from "./story-opposite-art.js?v=kids-levels-20261130-r1";
 export function createPictureActivities(ctx) {
   const e = ctx.escapeHTML,
     $ = (s) => document.querySelector(s);

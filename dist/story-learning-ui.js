@@ -1,7 +1,8 @@
-import { readerWords } from "./story-reader.js?v=speech-20261130-r1";
-import { lifePortraits } from "./life-portraits.js?v=speech-20261130-r1";
-import { storyAudio } from "./story-audio.js?v=speech-20261130-r1";
-import { readingScore } from "./story-learning.js?v=speech-20261130-r1";
+import {missionAudio} from './story-levels.js?v=kids-levels-20261130-r1';
+import { readerWords, readingSentences } from "./story-reader.js?v=kids-levels-20261130-r1";
+import { lifePortraits } from "./life-portraits.js?v=kids-levels-20261130-r1";
+import { storyAudio } from "./story-audio.js?v=kids-levels-20261130-r1";
+import { readingScore } from "./story-learning.js?v=kids-levels-20261130-r1";
 const e = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -13,19 +14,18 @@ const e = (s) =>
 const pair = (p, tag = "p", cls = "") =>
   `<${tag} class="story-en ${cls}" lang="en">${readerWords(p[0], { translation: p[1] })}</${tag}><${tag} class="story-vi ${cls}" lang="vi">${e(p[1])}</${tag}>`;
 export function storyAudioPanel(m) {
-  return `<section class="story-audio-panel"><div><b>♫ Truyện có file MP3</b><small>Giọng đọc tổng hợp · ${m.virtue ? "gồm truyện và bài học đức tính" : "English / Tiếng Việt"}</small></div><div class="story-audio-buttons">${[
+  const hasMp3=!!missionAudio(m,"en")||!!missionAudio(m,"vi");
+  return `<section class="story-audio-panel"><div><b>♫ Nghe truyện & bài học</b><small>${hasMp3?"MP3 khi có sẵn · nếu chưa có, thiết bị sẽ đọc bằng giọng tích hợp.":"Giọng đọc tích hợp trên thiết bị · không cần khóa API."} ${m.virtue ? "Gồm truyện và bài học đức tính" : "English / Tiếng Việt"}</small></div><div class="story-audio-buttons">${[
     "en",
     "vi",
   ]
     .map((lang) => {
-      const a = storyAudio[m.id + "-" + lang];
-      return a
-        ? `<button data-action="story-audio" data-mission="${m.id}" data-lang="${lang}">${lang === "en" ? "Nghe English" : "Nghe tiếng Việt"}</button><a href="${a.src}" download="${m.id}-${lang}.mp3">Tải MP3 ${lang.toUpperCase()}</a>`
-        : "";
+      const a = missionAudio(m,lang);
+      return `<button data-action="story-audio" data-mission="${m.id}" data-lang="${lang}">${lang === "en" ? "♫ Nghe English" : "♫ Nghe tiếng Việt"}</button>${a?`<a href="${a.src}" download="${m.id}-${lang}.mp3">Tải MP3 ${lang.toUpperCase()}</a>`:"<small>Đọc bằng giọng thiết bị</small>"}`;
     })
     .join(
       "",
-    )}</div><audio id="story-narration" src="${storyAudio[m.id + "-en"]?.src || ""}" controls preload="none" aria-label="Nghe truyện"></audio></section>`;
+    )}</div>${missionAudio(m,"en")?`<audio id="story-narration" src="${missionAudio(m,"en").src}" controls preload="none" aria-label="Nghe truyện"></audio>`:'<audio id="story-narration" hidden preload="none" aria-label="Nghe truyện"></audio>'}</section>`;
 }
 export function portraitCredit(m) {
   const p = lifePortraits[m.person];
@@ -37,18 +37,17 @@ export function renderLifeLesson(m, state, tab = "story", question = 0) {
   const r = state.learning.reading[m.id] || { answers: [], submitted: false },
     score = readingScore(state, m),
     q = m.reading[question];
+  const paragraphs=text=>m.level==='a1'?readingSentences(text):text.split("\n\n");
   let body = "";
   if (tab === "story")
-    body = `<div class="story-bilingual-pages"><article><h3 lang="en">A life to explore</h3>${m.story[0]
-      .split("\n\n")
+    body = `<div class="story-bilingual-pages"><article><h3 lang="en">A life to explore</h3>${paragraphs(m.story[0])
       .map(
         (s) =>
           `<p lang="en">${readerWords(s, { translation: m.story[1] })}</p>`,
       )
       .join(
         "",
-      )}</article><article><h3 lang="vi">Một cuộc đời để khám phá</h3>${m.story[1]
-      .split("\n\n")
+      )}</article><article><h3 lang="vi">Một cuộc đời để khám phá</h3>${paragraphs(m.story[1])
       .map((s) => `<p lang="vi">${e(s)}</p>`)
       .join(
         "",
@@ -68,4 +67,4 @@ export function renderLifeLesson(m, state, tab = "story", question = 0) {
     )
     .join("")}</nav>${tab === "story" ? storyAudioPanel(m) : ""}${body}</div>`;
 }
-export { renderSpelling } from "./story-spelling-ui.js?v=speech-20261130-r1";
+export { renderSpelling } from "./story-spelling-ui.js?v=kids-levels-20261130-r1";

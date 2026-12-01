@@ -1,6 +1,6 @@
-import { sanitizePictureProgress } from "./story-picture-state.js?v=speech-20261130-r1";
-import { sanitizeReaderProgress } from "./story-reader-state.js?v=speech-20261130-r1";
-import { flashcardIllustration } from "./flashcard-art.js?v=speech-20261130-r1";
+import { sanitizePictureProgress } from "./story-picture-state.js?v=kids-levels-20261130-r1";
+import { sanitizeReaderProgress } from "./story-reader-state.js?v=kids-levels-20261130-r1";
+import { flashcardIllustration } from "./flashcard-art.js?v=kids-levels-20261130-r1";
 export const spellingScenes = [
   [
     "kitchen",
@@ -114,6 +114,7 @@ export function sanitizeLearning(raw = {}) {
     };
   }
   return {
+    storyLevel: ["a1","a2","b1"].includes(raw.storyLevel) ? raw.storyLevel : "a1",
     spelling,
     reading,
     readers: sanitizeReaderProgress(raw.readers),
