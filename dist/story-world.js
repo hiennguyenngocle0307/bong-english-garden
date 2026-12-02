@@ -1,5 +1,5 @@
-import {storyLevel,levelControl,missionForLevel,missionAudio,missionNarration} from './story-levels.js?v=kids-levels-20261130-r1';
-import {questLevelContent} from './story-level-content.js?v=kids-levels-20261130-r1';
+import {storyLevel,levelControl,missionForLevel,missionAudio,missionNarration} from './story-levels.js?v=rapunzel-reader-20261202-r1';
+import {questLevelContent} from './story-level-content.js?v=rapunzel-reader-20261202-r1';
 import {readerProgress} from './story-reader-state.js?v=kids-levels-20261130-r1';
 import {createLiveSpeech,speechNotice} from './live-speech.js';
 import {speechFeedbackHTML} from './speech-feedback.js';
@@ -8,7 +8,7 @@ import {
   readerWords,
   readingSentences,
   readerEditions,
-} from "./story-reader.js?v=fairy-storybook-20261201-r1";
+} from "./story-reader.js?v=fairy-storybook-20261202-r1";
 import { createPictureActivities } from "./story-picture-activities.js?v=opposites-150-20261201-r1";
 import {
   blockStoryAvatar,

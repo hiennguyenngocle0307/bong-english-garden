@@ -1,5 +1,5 @@
-import {readerLevelContent,questLevelContent} from './story-level-content.js?v=snow-white-reader-20261201-r1';
-import {storyLevelAudio} from './story-level-audio.js?v=snow-white-reader-20261201-r1';
+import {readerLevelContent,questLevelContent} from './story-level-content.js?v=rapunzel-reader-20261202-r1';
+import {storyLevelAudio} from './story-level-audio.js?v=rapunzel-reader-20261202-r1';
 import {storyAudio} from './story-audio.js';
 export const storyLevels = [
   {id:'a1',name:'A1 · Dễ',description:'Câu ngắn · nghe và nói từng ý'},

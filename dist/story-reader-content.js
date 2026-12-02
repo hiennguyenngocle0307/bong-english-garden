@@ -58,6 +58,27 @@ export const storyEditions = {
       question("What helps Snow White wake up?", "Điều gì giúp Bạch Tuyết tỉnh dậy?", [["Her friends stay and help", "Các bạn ở bên và giúp cô"], ["The Queen hides the cottage", "Hoàng hậu giấu ngôi nhà"], ["The dwarfs leave", "Các chú lùn rời đi"]], 0, "Her friends stay near her, and the spell ends.", "Các bạn ở bên cô và lời nguyền được hóa giải."),
     ],
   },
+  rapunzel: {
+    title: ["Rapunzel Beyond the Tower", "Rapunzel bước ra khỏi ngọn tháp"], colour: "#B975F2",
+    pages: [
+      page("Rapunzel grows up in a tower with no door. Gothel keeps her there, but Rapunzel dreams of discovering the world outside.", "Rapunzel lớn lên trong ngọn tháp không có cửa. Gothel giữ cô ở đó, nhưng Rapunzel mơ khám phá thế giới bên ngoài.", "rapunzel", "tower", "ngọn tháp"),
+      page("Rapunzel has very long hair and loves to sing by the window. A prince hears her song and asks to visit.", "Rapunzel có mái tóc rất dài và thích hát bên cửa sổ. Một hoàng tử nghe tiếng hát và xin đến thăm.", "rapunzel", "window", "cửa sổ"),
+      page("Rapunzel lets down her hair so the prince can climb up. They talk about the world and plan to leave the tower together.", "Rapunzel thả tóc xuống để hoàng tử leo lên. Họ trò chuyện về thế giới và lên kế hoạch cùng rời ngọn tháp.", "rapunzel", "plan", "kế hoạch"),
+      page("Gothel discovers their plan and takes Rapunzel far away. Rapunzel keeps singing, and the prince travels through the land to find her.", "Gothel phát hiện kế hoạch và đưa Rapunzel đi xa. Rapunzel vẫn hát, còn hoàng tử đi khắp miền đất để tìm cô.", "rapunzel", "find", "tìm thấy"),
+      page("One day, the prince hears a familiar song. He follows the sound and finds Rapunzel, who is free from the tower at last.", "Một ngày, hoàng tử nghe bài hát quen thuộc. Chàng đi theo tiếng hát và tìm thấy Rapunzel, người cuối cùng đã thoát khỏi ngọn tháp.", "rapunzel", "free", "tự do"),
+      { ...page("Rapunzel chooses to travel with her friend and build a new home. Now she can open her own door and explore.", "Rapunzel chọn đi cùng bạn và xây mái nhà mới. Giờ cô có thể tự mở cửa nhà mình và khám phá.", "rapunzel", "explore", "khám phá"), dialogue: [
+        { speaker: ["The Prince", "Hoàng tử"], en: "Would you like to explore the garden?", vi: "Bạn muốn khám phá khu vườn không?" },
+        { speaker: ["Rapunzel", "Rapunzel"], en: "Yes. I want to see the flowers.", vi: "Có. Mình muốn ngắm những bông hoa." },
+        { speaker: ["The Prince", "Hoàng tử"], en: "Which path shall we choose?", vi: "Chúng ta nên chọn lối nào?" },
+        { speaker: ["Rapunzel", "Rapunzel"], en: "The sunny path by the pond.", vi: "Lối ngập nắng cạnh ao nhé." },
+      ] },
+    ],
+    questions: [
+      question("What does Rapunzel want?", "Rapunzel muốn điều gì?", [["To stay alone forever", "Ở một mình mãi mãi"], ["To hide every window", "Che mọi cửa sổ"], ["To explore the outside world", "Khám phá thế giới bên ngoài"]], 2, "Rapunzel dreams of discovering the world outside her tower.", "Rapunzel mơ khám phá thế giới bên ngoài ngọn tháp."),
+      question("How does the prince find Rapunzel again?", "Hoàng tử tìm lại Rapunzel bằng cách nào?", [["He follows a carriage", "Chàng đi theo xe ngựa"], ["He hears her song", "Chàng nghe tiếng hát của cô"], ["He reads a menu", "Chàng đọc thực đơn"]], 1, "The prince hears Rapunzel singing and follows the sound.", "Hoàng tử nghe Rapunzel hát và đi theo tiếng hát."),
+      question("What changes for Rapunzel at the end?", "Điều gì thay đổi với Rapunzel ở cuối truyện?", [["She can choose and explore", "Cô được lựa chọn và khám phá"], ["She loses every friend", "Cô mất mọi người bạn"], ["She must close every door", "Cô phải đóng mọi cửa"]], 0, "Rapunzel is free to choose a new home and explore.", "Rapunzel được tự do chọn nhà mới và khám phá."),
+    ],
+  },
   "sleeping-beauty": {
     title: ["Aurora and the Waking Castle", "Aurora và lâu đài thức giấc"], colour: "#F17CC2",
     pages: [
@@ -296,6 +317,14 @@ const fairyPagePanels = {
     ["5. Aurora Wakes 🌤️", "5. Aurora tỉnh giấc", "The spell ends. Aurora wakes, and her friends welcome her.", "Phép thuật kết thúc. Aurora tỉnh giấc, các bạn vui mừng đón cô.", [["wakes", "tỉnh giấc"], ["welcome", "chào đón"]]],
     ["6. A Kingdom in Bloom 🌷", "6. Vương quốc nở hoa", "Aurora and her friends explore the sunny garden together.", "Aurora và các bạn cùng khám phá khu vườn ngập nắng.", [["kingdom", "vương quốc"], ["garden", "khu vườn"]]],
   ],
+  rapunzel: [
+    ["1. A Tower with No Door 🏰", "1. Ngọn tháp không có cửa", "Rapunzel lives high in a tower and dreams of the world beyond it.", "Rapunzel sống trên cao trong ngọn tháp và mơ về thế giới bên ngoài.", [["tower", "ngọn tháp"], ["world", "thế giới"]]],
+    ["2. A Song by the Window 🎵", "2. Bài hát bên cửa sổ", "Rapunzel sings by the window, and a prince hears her song.", "Rapunzel hát bên cửa sổ, và hoàng tử nghe thấy tiếng hát.", [["window", "cửa sổ"], ["song", "bài hát"]]],
+    ["3. The Golden Hair Ladder 🌟", "3. Chiếc thang tóc vàng", "Rapunzel lets down her long hair so her friend can climb up and talk.", "Rapunzel thả mái tóc dài để người bạn leo lên và trò chuyện.", [["hair", "tóc"], ["plan", "kế hoạch"]]],
+    ["4. A Long Search 🧭", "4. Cuộc tìm kiếm dài", "Gothel takes Rapunzel far away. The prince follows a path to find her.", "Gothel đưa Rapunzel đi xa. Hoàng tử lần theo lối đi để tìm cô.", [["find", "tìm thấy"], ["path", "lối đi"]]],
+    ["5. A Familiar Song 🎶", "5. Bài hát quen thuộc", "The prince hears Rapunzel sing again. The friends find each other.", "Hoàng tử lại nghe Rapunzel hát. Hai người bạn tìm thấy nhau.", [["familiar", "quen thuộc"], ["free", "tự do"]]],
+    ["6. A Door of Her Own 🌷", "6. Cánh cửa của riêng mình", "Rapunzel chooses a new home and opens its door to explore.", "Rapunzel chọn ngôi nhà mới và mở cửa để khám phá.", [["choose", "lựa chọn"], ["explore", "khám phá"]]],
+  ],
 };
 for (const [storyId, panels] of Object.entries(fairyPagePanels)) {
   storyEditions[storyId].pages.forEach((pg, index) => {
@@ -304,7 +333,7 @@ for (const [storyId, panels] of Object.entries(fairyPagePanels)) {
       sectionTitle: [title, titleVi],
       image: `assets/fairy-stories/${storyId}-page-${index + 1}.svg`,
       imageAlt: [alt, altVi],
-      storyCharacter: storyId === "rose-castle" ? "Belle & Beast" : storyId === "cinderella" ? "Cinderella & Fairy Godmother" : "Aurora & the Fairies",
+      storyCharacter: storyId === "rose-castle" ? "Belle & Beast" : storyId === "cinderella" ? "Cinderella & Fairy Godmother" : storyId === "rapunzel" ? "Rapunzel & a Friend" : "Aurora & the Fairies",
       vocabulary,
     });
   });

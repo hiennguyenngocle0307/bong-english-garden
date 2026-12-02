@@ -380,6 +380,135 @@ export const readerLevelContent = {
     }
    ]
   },
+  "rapunzel": {
+   "pages": [
+    {
+     "en": "Rapunzel lives in a tall tower. There is no door here. Gothel keeps her far from everyone.",
+     "vi": "Rapunzel sống trong tháp cao. Ở đây không có cửa ra vào. Gothel giữ cô xa mọi người.",
+     "key": [
+      "tower",
+      "ngọn tháp"
+     ]
+    },
+    {
+     "en": "Rapunzel sings by her window. A prince hears her lovely song. He asks to visit her.",
+     "vi": "Rapunzel hát bên cửa sổ. Hoàng tử nghe bài hát êm ái. Chàng xin đến thăm cô.",
+     "key": [
+      "song",
+      "bài hát"
+     ]
+    },
+    {
+     "en": "She lets her long hair down. The prince climbs up to her. They plan to leave together.",
+     "vi": "Cô thả mái tóc dài xuống. Hoàng tử leo lên chỗ cô. Họ định cùng rời đi.",
+     "key": [
+      "hair",
+      "tóc"
+     ]
+    },
+    {
+     "en": "Gothel learns about their plan. She takes Rapunzel far away. The prince goes to find her.",
+     "vi": "Gothel biết kế hoạch của họ. Bà đưa Rapunzel đi xa. Hoàng tử lên đường tìm cô.",
+     "key": [
+      "find",
+      "tìm"
+     ]
+    },
+    {
+     "en": "The prince hears Rapunzel sing again. He follows her familiar song. At last the friends meet again.",
+     "vi": "Hoàng tử lại nghe Rapunzel hát. Chàng đi theo bài hát quen. Cuối cùng hai bạn gặp lại.",
+     "key": [
+      "friends",
+      "những người bạn"
+     ]
+    },
+    {
+     "en": "Rapunzel can leave the tower now. She chooses a new home. She opens her door and explores.",
+     "vi": "Giờ Rapunzel có thể rời tháp. Cô chọn nhà mới. Cô mở cửa và khám phá.",
+     "key": [
+      "door",
+      "cánh cửa"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "q": [
+      "What does Rapunzel want?",
+      "Rapunzel muốn gì?"
+     ],
+     "options": [
+      [
+       "To stay alone",
+       "Ở một mình"
+      ],
+      [
+       "To hide the windows",
+       "Che cửa sổ"
+      ],
+      [
+       "To see the outside world",
+       "Xem thế giới ngoài kia"
+      ]
+     ],
+     "correct": 2,
+     "explanation": [
+      "She wants to leave her tower.",
+      "Cô muốn rời tháp."
+     ]
+    },
+    {
+     "q": [
+      "What helps the prince find her?",
+      "Điều gì giúp hoàng tử tìm cô?"
+     ],
+     "options": [
+      [
+       "A horse and carriage",
+       "Ngựa và xe"
+      ],
+      [
+       "Her familiar song",
+       "Bài hát quen của cô"
+      ],
+      [
+       "A dinner menu",
+       "Thực đơn bữa tối"
+      ]
+     ],
+     "correct": 1,
+     "explanation": [
+      "He hears her song again.",
+      "Chàng lại nghe bài hát của cô."
+     ]
+    },
+    {
+     "q": [
+      "What can Rapunzel do now?",
+      "Giờ Rapunzel có thể làm gì?"
+     ],
+     "options": [
+      [
+       "Choose and see new places",
+       "Lựa chọn và xem nơi mới"
+      ],
+      [
+       "Lose all her friends",
+       "Mất hết bạn"
+      ],
+      [
+       "Close every door",
+       "Đóng mọi cửa"
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "She can choose her own home.",
+      "Cô có thể tự chọn nhà mình."
+     ]
+    }
+   ]
+  },
   "sleeping-beauty": {
    "pages": [
     {
@@ -2450,6 +2579,135 @@ export const readerLevelContent = {
      "explanation": [
       "Snow White wakes and chooses a safe new beginning.",
       "Bạch Tuyết tỉnh dậy và chọn một khởi đầu an toàn mới."
+     ]
+    }
+   ]
+  },
+  "rapunzel": {
+   "pages": [
+    {
+     "en": "Rapunzel grows up in a tall tower without a door, while Gothel keeps her away from other people. She can see the world through her window, but she dreams of discovering its roads and villages herself.",
+     "vi": "Rapunzel lớn lên trong tháp cao không có cửa ra vào, còn Gothel giữ cô xa mọi người. Cô nhìn thế giới qua cửa sổ nhưng mơ tự khám phá những con đường và làng xóm.",
+     "key": [
+      "window",
+      "cửa sổ"
+     ]
+    },
+    {
+     "en": "Rapunzel often sings beside the window because music makes the lonely tower feel less quiet. A prince hears her voice from below and asks to visit, giving her someone new to talk with about the outside world.",
+     "vi": "Rapunzel thường hát bên cửa sổ vì âm nhạc khiến tháp cô đơn bớt lặng. Hoàng tử nghe tiếng cô từ dưới và xin thăm, cho cô một người mới trò chuyện về thế giới ngoài kia.",
+     "key": [
+      "voice",
+      "giọng nói; tiếng hát"
+     ]
+    },
+    {
+     "en": "When Rapunzel lowers her very long hair, the prince climbs up so they can speak together. Their conversations lead to a plan to leave the tower, because Rapunzel wants to choose a different life beyond its walls.",
+     "vi": "Khi Rapunzel thả tóc rất dài xuống, hoàng tử leo lên để trò chuyện. Những cuộc nói chuyện dẫn đến kế hoạch rời tháp vì cô muốn chọn cuộc sống khác bên ngoài các bức tường.",
+     "key": [
+      "plan",
+      "kế hoạch"
+     ]
+    },
+    {
+     "en": "Gothel discovers their plan and takes Rapunzel far away, but she cannot make Rapunzel forget her wish for freedom. While Rapunzel keeps singing in her new surroundings, the prince travels from place to place looking for her.",
+     "vi": "Gothel phát hiện kế hoạch và đưa Rapunzel đi xa, nhưng không thể khiến cô quên mong muốn tự do. Khi Rapunzel vẫn hát ở nơi mới, hoàng tử đi từ nơi này sang nơi khác tìm cô.",
+     "key": [
+      "freedom",
+      "sự tự do"
+     ]
+    },
+    {
+     "en": "One day the prince hears a song that he knows very well, although he cannot yet see its singer. He follows the familiar sound until he finds Rapunzel, and their long search ends in a joyful meeting.",
+     "vi": "Một ngày hoàng tử nghe bài hát rất quen, dù chưa thấy người hát. Chàng đi theo âm thanh quen đến khi tìm được Rapunzel, và cuộc tìm kiếm dài kết thúc bằng buổi gặp vui mừng.",
+     "key": [
+      "familiar",
+      "quen thuộc"
+     ]
+    },
+    {
+     "en": "Rapunzel chooses to travel with her friend and make a new home, where she can decide when to open the door. After so many days inside the tower, she is ready to ask questions and explore freely.",
+     "vi": "Rapunzel chọn đi cùng bạn và tạo nhà mới, nơi cô tự quyết lúc mở cửa. Sau bao ngày trong tháp, cô sẵn sàng hỏi và tự do khám phá.",
+     "key": [
+      "freely",
+      "một cách tự do"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "q": [
+      "What does Rapunzel want?",
+      "Rapunzel muốn điều gì?"
+     ],
+     "options": [
+      [
+       "To stay alone forever",
+       "Ở một mình mãi mãi"
+      ],
+      [
+       "To hide every window",
+       "Che mọi cửa sổ"
+      ],
+      [
+       "To explore the outside world",
+       "Khám phá thế giới bên ngoài"
+      ]
+     ],
+     "correct": 2,
+     "explanation": [
+      "Rapunzel dreams of discovering the world outside her tower.",
+      "Rapunzel mơ khám phá thế giới bên ngoài ngọn tháp."
+     ]
+    },
+    {
+     "q": [
+      "How does the prince find Rapunzel again?",
+      "Hoàng tử tìm lại Rapunzel bằng cách nào?"
+     ],
+     "options": [
+      [
+       "He follows a carriage",
+       "Chàng đi theo xe ngựa"
+      ],
+      [
+       "He hears her song",
+       "Chàng nghe tiếng hát của cô"
+      ],
+      [
+       "He reads a menu",
+       "Chàng đọc thực đơn"
+      ]
+     ],
+     "correct": 1,
+     "explanation": [
+      "The prince hears Rapunzel singing and follows the sound.",
+      "Hoàng tử nghe Rapunzel hát và đi theo tiếng hát."
+     ]
+    },
+    {
+     "q": [
+      "What changes for Rapunzel at the end?",
+      "Điều gì thay đổi với Rapunzel ở cuối truyện?"
+     ],
+     "options": [
+      [
+       "She can choose and explore",
+       "Cô được lựa chọn và khám phá"
+      ],
+      [
+       "She loses every friend",
+       "Cô mất mọi người bạn"
+      ],
+      [
+       "She must close every door",
+       "Cô phải đóng mọi cánh cửa"
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "Rapunzel is free to choose a new home and explore.",
+      "Rapunzel được tự do chọn nhà mới và khám phá."
      ]
     }
    ]

@@ -1,6 +1,6 @@
-import {storyLevel,levelControl,readerForLevel,missionForLevel,missionAudio} from './story-levels.js?v=snow-white-reader-20261201-r1';
-import {storyLevelAudio} from './story-level-audio.js?v=snow-white-reader-20261201-r1';
-import {levelGlossary} from './story-level-content.js?v=snow-white-reader-20261201-r1';
+import {storyLevel,levelControl,readerForLevel,missionForLevel,missionAudio} from './story-levels.js?v=rapunzel-reader-20261202-r1';
+import {storyLevelAudio} from './story-level-audio.js?v=rapunzel-reader-20261202-r1';
+import {levelGlossary} from './story-level-content.js?v=rapunzel-reader-20261202-r1';
 import { extraReaderGlossary } from "./story-extra-glossary.js?v=kids-levels-20261130-r1";
 import { oppositeGlossary } from "./story-opposites.js?v=kids-levels-20261130-r1";
 import { extendedOppositeGlossary } from "./story-opposites-extra.js?v=opposites-150-20261201-r1";
@@ -11,7 +11,7 @@ import {
 import {
   storyEditions,
   readerGlossary,
-} from "./story-reader-content.js?v=fairy-storybook-20261201-r2";
+} from "./story-reader-content.js?v=fairy-storybook-20261202-r1";
 import { storyReaderAudio } from "./story-reader-audio.js?v=fairy-storybook-20261201-r1";
 import { storyAudio } from "./story-audio.js";
 import { readerProgress } from "./story-reader-state.js?v=kids-levels-20261130-r1";
@@ -221,6 +221,7 @@ export function createStoryReader(ctx) {
     const icons = {
       ivy: "🌿", gate: "🚪", key: "🗝️", path: "🪨", dew: "💧", rose: "🌹", petal: "🌸", bee: "🐝", nectar: "🍯", fountain: "⛲", bloom: "🌷", castle: "🏰", mirror: "🪞", princess: "👸", queen: "👑", huntsman: "🏹", dwarfs: "⛏️", miners: "⛏️", mountain: "⛰️", apple: "🍎", sleep: "😴", prince: "🤴", horse: "🐎", woke: "🌤️",
       woods: "🌲", forest: "🌲", house: "🏡", cottage: "🏡", bear: "🐻", bears: "🐻", porridge: "🥣", bowl: "🥣", bed: "🛏️", garden: "🌼",
+      tower: "🏰", window: "🪟", song: "🎵", hair: "💇", plan: "🗺️", find: "🧭", free: "🕊️", familiar: "🎶", choose: "✨", explore: "🔎", path: "🛤️",
       dinosaur: "🦕", footprints: "🐾", ocean: "🌊", planet: "🪐", star: "⭐", doraemon: "🔵", friendship: "🤝",
     };
     return icons[String(word).toLowerCase()] || "✨";

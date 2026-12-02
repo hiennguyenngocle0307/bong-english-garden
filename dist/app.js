@@ -3,7 +3,7 @@ import {createPhoneApp} from './phone-app.js?v=realms-mp3-20261129';
 import {createParentReports} from './parent-reports.js';
 import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
-import {createStoryWorld} from './story-world.js?v=fairy-world-expansion-20261201-r1';
+import {createStoryWorld} from './story-world.js?v=rapunzel-reader-20261202-r1';
 import {sanitizeStoryState} from './story-state.js?v=fairy-secret-garden-20261201-r1';
 import {createPrincessWorld} from './princess-world.js?v=world-expansion-20261201-r1';
 import {createPrincessSalon} from './princess-salon.js';
