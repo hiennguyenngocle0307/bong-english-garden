@@ -119,7 +119,7 @@ export function createStoryReader(ctx) {
   function open({ book, mission = null, custom = null, onClose = null }) {
     leave();
     opening = {book,mission,custom,onClose};
-    const level=storyLevel(ctx.state().learning);
+    const level=book?.realm === "fairy" ? "a1" : storyLevel(ctx.state().learning);
     speed=level==='a1'?.85:1;
     currentBook = book;
     returnTo = onClose;
@@ -205,7 +205,7 @@ export function createStoryReader(ctx) {
       content = `<div class="reader-page-heading"><span>GIỌNG KỂ CỦA BÔNG</span><button data-action="reader-recall" aria-pressed="${recall}">${recall ? "Xem chữ để đọc theo" : "Ẩn chữ · nhớ và kể lại"}</button></div><h2>${recall ? "Con nhớ điều gì?" : "Cô đọc trước, con đọc sau"}</h2>${recall ? `<div class="reader-memory-cues"><span>Who? · Ai?</span><span>Where? · Ở đâu?</span><span>${source.level==='a1'?'What? · Có gì?':'What happened? · Chuyện gì?'}</span></div><p>${source.level==='a1'?'Nhìn tranh và nói 1–2 câu ngắn bằng tiếng Anh. Con được nhìn gợi ý khi cần.':source.level==='b1'?'Nhìn tranh và kể 3–5 câu. Con thêm một lý do hoặc điều mình nghĩ nếu làm được.':'Nhìn tranh và kể 2–4 câu bằng tiếng Anh. Con được dùng lời của mình.'}</p><button data-action="reader-reveal">${reveal ? "Giấu" : "Xem"} gợi ý</button>${reveal ? textPage() : ""}` : textPage()}<div class="reader-record-controls"><button data-action="reader-listen" ${recording ? "disabled" : ""}>♫ Nghe mẫu</button><button class="story-primary" data-action="reader-record" ${recording ? "disabled" : ""}>🎙 ${p.takes[recall ? "retell" : "p" + p.page] ? "Thu lại" : "Ghi âm"}</button><button data-action="reader-stop" ${recording ? "" : "disabled"}>■ Dừng</button><span id="reader-record-clock">Tối đa 3 phút</span></div><p id="reader-status" class="reader-feedback" role="status">${e(status || "Con nghe mẫu, đọc to và nghe lại giọng mình nhé.")}</p><div id="reader-playback"></div>${transcriptHTML()}<details class="reader-own"><summary>Con gõ lời kể của riêng mình</summary><textarea id="reader-own-text" maxlength="700" rows="3" aria-label="Lời kể của Bông">${e(p.own)}</textarea></details><small class="reader-small">Bản thu lưu trên thiết bị. Đây là luyện đọc và ghi nhớ; không tự suy ra điểm phát âm.</small>`;
     ctx.layer(
       source.title[1],
-      `<section class="storybook-reader" data-reading-mode="${e(p.mode)}" style="--reader-colour:${e(source.colour || "#8647cc")};--reader-ink:${readerInk(source.colour || "#8647cc")}">${source.managedLevels?levelControl('reader-level',source.level,recording):''}<nav class="reader-tasks" aria-label="Chuyển hoạt động">${[
+      `<section class="storybook-reader ${currentBook?.realm === "fairy" ? "fairy-picture-book" : ""}" data-reading-mode="${e(p.mode)}" data-story-id="${e(source.id)}" style="--reader-colour:${e(source.colour || "#8647cc")};--reader-ink:${readerInk(source.colour || "#8647cc")}">${source.managedLevels?(currentBook?.realm === "fairy"?'<div class="reader-fairy-easy">🌱 Truyện mức dễ · Mẹ đọc cùng Bông</div>':levelControl('reader-level',source.level,recording)):''}<nav class="reader-tasks" aria-label="Chuyển hoạt động">${[
         ["read", "📖 Đọc & nghe"],
         ["quiz", "✦ Nhớ ý chính"],
         ["echo", "🎙 Con kể lại"],
@@ -374,6 +374,9 @@ export function createStoryReader(ctx) {
       return;
     }
     const p = progress();
+    if(name==='reader-level'&&currentBook?.realm==='fairy'){
+      ctx.toast('Mẹ đang để truyện cổ tích ở mức câu ngắn, dễ đọc nhé.');return;
+    }
     if(name==='reader-level'&&source.managedLevels&&['a1','a2','b1'].includes(b.dataset.level)){
       const next=opening;ctx.state().learning.storyLevel=b.dataset.level;save();ctx.levelChanged?.(b.dataset.level);open(next);return;
     }
