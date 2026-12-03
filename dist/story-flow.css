@@ -107,3 +107,15 @@
  .story-realm-gate p{font-size:.72rem}
  .story-realm-gate b{padding:7px 9px;font-size:.72rem}
 }
+
+
+/* Make illustrated realms richer and keep movement on the right for thumb access. */
+.story-map-board>.story-map-art{filter:saturate(1.34) contrast(1.08) brightness(1.02)}
+.story-map{background:radial-gradient(ellipse at 45% 35%,#fff3bd 0%,#82d9e8 45%,#58ba91 100%)}
+.story-map:after{background:linear-gradient(180deg,#142f4f08 0%,transparent 25%,transparent 72%,#163c5a2b 100%);box-shadow:inset 0 0 75px #23436c25}
+.story-touch-pad{left:auto!important;right:18px!important;bottom:60px;filter:drop-shadow(0 5px 9px #1e416655)}
+.story-touch-pad button{background:#fff9e8f5;border:2px solid #fff;box-shadow:0 4px 0 #be9b5d99;color:#3f6380}
+.story-app .story-interact{left:18px;right:auto!important;bottom:62px}
+.story-atlas{filter:saturate(1.16) contrast(1.04)}
+@media(max-width:780px){.story-touch-pad{right:12px!important;left:auto!important;bottom:52px}.story-app .story-interact{left:12px;right:auto!important;bottom:52px}}
+@media(max-width:600px){.story-touch-pad{right:7px!important;left:auto!important;bottom:44px}.story-app .story-interact{left:7px;right:auto!important;bottom:44px;max-width:45vw}}
