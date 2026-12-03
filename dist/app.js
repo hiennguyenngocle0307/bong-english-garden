@@ -3,7 +3,7 @@ import {createPhoneApp} from './phone-app.js?v=realms-mp3-20261129';
 import {createParentReports} from './parent-reports.js';
 import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
-import {createStoryWorld} from './story-world.js?v=fairy-storybook-20261204-r1';
+import {createStoryWorld} from './story-world.js?v=fairy-art-refresh-20261204-r2';
 import {sanitizeStoryState} from './story-state.js?v=fairy-storybook-20261204-r1';
 import {createStoryRounds,roundsSummary} from './story-rounds.js?v=fairy-island-art-20261203-r1';
 import {characterSVG} from './story-rounds-art.js?v=rounds-20261205-r1';

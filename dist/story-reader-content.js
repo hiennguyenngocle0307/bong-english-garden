@@ -366,7 +366,19 @@ const fairyPagePanels = {
     ["6. The Castle for Every Friend 🎉", "6. Lâu đài dành cho mọi người", "Bông guides her friends through their finished castle, built with shared ideas and patience.", "Bông dẫn bạn bè tham quan lâu đài hoàn thành nhờ ý tưởng chung và sự kiên nhẫn.", [["patient", "kiên nhẫn"], ["share", "chia sẻ"]]],
   ],
 };
-const generatedFairyArtStories = new Set(["elsa-palace", "pocahontas-river", "princess-home", "bong-castle"]);
+const generatedFairyArtStories = new Set([
+  "rose-castle",
+  "secret-garden",
+  "goldilocks-garden",
+  "cinderella",
+  "snow-white",
+  "rapunzel",
+  "sleeping-beauty",
+  "elsa-palace",
+  "pocahontas-river",
+  "princess-home",
+  "bong-castle",
+]);
 for (const [storyId, panels] of Object.entries(fairyPagePanels)) {
   storyEditions[storyId].pages.forEach((pg, index) => {
     const [title, titleVi, alt, altVi, vocabulary] = panels[index];
@@ -374,9 +386,7 @@ for (const [storyId, panels] of Object.entries(fairyPagePanels)) {
       sectionTitle: [title, titleVi],
       image: generatedFairyArtStories.has(storyId)
         ? `assets/fairy-stories/${storyId}-page-${index + 1}.webp`
-        : storyId === "secret-garden"
-          ? `assets/secret-garden/page-${index + 1}.svg`
-          : `assets/fairy-stories/${storyId}-page-${index + 1}.svg`,
+        : `assets/fairy-stories/${storyId}-page-${index + 1}.svg`,
       imageAlt: [alt, altVi],
       storyCharacter: ({
         "rose-castle": "Belle & Beast",

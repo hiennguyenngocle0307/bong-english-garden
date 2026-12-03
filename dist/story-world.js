@@ -10,7 +10,7 @@ import {
   readerWords,
   readingSentences,
   readerEditions,
-} from "./story-reader.js?v=fairy-storybook-20261204-r1";
+} from "./story-reader.js?v=fairy-art-refresh-20261204-r2";
 import { createPictureActivities } from "./story-picture-activities.js?v=opposites-150-20261201-r1";
 import {
   blockStoryAvatar,
@@ -45,7 +45,7 @@ import {
   storyCompanionArt,
   storyMapArt,
   storyPoints,
-} from "./story-art.js?v=bong-world-20261204-r1";
+} from "./story-art.js?v=fairy-art-refresh-20261204-r2";
 import {
   sceneSpec,
   storyCastleArt,

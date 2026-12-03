@@ -11,14 +11,37 @@ import {
 const star = (x, y, s, c = "#f8d776") =>
   `<path d="m${x} ${y - s} ${s * 0.3} ${s * 0.65} ${s * 0.7} ${s * 0.08}-${s * 0.5} ${s * 0.45} ${s * 0.14} ${s * 0.75}-${s * 0.64}-${s * 0.36}-${s * 0.64} ${s * 0.36} ${s * 0.14}-${s * 0.75}-${s * 0.5}-${s * 0.45} ${s * 0.7}-${s * 0.08}z" fill="${c}"/>`;
 export function storyCompanionArt(id, custom = []) {
+  const buddy = [...storyCompanions, ...custom].find((c) => c.id === id),
+    c = buddy || storyCompanions[0],
+    f = c.colour;
+  const companionSprites = {
+    fairy: "fairy",
+    robot: "robot",
+    cat: "cat",
+    fox: "fox",
+    lizard: "lizard",
+    mammoth: "mammoth",
+    beast: "bear",
+    cup: "cup",
+    candle: "candle",
+    clock: "clock",
+    snowman: "snowman",
+  };
+  const characterSprites = {
+    luna: "fairy",
+    "fairy-godmother": "fairy",
+    beast: "bear",
+    chip: "cup",
+    "mrs-potts": "cup",
+    lumiere: "candle",
+    cogsworth: "clock",
+    olaf: "snowman",
+  };
+  const sprite = characterSprites[id] || (buddy && companionSprites[buddy.kind]);
+  if (sprite && !["doraemon"].includes(id))
+    return `<svg class="story-3d-buddy cast-${id}" viewBox="0 0 100 100" aria-hidden="true"><image href="assets/story-companions/${sprite}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice"/></svg>`;
   const distinctive = castPortrait(id);
   if (distinctive) return distinctive;
-  const c =
-      [...storyCompanions, ...custom].find((c) => c.id === id) ||
-      storyCompanions[0],
-    f = c.colour;
-  if (c.kind === "robot" && c.id !== "doraemon")
-    return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="140" rx="35" ry="6" fill="#4d62882a"/><path d="M59 13v12" stroke="#62728e" stroke-width="4"/><circle cx="60" cy="10" r="6" fill="#efca69"/><rect x="24" y="26" width="72" height="65" rx="17" fill="${f}" stroke="#56728c" stroke-width="3"/><rect x="34" y="39" width="52" height="37" rx="10" fill="#effbfc"/><circle cx="47" cy="55" r="5" fill="#495775"/><circle cx="73" cy="55" r="5" fill="#495775"/><path d="M50 66q10 9 20 0" stroke="#617187" stroke-width="3" fill="none"/><rect x="35" y="91" width="50" height="35" rx="11" fill="${f}"/><circle cx="60" cy="108" r="9" fill="#f2d083"/><path d="M41 127v11m38-11v11M28 99l-9 17m72-17 9 17" stroke="#7a95aa" stroke-width="10" stroke-linecap="round"/></svg>`;
   if (c.kind === "girl" || c.kind === "boy") {
     const outfit = c.kind === "boy" ? "royal-suit" : "rose-gown";
     const s = {
