@@ -1,4 +1,4 @@
-import {journeyChapters,questFor,questStatus,questReady,discoveryOpen,journeyDiscoveries,chapterFor} from './world-journey.js?v=world-expansion-20261201-r1';
+import {journeyChapters,journeyQuests,questFor,questStatus,questReady,discoveryOpen,journeyDiscoveries,chapterFor} from './world-journey.js?v=world-expansion-20261201-r1';
 import {teamMembers,teamSkills,worldGoods,adventureTotals,buddySVG,buyWorldGood,equipWorldGood,editTeamProfile,equipTeamGood,princessLook} from './world-adventure-state.js?v=world-expansion-20261201-r1';
 import {worldRooms} from './world-map.js?v=world-expansion-20261201-r1';
 import {drawBlockPrincess,block} from './world-graphics.js';

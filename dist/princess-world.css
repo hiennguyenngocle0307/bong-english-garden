@@ -12,3 +12,21 @@ body.world-active{overflow:hidden}.world-active .sidebar,.world-active .topbar,.
 @media(prefers-reduced-motion:reduce){.world-portal{transition:none}}
 
 .biome-fashion .world-biomes{background:#fff0f4}.biome-beach .world-biomes{background:#e5f6f7}
+/* 3D map (world-3d.js). The flat canvas stays underneath as a fallback. */
+.world-stage .world-3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;background:transparent;cursor:pointer}
+.world-stage.world-3d-on #princess-world-canvas{visibility:hidden}
+/* Keep the quest bar on one or two tidy rows so the map keeps its height. */
+.world-adventure-bar{flex-wrap:wrap;row-gap:6px}
+.world-adventure-bar>*{flex-shrink:0}
+.world-adventure-bar>.world-task-jump{flex:1 1 220px;min-width:200px;flex-shrink:1}
+.world-adventure-bar>.world-level{min-width:150px}
+/* Phones: show the map right under the header and let the rest scroll below it. */
+@media (max-width:700px){
+ .princess-world{overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .princess-world>.world-stage{order:1;flex:none;height:calc(100% - 118px);min-height:400px}
+ .princess-world>.world-adventure-bar{order:2}
+ .princess-world>.world-biomes{order:3}
+ .princess-world>.world-header{order:0;padding-top:6px;padding-bottom:6px;gap:6px}
+ .princess-world>.world-header .world-heading{display:none}
+ .princess-world>.world-header a,.princess-world>.world-header button{min-height:38px;padding:6px 10px;font-size:.85rem}
+}

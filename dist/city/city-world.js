@@ -99,8 +99,8 @@ function faceTex(kind) {
 // ---------- avatar (boy / girl) ----------
 export function makeAvatar(look, opt = {}) {
   const G = geos(), root = new THREE.Group(), body = new THREE.Group(); root.add(body);
-  const skin = std(SKINS[look.skin ?? 0], { roughness: 0.55 }), hair = std(HAIRS[look.hair ?? 0], { roughness: 0.48 });
-  const shirt = std(SHIRTS[look.shirt ?? 0], { roughness: 0.7 }), boy = look.gender === 'boy';
+  const skin = std(SKINS[look.skin ?? 0], { roughness: 0.55 }), hair = std(opt.hairHex ?? HAIRS[look.hair ?? 0], { roughness: 0.48 });
+  const shirt = std(opt.shirtHex ?? SHIRTS[look.shirt ?? 0], { roughness: 0.7 }), boy = look.gender === 'boy';
   const pants = std(boy ? 0x35507e : 0xffffff, { roughness: 0.75 }), shoe = std(boy ? 0x2f2f3a : 0xff6f91, { roughness: 0.5 });
   const sh = opt.shadow !== false;
   const torso = mesh(G.torso, shirt, 0, 1.95, 0, 1, 1, 1, sh); body.add(torso);
@@ -108,7 +108,7 @@ export function makeAvatar(look, opt = {}) {
   const leg = (side) => { const p = new THREE.Group(); p.position.set(0.28 * side, 1.4, 0); p.add(mesh(G.leg, pants, 0, -0.45, 0, 1, 1, 1, sh), mesh(G.shoe, shoe, 0, -0.98, 0.07, 1, 1, 1, sh)); body.add(p); return p; };
   const armL = arm(-1), armR = arm(1), legL = leg(-1), legR = leg(1);
   if (!boy) { // skirt
-    const skirt = mesh(new THREE.CylinderGeometry(0.56, 0.86, 0.62, 24, 1, true), std(0xffffff, { side: THREE.DoubleSide, roughness: 0.6 }), 0, 1.38, 0, 1, 1, 1, sh); body.add(skirt);
+    const skirt = mesh(new THREE.CylinderGeometry(0.56, 0.86, 0.62, 24, 1, true), std(opt.skirtHex ?? 0xffffff, { side: THREE.DoubleSide, roughness: 0.6 }), 0, 1.38, 0, 1, 1, 1, sh); body.add(skirt);
   }
   const headG = new THREE.Group(); headG.position.set(0, 3.05, 0); body.add(headG);
   headG.add(mesh(G.head, skin, 0, 0, 0, 1.06, 1.0, 1.0, sh));
@@ -126,17 +126,17 @@ export function makeAvatar(look, opt = {}) {
     bow.add(mesh(G.sphere, std(0xff5c8a), -0.13, 0, 0, 0.14, 0.1, 0.06, false), mesh(G.sphere, std(0xff5c8a), 0.13, 0, 0, 0.14, 0.1, 0.06, false), mesh(G.sphere, std(0xff8fb1), 0, 0, 0.02, 0.06, 0.06, 0.06, false));
     headG.add(bow);
   }
-  addHat(headG, look.hat);
+  addHat(headG, look.hat, opt.hatHex);
   root.userData = { armL, armR, legL, legR, headG, body, phase: Math.random() * 6 };
   if (look.pet && look.pet !== 'none') { const pet = makePet(look.pet); pet.position.set(1.8, 0, -1.2); root.add(pet); root.userData.pet = pet; }
   return root;
 }
-function addHat(headG, hat) {
+function addHat(headG, hat, hex) {
   const G = geos(); if (!hat || hat === 'none') return;
   const g = new THREE.Group(); g.position.y = 0.55; headG.add(g);
   if (hat === 'hat_cap') { g.add(mesh(G.sphere, std(0x3f7fe0), 0, 0, 0, 0.58, 0.32, 0.58), mesh(G.box, std(0x2b5fb4), 0, -0.05, 0.55, 0.7, 0.06, 0.45)); }
   if (hat === 'hat_bow') { g.add(mesh(G.sphere, std(0xff4f81), -0.26, 0.05, 0, 0.26, 0.18, 0.1), mesh(G.sphere, std(0xff4f81), 0.26, 0.05, 0, 0.26, 0.18, 0.1), mesh(G.sphere, std(0xffa0bd), 0, 0.05, 0.03, 0.1, 0.1, 0.1)); }
-  if (hat === 'hat_crown') { const gold = std(0xffcf3f, { metalness: 0.75, roughness: 0.28 }); g.add(mesh(G.cyl, gold, 0, 0.05, 0, 0.46, 0.22, 0.46)); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; g.add(mesh(G.cone, gold, Math.sin(a) * 0.4, 0.3, Math.cos(a) * 0.4, 0.1, 0.3, 0.1)); } }
+  if (hat === 'hat_crown') { const gold = std(hex ?? 0xffcf3f, { metalness: 0.75, roughness: 0.28 }); g.add(mesh(G.cyl, gold, 0, 0.05, 0, 0.46, 0.22, 0.46)); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; g.add(mesh(G.cone, gold, Math.sin(a) * 0.4, 0.3, Math.cos(a) * 0.4, 0.1, 0.3, 0.1)); } }
   if (hat === 'hat_helmet') { g.position.y = -0.05; g.add(mesh(G.sphere, std(0xffffff, { transparent: true, opacity: 0.32, roughness: 0.1 }), 0, -0.1, 0, 0.82, 0.82, 0.82, false), mesh(G.torus, std(0xd6dde8, { metalness: 0.5, roughness: 0.3 }), 0, -0.62, 0, 0.62, 0.62, 0.9)); g.children[1].rotation.x = Math.PI / 2; }
   if (hat === 'hat_wizard') { const m = std(0x5b3fb8); g.add(mesh(G.cyl, m, 0, 0, 0, 0.75, 0.05, 0.75), mesh(G.cone, m, 0, 0.55, 0, 0.48, 1.1, 0.48)); g.add(emojiSprite('⭐', 0.35)); g.children[2].position.set(0, 0.6, 0.38); }
 }
@@ -416,3 +416,6 @@ export function createWorld(canvas) {
   W.resize = function () { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   return W;
 }
+
+// Shared with the princess world 3D view.
+export { roundedBox, geos, lin, std, mesh, canvasTex, emojiSprite, faceTex };

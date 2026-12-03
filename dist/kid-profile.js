@@ -43,8 +43,8 @@ export function createKidProfile({ escapeHTML: e, toast, modal, setTheme }) {
   let observer = null, applying = false;
 
   function walk(root) {
-    if (!root) return;
-    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentElement && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    if (!root || typeof document.createTreeWalker !== 'function') return;
+    const tw = document.createTreeWalker(root, 4, { acceptNode: n => (n.parentElement && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName)) ? 2 : 1 });
     const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
     for (const n of nodes) { const v = personalize(n.nodeValue, profile); if (v !== n.nodeValue) n.nodeValue = v; }
   }
