@@ -1,7 +1,8 @@
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
 import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=city-20261204-r1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=city-20261205-r1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
+import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -170,9 +171,18 @@ function bindControls(canvas) {
   const end = e => { if (e.pointerId !== jid) return; jid = null; world.joy.x = world.joy.y = 0; knob.style.transform = ''; };
   pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
 }
+// Bà Tiên: shows the next step whenever no lesson panel is open
+function cityFairy() {
+  const f = fairy(), panel = $('#panel'), open = () => panel && !panel.hidden && panel.childElementCount > 0;
+  const hint = (voice) => { if (open()) return; const nu = nextUnit(); f.show('br').avoidBottom().say(nu ? `${callKid()}! Chạm “🚀 Đến ngay” để bay tới ngôi nhà có ngôi sao vàng nhé!` : `${callKid()}! Con giỏi quá! Chạm cửa phép ở quảng trường để sang Vương quốc hoặc Đảo truyện nhé!`, { target: nu ? $('#btn-go') : null, voice, hold: 9000 }); };
+  const sync = () => { if (open()) f.hide(); else { f.show('br').avoidBottom(); f.idle(30000, () => hint(false)); } };
+  if (panel) new MutationObserver(sync).observe(panel, { attributes: true, childList: true });
+  sync(); setTimeout(() => hint(true), 1200);
+  addEventListener('resize', () => f.avoidBottom());
+}
 function interact(t) {
   if (!t) return;
-  if (t.kind === 'portal') { location.href = t.href; return; }
+  if (t.kind === 'portal') { portalGo(t.href, { label: t.href.includes('princess') ? '✨ Vương quốc công chúa' : '✨ Đảo truyện tranh' }); return; }
   if (t.kind === 'house') { lessons.openHouse(t.house.unit); }
   else lessons.openReview(t);
 }
@@ -241,5 +251,6 @@ document.addEventListener('change', e => {
   else if (!state.tutorial) wardrobe(true);
   else if (!state.seen['intro:' + lv.id]) { state.seen['intro:' + lv.id] = 1; save(); storyIntro(lv); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopSound(); });
+  cityFairy();
   window.__city = { get state() { return state; }, world, lessons, data };
 })();

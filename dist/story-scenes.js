@@ -4,7 +4,7 @@
 // the text talks about (three bowls, a broken chair, a straw house, a net…) and
 // the cast in poses and moods. Everything is SVG, so it stays sharp on any screen.
 // iconSVG(word) draws the small picture used in the glossary and inside sentences.
-import { figureSVG, headSVG } from './story-rounds-art.js?v=rounds-20261204-r1';
+import { figureSVG, headSVG } from './story-rounds-art.js?v=rounds-20261205-r1';
 
 let uid = 0;
 const T = (x, y, s = 1, inner = '', flip = false, rot = 0) => `<g transform="translate(${x} ${y})${rot ? ` rotate(${rot})` : ''} scale(${flip ? -s : s} ${s})">${inner}</g>`;
@@ -12,7 +12,7 @@ const shadow = (x, y, w) => `<ellipse cx="${x}" cy="${y + 2}" rx="${w}" ry="${w 
 const OUT = 'stroke="#3a2a3348" stroke-width="1.5" stroke-linejoin="round"';
 
 // ---------------- props (origin = bottom centre) ----------------
-const P = {
+const RAW = {
   pine: (c = '#3f8f5a') => `<g ${OUT}><rect x="-6" y="-26" width="12" height="26" fill="#7a5232"/><path d="M0 -150l44 70h-22l34 46h-112l34-46h-22z" fill="${c}"/><path d="M0 -150l44 70h-22l34 46h-56z" fill="#000" opacity=".08" stroke="none"/></g>`,
   tree: (c = '#5fb35a') => `<g ${OUT}><path d="M-9 0q4-40 0-80h18q-4 40 0 80z" fill="#8a5a36"/><circle cx="-34" cy="-96" r="38" fill="${c}"/><circle cx="34" cy="-100" r="40" fill="${c}"/><circle cx="0" cy="-136" r="46" fill="${c}"/><circle cx="18" cy="-146" r="14" fill="#fff" opacity=".18" stroke="none"/><circle cx="-30" cy="-110" r="5" fill="#e0463e" stroke="none"/><circle cx="26" cy="-92" r="5" fill="#e0463e" stroke="none"/></g>`,
   blossom: () => P.tree('#ffb7cf').replace(/#e0463e/g, '#fff'),
@@ -93,6 +93,26 @@ const P = {
   dwarfHouse: () => P.cottage('#3f9a6b', '#fff4dc', '#c9573c'),
   coachRoyal: () => `<g ${OUT}><circle cx="-50" cy="-24" r="24" fill="#c9a02e"/><circle cx="50" cy="-24" r="24" fill="#c9a02e"/><path d="M-80 -40q0-90 80-90t80 90z" fill="#fff4dc"/><path d="M-30 -60q0-40 30-40t30 40z" fill="#bfe8ff"/><path d="M-14 -130l14-16l14 16z" fill="#ffcf3f"/></g>`,
 };
+
+// Props that show a picture word become tappable (class sc-hot, data-word) while a
+// layered page picture is being drawn: CUR holds that page's word keys.
+const HOT = {
+  cottage: ['cottage', 'house'], dwarfHouse: ['cottage', 'house'], pine: ['tree', 'forest', 'woods'], tree: ['tree', 'forest', 'woods'], blossom: ['spring', 'tree'],
+  bowl: ['porridge'], chair: ['chair'], bed: ['bed', 'sleep'], straw: ['straw', 'house'], sticks: ['sticks', 'house'], bricks: ['bricks', 'house'],
+  basket: ['basket'], cake: ['cake'], flowers: ['flowers'], flower: ['flowers'], oven: ['oven'], river: ['river', 'lake'], net: ['net'],
+  flagStart: ['race'], finish: ['finish', 'race'], trophy: ['finish'], zzz: ['sleep'], beanstalk: ['beanstalk', 'beans'], cloud: ['cloud'], castle: ['castle'],
+  hen: ['hen'], goldEgg: ['gold', 'egg'], egg: ['egg'], nest: ['egg'], snowman: ['winter'], pumpkin: ['pumpkin'], coach: ['magic', 'pumpkin'], coachRoyal: ['magic'],
+  sparkles: ['magic'], clock: ['midnight'], shoe: ['shoe'], shoes: ['shoe'], leather: ['leather'], mirror: ['mirror'], apple: ['apple', 'poisoned'],
+  mattresses: ['mattress'], pea: ['pea'], rain: ['storm'], bolt: ['storm'], drips: ['soaking wet'],
+};
+let CUR = null;
+const P = new Proxy(RAW, {
+  get(t, k) {
+    const f = t[k]; if (typeof f !== 'function' || !CUR) return f;
+    const key = (HOT[k] || []).find(x => CUR.has(x)); if (!key) return f;
+    return (...a) => `<g class="sc-hot" data-word="${key}">${f(...a)}</g>`;
+  },
+});
 
 // ---------------- backgrounds ----------------
 function defs(u, top, bot, ground) {
@@ -202,14 +222,61 @@ const SCENES = {
   ],
 };
 
-export function sceneSVG(story, i) {
-  const u = 'sc' + (++uid), fn = SCENES[story.id]?.[i];
+function build(story, i, u, layered) {
+  const fn = SCENES[story.id]?.[i], info = { bg: '', sky: 'day', inside: false };
   const S = {
-    out: o => outdoor(u, o), in: o => indoor(u, o),
-    c: (id, x, y, h, o = {}) => { const art = typeof id === 'object' ? id : story.cast[id]?.art; if (!art) return ''; return (o.rot ? '' : shadow(x, y, h * 0.24)) + `<g transform="translate(${x} ${y}) rotate(${o.rot || 0})">${figureSVG(art, { h, ...o, rot: 0 })}</g>`; },
+    out: o => { info.sky = o.sky || 'day'; info.sun = o.sun !== false; return (info.bg = outdoor(u, o)); },
+    in: o => { info.inside = true; return (info.bg = indoor(u, o)); },
+    c: (id, x, y, h, o = {}) => {
+      const art = typeof id === 'object' ? id : story.cast[id]?.art; if (!art) return '';
+      const g = `<g transform="translate(${x} ${y}) rotate(${o.rot || 0})">${figureSVG(art, { h, ...o, rot: 0 })}</g>`;
+      return (o.rot ? '' : shadow(x, y, h * 0.24)) + (layered && typeof id === 'string' ? `<g class="sc-who" data-who="${id}">${g}</g>` : g);
+    },
   };
-  const body = fn ? fn(S) : outdoor(u, {});
-  return `<svg class="rc-scene-svg" viewBox="0 0 800 450" role="img" aria-label="${story.title[0]}, page ${i + 1}" preserveAspectRatio="xMidYMid slice">${body}${frame(u)}</svg>`;
+  const body = fn ? fn(S) : S.out({});
+  info.mid = body.startsWith(info.bg) ? body.slice(info.bg.length) : body;
+  if (!body.startsWith(info.bg)) info.bg = '';
+  return info;
+}
+
+export function sceneSVG(story, i) {
+  const u = 'sc' + (++uid), b = build(story, i, u, false);
+  return `<svg class="rc-scene-svg" viewBox="0 0 800 450" role="img" aria-label="${story.title[0]}, page ${i + 1}" preserveAspectRatio="xMidYMid slice">${b.bg}${b.mid}${frame(u)}</svg>`;
+}
+
+// ---------------- layered "miniature world" page pictures ----------------
+// Three stacked SVG layers (back: sky and land · middle: props and characters, with
+// soft shadows and a rim of light · front: light rays, glowing dust, vignette) that
+// drift apart slightly (parallax). Props that show a picture word and the characters
+// can be tapped (sc-hot data-word / sc-who data-who).
+const TINT = { night: ['#2b3b8f', 'multiply', .35], storm: ['#3a4060', 'multiply', .3], dusk: ['#ff8a5a', 'soft-light', .35], dawn: ['#ffb27a', 'soft-light', .3], savanna: ['#ffb84a', 'soft-light', .25], winter: ['#bcd8ff', 'soft-light', .25] };
+const lightFilter = (u, warm) => `<defs><filter id="${u}lit" x="-4%" y="-4%" width="108%" height="112%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feOffset in="b" dx="-2.4" dy="2.4" result="bo"/>
+  <feComposite in="SourceAlpha" in2="bo" operator="out" result="edge"/>
+  <feFlood flood-color="${warm}" flood-opacity=".5"/><feComposite in2="edge" operator="in" result="rim"/>
+  <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="sb"/><feOffset in="sb" dx="-8" dy="8" result="so"/>
+  <feFlood flood-color="#24163a" flood-opacity=".22"/><feComposite in2="so" operator="in" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/><feMergeNode in="rim"/></feMerge>
+</filter></defs>`;
+function front(u, b) {
+  const night = b.sky === 'night' || b.sky === 'storm', n = uid;
+  let s = `<defs><radialGradient id="${u}bk"><stop offset="0" stop-color="#fffbe6" stop-opacity=".85"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${u}ray" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff7cf" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${u}win" cx=".2" cy=".15" r=".7"><stop offset="0" stop-color="#fff1c8" stop-opacity=".28"/><stop offset="1" stop-color="#fff1c8" stop-opacity="0"/></radialGradient></defs>`;
+  if (!b.inside && !night && b.sun) s += `<g class="sc-rays" style="mix-blend-mode:screen">${[[-0.2, 70], [0.05, 46], [0.3, 60], [0.55, 40]].map(([a, w]) => `<path d="M660 80 L${660 - Math.cos(a) * 900 - w} ${80 + Math.sin(a + 0.9) * 900} L${660 - Math.cos(a) * 900 + w} ${80 + Math.sin(a + 0.9) * 900 + w}Z" fill="url(#${u}ray)" opacity=".5"/>`).join('')}</g>`;
+  if (b.inside) s += `<rect width="800" height="450" fill="url(#${u}win)" style="mix-blend-mode:screen"/>`;
+  const t = TINT[b.sky]; if (t && !b.inside) s += `<rect width="800" height="450" fill="${t[0]}" opacity="${t[2]}" style="mix-blend-mode:${t[1]}"/>`;
+  s += `<g class="sc-bokeh">${Array.from({ length: 7 }, (_, k) => { const r = (Math.sin(n * 3.1 + k * 7.7) + 1) / 2, q = (Math.cos(n * 1.7 + k * 4.3) + 1) / 2; return `<circle cx="${40 + r * 720}" cy="${30 + q * 260}" r="${8 + ((k * 7) % 5) * 5}" fill="url(#${u}bk)" opacity="${night ? .55 : .35}"/>`; }).join('')}</g>`;
+  return s + frame(u);
+}
+export function pictureHTML(story, i) {
+  const u = 'sc' + (++uid), p = story.pages?.[i];
+  const keys = new Set(); (p?.lines || []).forEach(([en]) => en.replace(/\[([^\]|]+)/g, (_, k) => keys.add(k)));
+  CUR = keys; let b; try { b = build(story, i, u, true); } finally { CUR = null; }
+  const warm = b.inside ? '#ffe9c4' : b.sky === 'night' ? '#cfd8ff' : '#fff6dc';
+  const svg = (cls, inner, label) => `<svg class="sc-l ${cls}" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${inner}</svg>`;
+  const dots = Array.from({ length: 9 }, (_, k) => `<i style="left:${(k * 37 + uid * 13) % 92 + 4}%;top:${(k * 53 + uid * 7) % 70 + 6}%;animation-delay:${(k * 0.43) % 3}s"></i>`).join('');
+  return `<div class="sc-stack sc-${b.inside ? 'in' : b.sky}">${svg('sc-bg', b.bg)}${svg('sc-mid', lightFilter(u, warm) + `<g filter="url(#${u}lit)">${b.mid}</g>`, `${story.title[0]}, page ${i + 1}`)}${svg('sc-fg', front(u, b))}<span class="sc-dust" aria-hidden="true">${dots}</span></div>`;
 }
 
 // A cover picture: the first page scene.

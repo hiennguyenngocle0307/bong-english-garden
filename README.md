@@ -60,6 +60,14 @@ Thành phố 3D, Vương quốc công chúa và Đảo truyện là một thế 
 
 Vương quốc ở chế độ 3D dùng bố cục gọn cho máy tính bảng và điện thoại: thanh vùng và nhiệm vụ một dòng (vuốt ngang), danh sách địa điểm mở bằng nút 📍, bảng tên công trình là nhãn nhỏ và tự ẩn khi gần nhân vật.
 
+### Tranh truyện "thế giới thu nhỏ", Bà Tiên và cổng phép
+
+- **Tranh nhiều lớp** (`pictureHTML()` trong `dist/story-scenes.js`): mỗi trang truyện có 3 lớp SVG chồng lên nhau — trời và cảnh nền · đồ vật và nhân vật (bóng đổ mềm, viền sáng) · tia nắng, đốm sáng, bụi lấp lánh. Các lớp trôi nhẹ và lệch nhau khi rê/chạm (hiệu ứng chiều sâu). Ảnh bìa vẫn dùng `sceneSVG()` một lớp cho nhẹ máy.
+- **Chạm vào tranh**: đồ vật có từ mới của trang (bát cháo, giường, quả bí, chiếc giày…) lắc nhẹ để gợi ý; chạm vào thì nghe từ tiếng Anh, có sao lấp lánh và từ đó sáng lên trong ô *Picture words*. Chạm nhân vật thì nhân vật nhún nhảy và nói chuyện.
+- **Bà Tiên dẫn đường** (`dist/magic-guide.js`, hình vẽ gốc): bay ở góc màn hình ở Đảo truyện, Vương quốc và Thành phố, nói bằng bong bóng chữ (và giọng tiếng Việt nếu thiết bị có giọng `vi-VN`; nút 🔊/🔇 lưu ở `bong-fairy-voice`). Bà chỉ vào nút cần bấm bằng vòng sáng và mũi tên vàng; nếu bé không chạm gì một lúc, Bà nhắc lại bước tiếp theo. Chạm vào Bà Tiên để nghe lại.
+- **Cánh cổng phép thuật**: làm đúng từ 3/5 câu thì cổng ánh sáng mở ra, chạm vào để "bay" sang truyện tiếp theo. Cửa phép giữa Thành phố, Vương quốc và Đảo truyện cũng dùng hiệu ứng xoáy ánh sáng này. Trên Đảo truyện, **cột sáng** chỉ vùng đất có truyện tiếp theo.
+- **Lật trang**: trang sau lật như trang sách thật; nút Trang trước/Trang sau to và luôn nằm trong tầm tay ở đáy màn hình. Nếu thiết bị bật "giảm chuyển động", các hiệu ứng tự tắt.
+
 ## Hồ sơ bé trai / bé gái và trang Hướng dẫn
 
 Bấm biểu tượng 👧/👦 ở góc trên để nhập tên bé và chọn bé gái hoặc bé trai (khóa `bong-garden-profile`). Tên mới thay cho “Bông” trong lời chào; bé trai dùng giao diện Bầu trời xanh, ảnh trang chủ và nhân vật 3D bé trai. Đổi hồ sơ không xóa tiến độ. Có thêm hai màu giao diện Bầu trời 🚀 và Khủng long 🦖.

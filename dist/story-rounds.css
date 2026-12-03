@@ -145,3 +145,67 @@
 @media(max-width:640px){.rc-island{height:340px;border-radius:20px}.rc-island-hint{font-size:.78rem}}
 .home-rounds-cover{width:min(300px,38vw);aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px #3a2a4a26,inset 0 0 0 3px #fff}.home-rounds-cover .rc-scene-svg{display:block;width:100%;height:100%}@media(max-width:640px){.home-rounds-cover{width:100%}}
 .rc-opt i.rc-many{width:auto;height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:100%}.rc-opt i.rc-many .rc-ico{width:40px;height:40px}.rc-opt i.rc-emo-opt{width:auto;height:auto;display:block;white-space:nowrap;font-size:2.2rem;line-height:1.2}
+/* ===== layered "miniature world" page pictures (pictureHTML) ===== */
+.sc-stack{position:absolute;inset:0;overflow:hidden;--px:0;--py:0;isolation:isolate}
+.sc-l{position:absolute;inset:-3%;width:106%;height:106%;display:block;will-change:transform;transition:translate .5s cubic-bezier(.2,.8,.3,1)}
+.sc-bg{translate:calc(var(--px)*-5px) calc(var(--py)*-3px);animation:sc-drift-bg 22s ease-in-out infinite alternate}
+.sc-mid{translate:calc(var(--px)*-11px) calc(var(--py)*-6px);animation:sc-drift-mid 22s ease-in-out infinite alternate;pointer-events:none}
+.sc-fg{translate:calc(var(--px)*-20px) calc(var(--py)*-10px);pointer-events:none;animation:sc-drift-fg 14s ease-in-out infinite alternate}
+@keyframes sc-drift-bg{from{transform:scale(1) translateX(0)}to{transform:scale(1.035) translateX(-6px)}}
+@keyframes sc-drift-mid{from{transform:scale(1)}to{transform:scale(1.02) translateX(4px)}}
+@keyframes sc-drift-fg{from{transform:translateX(-6px)}to{transform:translateX(8px)}}
+.sc-rays{animation:sc-rays 6s ease-in-out infinite alternate}
+@keyframes sc-rays{from{opacity:.65}to{opacity:1}}
+.sc-bokeh circle{animation:sc-float 7s ease-in-out infinite alternate}
+.sc-bokeh circle:nth-child(2n){animation-duration:9s;animation-delay:-3s}
+@keyframes sc-float{to{transform:translateY(-14px)}}
+.sc-mid .sc-hot,.sc-mid .sc-who{pointer-events:visiblePainted;cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
+.sc-mid .sc-hot{animation:sc-wiggle .9s ease 1.4s 2}
+.sc-mid .sc-hot:nth-of-type(2n){animation-delay:2.1s}
+@keyframes sc-wiggle{25%{transform:scale(1.07) rotate(-3deg)}50%{transform:scale(1.07) rotate(3deg)}75%{transform:scale(1.03)}}
+.sc-mid .sc-tap{animation:sc-tap .6s cubic-bezier(.3,1.6,.5,1)}
+.sc-mid .sc-who.sc-tap{animation:sc-jump .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes sc-tap{40%{transform:scale(1.16)}}
+@keyframes sc-jump{35%{transform:translateY(-12%) scale(1.04,.98)}70%{transform:translateY(0) scale(1.04,.94)}}
+.sc-dust{position:absolute;inset:0;pointer-events:none}
+.sc-dust i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff6b0;opacity:0;animation:sc-twinkle 3.2s ease-in-out infinite}
+.sc-dust i:nth-child(3n){width:4px;height:4px;animation-duration:4.1s}
+@keyframes sc-twinkle{0%,100%{opacity:0;transform:translateY(0) scale(.4)}45%{opacity:.95;transform:translateY(-10px) scale(1)}}
+.sc-night .sc-dust i,.sc-storm .sc-dust i{background:#fff8c8}
+.rc-illus .sc-stack{animation:rc-fade .45s ease}
+.rc-illus-hint{position:absolute;left:8px;bottom:8px;z-index:3;padding:5px 10px;border-radius:999px;background:#ffffffe6;font-size:.78rem;font-weight:800;color:#6b4f80;box-shadow:0 3px 8px #0002;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.sc-l,.sc-rays,.sc-bokeh circle,.sc-dust i,.sc-mid .sc-hot{animation:none!important}}
+.rc-illus-cast{z-index:3}
+.rc-gw.rc-glow{animation:rc-glow 1.2s ease}
+@keyframes rc-glow{30%{border-color:#ffd84a;box-shadow:0 0 0 5px #ffe98a,0 0 18px 6px #fff1a8;transform:scale(1.08)}}
+/* page turn */
+.rc-spread{perspective:1600px}
+.rc-turn-next .rc-rightpage{animation:rc-turn-r .7s cubic-bezier(.25,.8,.3,1) both;transform-origin:0 50%}
+.rc-turn-next .rc-leftpage{animation:rc-fade .7s .15s ease both}
+.rc-turn-prev .rc-leftpage{animation:rc-turn-l .7s cubic-bezier(.25,.8,.3,1) both;transform-origin:100% 50%}
+.rc-turn-prev .rc-rightpage{animation:rc-fade .7s .15s ease both}
+@keyframes rc-turn-r{from{transform:rotateY(-95deg);opacity:.2;filter:brightness(.8)}60%{opacity:1}to{transform:none}}
+@keyframes rc-turn-l{from{transform:rotateY(95deg);opacity:.2;filter:brightness(.8)}60%{opacity:1}to{transform:none}}
+@media(max-width:860px){.rc-turn-next .rc-rightpage,.rc-turn-prev .rc-leftpage{animation-name:rc-turn-up;transform-origin:50% 0}@keyframes rc-turn-up{from{transform:rotateX(70deg);opacity:0}to{transform:none}}}
+/* big, easy buttons for small hands; the story controls stay in reach */
+.rc-story .rc-nav{position:sticky;bottom:8px;z-index:20;padding:8px;border-radius:24px;background:#ffffffd9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px #3a2a4a22}
+.rc-nav .rc-btn{min-height:58px;font-size:1.15rem;padding:14px 24px;border-radius:20px}
+.rc-nav .rc-btn:not(.ghost){background:linear-gradient(180deg,#9a78e0,#7452c0);box-shadow:0 5px 0 #4f3592,0 8px 18px #7452c055}
+.rc-line{min-height:52px}
+.rc-island-legend button.next{background:#fff3b0;border-color:#ffd84a;animation:rc-glow 1.6s ease infinite}
+/* the magic portal at the end of a story */
+.rc-portal{display:flex;align-items:center;gap:18px;margin:18px auto 4px;max-width:640px;width:100%;padding:14px 22px 14px 14px;border:0;border-radius:999px;cursor:pointer;font:inherit;color:#3b2a6a;text-align:left;background:linear-gradient(120deg,#fff7d6,#ffe3f6,#e6ddff);box-shadow:0 0 0 4px #fff,0 0 0 7px #ffd84a,0 0 40px 10px #ffe98a99;animation:rc-portal-glow 2s ease-in-out infinite}
+.rc-portal-pic{position:relative;flex:none;width:118px;height:118px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px #fff,0 0 22px 8px #c9a6ff}
+.rc-portal-pic svg{position:absolute;left:-40%;top:0;height:100%;width:auto}
+.rc-portal-pic::after{content:'';position:absolute;inset:-30%;background:conic-gradient(from 0deg,#ffffff00,#ffffffaa,#ffffff00 30%,#fff6b066 50%,#ffffff00 70%);animation:mg-swirl-r 3s linear infinite;mix-blend-mode:screen}
+@keyframes mg-swirl-r{to{transform:rotate(360deg)}}
+.rc-portal-text b{display:block;font-size:1.35rem}.rc-portal-text small{display:block;font-weight:800;color:#6b5a8a;font-size:1rem;margin-top:4px}
+@keyframes rc-portal-glow{50%{box-shadow:0 0 0 4px #fff,0 0 0 9px #ffd84a,0 0 60px 18px #fff1a8}}
+.rc-portal:hover{transform:translateY(-2px) scale(1.01)}
+@media(max-width:640px){.rc-portal{border-radius:30px;padding:12px}.rc-portal-pic{width:84px;height:84px}.rc-portal-text b{font-size:1.1rem}.rc-nav .rc-btn{min-height:54px;font-size:1.05rem;padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){.rc-turn-next *,.rc-turn-prev *,.rc-portal,.rc-portal-pic::after{animation:none!important}}
+.rounds-active #app-music-launcher{bottom:auto;top:10px;right:10px;font-size:0;padding:6px 10px;min-height:40px}
+.rounds-active #app-music-launcher>span{font-size:1.3rem;margin:0}
+.rounds-active .rc-top{padding-right:52px}
+.rounds-active .mg-bubble{max-width:330px}
+@media(max-width:640px){.rounds-active .mg-bubble{max-width:240px}}

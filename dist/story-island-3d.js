@@ -4,13 +4,13 @@
 // and the Princess Kingdom, so the three places read as one world.
 // createIsland(host, { worlds, look }, onPick) → { dispose }.
 // onPick({ kind: 'world', id }) or onPick({ kind: 'link', href }).
-import { loadThree } from './world-3d.js?v=princess3d-20261204-r1';
+import { loadThree } from './world-3d.js?v=princess3d-20261205-r1';
 
 const KINDS = { woods: 'woods', farm: 'farm', animals: 'animals', castle: 'castle', sky: 'sky' };
 
 export async function createIsland(host, data, onPick) {
   await loadThree();
-  const C = await import('./city/city-world.js?v=city-20261204-r1');
+  const C = await import('./city/city-world.js?v=city-20261205-r1');
   const T = window.THREE, { std, lin, mesh, geos, landmark, makeAvatar, animateAvatar, canvasTex, emojiSprite } = C;
   const G = geos();
 
@@ -37,6 +37,16 @@ export async function createIsland(host, data, onPick) {
   for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + 0.2; const sp = mesh(G.box, std(0xf1e2c2, { roughness: 0.95 }), Math.sin(a) * 6, 0.46, Math.cos(a) * 6, 1.6, 0.02, 9, false); sp.rotation.y = a; scene.add(sp); }
 
   const pick = [], spin = [], doors = [];
+  // a column of light over the world where the next story waits
+  let beacon = null;
+  function makeBeacon(x, z) {
+    const g = new T.Group(); g.position.set(x, 0.45, z);
+    const add = { transparent: true, depthWrite: false, blending: T.AdditiveBlending };
+    const beam = new T.Mesh(new T.CylinderGeometry(0.9, 2.2, 22, 32, 1, true), new T.MeshBasicMaterial({ color: 0xffc83a, opacity: 0.2, side: T.DoubleSide, transparent: true, depthWrite: false })); beam.position.y = 11; g.add(beam);
+    const ring = new T.Mesh(new T.RingGeometry(3.2, 4, 48), new T.MeshBasicMaterial({ color: 0xffe066, opacity: 0.7, side: T.DoubleSide, ...add })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.08; g.add(ring);
+    const star = emojiSprite('✨', 3.2); star.position.y = 14; g.add(star);
+    g.userData = { beam, ring, star }; scene.add(g); return g;
+  }
   const tag = (g, info) => g.traverse(o => { if (o.isMesh || o.isSprite) o.userData.pick = info; });
   // heart of the island: the giant storybook
   const heart = landmark('storybook', null, null); heart.position.set(0, 0.45, 0); heart.scale.setScalar(0.85); scene.add(heart); doors.push(heart);
@@ -47,6 +57,7 @@ export async function createIsland(host, data, onPick) {
     const lm = landmark(KINDS[id] || 'woods', `${w.emoji} ${w.name}`, w.total ? `${w.done}/${w.total} truyện ${w.done === w.total ? '⭐' : ''}` : '', { labelSize: 2.1 });
     lm.position.set(Math.sin(a) * 15.5, 0.45, Math.cos(a) * 15.5); lm.rotation.y = a; lm.scale.setScalar(id === 'castle' ? 0.55 : 0.78);
     scene.add(lm); tag(lm, { kind: 'world', id }); pick.push(lm); doors.push(lm); if (lm.userData.spin) spin.push(lm.userData.spin);
+    if (id === data.highlight) beacon = makeBeacon(lm.position.x, lm.position.z);
   });
   // doors to the other 3D worlds, on the shore
   [[-1, 'city/', 'city', '🏙️ Thành phố Tiếng Anh'], [1, '#princess-world', 'castle', '👑 Vương quốc công chúa']].forEach(([sd, href, kind, title]) => {
@@ -78,13 +89,14 @@ export async function createIsland(host, data, onPick) {
   function hitAt(x, y) { const r = canvas.getBoundingClientRect(); v2.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1); ray.setFromCamera(v2, camera); const hit = ray.intersectObjects(pick, true).find(h => h.object.userData.pick); return hit ? hit.object.userData.pick : null; }
   canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: cam.yaw, moved: 0 }; cam.auto = false; canvas.setPointerCapture?.(e.pointerId); });
   canvas.addEventListener('pointermove', e => { if (!drag) { canvas.style.cursor = hitAt(e.clientX, e.clientY) ? 'pointer' : 'grab'; return; } const dx = e.clientX - drag.x; drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(e.clientY - drag.y)); cam.yaw = drag.yaw - dx * 0.008; });
-  canvas.addEventListener('pointerup', e => { const d = drag; drag = null; if (d && d.moved < 8) { const p = hitAt(e.clientX, e.clientY); if (p) onPick?.(p); } setTimeout(() => { cam.auto = true; }, 6000); });
+  canvas.addEventListener('pointerup', e => { const d = drag; drag = null; if (d && d.moved < 8) { const p = hitAt(e.clientX, e.clientY); if (p) onPick?.({ ...p, x: e.clientX, y: e.clientY }); } setTimeout(() => { cam.auto = true; }, 6000); });
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (cam.auto) cam.yaw += dt * 0.06;
     doors.forEach(d => { if (d.userData.swirl) d.userData.swirl.rotation.z -= dt * 1.3; });
     spin.forEach(s => { s.rotation.z += dt * 0.8; });
     waves.forEach((w, i) => { const k = 1 + ((now / 4000 + i / 3) % 1) * 0.25; w.scale.set(k, k, 1); w.material.opacity = 0.35 * (1 - ((now / 4000 + i / 3) % 1)); });
+    if (beacon) { const u = beacon.userData, k = (now / 1400) % 1; u.ring.scale.setScalar(1 + k * 0.8); u.ring.material.opacity = 0.7 * (1 - k); u.star.position.y = 13 + Math.sin(now / 500) * 0.8; u.beam.material.opacity = 0.16 + Math.sin(now / 700) * 0.05; }
     boat.position.set(Math.sin(now / 9000) * 32, 0.9, Math.cos(now / 9000) * 32);
     if (kid) { kid.rotation.y = Math.sin(now / 1800) * 0.3; try { animateAvatar(kid, now / 1000, false); } catch {} }
     place(); renderer.render(scene, camera); raf = requestAnimationFrame(frame);

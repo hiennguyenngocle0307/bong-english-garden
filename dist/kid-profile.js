@@ -130,6 +130,7 @@ export function createKidProfile({ escapeHTML: e, toast, modal, setTheme }) {
         ${step('👧', 'Nhân vật hiện ra nói chuyện', 'Đọc tới đoạn của mình, nhân vật bật lên và nói một câu. Chạm vào ảnh nhân vật để gặp lại bạn ấy.')}
         ${step('🔊', 'Nghe cả trang', 'Bấm 🔊 để máy đọc to. Con chỉ tay theo từng chữ và đọc lại.')}
         ${step('❓', 'Trả lời 5 câu hỏi', 'Đúng từ 3 câu trở lên là qua vòng và mở truyện tiếp theo.')}
+        ${step('🧚', 'Bà Tiên dẫn đường', 'Bà Tiên bay ở góc màn hình, chỉ vào nút cần bấm bằng vòng sáng và mũi tên vàng. Chạm vào đồ vật và nhân vật trong tranh để nghe tiếng Anh. Trả lời đúng từ 3 câu thì cánh cổng phép thuật mở sang truyện mới.')}
         ${step('🏝️', 'Đảo truyện và cửa phép', 'Đảo truyện 3D có 5 vùng đất: chạm vào một vùng để chọn truyện. Thành phố, Vương quốc và Đảo truyện nối nhau bằng cửa phép 🌀 ở lâu đài, cuốn sách khổng lồ và tháp đồng hồ: chạm vào cửa phép để sang thế giới kia.')}
       </ol></section>
       <section class="guide-block"><h2>🌷 Các góc khác trong khu vườn</h2><ul class="guide-list"><li><b>Cùng học nhé</b>: bài theo chủ đề, flashcard, Everybody Up.</li><li><b>Góc luyện nghe</b> và <b>Phòng thi nhỏ</b>: đề Starters, Movers, Flyers thật.</li><li><b>Trò chơi</b>: Storyverse, đường đua vườn hoa và thế giới phiêu lưu.</li></ul></section>
