@@ -9,6 +9,14 @@ import { fairy, sparkleBurst, portalGo, magicSound, callKid } from './magic-guid
 import { canUse3D } from './world-3d.js?v=princess3d-20261205-r1';
 
 const KEY = 'bong-rounds-v1';
+const illustratedRounds = new Set(['goldilocks','red-hood','gingerbread','lion-mouse','tortoise-hare','beanstalk','ugly-duckling','cinderella','elves-shoemaker','snow-white','princess-pea']);
+const escAttr = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const storyArt = (r, pageIndex) => illustratedRounds.has(r.id)
+  ? `<img class="rc-story-art" src="assets/story-island/${r.id}-page-${pageIndex + 1}.webp" alt="${escAttr(r.title[1])} · Cảnh ${pageIndex + 1}" ${pageIndex ? 'loading="lazy"' : 'fetchpriority="high"'}>`
+  : pictureHTML(r, pageIndex);
+const storyCover = r => illustratedRounds.has(r.id)
+  ? `<img class="rc-story-cover" src="assets/story-island/${r.id}-page-1.webp" alt="Minh họa truyện ${escAttr(r.title[1])}" loading="lazy">`
+  : sceneSVG(r, 0);
 const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return { done: s.done && typeof s.done === 'object' ? s.done : {}, vi: s.vi !== false }; } catch { return { done: {}, vi: true }; } };
 const persist = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 
@@ -74,7 +82,7 @@ export function createStoryRounds({ escapeHTML: e, toast }) {
         const d = state.done[r.id], open = unlocked(i), w = roundWorlds[r.world];
         html += `<li data-world="${r.world}"><button class="rc-round ${open ? '' : 'locked'} ${d?.correct >= 3 ? 'won' : ''}" data-r="open" data-id="${r.id}" ${open ? '' : 'aria-disabled="true"'}>
           <span class="rc-num">Vòng ${i + 1}</span>
-          <span class="rc-cover rc-w-${r.world}">${sceneSVG(r, 0)}${open ? '' : '<span class="rc-lock" aria-hidden="true">🔒</span>'}</span>
+          <span class="rc-cover rc-w-${r.world}">${storyCover(r)}${open ? '' : '<span class="rc-lock" aria-hidden="true">🔒</span>'}</span>
           <b lang="en">${e(r.title[0])}</b><small>${e(r.title[1])}</small>
           <span class="rc-meta">${w.emoji} ${e(w.name)} · ${open ? (d ? `<span class="rc-stars">${stars(d.stars)}</span> ${d.correct}/5` : '✨ Mới') : '🔒 Qua vòng trước'}</span></button></li>`;
       });
@@ -98,7 +106,7 @@ export function createStoryRounds({ escapeHTML: e, toast }) {
     } else if (step <= n) {
       const p = r.pages[step - 1];
       const pw = pageWords(p, r.words);
-      body = `<div class="rc-book rc-spread rc-w-${r.world}"><div class="rc-leftpage"><div class="rc-illus">${pictureHTML(r, step - 1)}<span class="rc-illus-hint">✨ Chạm vào tranh</span><div class="rc-illus-cast">${p.cast.map(id => portrait(r, id, 'mini')).join('')}</div></div>
+      body = `<div class="rc-book rc-spread rc-w-${r.world}"><div class="rc-leftpage"><div class="rc-illus">${storyArt(r, step - 1)}<span class="rc-illus-hint">🖼 Cảnh ${step}/${n}</span><div class="rc-illus-cast">${p.cast.map(id => portrait(r, id, 'mini')).join('')}</div></div>
         ${pw.length ? `<div class="rc-gloss"><b>Picture words</b>${pw.map(x => `<button class="rc-gw" data-r="say" data-text="${e(x.en)}"><i aria-hidden="true">${iconSVG(x)}</i><span lang="en">${e(x.en)}</span></button>`).join('')}</div>` : ''}</div>
         <div class="rc-rightpage"><div class="rc-page"><p class="rc-pageno">Trang ${step}/${n}</p>${p.lines.map(([en, vi], i) => `<button class="rc-line" data-r="line" data-i="${i}"><span lang="en">${rebus(en, r.words)}</span>${state.vi ? `<small>${e(vi)}</small>` : ''}</button>`).join('')}</div>
         <div class="rc-tools"><button class="rc-btn ghost" data-r="read-page">🔊 Nghe cả trang</button><button class="rc-btn ghost" data-r="vi">${state.vi ? 'Ẩn' : 'Hiện'} tiếng Việt</button>${p.pop ? `<button class="rc-btn ghost" data-r="pop" data-who="${p.pop[0]}">💬 ${e(r.cast[p.pop[0]].name)} nói gì?</button>` : ''}</div></div></div>
@@ -130,10 +138,7 @@ export function createStoryRounds({ escapeHTML: e, toast }) {
     if (turn) { root.querySelector('.rc-book')?.classList.add('rc-turn-' + turn); magicSound('flip'); turn = ''; }
     root.scrollIntoView?.({ block: 'start' });
     guide();
-    if (story && step >= 1 && step <= story.pages.length) {
-      const p = story.pages[step - 1];
-      if (p.pop && !story.seen.has(step)) { story.seen.add(step); clearTimeout(popTimer); popTimer = setTimeout(() => pop(p.pop[0], p.pop[1], p.pop[2]), 700); }
-    }
+    // Keep the open-book spread clear. Character dialogue stays available from its tap button.
   }
 
   // ---------- Bà Tiên: what to do now, and a hint when the child is stuck ----------
