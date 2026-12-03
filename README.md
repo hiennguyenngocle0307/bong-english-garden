@@ -31,6 +31,18 @@ Bộ tạo âm thanh dùng gTTS trong môi trường biên soạn, giữ file th
 
 Địa chỉ GitHub Pages: https://hiennguyenngocle0307.github.io/bong-english-garden/
 
+## Học cùng Mẹ — bài học từng bước (`#mom`, `#mom-lesson/<unitId>`)
+Mỗi Unit có 5 chặng tuần tự; nút phát sáng chỉ mở khi con làm xong chặng đang học:
+1. **Mẹ mở bài** — Mẹ (nhân vật + khung lời thoại) giới thiệu chủ đề, mục tiêu bài → nút “Bắt đầu cùng Mẹ 👉”.
+2. **Học từng từ** — mỗi lần 1 từ: tranh, phiên âm, nghĩa, cách Mẹ giúp con nhớ; phải bấm 🔊 “Nghe & Đọc theo” thì “Từ tiếp theo ➡️” mới sáng.
+3. **Mẫu câu** — khung cố định tô tím, từ thay thế tô cam; con nghe “Mẹ đọc mẫu”, chạm thẻ từ để ghép vào ô cam (chọn sai thì Mẹ giải thích), nghe các câu ví dụ có audio thật.
+4. **Luyện tập** — 4–5 câu: nghe chọn tranh, nghe chọn câu, chọn đáp án, xếp từ thành câu. Đúng: Mẹ khen + sao bay + “Câu tiếp theo”. Sai: Mẹ gợi ý lại quy tắc, con thử lại đến khi đúng (sau 2 lần Mẹ làm sáng nhẹ đáp án).
+5. **Tổng kết** — bảng từ và mẫu câu (bấm nghe lại), huy hiệu ⭐⭐⭐, nút “Hoàn thành bài học 🏆”.
+
+Thanh tiến trình “Bước x/5” cho phép quay lại các chặng đã mở. Tiến độ lưu trong `momLessons` của bộ nhớ khu vườn, bài hoàn thành ghi vào lịch sử và báo cáo cho mẹ. Nút “🔈 Nghe Mẹ nói” chỉ hiện khi máy có giọng đọc tiếng Việt.
+
+**Dữ liệu tách riêng:** `dist/mom-lessons-data.js` → `MOM_PROGRAMS` (Starters / Movers / Flyers / Everybody Up) → `units` → `warmup`, `words`, `patterns`, `practice`, `summary`. Thêm Unit mới chỉ cần chép một khối unit trong file này; giao diện và logic ở `dist/mom-lessons.js`, `dist/mom-lessons.css`. Unit 1 hiện lấy nguyên vẹn từ bài có sẵn trong khu vườn: Starters “Animal friends”, Movers “Wonderful weather”, Flyers “A magical adventure”, Everybody Up Starter Unit 1 “Art Class” (Lesson 1 + 2).
+
 ## Thành phố Tiếng Anh 3D (`dist/city/`)
 
 Mở từ nút 🏙️ “Thành phố 3D” ở thanh trên hoặc thẻ “Thành phố Tiếng Anh” ở trang chủ. Màn sương xám đã lấy mất màu của 60 ngôi nhà, chia ba khu: Làng Mầm Xanh (Starters), Thị trấn Cánh Bướm (Movers), Thành phố Ngôi Sao (Flyers). Mỗi nhà là một bài trong `content.json` và có 4 bước, mỗi bước một ngôi sao:
