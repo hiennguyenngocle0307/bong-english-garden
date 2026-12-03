@@ -11,7 +11,7 @@ import {
 import {
   storyEditions,
   readerGlossary,
-} from "./story-reader-content.js?v=fairy-storybook-20261202-r1";
+} from "./story-reader-content.js?v=fairy-art-20261203-r1";
 import { storyReaderAudio } from "./story-reader-audio.js?v=fairy-storybook-20261201-r1";
 import { storyAudio } from "./story-audio.js";
 import { readerProgress } from "./story-reader-state.js?v=kids-levels-20261130-r1";
@@ -51,9 +51,28 @@ export const readingSentences = (text) =>
   (String(text || "").match(/[^.!?]+[.!?]+(?:[”’"']|$)?|[^.!?]+$/gu) || [])
     .map((s) => s.trim())
     .filter(Boolean);
+const inlineStoryIcons = {
+  house: "🏡", woods: "🌲", forest: "🌲", bear: "🐻", bears: "🐻",
+  porridge: "🥣", bowl: "🥣", bed: "🛏️", girl: "👧", goldilocks: "👧",
+  chair: "🪑", cottage: "🏡", door: "🚪", queen: "👑", princess: "👸",
+  castle: "🏰", mirror: "🪞", apple: "🍎", forest: "🌲", dwarfs: "⛏️",
+  prince: "🤴", horse: "🐎", fairy: "🧚", wand: "🪄", carriage: "🛞",
+  slipper: "👠", flower: "🌼", garden: "🌼", ivy: "🌿", key: "🗝️",
+  gate: "🚪", path: "🛤️", rose: "🌹", petal: "🌸", bee: "🐝",
+  fountain: "⛲", ice: "❄️", sister: "👭", sisters: "👭", palace: "🏰",
+  snow: "🌨️", river: "🌊", bird: "🐦", nest: "🪺", family: "👨‍👩‍👧",
+  home: "🏡", friend: "🫶", friends: "🫶", team: "👥", book: "📖",
+  books: "📚", room: "🏠", kitchen: "🍲", soup: "🍲", gift: "🎁",
+  mountain: "⛰️", diamonds: "💎", tower: "🗼", hair: "💇", moon: "🌙",
+  star: "⭐", stars: "✨", planet: "🪐", ocean: "🌊", dinosaur: "🦕",
+  footprints: "🐾", doraemon: "🔵", riverbank: "🏞️", boat: "⛵", sun: "☀️",
+  rain: "🌧️", animals: "🦊", snack: "🍎", safe: "🛟", bridge: "🌉",
+  explore: "🔎", treasure: "💎", map: "🗺️", sleep: "😴", woke: "🌤️",
+  kindness: "💗", love: "💖", help: "🤝", song: "🎵", window: "🪟",
+};
 export function readerWords(
   text,
-  { prefix = "reader", translation = "", keyword = "", keywords = [] } = {},
+  { prefix = "reader", translation = "", keyword = "", keywords = [], illustrate = false } = {},
 ) {
   const marked = new Set([keyword, ...keywords].map((word) => String(word || "").normalize("NFKC").toLowerCase()).filter(Boolean));
   let at = 0,
@@ -63,7 +82,9 @@ export function readerWords(
     /[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:[’'-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu,
   )) {
     out += clean(text.slice(at, m.index));
-    out += `<button type="button" class="reader-word ${marked.has(m[0].normalize("NFKC").toLowerCase()) ? "reader-keyword" : ""}" data-action="${prefix}-word" data-word="${clean(m[0])}" data-char="${m.index}" data-token="${i++}" aria-label="Nghe và xem nghĩa: ${clean(m[0])}">${clean(m[0])}</button>`;
+    const key = m[0].normalize("NFKC").toLowerCase();
+    const isMarked = marked.has(key);
+    out += `<button type="button" class="reader-word ${isMarked ? "reader-keyword" : ""}" data-action="${prefix}-word" data-word="${clean(m[0])}" data-char="${m.index}" data-token="${i++}" aria-label="Nghe và xem nghĩa: ${clean(m[0])}">${clean(m[0])}</button>${illustrate && isMarked && inlineStoryIcons[key] ? `<span class="reader-inline-word-art" aria-hidden="true">${inlineStoryIcons[key]}</span>` : ""}`;
     at = m.index + m[0].length;
   }
   return `<span class="reader-word-context" data-sentence="${clean(text)}" data-translation="${clean(translation)}">${out + clean(String(text).slice(at))}</span>`;
@@ -155,7 +176,7 @@ export function createStoryReader(ctx) {
     return `${p.sectionTitle ? `<h2 class="reader-story-heading" lang="en">${e(p.sectionTitle[0])}</h2>${showVi && p.sectionTitle[1] ? `<p class="reader-story-heading-vi" lang="vi">${e(p.sectionTitle[1])}</p>` : ""}` : ""}<div class="reader-story-lines">${readingSentences(p.en)
       .map(
         (line, i) =>
-          `<p lang="en" data-reader-line="${i}">${readerWords(line, { translation: p.vi, keyword: p.key?.[0] || "", keywords: (p.vocabulary || []).map((item) => Array.isArray(item) ? item[0] : item) })}<button class="reader-line-listen" data-action="reader-line" data-index="${i}" aria-label="Nghe câu ${i + 1}">♫</button></p>`,
+          `<p lang="en" data-reader-line="${i}">${readerWords(line, { translation: p.vi, keyword: p.key?.[0] || "", keywords: (p.vocabulary || []).map((item) => Array.isArray(item) ? item[0] : item), illustrate: true })}<button class="reader-line-listen" data-action="reader-line" data-index="${i}" aria-label="Nghe câu ${i + 1}">♫</button></p>`,
       )
       .join(
         "",
@@ -219,8 +240,10 @@ export function createStoryReader(ctx) {
   }
   function vocabularyIcon(word) {
     const icons = {
-      ivy: "🌿", gate: "🚪", key: "🗝️", path: "🪨", dew: "💧", rose: "🌹", petal: "🌸", bee: "🐝", nectar: "🍯", fountain: "⛲", bloom: "🌷", castle: "🏰", mirror: "🪞", princess: "👸", queen: "👑", huntsman: "🏹", dwarfs: "⛏️", miners: "⛏️", mountain: "⛰️", apple: "🍎", sleep: "😴", prince: "🤴", horse: "🐎", woke: "🌤️",
-      woods: "🌲", forest: "🌲", house: "🏡", cottage: "🏡", bear: "🐻", bears: "🐻", porridge: "🥣", bowl: "🥣", bed: "🛏️", garden: "🌼",
+      ivy: "🌿", gate: "🚪", key: "🗝️", path: "🪨", dew: "💧", rose: "🌹", petal: "🌸", bee: "🐝", nectar: "🍯", fountain: "⛲", bloom: "🌷", castle: "🏰", mirror: "🪞", princess: "👸", queen: "👑", huntsman: "🏹", dwarfs: "⛏️", miners: "⛏️", mountain: "⛰️", apple: "🍎", sleep: "😴", prince: "🤴", horse: "🐎", woke: "🌤️", moonrise: "🌙", leaves: "🍃", flowers: "💐", flower: "🌼", cottage: "🏡", door: "🚪", garden: "🌼", exploration: "🔎", guest: "👋", kindly: "💗", listen: "👂", returns: "🏃", cares: "💞", kindness: "❤️", celebrate: "🎉", family: "👨‍👩‍👧",
+      kitchen: "🍲", invitation: "💌", fairy: "🧚", wand: "🪄", carriage: "🛞", midnight: "🌌", dance: "💃", slipper: "👠", fits: "✅", chooses: "☝️", welcome: "🏡", fairies: "🧚", gift: "🎁", spindle: "🧵", promise: "🤞", safely: "🛟", brave: "🦁", wakes: "🌤️", kingdom: "🏰", tower: "🗼",
+      ice: "❄️", sister: "👭", sisters: "👭", palace: "🏰", snow: "🌨️", journey: "🧭", afraid: "😟", help: "🤝", protect: "🛡️", love: "💖", summer: "☀️", friends: "👫", river: "🌊", branches: "🌿", nest: "🪺", bird: "🐦", safe: "🛟", rest: "😌", snack: "🍎", careful: "👀", animals: "🦊", home: "🏡", plan: "🗺️", comfortable: "🛋️", quiet: "🤫", shelf: "📚", books: "📖", fruit: "🍉", wash: "🧼", rain: "🌧️", inside: "🏠", belong: "🏡", team: "👥", "art room": "🎨", library: "📚", base: "🧱", bridge: "🌉", builder: "🧑‍🔧", share: "🫶", build: "🔨", explore: "🔎",
+      woods: "🌲", forest: "🌲", house: "🏡", cottage: "🏡", bear: "🐻", bears: "🐻", porridge: "🥣", bowl: "🥣", bed: "🛏️",
       tower: "🏰", window: "🪟", song: "🎵", hair: "💇", plan: "🗺️", find: "🧭", free: "🕊️", familiar: "🎶", choose: "✨", explore: "🔎", path: "🛤️",
       dinosaur: "🦕", footprints: "🐾", ocean: "🌊", planet: "🪐", star: "⭐", doraemon: "🔵", friendship: "🤝",
     };

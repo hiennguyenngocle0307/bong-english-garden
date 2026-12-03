@@ -325,15 +325,72 @@ const fairyPagePanels = {
     ["5. A Familiar Song 🎶", "5. Bài hát quen thuộc", "The prince hears Rapunzel sing again. The friends find each other.", "Hoàng tử lại nghe Rapunzel hát. Hai người bạn tìm thấy nhau.", [["familiar", "quen thuộc"], ["free", "tự do"]]],
     ["6. A Door of Her Own 🌷", "6. Cánh cửa của riêng mình", "Rapunzel chooses a new home and opens its door to explore.", "Rapunzel chọn ngôi nhà mới và mở cửa để khám phá.", [["choose", "lựa chọn"], ["explore", "khám phá"]]],
   ],
+  "secret-garden": [
+    ["1. The Silver Key 🗝️", "1. Chìa khóa bạc", "Bông and a kind fairy meet beside a glowing ivy gate at sunset.", "Bông gặp bà tiên tốt bụng bên cánh cổng thường xuân phát sáng lúc hoàng hôn.", [["key", "chìa khóa"], ["gate", "cánh cổng"]]],
+    ["2. The Garden Path 🌷", "2. Lối đi trong vườn", "Bông and the fairy follow a winding path through bright flowers.", "Bông và bà tiên đi theo lối quanh co giữa những khóm hoa rực rỡ.", [["path", "lối đi"], ["flowers", "những bông hoa"]]],
+    ["3. Morning Dew 💧", "3. Giọt sương ban mai", "Pip the bee flies above a blue flower while dew shines on the roses.", "Ong Pip bay trên bông hoa xanh, còn sương lấp lánh trên hoa hồng.", [["dew", "giọt sương"], ["bee", "con ong"]]],
+    ["4. A Busy Little Bee 🐝", "4. Chú ong chăm chỉ", "Bông watches Pip collect nectar from a flower without touching the bee.", "Bông ngắm Pip lấy mật hoa mà không chạm vào chú ong.", [["nectar", "mật hoa"], ["flower", "bông hoa"]]],
+    ["5. The Quiet Fountain ⛲", "5. Đài phun nước yên tĩnh", "Bông and the fairy clear fallen leaves from the fountain and ask the gardener to help.", "Bông và bà tiên dọn lá rụng cạnh đài phun nước rồi nhờ người làm vườn giúp.", [["fountain", "đài phun nước"], ["leaves", "những chiếc lá"]]],
+    ["6. Flowers in the Moonlight 🌙", "6. Hoa nở dưới trăng", "The fountain trickles again and the secret garden blooms beneath the moon.", "Đài phun nước lại róc rách, khu vườn bí mật nở hoa dưới ánh trăng.", [["bloom", "nở hoa"], ["moonrise", "lúc trăng lên"]]],
+  ],
+  "elsa-palace": [
+    ["1. A Gift of Ice ❄️", "1. Phép màu băng giá", "Two sisters share a spring garden as Elsa makes gentle snowflakes in her hands.", "Hai chị em cùng ngắm vườn xuân khi Elsa nhẹ nhàng tạo những bông tuyết trong tay.", [["ice", "băng"], ["sister", "chị/em gái"]]],
+    ["2. The Ice Palace 🏰", "2. Cung điện băng", "Elsa becomes queen, then builds a shining ice palace far above the kingdom.", "Elsa trở thành nữ hoàng rồi xây cung điện băng lấp lánh trên núi cao.", [["queen", "nữ hoàng"], ["palace", "cung điện"]]],
+    ["3. A Journey in the Snow 🐴", "3. Chuyến đi trong tuyết", "Anna rides through a snowy forest to find her sister and bring her home.", "Anna cưỡi ngựa qua khu rừng phủ tuyết để tìm chị và mời chị về nhà.", [["snow", "tuyết"], ["journey", "chuyến đi"]]],
+    ["4. Anna Needs Help 💙", "4. Anna cần giúp đỡ", "Anna reaches the crystal palace, where Elsa is still afraid of her magic.", "Anna đến cung điện pha lê, nơi Elsa vẫn còn sợ phép thuật của mình.", [["afraid", "sợ hãi"], ["help", "giúp đỡ"]]],
+    ["5. A Loving Choice 💖", "5. Lựa chọn yêu thương", "Anna protects her sister. The icy spell melts into sparkling flowers.", "Anna bảo vệ chị. Phép lạnh tan thành những bông hoa lấp lánh.", [["protect", "bảo vệ"], ["love", "yêu thương"]]],
+    ["6. Summer Returns 🌼", "6. Mùa hè trở lại", "Elsa brings summer back, and the sisters welcome their friends at home.", "Elsa mang mùa hè trở lại, hai chị em vui vẻ đón bạn ở nhà.", [["summer", "mùa hè"], ["friends", "những người bạn"]]],
+  ],
+  "pocahontas-river": [
+    ["1. A Woodland Adventure 🌿", "1. Cuộc phiêu lưu trong rừng", "Pocahontas and her animal friends set out along a quiet river path.", "Pocahontas cùng những người bạn muông thú lên đường theo lối nhỏ bên sông.", [["river", "dòng sông"], ["friends", "những người bạn"]]],
+    ["2. A Blocked Path 🍂", "2. Lối đi bị chắn", "The friends find branches across the path and stop to look carefully.", "Các bạn thấy cành cây chắn lối nên dừng lại quan sát cẩn thận.", [["branches", "những cành cây"], ["path", "lối đi"]]],
+    ["3. A Tiny Nest 🪺", "3. Chiếc tổ nhỏ", "Pocahontas discovers a little bird nest among the branches and gives it space.", "Pocahontas phát hiện chiếc tổ nhỏ giữa các cành cây và để yên cho chim.", [["nest", "chiếc tổ"], ["bird", "con chim"]]],
+    ["4. A Safer Way 🐦", "4. Lối đi an toàn hơn", "The friends choose another trail and listen to birds in the moving leaves.", "Các bạn chọn lối khác và lắng nghe tiếng chim giữa những tán lá lay động.", [["listen", "lắng nghe"], ["safe", "an toàn"]]],
+    ["5. A Rest by the River 🍎", "5. Nghỉ chân bên sông", "They rest by the water, share a snack and gather their things before leaving.", "Họ nghỉ bên bờ nước, chia nhau đồ ăn rồi thu dọn trước khi đi.", [["rest", "nghỉ ngơi"], ["snack", "món ăn nhẹ"]]],
+    ["6. A Careful Choice 🌳", "6. Một lựa chọn cẩn thận", "The friends return home with a story about how a careful choice can help animals.", "Các bạn trở về nhà với câu chuyện về lựa chọn cẩn thận giúp muông thú.", [["careful", "cẩn thận"], ["animals", "muông thú"]]],
+  ],
+  "princess-home": [
+    ["1. A Dream Home 🏡", "1. Ngôi nhà mơ ước", "Bông and Luna draw a plan for a little dream home where friends can visit.", "Bông và Luna vẽ bản kế hoạch cho ngôi nhà nhỏ để đón bạn bè.", [["home", "ngôi nhà"], ["plan", "kế hoạch"]]],
+    ["2. What Friends Need 💬", "2. Điều bạn bè cần", "Bông listens as friends share their ideas for quiet reading and play.", "Bông lắng nghe bạn bè chia sẻ ý tưởng về góc đọc yên tĩnh và chỗ vui chơi.", [["comfortable", "thoải mái"], ["quiet", "yên tĩnh"]]],
+    ["3. A Reading Corner 📚", "3. Góc đọc sách", "Bông and Belle arrange books on a low shelf beside a wide clear path.", "Bông và Belle xếp sách lên kệ thấp cạnh lối đi rộng rãi, thông thoáng.", [["shelf", "cái kệ"], ["books", "những cuốn sách"]]],
+    ["4. A Healthy Snack 🍉", "4. Món ăn nhẹ lành mạnh", "Tiana brings fruit, and Bông helps everyone wash their hands before sharing.", "Tiana mang trái cây đến, Bông giúp mọi người rửa tay trước khi cùng ăn.", [["fruit", "trái cây"], ["wash", "rửa"]]],
+    ["5. A Rainy-Day Plan ☔", "5. Kế hoạch ngày mưa", "When rain begins, Bông and Luna move the welcome game inside and dry wet shoes.", "Trời đổ mưa, Bông và Luna chuyển trò chơi vào nhà và lau giày ướt.", [["rain", "mưa"], ["inside", "bên trong"]]],
+    ["6. A Place for Everyone 🧸", "6. Chỗ dành cho mọi người", "Friends read and play in the new home, where everyone has a place to belong.", "Bạn bè đọc sách, vui chơi trong ngôi nhà mới, nơi ai cũng được đón nhận.", [["belong", "thuộc về"], ["welcome", "chào đón"]]],
+  ],
+  "bong-castle": [
+    ["1. The Story Festival 🏰", "1. Lễ hội truyện cổ tích", "Bông and Mulan plan a pretend castle and ask the team what rooms they need.", "Bông và Mulan lên kế hoạch xây lâu đài giả tưởng, hỏi cả đội muốn có phòng nào.", [["team", "đội"], ["plan", "kế hoạch"]]],
+    ["2. Ideas for Rooms 🎨", "2. Ý tưởng cho các căn phòng", "Friends suggest an art room, a library and a garden for their castle.", "Các bạn gợi ý phòng mỹ thuật, thư viện và khu vườn cho lâu đài.", [["art room", "phòng mỹ thuật"], ["library", "thư viện"]]],
+    ["3. A Tower That Tilts 📦", "3. Tòa tháp bị nghiêng", "The cardboard tower leans, so the team pauses and makes its base wider.", "Tòa tháp bìa nghiêng nên cả đội dừng lại và làm phần đế rộng hơn.", [["tower", "ngọn tháp"], ["base", "phần đế"]]],
+    ["4. The River and Bridge 🌊", "4. Dòng sông và cây cầu", "Jasmine draws a garden path and Ariel paints a river. Bông chooses where the bridge goes.", "Jasmine vẽ lối vườn, Ariel tô dòng sông. Bông chọn vị trí đặt cây cầu.", [["river", "dòng sông"], ["bridge", "cây cầu"]]],
+    ["5. Helping Hands 🎪", "5. Cùng chung tay", "Each builder chooses a job, helps a teammate and prepares for the festival.", "Mỗi bạn chọn một việc, giúp đồng đội và chuẩn bị cho lễ hội.", [["builder", "người xây dựng"], ["help", "giúp đỡ"]]],
+    ["6. The Castle for Every Friend 🎉", "6. Lâu đài dành cho mọi người", "Bông guides her friends through their finished castle, built with shared ideas and patience.", "Bông dẫn bạn bè tham quan lâu đài hoàn thành nhờ ý tưởng chung và sự kiên nhẫn.", [["patient", "kiên nhẫn"], ["share", "chia sẻ"]]],
+  ],
 };
+const generatedFairyArtStories = new Set(["elsa-palace", "pocahontas-river", "princess-home", "bong-castle"]);
 for (const [storyId, panels] of Object.entries(fairyPagePanels)) {
   storyEditions[storyId].pages.forEach((pg, index) => {
     const [title, titleVi, alt, altVi, vocabulary] = panels[index];
     Object.assign(pg, {
       sectionTitle: [title, titleVi],
-      image: `assets/fairy-stories/${storyId}-page-${index + 1}.svg`,
+      image: generatedFairyArtStories.has(storyId)
+        ? `assets/fairy-stories/${storyId}-page-${index + 1}.webp`
+        : storyId === "secret-garden"
+          ? `assets/secret-garden/page-${index + 1}.svg`
+          : `assets/fairy-stories/${storyId}-page-${index + 1}.svg`,
       imageAlt: [alt, altVi],
-      storyCharacter: storyId === "rose-castle" ? "Belle & Beast" : storyId === "cinderella" ? "Cinderella & Fairy Godmother" : storyId === "rapunzel" ? "Rapunzel & a Friend" : "Aurora & the Fairies",
+      storyCharacter: ({
+        "rose-castle": "Belle & Beast",
+        "secret-garden": "Bông & Fairy Godmother",
+        "goldilocks-garden": "Goldilocks & the Three Bears",
+        cinderella: "Cinderella & Fairy Godmother",
+        "snow-white": "Snow White & the Seven Dwarfs",
+        rapunzel: "Rapunzel & a Friend",
+        "sleeping-beauty": "Aurora & the Fairies",
+        "elsa-palace": "Elsa & Anna",
+        "pocahontas-river": "Pocahontas & her Friends",
+        "princess-home": "The Princess & her Friends",
+        "bong-castle": "Bông & the Team",
+      })[storyId],
       vocabulary,
     });
   });
