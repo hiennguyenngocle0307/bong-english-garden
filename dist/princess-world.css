@@ -69,7 +69,7 @@ body.world-active{overflow:hidden}.world-active .sidebar,.world-active .topbar,.
 /* edge controls */
 .world-3d-mode .world-map-controls{position:absolute;left:10px;top:10px;bottom:auto;right:auto;display:flex;flex-direction:column;gap:6px;z-index:3}
 .world-3d-mode .world-map-controls button{min-height:36px;padding:6px 11px;font-size:.85rem;border-radius:12px;box-shadow:0 3px 10px #4b3a6626}
-.world-3d-mode .world-dpad{left:10px;bottom:96px;top:auto;z-index:3;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,42px);opacity:.92}
+.world-3d-mode .world-dpad{left:auto;right:10px;bottom:96px;top:auto;z-index:3;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,42px);opacity:.92}
 .world-3d-mode .world-door{left:50%;right:auto;transform:translateX(-50%);bottom:10px;width:min(640px,calc(100% - 20px));box-sizing:border-box;padding:9px 12px;gap:10px;border-radius:18px;z-index:3}
 .world-3d-mode .world-door>span{width:40px;height:40px;flex:none}
 .world-3d-mode .world-door b{font-size:1rem}.world-3d-mode .world-door p{font-size:.85rem;line-height:1.35;margin:2px 0 0}
