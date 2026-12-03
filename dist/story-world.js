@@ -1503,17 +1503,12 @@ export function createStoryWorld(ctx) {
   }
   async function action(name, b) {
     if (!active) return;
-    if (name === "story-mother-record" && book?.realm === "fairy") {
-      await recordMotherGuide();
+    if (motherRecorder?.state === "recording" && name === "story-close") {
+      ctx.toast("Mẹ dừng và lưu lời nhắc trước khi đóng nhé.");
       return;
     }
     if (name === "story-mother-stop" && motherRecorder?.state === "recording") {
       motherRecorder.stop();
-      return;
-    }
-    if (name === "story-mother-play") {
-      try { await $("#mother-guide-audio")?.play(); }
-      catch { ctx.toast("Chạm nút phát trên thanh âm thanh để nghe lại nhé."); }
       return;
     }
     if (
@@ -1521,6 +1516,15 @@ export function createStoryWorld(ctx) {
       !["story-stop", "story-close", "story-mother-stop"].includes(name)
     ) {
       ctx.toast("Con dừng thu trước khi đổi hoạt động nhé.");
+      return;
+    }
+    if (name === "story-mother-record" && book?.realm === "fairy") {
+      await recordMotherGuide();
+      return;
+    }
+    if (name === "story-mother-play") {
+      try { await $("#mother-guide-audio")?.play(); }
+      catch { ctx.toast("Chạm nút phát trên thanh âm thanh để nghe lại nhé."); }
       return;
     }
     if (name === "story-close" && reader.active()) {
