@@ -36,12 +36,15 @@ Mỗi Unit có 5 chặng tuần tự; nút phát sáng chỉ mở khi con làm x
 1. **Mẹ mở bài** — Mẹ (nhân vật + khung lời thoại) giới thiệu chủ đề, mục tiêu bài → nút “Bắt đầu cùng Mẹ 👉”.
 2. **Học từng từ** — mỗi lần 1 từ: tranh, phiên âm, nghĩa, cách Mẹ giúp con nhớ; phải bấm 🔊 “Nghe & Đọc theo” thì “Từ tiếp theo ➡️” mới sáng.
 3. **Mẫu câu** — khung cố định tô tím, từ thay thế tô cam; con nghe “Mẹ đọc mẫu”, chạm thẻ từ để ghép vào ô cam (chọn sai thì Mẹ giải thích), nghe các câu ví dụ có audio thật.
-4. **Luyện tập** — 4–5 câu: nghe chọn tranh, nghe chọn câu, chọn đáp án, xếp từ thành câu. Đúng: Mẹ khen + sao bay + “Câu tiếp theo”. Sai: Mẹ gợi ý lại quy tắc, con thử lại đến khi đúng (sau 2 lần Mẹ làm sáng nhẹ đáp án).
+4. **Bài tập ứng dụng** — đi lần lượt qua từng Activity/Game của file bài giảng (tên Activity hiện ở đầu thẻ): nghe chọn tranh, nghe chọn câu, chọn đáp án, xếp từ thành câu, chạm chữ cái để viết từ, Yes/No, tranh vị trí in/on/under/next to/in front of/behind. Đúng: Mẹ khen + sao bay + “Câu tiếp theo”. Sai: Mẹ gợi ý lại quy tắc, con thử lại đến khi đúng (sau 2 lần Mẹ làm sáng nhẹ đáp án). Bài dài được nhớ câu đang làm dở.
 5. **Tổng kết** — bảng từ và mẫu câu (bấm nghe lại), huy hiệu ⭐⭐⭐, nút “Hoàn thành bài học 🏆”.
 
 Thanh tiến trình “Bước x/5” cho phép quay lại các chặng đã mở. Tiến độ lưu trong `momLessons` của bộ nhớ khu vườn, bài hoàn thành ghi vào lịch sử và báo cáo cho mẹ. Nút “🔈 Nghe Mẹ nói” chỉ hiện khi máy có giọng đọc tiếng Việt.
 
-**Dữ liệu tách riêng:** `dist/mom-lessons-data.js` → `MOM_PROGRAMS` (Starters / Movers / Flyers / Everybody Up) → `units` → `warmup`, `words`, `patterns`, `practice`, `summary`. Thêm Unit mới chỉ cần chép một khối unit trong file này; giao diện và logic ở `dist/mom-lessons.js`, `dist/mom-lessons.css`. Unit 1 hiện lấy nguyên vẹn từ bài có sẵn trong khu vườn: Starters “Animal friends”, Movers “Wonderful weather”, Flyers “A magical adventure”, Everybody Up Starter Unit 1 “Art Class” (Lesson 1 + 2).
+**Dữ liệu tách riêng:** `dist/mom-lessons-data.js` → `MOM_PROGRAMS` (Starters / Movers / Flyers / Everybody Up) → `units` → `warmup`, `words`, `patterns`, `practice`, `summary` (+ `ppt` để gắn bài với file PPT). Giao diện và logic ở `dist/mom-lessons.js`, `dist/mom-lessons.css`.
+
+- **Starters** soạn từ đúng file PPT của Bông, mỗi Lesson một bài (`dist/mom-data-starters.js`): Unit 1 *I love animals* — L1 Words (12 con vật, Where’s the…?/What color’s the…?, Write the words, Ask-point-say, Speaking, Click on the speaker and guess), L2 Reading & Writing (plural: s / es / giữ nguyên / mouse→mice, Yes-No, Color and say, Look and write, a/an + số nhiều 18 con vật), L3 Story & Writing (in/on/under/next to, Listen and say boat-cat-goat-tree, game Where is the cat? 10 câu), L4 Language Practice (ôn 12 từ, Circle the animals, Read and colour, Starters ✓/✗, What sound?, Where is Muffin? 6 câu). Thẻ bài PPT tương ứng ở `#ppt/starters` và trang xem PPT có nút “👩‍👧 Làm bài tập từng bước cùng Mẹ”. Tiếng kêu con vật dùng giọng đọc máy thay cho file âm thanh gốc.
+- Movers “Wonderful weather”, Flyers “A magical adventure”, Everybody Up Starter Unit 1 “Art Class” lấy nguyên vẹn từ bài có sẵn trong khu vườn.
 
 ## Thành phố Tiếng Anh 3D (`dist/city/`)
 

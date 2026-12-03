@@ -171,3 +171,48 @@
 .mom-punct{font-size:1.45rem;font-weight:900;color:#5b3fa0;margin-left:-4px}
 .mom-active #app-music-launcher{bottom:auto;top:10px;right:10px;font-size:0;padding:6px 10px;min-height:40px}
 .mom-active #app-music-launcher>span{font-size:1.3rem;margin:0}
+
+/* ---- Bài tập ứng dụng theo file bài giảng: nhóm Activity, tranh vị trí, viết chữ ---- */
+.mom-group{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 10px;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--pc) 14%,#fff);color:#3f3355}
+.mom-group span{font-weight:900}.mom-group small{font-weight:800;color:#6b6380}
+.mom-q-pic{width:132px;height:132px;margin:2px auto 10px;border-radius:34px;display:flex;align-items:center;justify-content:center;font-size:4.6rem;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--pc) 20%,#fff))}
+.mom-q-pic.scene,.mom-word-pic.scene{width:170px;height:150px}
+.mom-options.short{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.mom-options.short .mom-option{justify-content:center;font-size:1.2rem}
+.mom-build.spell{justify-content:center;gap:6px}
+.mom-tiles.spell{justify-content:center}
+.mom-tiles.spell .mom-tile,.mom-build.spell .mom-tile{min-width:52px;padding:0 10px;font-size:1.4rem;text-transform:none}
+.mom-slot.same{opacity:.85;border-style:dashed}
+.mom-pic .mom-prep{width:96px;height:84px}
+.mom-pic .mom-prep .b{font-size:3rem}.mom-pic .mom-prep .a{font-size:1.7rem}
+/* Tranh vị trí: .b = chỗ (hộp, giường…), .a = con vật */
+.mom-prep{position:relative;width:150px;height:132px;margin:0 auto}
+.mom-prep span{position:absolute;line-height:1;left:50%;transform:translateX(-50%)}
+.mom-prep .b{font-size:4.6rem;bottom:8px;z-index:1}
+.mom-prep .a{font-size:2.6rem;z-index:2}
+.mom-prep.p-in .a{bottom:44px;font-size:2.6rem}
+.mom-prep.p-in .b.front{z-index:3;clip-path:inset(38% 0 0 0)}
+.mom-pic .mom-prep.p-in .a{bottom:26px;font-size:1.7rem}
+.mom-prep.p-on .b{bottom:4px}.mom-prep.p-on .a{bottom:calc(4px + 4.1rem)}
+.mom-prep.p-under .b{bottom:auto;top:0}.mom-prep.p-under .a{bottom:2px}
+.mom-prep.p-next-to .b{left:34%}.mom-prep.p-next-to .a{left:78%;bottom:10px}
+.mom-prep.p-in-front-of .b{bottom:26px}.mom-prep.p-in-front-of .a{bottom:0;font-size:3rem;z-index:3}
+.mom-prep.p-behind .b{z-index:3}.mom-prep.p-behind .a{bottom:auto;top:4px;left:64%;z-index:1;font-size:2.4rem}
+.mom-pic .mom-prep.p-on .a{bottom:calc(4px + 2.7rem)}
+.mom-q-pic.many{width:auto;min-width:132px;max-width:100%;height:auto;min-height:96px;padding:10px 16px;font-size:2.6rem;flex-wrap:wrap;gap:4px}
+.mom-prep .mom-table{display:block}
+.mom-prep.p-under .b .mom-table{width:1.7em;height:1.15em}
+/* Nút "Làm bài tập từng bước cùng Mẹ" dưới mỗi bài PPT có bài soạn sẵn */
+.ppt-mom-link{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,#ff8fb8,#ffb86b);color:#fff;font-weight:900;text-decoration:none;text-align:center;box-shadow:0 4px 0 #e0779e;animation:momPulse 2.4s ease-in-out infinite}
+.ppt-mom-link.big{margin:0 0 16px;font-size:1.1rem;min-height:58px}
+@media (prefers-reduced-motion:reduce){.ppt-mom-link{animation:none}}
+.mom-prep.p-in:not(.cont) .a{bottom:30px;font-size:1.9rem}
+.mom-prep.p-in.tree .a{bottom:64px;font-size:1.8rem}
+.mom-prep.flat.p-on .a{bottom:calc(4px + 2.2rem)}
+.mom-prep.flat.p-under .b{top:4px}.mom-prep.flat.p-under .a{bottom:12px}
+.mom-prep.p-behind .a{top:auto;bottom:50px;left:62%;font-size:2.4rem}
+.mom-pic .mom-prep.flat.p-on .a{bottom:calc(4px + 1.4rem)}
+.mom-pic .mom-prep.p-in:not(.cont) .a{bottom:18px;font-size:1.3rem}
+.mom-prep.flat.p-under .b{top:18px}.mom-prep.flat.p-under .a{bottom:2px;font-size:2.3rem}
+.mom-prep.p-behind .a{bottom:66px}
+.mom-prep.p-behind.flat .a{bottom:54px}

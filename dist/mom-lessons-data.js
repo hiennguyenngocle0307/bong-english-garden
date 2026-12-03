@@ -6,12 +6,17 @@
 //                 'chữ'                         → khung cố định (tô tím)
 //                 {slot:[{w, vi?, ok?}], pick}  → ô từ thay thế (tô cam). ok:false = lựa chọn sai để con tự sửa.
 //               vi(w) trả nghĩa tiếng Việt của câu khi ô đang là w; examples = câu ví dụ thật có audio.
-//   practice  : Bước 4 – 3–5 câu: pick (nghe chọn tranh), listen (nghe chọn câu), choose (chọn đáp án), order (xếp câu)
+//   practice  : Bước 4 – Bài tập ứng dụng: pick (nghe chọn tranh), listen (nghe chọn câu), choose (chọn đáp án),
+//               order (xếp câu), spell (chạm chữ cái để viết từ). Tuỳ chọn: group (tên Activity trong file), intro,
+//               pic (emoji) hoặc scene {a, b, prep} (tranh vị trí), show (dòng chữ hiện), say (Mẹ đọc), after (đọc khi đúng).
+//   ppt       : {level, unit, lesson} — gắn nút "Làm bài cùng Mẹ" dưới bài PPT tương ứng.
 //   summary   : Bước 5 – lời khen và huy hiệu.
 // Thêm Unit mới: chép một khối unit, đổi id/unit và nội dung. Không cần sửa mom-lessons.js.
 //
-// Unit 1 dưới đây lấy nguyên vẹn từ dữ liệu bài học đang có trong khu vườn (content.json · everybody-lessons.json):
+// Starters soạn từ file PPT của Bông (mom-data-starters.js). Movers/Flyers/Everybody Up Unit 1 dưới đây lấy nguyên vẹn từ dữ liệu bài học đang có trong khu vườn (content.json · everybody-lessons.json):
 // đủ mọi từ, câu mẫu và câu ví dụ của bài, không cắt bớt. Phần lời Mẹ, phiên âm và cách nhớ được soạn thêm.
+
+import { STARTERS_UNITS, momLessonsForDeck } from './mom-data-starters.js?v=mom-20261207-r1';
 
 const W = 'assets/words/';
 const EU = 'assets/everybody-audio/';
@@ -19,52 +24,8 @@ const EU = 'assets/everybody-audio/';
 export const MOM_PROGRAMS = [
   {
     id: 'starters', name: 'Starters', emoji: '🌱', colour: '#6dbf73', note: 'Cambridge Pre A1 Starters',
-    units: [{
-      id: 'mom-starters-u1', unit: 1, emoji: '🐻', title_en: 'Animal friends', title_vi: 'Những người bạn nhỏ',
-      source: 'Bài “Animal friends” (Starters) trong khu vườn',
-      warmup: {
-        scene: ['🐻', '🐈', '🐕', '🐸'],
-        mom: [
-          'Bông ơi, hôm nay Mẹ dẫn con đi thăm những người bạn nhỏ trong vườn: bạn gấu, bạn mèo, bạn chó và bạn ếch!',
-          'Mình sẽ học tên tiếng Anh của 4 bạn, rồi tập giới thiệu: “This is a bear.” — “Đây là một chú gấu.”',
-          'Con ngồi ngay ngắn, mở loa to vừa đủ và nghe kỹ lời Mẹ đọc mẫu nhé. Sẵn sàng chưa con yêu?',
-        ],
-        goals: ['4 từ: bear · cat · dog · frog', 'Mẫu câu: This is a … / I can see a …'],
-      },
-      words: [
-        { en: 'bear', ipa: '/beə/', vi: 'con gấu', emoji: '🐻', audio: W + 'bear.mp3', tip: '“Bear” đọc gần giống “be-ơ”. Con tưởng tượng bạn gấu to ôm con thật chặt và kêu “be-ơ” nhé!' },
-        { en: 'cat', ipa: '/kæt/', vi: 'con mèo', emoji: '🐈', audio: W + 'cat.mp3', tip: 'Âm /æ/ mở miệng rộng như khi con cười to “a-e”. Bạn mèo kêu meo meo, còn tiếng Anh gọi là “cat” — ngắn gọn như cú nhảy của mèo.' },
-        { en: 'dog', ipa: '/dɒɡ/', vi: 'con chó', emoji: '🐕', audio: W + 'dog.mp3', tip: '“Dog” tròn miệng ở âm “o”, cuối có âm /g/ nhỏ ở cổ họng. Con vỗ tay một cái khi đọc “dog” — như bạn cún sủa “gâu”!' },
-        { en: 'frog', ipa: '/frɒɡ/', vi: 'con ếch', emoji: '🐸', audio: W + 'frog.mp3', tip: '“Frog” giống “dog” nhưng thêm “fr” ở đầu. Con nhảy nhẹ như chú ếch rồi đọc “frog”: f-r-o-g!' },
-      ],
-      patterns: [
-        {
-          title: 'Giới thiệu một con vật',
-          mom: 'Khi muốn chỉ cho ai đó xem một con vật ở gần mình, con nói “This is a …”. Phần tím luôn giữ nguyên, con chỉ đổi phần màu cam là tên con vật thôi.',
-          rows: [{ role: 'say', parts: ['This is a', { slot: [{ w: 'bear', vi: 'chú gấu' }, { w: 'cat', vi: 'chú mèo' }, { w: 'dog', vi: 'chú chó' }, { w: 'frog', vi: 'chú ếch' }] }, '.'] }],
-          vi: w => `Đây là một ${w}.`,
-          examples: [
-            { en: 'This is a bear.', vi: 'Đây là một chú gấu.', audio: W + 'starters-animals-example.mp3' },
-            { en: 'The cat is small.', vi: 'Con mèo nhỏ.', audio: W + 'starters-animals-shadow-2.mp3' },
-          ],
-        },
-        {
-          title: 'Kể con nhìn thấy gì',
-          mom: 'Còn khi con nhìn thấy một con vật, con nói “I can see a …” — nghĩa là “Con nhìn thấy một …”. Con chọn một bạn để ghép vào ô màu cam nhé.',
-          rows: [{ role: 'say', parts: ['I can see a', { slot: [{ w: 'frog', vi: 'con ếch' }, { w: 'bear', vi: 'con gấu' }, { w: 'cat', vi: 'con mèo' }, { w: 'dog', vi: 'con chó' }] }, '.'] }],
-          vi: w => `Con nhìn thấy một ${w}.`,
-          examples: [{ en: 'I can see a frog.', vi: 'Con nhìn thấy một con ếch.', audio: W + 'starters-animals-shadow-3.mp3' }],
-        },
-      ],
-      practice: [
-        { type: 'pick', say: 'cat', audio: W + 'cat.mp3', q: 'Mẹ đọc một từ. Bông chạm vào bạn đúng nhé!', options: ['bear', 'cat', 'dog', 'frog'], answer: 'cat', hint: 'Nghe lại nhé: /kæt/ — bạn có râu, kêu meo meo đó con.' },
-        { type: 'pick', say: 'frog', audio: W + 'frog.mp3', q: 'Lần này là bạn nào đây?', options: ['dog', 'frog', 'cat', 'bear'], answer: 'frog', hint: '“Frog” có âm “fr” ở đầu — bạn màu xanh hay nhảy đó con.' },
-        { type: 'choose', q: 'Chọn câu đúng để giới thiệu một chú mèo.', options: ['This is a cat.', 'This are a cat.', 'These is a cat.'], answer: 0, hint: 'Một con vật thì dùng “This is a …” con nhé. “This” đi với “is”.', explain: '“This is a cat.” nghĩa là “Đây là một chú mèo.” Một con vật dùng “This is a…”.' },
-        { type: 'listen', say: 'I can see a frog.', audio: W + 'starters-animals-shadow-3.mp3', q: 'Nghe Mẹ đọc rồi chọn câu Bông nghe được.', options: ['I can see a frog.', 'I can see a dog.', 'This is a bear.'], answer: 0, hint: 'Con nghe từ cuối câu thật kỹ — là bạn hay nhảy đó!' },
-        { type: 'order', words: ['This', 'is', 'a', 'bear.'], vi: 'Đây là một chú gấu.', hint: 'Câu bắt đầu bằng “This”, tiếp theo là “is”, rồi “a”, cuối cùng là tên con vật.' },
-      ],
-      summary: { badge: '🐻 Huy hiệu Bạn của muông thú', mom: 'Mẹ tự hào về con quá! Bông đã nhớ tên 4 bạn nhỏ và biết giới thiệu “This is a …”. Tối nay con chỉ vào thú bông và nói cho Mẹ nghe nhé!' },
-    }],
+    soon: 'Unit 0 Hello · Unit 2 trở đi',
+    units: STARTERS_UNITS, // soạn từ file PPT: Unit 1 I LOVE ANIMALS · Lesson 1–4 (mom-data-starters.js)
   },
   {
     id: 'movers', name: 'Movers', emoji: '🚲', colour: '#4aa3df', note: 'Cambridge A1 Movers',
@@ -234,6 +195,8 @@ export const MOM_STEPS = [
   { key: 'warmup', label: 'Mẹ mở bài', icon: '🌷' },
   { key: 'words', label: 'Học từ vựng', icon: '🔤' },
   { key: 'patterns', label: 'Mẫu câu', icon: '💬' },
-  { key: 'practice', label: 'Luyện tập', icon: '⭐' },
+  { key: 'practice', label: 'Bài tập', icon: '✏️' },
   { key: 'summary', label: 'Tổng kết', icon: '🏆' },
 ];
+
+export const MOM_UNITS_FOR_DECK = (level, unit, lesson) => momLessonsForDeck(MOM_PROGRAMS.flatMap(p => p.units), level, unit, lesson);
