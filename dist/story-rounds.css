@@ -93,3 +93,55 @@
  .rc-pop{padding-bottom:96px}.rc-pop-art .rc-art{width:110px;height:128px}.rc-bubble{margin-bottom:30px}.rc-bubble p{font-size:1.15rem}
  .home-rounds{grid-template-columns:1fr}.rc-nav .rc-btn{flex:1;justify-content:center}
 }
+/* ===== picture-book illustrations (story-scenes.js) ===== */
+.rc-ico{width:1em;height:1em;display:inline-block;vertical-align:middle;overflow:hidden}
+.rc-emo{font-style:normal}
+.rc-word i{width:84px;height:84px;display:grid;place-items:center;font-size:3.2rem}
+.rc-word i .rc-ico{width:84px;height:84px}
+.rb i{width:2.1em;height:2.1em;display:grid;place-items:center;font-size:inherit}
+.rb i .rc-ico{width:2.1em;height:2.1em}
+.rb i .rc-emo{font-size:1.7em}
+.rc-opt i{width:64px;height:64px;display:grid;place-items:center}
+.rc-opt i .rc-ico{width:64px;height:64px}
+.rc-cover{height:auto;aspect-ratio:16/9;background:#e8f4ff}
+.rc-cover .rc-scene-svg{display:block;width:100%;height:100%}
+.rc-round.locked .rc-cover{filter:grayscale(.6) opacity(.8)}
+/* two-page spread: picture + picture words on the left, text on the right */
+.rc-spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.rc-leftpage,.rc-rightpage{min-width:0}
+.rc-rightpage .rc-page{margin-top:0}
+.rc-illus{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 10px 24px #3a2a4a26,inset 0 0 0 4px #fff;background:#e8f4ff;aspect-ratio:16/9}
+.rc-illus .rc-scene-svg{display:block;width:100%;height:100%;animation:rc-fade .45s ease}
+@keyframes rc-fade{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+.rc-illus-cast{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+.rc-cast.mini{width:46px;height:46px;padding:2px;border-radius:50%;background:#fffffff2;border:2px solid #fff;box-shadow:0 3px 8px #0002;overflow:hidden}
+.rc-cast.mini .rc-art{width:42px;height:48px;margin-top:-2px}
+.rc-cast.mini span{display:none}
+.rc-gloss{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:18px;background:#fffdf8;box-shadow:inset 0 0 0 2px #f3ead9}
+.rc-gloss>b{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#9a7ab8;margin-right:4px}
+.rc-gw{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:999px;border:2px solid #f0e6f7;background:#fff;cursor:pointer;font:inherit;color:#4a3a5a;font-weight:800}
+.rc-gw i{width:38px;height:38px;display:grid;place-items:center;font-style:normal;font-size:1.6rem}
+.rc-gw i .rc-ico{width:38px;height:38px}
+.rc-gw:hover,.rc-gw:active{border-color:#ffd36a}
+@media(max-width:860px){.rc-spread{grid-template-columns:1fr}}
+@media(max-width:640px){.rc-illus{border-radius:16px}.rc-word i,.rc-word i .rc-ico{width:64px;height:64px}.rc-gw i,.rc-gw i .rc-ico{width:32px;height:32px}}
+.rc-lock{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;background:#ffffff55}
+/* ===== Story Island 3D (story-island-3d.js) ===== */
+.rc-island{position:relative;height:clamp(300px,52vh,520px);border-radius:28px;overflow:hidden;margin:14px 0;background:linear-gradient(#7cc8ff,#dff3ff 70%,#fff4e0);box-shadow:0 14px 34px #3a5a7a26,inset 0 0 0 4px #fff}
+.rc-island.flat{height:auto;background:none;box-shadow:none;overflow:visible}
+.rc-island.flat .rc-island-hint{position:static;margin:0 0 8px;display:inline-block}
+.rc-island.flat .rc-island-legend{position:static}
+.rc-island-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.rc-island.loading::after{content:'Đang mở Đảo truyện…';position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#4a6a8a}
+.rc-island-hint{position:absolute;left:12px;top:12px;right:12px;z-index:2;padding:8px 12px;border-radius:14px;background:#ffffffe8;font-size:.85rem;font-weight:700;color:#4a3a5a;box-shadow:0 4px 12px #0001;pointer-events:none;width:fit-content;max-width:calc(100% - 24px)}
+.rc-island-legend{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.rc-island-legend::-webkit-scrollbar{display:none}
+.rc-island-legend button{flex:none;border:2px solid #fff;border-radius:999px;background:#ffffffe8;padding:6px 12px;font:inherit;font-weight:800;font-size:.85rem;color:#4a3a5a;cursor:pointer;box-shadow:0 3px 10px #0002}
+.rc-island-legend button.on{background:#ffd36a;border-color:#ffb800}
+.rc-path li.rc-dim{opacity:.45}
+.rc-path li.rc-flash>.rc-round{animation:rc-flash 1.2s ease 2}
+@keyframes rc-flash{50%{box-shadow:0 0 0 6px #ffd36a,0 10px 24px #5d467f14;transform:translateY(-4px)}}
+.rc-worlds a.here{background:#efe4fb;border-color:#b893dc}
+@media(max-width:640px){.rc-island{height:340px;border-radius:20px}.rc-island-hint{font-size:.78rem}}
+.home-rounds-cover{width:min(300px,38vw);aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px #3a2a4a26,inset 0 0 0 3px #fff}.home-rounds-cover .rc-scene-svg{display:block;width:100%;height:100%}@media(max-width:640px){.home-rounds-cover{width:100%}}
+.rc-opt i.rc-many{width:auto;height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:100%}.rc-opt i.rc-many .rc-ico{width:40px;height:40px}.rc-opt i.rc-emo-opt{width:auto;height:auto;display:block;white-space:nowrap;font-size:2.2rem;line-height:1.2}

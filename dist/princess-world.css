@@ -30,3 +30,61 @@ body.world-active{overflow:hidden}.world-active .sidebar,.world-active .topbar,.
  .princess-world>.world-header .world-heading{display:none}
  .princess-world>.world-header a,.princess-world>.world-header button{min-height:38px;padding:6px 10px;font-size:.85rem}
 }
+/* ===== 3D mode layout (all screen sizes): the map gets the room, nothing covers Bông =====
+   Header, regions and the quest bar are one-line strips that scroll sideways; on the map
+   only small controls sit at the edges, the places list opens as a drawer on demand. */
+.princess-world.world-3d-mode{overflow:hidden}
+.world-3d-mode>.world-header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:7px 12px;align-items:center}
+.world-3d-mode>.world-header::-webkit-scrollbar,.world-3d-mode>.world-biomes::-webkit-scrollbar,.world-3d-mode>.world-adventure-bar::-webkit-scrollbar{display:none}
+.world-3d-mode>.world-header>*{flex:none}
+.world-3d-mode>.world-header .world-heading{display:none}
+.world-3d-mode>.world-header a,.world-3d-mode>.world-header button{min-height:38px;padding:6px 12px;font-size:.88rem;white-space:nowrap}
+.world-3d-mode>.world-header .world-choose-house svg{width:24px;height:24px}
+.world-3d-mode>.world-header .world-hop{border:1px solid #ddcae8;border-radius:12px;background:#fff;color:#6e5187;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.world-3d-mode>.world-header .world-hop.here{background:#efe4fb;border-color:#b893dc}
+.world-3d-mode>.world-biomes{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:6px 12px;min-height:0}
+.world-3d-mode>.world-biomes>button{flex:none;min-height:36px;height:auto;padding:5px 12px;border-radius:999px;display:inline-flex;gap:6px;align-items:center;width:auto;min-width:0}
+.world-3d-mode>.world-biomes>button b{font-size:.88rem;white-space:nowrap}
+.world-3d-mode>.world-biomes>button small{display:none}
+.world-3d-mode>.world-biomes>button:disabled b::after{content:' 🔒';font-size:.8em}
+.world-3d-mode>.world-adventure-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:6px 12px;align-items:center;min-height:0}
+.world-3d-mode>.world-adventure-bar>*{flex:none;min-height:38px;padding-top:4px;padding-bottom:4px}
+.world-3d-mode>.world-adventure-bar>.world-level{min-width:0;padding:2px 4px}
+.world-3d-mode>.world-adventure-bar>.world-level span{font-size:.75rem}
+.world-3d-mode>.world-adventure-bar>.world-task-jump{flex:none;min-width:0;max-width:260px}
+.world-3d-mode>.world-adventure-bar small,.world-3d-mode>.world-adventure-bar button>span{font-size:.7rem}
+.world-3d-mode>.world-stage{flex:1 1 auto;min-height:260px;height:auto;order:initial}
+.world-3d-mode .world-welcome,.world-3d-mode .world-mini-help{display:none!important}
+/* edge controls */
+.world-3d-mode .world-map-controls{position:absolute;left:10px;top:10px;bottom:auto;right:auto;display:flex;flex-direction:column;gap:6px;z-index:3}
+.world-3d-mode .world-map-controls button{min-height:36px;padding:6px 11px;font-size:.85rem;border-radius:12px;box-shadow:0 3px 10px #4b3a6626}
+.world-3d-mode .world-dpad{left:10px;bottom:96px;top:auto;z-index:3;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,42px);opacity:.92}
+.world-3d-mode .world-door{left:50%;right:auto;transform:translateX(-50%);bottom:10px;width:min(640px,calc(100% - 20px));box-sizing:border-box;padding:9px 12px;gap:10px;border-radius:18px;z-index:3}
+.world-3d-mode .world-door>span{width:40px;height:40px;flex:none}
+.world-3d-mode .world-door b{font-size:1rem}.world-3d-mode .world-door p{font-size:.85rem;line-height:1.35;margin:2px 0 0}
+.world-3d-mode .world-door .primary{font-size:.9rem;padding:8px 12px;min-height:40px;white-space:nowrap}
+/* places list = drawer */
+.world-3d-mode .world-room-list{display:grid!important;position:absolute;top:10px;right:10px;bottom:auto;width:min(270px,calc(100% - 20px));max-height:calc(100% - 110px);overflow:auto;z-index:4;transform:translateX(calc(100% + 24px));transition:transform .25s ease;visibility:hidden}
+.world-3d-mode.places-open .world-room-list{transform:none;visibility:visible}
+.world-3d-mode .world-places-btn{display:inline-flex}
+.world-places-btn{display:none;position:absolute;top:10px;right:10px;z-index:5;min-height:36px;padding:6px 12px;border:1px solid #ddcae8;border-radius:12px;background:#fffaf8;color:#6e5187;font-weight:800;font-size:.85rem;box-shadow:0 3px 10px #4b3a6626;align-items:center;gap:5px}
+.world-3d-mode.places-open .world-places-btn{right:calc(min(270px,100% - 20px) + 18px)}
+/* building name tags on the map: small pills */
+.princess-world.world-3d-mode .world-portal{width:auto!important;max-width:160px;height:auto!important;padding:4px 10px 4px 5px!important;border-radius:999px!important;display:inline-flex!important;flex-direction:row!important;align-items:center;gap:5px;transform:translate(-50%,0);min-height:0!important;text-align:left}
+.princess-world.world-3d-mode .world-portal[hidden]{display:none!important}
+.world-3d-mode .world-portal .portal-art{width:26px;height:26px;margin:0}
+.world-3d-mode .world-portal .portal-art svg{width:26px;height:26px}
+.world-3d-mode .world-portal b{font-size:.78rem;white-space:nowrap}
+.world-3d-mode .world-portal small,.world-3d-mode .world-portal em{display:none}
+.world-3d-mode .world-portal.near{outline:3px solid #ffd36a}
+@media (max-width:700px){
+ .world-3d-mode>.world-stage{min-height:300px}
+ .world-3d-mode .world-dpad{bottom:104px}
+ .world-3d-mode .world-door p{display:none}
+ .world-3d-mode .world-map-controls button{font-size:.8rem;padding:5px 9px}
+}
+@media (max-height:560px){
+ .world-3d-mode>.world-biomes{display:none}
+ .world-3d-mode .world-dpad{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,36px);bottom:76px}
+ .world-3d-mode .world-door p{display:none}
+}

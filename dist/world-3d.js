@@ -8,7 +8,7 @@ import { worldIcon } from './world-icons.js?v=world-expansion-20261201-r1';
 
 const S = 2;
 let threeLoading = null;
-function loadThree() {
+export function loadThree() {
   if (window.THREE) return Promise.resolve();
   if (!threeLoading) threeLoading = new Promise((resolve, reject) => {
     const s = document.createElement('script');
@@ -45,7 +45,7 @@ const shade = (c, k) => { const n = hex(c); const f = v => Math.max(0, Math.min(
 
 export async function createWorld3D(host, after = null) {
   await loadThree();
-  const C = await import('./city/city-world.js?v=city-20261203-r3');
+  const C = await import('./city/city-world.js?v=city-20261204-r1');
   const T = window.THREE, { std, lin, mesh, geos, roundedBox, labelSprite, emojiSprite, canvasTex } = C;
   const G = geos();
 
@@ -308,8 +308,8 @@ export async function createWorld3D(host, after = null) {
     for (let i = 0; i < 6; i++) { const b = emojiSprite('🦋', 0.9); b.userData.base = { x: 10 + (i * 11) % 50, z: 12 + (i * 17) % 48, r: 2 + i % 3, ph: i * 1.3 }; world.add(b); flutter.push(b); }
     for (const [x, y] of [[4, 14], [31, 6], [33, 30], [6, 31], [27, 33]]) if (!worldWater(x, y, biome)) world.add(mesh(G.sphere, std(0xb9b0a2, { roughness: 0.9 }), x * S, 0.35, y * S, 0.9, 0.55, 0.75));
     // portals that link to the other worlds
-    [[13, 18, 'city/', 'Thành phố Tiếng Anh', 'Chạm để đi 🏙️', '🏙️', 0x6f9fe0], [23, 18, '#rounds', 'Vòng truyện tranh', 'Chạm để đọc 📚', '📚', 0xe07ab0]].forEach(([x, y, href, t, sub, emo, col]) => {
-      const pa = C.portalArch(t, sub, emo, col); pa.position.set(x * S, 0, y * S); pa.rotation.y = Math.PI / 4; pa.scale.setScalar(0.8); world.add(pa);
+    [[13, 18, 'city/', 'city', '🏙️ Thành phố Tiếng Anh', 'Chạm cửa phép để đi'], [23, 18, '#rounds', 'storybook', '📚 Đảo truyện tranh', 'Chạm cửa phép để đọc']].forEach(([x, y, href, kind, t, sub]) => {
+      const pa = C.landmark(kind, t, sub); pa.position.set(x * S, 0, y * S); pa.rotation.y = Math.PI / 4; pa.scale.setScalar(kind === 'city' ? 0.6 : 0.7); world.add(pa);
       pa.traverse(o => { if (o.isMesh || o.isSprite) o.userData.hit = { portal: href }; }); hitMeshes.push(pa); portals.push(pa);
     });
     if (snap.landscape) {
@@ -330,13 +330,18 @@ export async function createWorld3D(host, after = null) {
 
   function makePlayer(snap) {
     if (player) scene.remove(player);
-    const look = snap.look || {}, boy = snap.gender === 'boy', dress = hex(look.colour || '#e69abd');
-    const av = C.makeAvatar({ gender: boy ? 'boy' : 'girl', skin: 0, hair: 4, shirt: 0, hat: 'hat_crown' }, { shirtHex: dress, skirtHex: shade(dress, 1.12), hairHex: look.hair ? hex(look.hair) : (boy ? 0x6b4a2f : 0xf2c76b), hatHex: look.crown ? hex(look.crown) : 0xffcf3f });
-    av.scale.setScalar(0.8);
+    // Same avatar as the 3D city (skin, hair, shirt, hat and pet chosen there), so
+    // Bông looks the same in every world. The kingdom wardrobe adds wand or wings.
+    const look = snap.look || {}, boy = snap.gender === 'boy';
+    let city = {}; try { city = JSON.parse(localStorage.getItem('bong-city-v1') || '{}').look || {}; } catch {}
+    const n = (v, max, d) => Number.isInteger(v) && v >= 0 && v <= max ? v : d, str = v => typeof v === 'string' ? v : 'none';
+    const base = { skin: n(city.skin, 5, 0), hair: n(city.hair, 7, 0), shirt: n(city.shirt, 7, boy ? 1 : 0), hat: str(city.hat), pet: str(city.pet), gender: boy ? 'boy' : 'girl' };
+    const av = C.makeAvatar(base);
+    const AV = 0.95; av.scale.setScalar(AV);
     const u = av.userData;
     if (look.accessory === 'wand') { const w = new T.Group(); w.add(mesh(G.cyl, std(0xffffff), 0, -0.9, 0.3, 0.05, 0.9, 0.05, false)); const s = emojiSprite('⭐', 0.6); s.position.set(0, -0.35, 0.3); w.add(s); u.armR.add(w); }
     if (look.accessory === 'wings') [-1, 1].forEach(sd => { const wg = mesh(G.sphere, std(0xe9f6ff, { transparent: true, opacity: 0.6, roughness: 0.15, emissive: 0xbfe6ff, emissiveIntensity: 0.25 }), sd * 0.75, 2.5, -0.55, 0.75, 1.0, 0.06, false); wg.rotation.z = sd * 0.45; u.body.add(wg); });
-    const lab = labelSprite([snap.name || 'Bông'], { size: 0.85, color: '#795887' }); lab.position.set(0, 5.0, 0); lab.scale.multiplyScalar(1 / 0.8); av.add(lab);
+    const lab = labelSprite([snap.name || 'Bông'], { size: 0.85, color: '#795887' }); lab.position.set(0, 5.0, 0); lab.scale.multiplyScalar(1 / AV); av.add(lab);
     player = av; scene.add(av);
     player.position.set(snap.position.x * S, 0, snap.position.y * S);
   }
@@ -382,7 +387,7 @@ export async function createWorld3D(host, after = null) {
     bobbers.forEach((b, i) => { if (b.sea) return; b.position.y += Math.sin(t * 2.2 + i) * 0.004; });
     flutter.forEach(b => { const u = b.userData.base, a = t * 0.6 + u.ph; b.position.set(u.x + Math.cos(a) * u.r, 1.6 + Math.sin(t * 3 + u.ph) * 0.4, u.z + Math.sin(a * 1.3) * u.r); b.material.rotation = Math.sin(t * 9 + u.ph) * 0.3; });
     clouds.forEach((c, i) => { c.position.x += dt * (0.4 + (i % 3) * 0.15); if (c.position.x > 110) c.position.x = -38; });
-    portals.forEach(p => { p.userData.swirl.rotation.z -= dt * 1.2; });
+    portals.forEach(p => { p.userData.swirl.rotation.z -= dt * 1.2; if (p.userData.spin) p.userData.spin.rotation.z += dt; });
     // camera
     overview = !!snap.overview;
     const target = overview ? { x: worldSpawn.x * S, z: worldSpawn.y * S } : { x: px, z: pz };

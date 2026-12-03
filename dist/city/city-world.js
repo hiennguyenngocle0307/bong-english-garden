@@ -92,6 +92,70 @@ export function portalArch(title, sub, emoji, colour = 0x9b6fe0) {
   return g;
 }
 
+// ---------- landmarks: each world is a place you can see from the others ----------
+// landmark(kind, title, sub) → Group facing +z, a glowing "magic door" (userData.swirl)
+// at the front. kinds: castle (Princess Kingdom), storybook (Story Island), city
+// (English City), woods, farm, animals, sky (the five story worlds).
+let swirlTex = null;
+function magicDoor(r = 1.3, colour = 0xc9a8ff) {
+  const G = geos(), g = new THREE.Group();
+  swirlTex = swirlTex || canvasTex(256, 256, (c) => { const gr = c.createRadialGradient(128, 128, 8, 128, 128, 128); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.3, '#fff1b8'); gr.addColorStop(0.65, '#d6b8ff'); gr.addColorStop(1, '#8fd3ff'); c.fillStyle = gr; c.fillRect(0, 0, 256, 256); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 7; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(128, 128, 30 + i * 24, i, i + 3.6); c.stroke(); } });
+  const swirl = new THREE.Mesh(new THREE.CircleGeometry(r, 40), new THREE.MeshBasicMaterial({ map: swirlTex })); g.add(swirl);
+  const ring = mesh(G.torus, std(colour, { metalness: 0.3, roughness: 0.3, emissive: colour, emissiveIntensity: 0.35 }), 0, 0, 0, r * 1.04, r * 1.04, r * 1.2, false); g.add(ring);
+  g.userData.swirl = swirl; return g;
+}
+const box3 = (w, h, d, c, x, y, z, o = {}) => mesh(geos().wall, std(c, o), x, y, z, w, h, d);
+function pine(x, z, h = 4, c = 0x3f8f5a) { const G = geos(), g = new THREE.Group(); g.add(mesh(G.cyl, std(0x7a5232), 0, h * 0.12, 0, 0.22, h * 0.24, 0.22)); [0, 1, 2].forEach(i => g.add(mesh(G.cone, std(c, { roughness: 0.8 }), 0, h * (0.38 + i * 0.2), 0, h * (0.34 - i * 0.07), h * 0.36, h * (0.34 - i * 0.07)))); g.position.set(x, 0, z); return g; }
+export function landmark(kind, title, sub, opt = {}) {
+  const G = geos(), g = new THREE.Group(); let doorY = 1.5, doorZ = 1.6, labelY = 9, door = 1.25, col = opt.colour || 0xc9a8ff;
+  const plinth = mesh(G.cyl, std(0xf3ead8, { roughness: 0.8 }), 0, 0.1, 0, 4.6, 0.2, 4.6); g.add(plinth);
+  if (kind === 'castle') {
+    const pink = 0xf7c6d9, roof = 0x9b6fe0;
+    g.add(box3(6, 4.4, 3, pink, 0, 2.2, 0));
+    for (let i = 0; i < 6; i++) g.add(box3(0.6, 0.6, 3, pink, -2.7 + i * 1.08, 4.7, 0));
+    [-3.4, 3.4].forEach(x => { g.add(mesh(G.cyl, std(pink), x, 3.5, 0, 1.1, 7, 1.1)); g.add(mesh(G.cone, std(roof, { roughness: 0.4 }), x, 8.4, 0, 1.4, 2.8, 1.4)); g.add(mesh(G.cyl, std(0xffffff), x, 10.2, 0, 0.05, 1.2, 0.05, false)); const f = mesh(G.box, std(0xff5c8a, { side: THREE.DoubleSide }), x + 0.45, 10.5, 0, 0.9, 0.5, 0.04, false); g.add(f); });
+    g.add(mesh(G.cyl, std(pink), 0, 6, 0, 1.3, 3, 1.3)); g.add(mesh(G.cone, std(roof, { roughness: 0.4 }), 0, 8.8, 0, 1.6, 2.6, 1.6));
+    [[-2, 3.2], [2, 3.2], [-3.4, 5.5], [3.4, 5.5], [0, 6.4]].forEach(([x, y]) => g.add(box3(0.55, 0.85, 0.2, 0xffe9a8, x, y, x === 0 ? 1.32 : (Math.abs(x) > 3 ? 1.12 : 1.55), { emissive: 0xffd36a, emissiveIntensity: 0.55 })));
+    doorY = 1.55; doorZ = 1.58; door = 1.25; labelY = 12.2; col = 0xe07ab0;
+  } else if (kind === 'storybook') {
+    const cover = opt.cover || 0x6f9fe0;
+    const pageTex = (side) => canvasTex(256, 340, (c) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, 256, 340); c.fillStyle = '#8fd3ff'; c.fillRect(24, 26, 208, 130); c.fillStyle = '#7fc76a'; c.fillRect(24, 120, 208, 36); c.fillStyle = '#ffd34d'; c.beginPath(); c.arc(190, 60, 22, 0, 7); c.fill(); if (side < 0) { c.fillStyle = '#f2c3a8'; c.fillRect(60, 80, 60, 48); c.fillStyle = '#c9573c'; c.beginPath(); c.moveTo(50, 82); c.lineTo(90, 52); c.lineTo(130, 82); c.fill(); } else { c.fillStyle = '#3f8f5a'; [[70, 120], [120, 116], [160, 122]].forEach(([x, y]) => { c.beginPath(); c.moveTo(x - 22, y); c.lineTo(x, y - 60); c.lineTo(x + 22, y); c.fill(); }); } c.fillStyle = '#b8a8cc'; for (let i = 0; i < 6; i++) c.fillRect(28, 180 + i * 24, i === 5 ? 120 : 200, 9); });
+    [-1, 1].forEach(sd => { const pg = new THREE.Group(); pg.position.set(0, 0, 0); pg.rotation.y = -sd * 0.42; const cv = box3(3.6, 4.9, 0.3, cover, sd * 1.8, 3.3, -0.2); pg.add(cv); const pl = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 4.5), new THREE.MeshStandardMaterial({ map: pageTex(sd), roughness: 0.9 })); pl.position.set(sd * 1.75, 3.3, 0); pg.add(pl); g.add(pg); });
+    g.add(mesh(G.cyl, std(cover), 0, 3.3, -0.3, 0.3, 4.9, 0.3));
+    g.add(mesh(G.cyl, std(0xc98a4b), 0, 0.5, -0.6, 0.5, 1, 0.5));
+    doorY = 1.3; doorZ = 1.4; door = 1.0; labelY = 7.6; col = 0x6f9fe0;
+    ['A', 'B', 'C'].forEach((l, i) => { const sp = emojiSprite(['⭐', '✨', '🌟'][i], 0.9); sp.position.set(-2 + i * 2, 6.4 + (i % 2) * 0.5, 0.6); g.add(sp); });
+  } else if (kind === 'city') {
+    g.add(box3(2.2, 8, 2.2, 0xfff4dc, 0, 4, 0)); g.add(mesh(G.roof, std(0x5f95d6, { roughness: 0.45 }), 0, 9.1, 0, 1.9, 2.4, 1.9));
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.75, 32), new THREE.MeshStandardMaterial({ map: canvasTex(128, 128, (c) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(64, 64, 62, 0, 7); c.fill(); c.strokeStyle = '#3a2a33'; c.lineWidth = 6; c.beginPath(); c.moveTo(64, 64); c.lineTo(64, 22); c.moveTo(64, 64); c.lineTo(92, 64); c.stroke(); for (let i = 0; i < 12; i++) { const a = i / 6 * Math.PI; c.fillStyle = '#3a2a33'; c.fillRect(64 + Math.cos(a) * 50 - 3, 64 + Math.sin(a) * 50 - 3, 6, 6); } }) })); face.position.set(0, 6.8, 1.12); g.add(face);
+    [[-2.9, 3.4, 0xbfe0f7], [2.9, 4.2, 0xfde3a7]].forEach(([x, h, c]) => { g.add(box3(2.4, h, 2.2, c, x, h / 2, -0.4)); for (let r = 0; r < Math.floor(h / 1.3); r++) [-0.5, 0.5].forEach(dx => g.add(box3(0.5, 0.6, 0.1, 0xcfeeff, x + dx, 1.2 + r * 1.2, 0.72, { emissive: 0x9fd4ff, emissiveIntensity: 0.2 }))); });
+    doorY = 1.35; doorZ = 1.15; door = 0.95; labelY = 11.2; col = 0x6f9fe0;
+  } else if (kind === 'woods') {
+    g.add(box3(3, 2.4, 2.4, 0xfff0d6, 0, 1.3, -0.6)); g.add(mesh(G.roof, std(0xc9573c), 0, 3.4, -0.6, 2.4, 1.8, 2.0));
+    [[-3, -1, 4.6], [3.1, -1.2, 5.2], [-2.2, -2.8, 3.6], [2.4, -3, 3.8]].forEach(([x, z, h]) => g.add(pine(x, z, h)));
+    [[-1.6, 1.6], [1.8, 1.4]].forEach(([x, z]) => { g.add(mesh(G.cyl, std(0xfff4e0), x, 0.3, z, 0.12, 0.5, 0.12)); g.add(mesh(G.sphere, std(0xe0463e), x, 0.58, z, 0.32, 0.18, 0.32)); });
+    doorY = 1.1; doorZ = 0.7; door = 0.8; labelY = 7.4; col = 0x56c278;
+  } else if (kind === 'farm') {
+    g.add(box3(3.4, 2.8, 2.6, 0xd9483e, -0.6, 1.4, -0.6)); g.add(mesh(G.roof, std(0x8a3030), -0.6, 3.6, -0.6, 2.6, 1.6, 2.2));
+    g.add(mesh(G.cyl, std(0xfff4dc), 2.7, 2.2, -0.8, 0.5, 4.4, 0.5)); const blades = new THREE.Group(); blades.position.set(2.7, 4.3, -0.2); for (let i = 0; i < 4; i++) { const b = box3(0.35, 2.2, 0.06, 0xffffff, 0, 1.1, 0); const arm = new THREE.Group(); arm.rotation.z = i * Math.PI / 2; arm.add(b); blades.add(arm); } g.add(blades); g.userData.spin = blades;
+    [[-2.6, 1.2], [-1.8, 1.8]].forEach(([x, z]) => g.add(mesh(G.cyl, std(0xf2d16b, { roughness: 0.9 }), x, 0.45, z, 0.55, 0.7, 0.55)));
+    doorY = 0.95; doorZ = 0.75; door = 0.8; labelY = 7; col = 0xffc23d;
+  } else if (kind === 'animals') {
+    g.add(mesh(G.cyl, std(0x7a5232), 0, 2, -0.6, 0.35, 4, 0.35)); [[0, 4.4, 2.8], [-1.5, 4.0, 1.8], [1.6, 4.1, 2]].forEach(([x, y, r]) => g.add(mesh(G.sphere, std(0x7dbb52, { roughness: 0.85 }), x, y, -0.6, r, 0.6, r * 0.9)));
+    [[-2.6, 0.6], [2.4, 0.9]].forEach(([x, z]) => g.add(mesh(G.sphere, std(0xc9b48a, { roughness: 0.95 }), x, 0.35, z, 0.9, 0.55, 0.75)));
+    [['🦁', -2.4, 1.6], ['🐭', 2.2, 1.9], ['🐢', 1.2, 0.3]].forEach(([e, x, y]) => { const sp = emojiSprite(e, 1.4); sp.position.set(x, y, 1.2); g.add(sp); });
+    doorY = 1.15; doorZ = 0.9; door = 0.85; labelY = 7; col = 0xe2905a;
+  } else if (kind === 'sky') {
+    for (let i = 0; i < 9; i++) { const st = mesh(G.cyl, std(0x3f9a4a), Math.sin(i * 0.9) * 0.5, 0.5 + i * 0.85, -0.6, 0.28, 0.95, 0.28); st.rotation.z = Math.sin(i) * 0.3; g.add(st); if (i % 2) g.add(mesh(G.sphere, std(0x5fbf55), Math.sin(i * 0.9) * 0.5 + (i % 4 === 1 ? 0.7 : -0.7), 0.6 + i * 0.85, -0.6, 0.6, 0.12, 0.35)); }
+    [[-1.2, 0], [0, 0.4], [1.3, 0], [0.4, -0.5]].forEach(([x, dy]) => g.add(mesh(G.sphere, std(0xffffff, { roughness: 0.95 }), x, 8.2 + dy, -0.6, 1.3, 0.8, 1.1, false)));
+    g.add(box3(1.6, 1.2, 1.2, 0xf3e6ff, 0, 9.4, -0.6)); g.add(mesh(G.cone, std(0x9b6fe0), 0, 10.5, -0.6, 0.6, 1, 0.6));
+    doorY = 1.1; doorZ = 0.8; door = 0.85; labelY = 12; col = 0x6fd3e0;
+  }
+  const d = magicDoor(door, col); d.position.set(0, doorY, doorZ); g.add(d); g.userData.swirl = d.userData.swirl;
+  if (title) { const lab = labelSprite(sub ? [title, sub] : [title], { size: opt.labelSize || 0.95, border: '#' + col.toString(16).padStart(6, '0') }); lab.position.set(0, labelY, 0.4); g.add(lab); g.userData.label = lab; }
+  return g;
+}
+
 // ---------- faces ----------
 const faceCache = {};
 function faceTex(kind) {
@@ -312,8 +376,8 @@ export function createWorld(canvas) {
     const road = mesh(new THREE.RingGeometry(ROAD - 3.2, ROAD + 3.2, 96), std(lv.path, { roughness: 0.9 }), 0, 0.03, 0, 1, 1, 1, false); road.rotation.x = -Math.PI / 2; grp.add(road);
     const plaza = mesh(new THREE.CircleGeometry(15, 64), std(0xe6d6bc, { roughness: 0.85 }), 0, 0.04, 0, 1, 1, 1, false); plaza.rotation.x = -Math.PI / 2; grp.add(plaza);
     W.portals = [];
-    [[-8.5, 25, '#princess-world', 'Vương quốc công chúa', 'Chạm để đi 👑', '👑', 0xe07ab0], [8.5, 25, '#rounds', 'Vòng truyện tranh', 'Chạm để đọc 📚', '📚', 0x6f9fe0]].forEach(([x, z, href, t, sub, emo, col]) => {
-      const pa = portalArch(t, sub, emo, col); pa.position.set(x, 0, z); pa.rotation.y = Math.PI + (x < 0 ? -0.45 : 0.45); grp.add(pa);
+    [[-9, 25.5, '#princess-world', 'castle', '👑 Vương quốc công chúa', 'Chạm cửa phép để đi'], [9, 25.5, '#rounds', 'storybook', '📚 Đảo truyện tranh', 'Chạm cửa phép để đọc']].forEach(([x, z, href, kind, t, sub]) => {
+      const pa = landmark(kind, t, sub); pa.position.set(x, 0, z); pa.rotation.y = Math.PI + (x < 0 ? -0.5 : 0.5); pa.scale.setScalar(kind === 'castle' ? 0.62 : 0.8); grp.add(pa);
       pa.traverse(o => { o.userData.portal = '../' + href; }); W.pickables.push(pa); W.portals.push(pa);
     });
     for (let k = 0; k < 4; k++) { const p = mesh(G.box, std(lv.path, { roughness: 0.9 }), 0, 0.035, 0, 4, 0.02, ROAD - 14, false); const a = k * Math.PI / 2; p.position.set(Math.sin(a) * (ROAD / 2 + 7), 0.035, Math.cos(a) * (ROAD / 2 + 7)); p.rotation.y = a; grp.add(p); }
@@ -392,7 +456,7 @@ export function createWorld(canvas) {
   }
 
   W.update = function (dt, t) {
-    (W.portals || []).forEach(p => { p.userData.swirl.rotation.z -= dt * 1.2; });
+    (W.portals || []).forEach(p => { p.userData.swirl.rotation.z -= dt * 1.2; if (p.userData.spin) p.userData.spin.rotation.z += dt; });
     if (!W.player) return;
     const k = W.keys; let f = 0, s = 0;
     if (k.w || k.arrowup) f += 1; if (k.s || k.arrowdown) f -= 1; if (k.d || k.arrowright) s += 1; if (k.a || k.arrowleft) s -= 1;

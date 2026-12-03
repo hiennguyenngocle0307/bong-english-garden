@@ -5,9 +5,10 @@ import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
 import {createStoryWorld} from './story-world.js?v=rapunzel-reader-20261202-r1';
 import {sanitizeStoryState} from './story-state.js?v=fairy-secret-garden-20261201-r1';
-import {createStoryRounds,roundsSummary} from './story-rounds.js?v=rounds-20261203-r1';
-import {characterSVG} from './story-rounds-art.js?v=rounds-20261203-r1';
-import {createPrincessWorld} from './princess-world.js?v=princess3d-20261203-r3';
+import {createStoryRounds,roundsSummary} from './story-rounds.js?v=rounds-20261204-r1';
+import {characterSVG} from './story-rounds-art.js?v=rounds-20261204-r1';
+import {coverSVG} from './story-scenes.js?v=rounds-20261204-r1';
+import {createPrincessWorld} from './princess-world.js?v=princess3d-20261204-r1';
 import {createPrincessSalon} from './princess-salon.js';
 import {sanitizeSalonState} from './salon-game-state.js';
 import {sanitizeWorldState} from './world-map.js?v=world-expansion-20261201-r1';
@@ -23,7 +24,7 @@ import { createCoach } from './coach.js?v=layout-reading-20261201-r1';
 import { createPresentations } from './presentations.js?v=kids-levels-20261130-r1';
 import { createShadowing } from './shadowing.js';
 import { createExamController } from './exam.js?v=kids-levels-20261130-r1';
-import { createKidProfile } from './kid-profile.js?v=rounds-20261203-r2';
+import { createKidProfile } from './kid-profile.js?v=rounds-20261204-r1';
 
 const $=s=>document.querySelector(s);
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -49,7 +50,7 @@ function finishExam(record){const at=Date.now();state.history.unshift({...record
 const parentReports=createParentReports({escapeHTML:e,toast});
 const phoneApp=createPhoneApp({toast});
 const rounds=createStoryRounds({escapeHTML:e,toast});
-function roundsCardHTML(){const r=roundsSummary(),n=r.next;return `<section class="home-rounds" aria-label="Vòng truyện tranh"><div>${Object.values(n.cast).slice(0,3).map(c=>characterSVG(c.art,c.name)).join('')}</div><div><span class="eyebrow">MỚI · ĐỌC TRUYỆN CÓ HÌNH · 5 CÂU HỎI</span><h2>Vòng truyện tranh</h2><p>12 truyện cổ tích từ Starters đến Flyers. Hình nằm ngay trong câu, nhân vật hiện lên trò chuyện, trả lời 5 câu hỏi để qua vòng. Con đã qua <b>${r.done}/${r.total}</b> vòng.</p><div class="actions"><a class="primary" href="#rounds/${n.id}">📖 Đọc tiếp: ${e(n.title[0])}</a><a class="secondary" href="#rounds">Xem các vòng</a></div></div></section>`}
+function roundsCardHTML(){const r=roundsSummary(),n=r.next;return `<section class="home-rounds" aria-label="Đảo truyện tranh"><div class="home-rounds-cover">${coverSVG(n)}</div><div><span class="eyebrow">ĐẢO TRUYỆN 3D · TRUYỆN TRANH · 5 CÂU HỎI</span><h2>Đảo truyện tranh</h2><p>12 truyện cổ tích từ Starters đến Flyers, mỗi trang có tranh vẽ riêng. Hình nằm ngay trong câu, nhân vật hiện lên trò chuyện, trả lời 5 câu hỏi để qua vòng. Con đã qua <b>${r.done}/${r.total}</b> vòng.</p><div class="actions"><a class="primary" href="#rounds/${n.id}">📖 Đọc tiếp: ${e(n.title[0])}</a><a class="secondary" href="#rounds">🏝️ Vào Đảo truyện</a></div></div></section>`}
 const kid=createKidProfile({escapeHTML:e,toast,modal,setTheme:t=>{state.theme=t;document.body.dataset.theme=t;save()}});
 function reportTitle(id){return content?.units.find(u=>u.id===id)?.title||everybodyContent?.lessons.find(u=>u.id===id)?.title_vi||worksheetContent?.units.find(u=>u.id===id)?.title_en||id}
 function labReport(id,old,record){const clip=record.recordings?.[0];if(clip&&clip.id!==old?.recordings?.[0]?.id)parentReports.record({type:'recording',title:reportTitle(id)+' · Luyện nói',seconds:clip.seconds,key:'clip-'+clip.id,at:clip.at});const v=record.versions?.[0];if(v&&v.at!==old?.versions?.[0]?.at)parentReports.record({type:'writing',title:reportTitle(id)+' · '+(v.kind==='paragraph'?'Tự viết đoạn':'Tự viết câu'),words:v.text.trim().split(/\s+/).filter(Boolean).length,key:'writing-'+id+'-'+v.at,at:v.at})}

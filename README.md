@@ -48,11 +48,17 @@ Tiến độ thành phố lưu ở `localStorage` khóa `bong-city-v1`, tách kh
 
 Bản đồ bảy vùng (Thành phố, Nông thôn, Khu rừng, Sở thú, Công viên, Thành phố Thời Trang, Biển Ngọc) được vẽ 3D bằng `dist/world-3d.js`, dùng chung Three.js và nhân vật khối với Thành phố Tiếng Anh. Luật chơi, nhiệm vụ, lưu tiến độ vẫn nằm trong `princess-world.js`; lớp 3D chỉ vẽ và nhận chạm. Bãi xây chưa mở là khung xanh có rào; nhận nhiệm vụ thì có cột sáng ✨; xây xong hiện ngôi nhà màu, vòng quay, hải đăng, nhà trên cây, chuồng thú… Công chúa (hoặc hoàng tử nếu hồ sơ là bé trai) mặc đúng váy, tóc, vương miện, đũa phép/cánh tiên đã chọn trong Tủ đồ; các bạn trong đội chạy theo phía sau. Máy không có WebGL, hoặc mở với `?flat=1`, tự dùng bản đồ phẳng cũ.
 
-## Vòng truyện tranh (`#rounds`)
+## Đảo truyện tranh (`#rounds`)
 
-Mười hai truyện ngắn kiểu sách tranh (Starters → Movers → Flyers), dữ liệu ở `dist/story-rounds-data.js`, giao diện ở `dist/story-rounds.js` và `dist/story-rounds.css`. Mỗi vòng: bảng từ có hình (chạm để nghe), các trang truyện có hình nhỏ chen giữa câu (`[key]` trong dữ liệu), nhân vật bật lên nói một câu, nút 🔊 đọc to bằng giọng tiếng Anh của máy, rồi 5 câu hỏi. Đúng từ 3/5 là qua vòng và mở truyện kế tiếp. Tiến độ lưu ở khóa `bong-rounds-v1`.
+Đầu trang là **Đảo truyện 3D** (`dist/story-island-3d.js`): năm vùng đất (Rừng Cổ Tích, Làng Nông Trại, Thị trấn Muông Thú, Lâu đài Công chúa, Bầu trời Phép thuật) đứng quanh cuốn sách khổng lồ; chạm một vùng để lọc các truyện của vùng đó. Máy không có WebGL thì chỉ hiện các nút vùng đất.
 
-Các thế giới nối với nhau bằng cổng 🌀: trong Thành phố 3D có cổng sang Vương quốc công chúa và Vòng truyện tranh; trong Vương quốc có cổng về Thành phố và Vòng truyện tranh; cuối mỗi truyện có thanh chuyển nhanh giữa các thế giới.
+Mười hai truyện ngắn (Starters → Movers → Flyers), dữ liệu ở `dist/story-rounds-data.js`. Mỗi trang có **tranh minh họa riêng** vẽ bằng SVG theo đúng nội dung (`dist/story-scenes.js`: bối cảnh, đồ vật, nhân vật có biểu cảm vui/buồn/ngủ/ngạc nhiên); nhân vật vẽ ở `dist/story-rounds-art.js`. Bố cục như sách tranh: bên trái là tranh và ô *Picture words* của trang, bên phải là chữ có hình nhỏ chen giữa câu (`[key]` trong dữ liệu). Nhân vật bật lên nói một câu, nút 🔊 đọc to bằng giọng tiếng Anh của máy, rồi 5 câu hỏi. Đúng từ 3/5 là qua vòng và mở truyện kế tiếp. Tiến độ lưu ở khóa `bong-rounds-v1`.
+
+### Ba thế giới nối với nhau
+
+Thành phố 3D, Vương quốc công chúa và Đảo truyện là một thế giới chung: mỗi nơi có **địa danh 3D** của hai nơi kia với cửa phép 🌀 phát sáng (`landmark()` trong `dist/city/city-world.js`): lâu đài hồng = Vương quốc, cuốn sách khổng lồ = Đảo truyện, tháp đồng hồ = Thành phố. Thanh đầu trang của cả ba nơi dùng cùng ba nút 🏙️ Thành phố · 👑 Vương quốc · 📚 Đảo truyện. Nhân vật của bé dùng chung một bộ đồ (màu da, tóc, áo, mũ chọn trong Thành phố) ở cả ba nơi.
+
+Vương quốc ở chế độ 3D dùng bố cục gọn cho máy tính bảng và điện thoại: thanh vùng và nhiệm vụ một dòng (vuốt ngang), danh sách địa điểm mở bằng nút 📍, bảng tên công trình là nhãn nhỏ và tự ẩn khi gần nhân vật.
 
 ## Hồ sơ bé trai / bé gái và trang Hướng dẫn
 

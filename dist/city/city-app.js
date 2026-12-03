@@ -1,6 +1,6 @@
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
 import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=city-20261203-r3';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=city-20261204-r1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 
 const $ = s => document.querySelector(s);
