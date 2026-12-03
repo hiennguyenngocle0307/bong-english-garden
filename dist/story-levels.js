@@ -18,8 +18,8 @@ export function readerForLevel(id,base,level){
 }
 export function missionForLevel(base,level){
   if(!base)return base;
-  const d=questLevelContent[level]?.[base.id];
-  return {...base,...(d||{}),level,audioPrefix:level==='a2'?base.id:`${base.id}-${level}`,
+  const d=base.customWorld?null:questLevelContent[level]?.[base.id];
+  return {...base,...(d||{}),level,audioPrefix:base.customWorld?`bong-neighborhood-${base.id}-${level}`:level==='a2'?base.id:`${base.id}-${level}`,
     turns:base.turns.map((turn,i)=>({...turn,...(d?.turns?.[i]||{})})),
     ...(base.reading?{reading:base.reading.map((q,i)=>({...q,...(d?.reading?.[i]||{})}))}:{}),
     ...(base.virtue?{virtue:{...base.virtue,...(d?.virtue||{})}}:{})};
@@ -29,7 +29,7 @@ export function missionAudio(m,lang='en'){
   return (m.level&&m.level!=='a2'?storyLevelAudio:storyAudio)[prefix+'-'+lang]||null;
 }
 export function missionNarration(m,lang='en'){
-  const i=lang==='vi'?1:0,parts=[m.story?.[i],m.fact?.[i]].filter(Boolean);
+  const i=lang==='vi'?1:0,parts=[m.story?.[i],...(m.openingDialogue||[]).map(line=>line.line?.[i]),m.fact?.[i]].filter(Boolean);
   if(m.virtue)parts.push(m.virtue.name?.[i],m.virtue.meaning?.[i],m.virtue.example?.[i]);
   return parts.filter(Boolean).join('\n\n');
 }

@@ -1,4 +1,4 @@
-import { storyAppearance } from "./story-state.js?v=kids-levels-20261130-r1";
+import { storyAppearance } from "./story-state.js?v=bong-world-20261204-r1";
 const star = (x, y, s, c = "#f8d776") =>
   `<path d="m${x} ${y - s} ${s * 0.3} ${s * 0.65} ${s * 0.7} ${s * 0.08}-${s * 0.5} ${s * 0.45} ${s * 0.14} ${s * 0.75}-${s * 0.64}-${s * 0.36}-${s * 0.64} ${s * 0.36} ${s * 0.14}-${s * 0.75}-${s * 0.5}-${s * 0.45} ${s * 0.7}-${s * 0.08}z" fill="${c}"/>`;
 export function storyAvatar(

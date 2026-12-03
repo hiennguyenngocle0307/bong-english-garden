@@ -91,7 +91,7 @@ export function createKidProfile({ escapeHTML: e, toast, modal, setTheme }) {
   }
   function action(a, b) {
     if (a === 'kid-profile') { openModal(); return true; }
-    if (a === 'kid-gender') { document.querySelectorAll('.kid-choice').forEach(x => x.classList.toggle('active', x === b)); b.closest('.kid-gender').dataset.pick = b.dataset.gender; return true; }
+    if (a === 'kid-gender') { document.querySelectorAll('.kid-choice').forEach(x => x.classList.toggle('active', x === b)); b.closest('.kid-gender').dataset.pick = b.dataset.gender; const field = document.querySelector('#kid-name'); if (field && ((profile.gender === 'girl' && profile.name === 'Bông' && b.dataset.gender === 'boy') || (profile.gender === 'boy' && profile.name === 'Thịnh' && b.dataset.gender === 'girl'))) field.value = b.dataset.gender === 'boy' ? 'Thịnh' : 'Bông'; return true; }
     if (a === 'kid-save') {
       const pick = document.querySelector('.kid-gender')?.dataset.pick || profile.gender, before = profile.gender;
       profile = writeProfile({ name: document.querySelector('#kid-name')?.value, gender: pick });

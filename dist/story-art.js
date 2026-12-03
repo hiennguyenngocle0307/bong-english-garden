@@ -1,13 +1,13 @@
-import { storyAvatar } from "./story-avatar.js?v=kids-levels-20261130-r1";
-export { storyAvatar } from "./story-avatar.js?v=kids-levels-20261130-r1";
-import { scenicMap } from "./story-scenic-art.js?v=kids-levels-20261130-r1";
-import { storyHomeArt } from "./story-block-art.js?v=kids-levels-20261130-r1";
-import { castPortrait } from "./story-cast-art.js?v=kids-levels-20261130-r1";
+import { storyAvatar } from "./story-avatar.js?v=bong-world-20261204-r1";
+export { storyAvatar } from "./story-avatar.js?v=bong-world-20261204-r1";
+import { scenicMap } from "./story-scenic-art.js?v=bong-world-20261204-r1";
+import { storyHomeArt } from "./story-block-art.js?v=bong-world-20261204-r1";
+import { castPortrait } from "./story-cast-art.js?v=bong-world-20261204-r1";
 import {
   storyAppearance,
   storyCompanions,
   storyGoods,
-} from "./story-state.js?v=kids-levels-20261130-r1";
+} from "./story-state.js?v=bong-world-20261204-r1";
 const star = (x, y, s, c = "#f8d776") =>
   `<path d="m${x} ${y - s} ${s * 0.3} ${s * 0.65} ${s * 0.7} ${s * 0.08}-${s * 0.5} ${s * 0.45} ${s * 0.14} ${s * 0.75}-${s * 0.64}-${s * 0.36}-${s * 0.64} ${s * 0.36} ${s * 0.14}-${s * 0.75}-${s * 0.5}-${s * 0.45} ${s * 0.7}-${s * 0.08}z" fill="${c}"/>`;
 export function storyCompanionArt(id, custom = []) {
@@ -83,7 +83,9 @@ export const castlePoints = [
   [74, 24],
 ];
 export function storyPoints(book) {
-  return book.id === "secret-garden"
+  return book.id === "bong-town"
+    ? [[18, 62], [39, 32], [73, 31], [81, 66], [53, 76], [27, 76], [15, 37], [51, 48]]
+    : book.id === "secret-garden"
     ? [
         [20, 69],
         [38, 47],

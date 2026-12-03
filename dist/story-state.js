@@ -1,4 +1,5 @@
-import { storyBooks } from "./story-content.js?v=fairy-journey-20261201-r2";
+import { storyBooks } from "./story-content.js?v=bong-world-20261204-r1";
+import { bongWorldSettings } from "./bong-world-settings.js?v=bong-world-20261204-r1";
 import {
   sanitizeLearning,
   readingScore,
@@ -35,7 +36,7 @@ export const storyRealms = [
     id: "bong",
     en: "Bông’s Everyday World",
     vi: "Thế giới của Bông",
-    copy: "Dạo bếp, trường, tiệm thú, thời trang, công viên và nông trại. Gõ từ, nhớ lâu và kể bằng lời riêng.",
+    copy: "Cùng Bông và Thịnh khám phá trường học, nhà sách, công viên và năm nơi trong khu phố. Chọn cách giải quyết, trò chuyện và học cách dùng xu.",
     book: "bong-town",
   },
 ];
@@ -255,6 +256,12 @@ storyCompanions.push(
     colour: "#c3a3dc",
   },
 );
+storyCompanions.push(
+  ...bongWorldSettings.characters.filter(p => p.id !== "bong").map(p => ({
+    id: p.id, name: p.name, vi: p.roleVi, en: p.role, colour: p.colour,
+    kind: p.kind, age: p.age, realm: "bong",
+  })),
+);
 const familiarNames = {
   nobita: "Nobita · Nô-bi-ta",
   shizuka: "Shizuka · Xuka",
@@ -283,6 +290,8 @@ for (const c of storyCompanions)
       ? "bong"
       : c.id === "atlas"
         ? "lives"
+      : ["thinh", "mai-teacher", "nam-chef", "linh-doctor", "ba-bong", "me-bong", "an-librarian", "vy-friend", "kai-friend", "hoa-ranger", "minh-neighbour"].includes(c.id)
+        ? "bong"
         : "fairy";
 export const buddyKinds = ["fairy", "robot", "cat", "fox", "lizard", "mammoth"];
 export const buddyColours = [
@@ -563,6 +572,7 @@ export function sanitizeStoryState(raw = {}) {
         : "waves",
       equipped: { ...defaults },
     },
+    virtueJournal: Array.isArray(raw.virtueJournal) ? raw.virtueJournal.slice(-100).filter(x => x && typeof x === "object").map(x => ({ mission: String(x.mission || "").slice(0, 80), name: String(x.name || "").slice(0, 80), meaning: String(x.meaning || "").slice(0, 500), at: Number.isFinite(x.at) ? x.at : 0 })) : [],
   };
   for (const b of storyBooks) {
     const p = raw.ui?.positions?.[b.id];
@@ -607,7 +617,7 @@ export function sanitizeStoryState(raw = {}) {
                 fairy: "luna",
                 doraemon: "doraemon",
                 lives: "atlas",
-                bong: "bunny",
+                bong: "thinh",
               }[r.id],
             ];
     s.teams[r.id] = [
@@ -619,7 +629,7 @@ export function sanitizeStoryState(raw = {}) {
     ].slice(0, 3);
     if (!s.teams[r.id].length && !Array.isArray(raw.teams?.[r.id]))
       s.teams[r.id] = [
-        { fairy: "luna", doraemon: "doraemon", lives: "atlas", bong: "bunny" }[
+        { fairy: "luna", doraemon: "doraemon", lives: "atlas", bong: "thinh" }[
           r.id
         ],
       ];
@@ -673,6 +683,7 @@ export function sanitizeStoryState(raw = {}) {
           ? r.quiz
           : null,
       turn: Number.isInteger(r.turn) ? Math.max(0, Math.min(2, r.turn)) : 0,
+      branchAnswers: Array.isArray(r.branchAnswers) ? r.branchAnswers.slice(0, 6).map(x => Number.isInteger(x) && x >= 0 && x < 4 ? x : null) : [],
       turns,
       at: Number.isFinite(r.at) ? r.at : 0,
     };

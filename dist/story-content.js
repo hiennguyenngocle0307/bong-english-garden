@@ -1,4 +1,5 @@
 // Authored bilingual stories and sourced biographical lessons.
+import { applyBongWorldSettings } from "./bong-world-settings.js?v=bong-world-20261204-r1";
 export const storyBooks = [
  {
   "id": "rose-castle",
@@ -10758,3 +10759,4 @@ export const storyBooks = [
   "realm": "bong"
  }
 ];
+applyBongWorldSettings(storyBooks);
