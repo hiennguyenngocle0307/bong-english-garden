@@ -31,6 +31,25 @@ Bộ tạo âm thanh dùng gTTS trong môi trường biên soạn, giữ file th
 
 Địa chỉ GitHub Pages: https://hiennguyenngocle0307.github.io/bong-english-garden/
 
+## Thành phố Tiếng Anh 3D (`dist/city/`)
+
+Mở từ nút 🏙️ “Thành phố 3D” ở thanh trên hoặc thẻ “Thành phố Tiếng Anh” ở trang chủ. Màn sương xám đã lấy mất màu của 60 ngôi nhà, chia ba khu: Làng Mầm Xanh (Starters), Thị trấn Cánh Bướm (Movers), Thành phố Ngôi Sao (Flyers). Mỗi nhà là một bài trong `content.json` và có 4 bước, mỗi bước một ngôi sao:
+
+1. **Học**: nghe 4 từ có hình, câu mẫu và mẹo ngữ pháp.
+2. **Nghe**: nghe từ/câu rồi chọn hình đúng.
+3. **Đọc – viết**: đúng/sai theo hình, xếp chữ, chọn ngữ pháp, xếp câu.
+4. **Nói**: nhại 3 câu; dùng nhận dạng giọng nói nếu trình duyệt có, nếu không thì bé tự đánh dấu đã nói.
+
+Cú Ollie ở quảng trường mở phần ôn theo hộp Leitner (từ sai quay lại sớm, từ nhớ tốt giãn dần 1–2–4–7–14 ngày). Mục tiêu mỗi ngày là 3 sao để mở rương và giữ chuỗi ngày học. Xu chỉ cộng khi đúng ngay lần đầu, dùng để mua mũ và thú cưng. Xong 10 nhà thì mở khu tiếp theo; xong một khu có giấy khen in được. Góc phụ huynh (👩‍👧) xem sao theo từng cấp, từ hay sai, từ đến hạn ôn, chế độ đồ họa nhẹ và mở khóa tất cả.
+
+Tiến độ thành phố lưu ở `localStorage` khóa `bong-city-v1`, tách khỏi tiến độ khu vườn `bong-garden-v1` (không đổi cấu trúc). Three.js r128 được chép sẵn vào `dist/city/three.min.js`, không tải từ mạng ngoài.
+
+## Hồ sơ bé trai / bé gái và trang Hướng dẫn
+
+Bấm biểu tượng 👧/👦 ở góc trên để nhập tên bé và chọn bé gái hoặc bé trai (khóa `bong-garden-profile`). Tên mới thay cho “Bông” trong lời chào; bé trai dùng giao diện Bầu trời xanh, ảnh trang chủ và nhân vật 3D bé trai. Đổi hồ sơ không xóa tiến độ. Có thêm hai màu giao diện Bầu trời 🚀 và Khủng long 🦖.
+
+Trang `#guide` hướng dẫn bé học mỗi ngày bằng hình: vào thành phố, làm 4 bước một nhà, ôn với cú Ollie, đủ 3 sao mỗi ngày, và phần gợi ý cho phụ huynh. Thành phố cũng tự mở hướng dẫn 5 bước ở lần chơi đầu (hoặc thêm `?guide=1`).
+
 ## Mở và chỉnh sửa
 
 Toàn bộ ứng dụng nằm trong `dist/`. Không cần biên dịch hoặc máy chủ API riêng để mở các bài học. Chạy `python -m http.server 3000 --directory dist`, sau đó mở http://localhost:3000/. Không mở trực tiếp bằng đường dẫn `file://`.
