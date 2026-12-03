@@ -45,7 +45,7 @@ const shade = (c, k) => { const n = hex(c); const f = v => Math.max(0, Math.min(
 
 export async function createWorld3D(host, after = null) {
   await loadThree();
-  const C = await import('./city/city-world.js');
+  const C = await import('./city/city-world.js?v=city-20261203-r3');
   const T = window.THREE, { std, lin, mesh, geos, roundedBox, labelSprite, emojiSprite, canvasTex } = C;
   const G = geos();
 
@@ -68,7 +68,7 @@ export async function createWorld3D(host, after = null) {
   scene.add(sun, sun.target);
 
   let world = null, sig = '', biomeId = '', player = null, playerSig = '', followers = new Map(), pathDots = [], ring = null;
-  const hitMeshes = [], spinners = [], bobbers = [], doorPads = new Map();
+  const hitMeshes = [], spinners = [], bobbers = [], doorPads = new Map(), flutter = [], clouds = [], portals = [];
   const cam = { x: worldSpawn.x * S, z: worldSpawn.y * S, dist: 30, pitch: 0.82, yaw: Math.PI / 4 };
   let W = 1, H = 1, overview = false, low = false;
 
@@ -260,10 +260,12 @@ export async function createWorld3D(host, after = null) {
 
   function rebuild(snap) {
     if (world) { scene.remove(world); world.traverse(o => { if (o.geometry && !o.isSprite && !Object.values(G).includes(o.geometry)) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.map?.dispose(); m.dispose(); }); } }); }
-    hitMeshes.length = 0; spinners.length = 0; bobbers.length = 0; doorPads.clear();
+    hitMeshes.length = 0; spinners.length = 0; bobbers.length = 0; doorPads.clear(); flutter.length = 0; clouds.length = 0; portals.length = 0;
     world = new T.Group(); scene.add(world);
     const b = snap.biomeInfo, biome = snap.biome;
-    scene.background = lin(SKY[biome] || 0xbfe3ff); scene.fog = new T.Fog(lin(SKY[biome] || 0xbfe3ff), 110, 300);
+    const skyHex = '#' + (SKY[biome] || 0xbfe3ff).toString(16).padStart(6, '0');
+    scene.background = canvasTex(4, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#6fb6ff'); g.addColorStop(0.55, skyHex); g.addColorStop(1, '#fff6e8'); c.fillStyle = g; c.fillRect(0, 0, 4, 256); });
+    scene.fog = new T.Fog(lin(SKY[biome] || 0xbfe3ff), 110, 300);
     hemi.groundColor = lin(shade(hex((LAND[biome] || b).ground[0]), 0.8));
     const flowers = [];
     for (let x = 0; x < worldSize.width; x++) for (let y = 0; y < worldSize.height; y++) if ((x * 71 + y * 13) % 83 === 0 && !worldWater(x, y, biome) && Math.abs(x - worldSpawn.x) >= 2) flowers.push([x + 0.2, y + 0.1]);
@@ -293,6 +295,23 @@ export async function createWorld3D(host, after = null) {
     fount.add(mesh(G.cyl, std(0xf7f0fa), 0, 0.3, 0, 1.6, 0.6, 1.6), mesh(G.cyl, std(snap.landscape ? 0x8acbd6 : 0xd9d2c6, { roughness: 0.15 }), 0, 0.62, 0, 1.35, 0.05, 1.35), mesh(G.cyl, std(0xd3c1e2), 0, 1.3, 0, 0.25, 1.6, 0.25));
     if (snap.landscape) fount.add(mesh(G.sphere, std(0x9fdcef, { transparent: true, opacity: 0.75 }), 0, 2.2, 0, 0.45, 0.35, 0.45));
     world.add(fount);
+    // soft clouds, grass tufts, butterflies: the world feels alive even before building
+    const cloudMat = std(0xffffff, { roughness: 1, emissive: 0xffffff, emissiveIntensity: 0.25 });
+    for (let i = 0; i < 9; i++) { const c = new T.Group(), a = i / 9 * Math.PI * 2, r = 30 + (i % 3) * 18; c.position.set(36 + Math.cos(a) * r, 26 + (i % 4) * 3, 36 + Math.sin(a) * r);
+      [[0, 0, 0, 3], [2.6, -0.4, 0.4, 2.3], [-2.6, -0.5, -0.2, 2.2], [1, 1.2, 0, 2.2]].forEach(([x, y, z, k]) => c.add(mesh(G.sphere, cloudMat, x, y, z, k, k * 0.75, k, false)));
+      world.add(c); clouds.push(c); }
+    if (biome !== 'beach') {
+      const tuftGeo = new T.ConeGeometry(0.16, 0.6, 4), tufts = new T.InstancedMesh(tuftGeo, std(shade(hex(LAND[biome].ground[0]), 0.78)), 420), m4 = new T.Matrix4();
+      let n = 0; for (let i = 0; n < 420 && i < 4000; i++) { const rnd = k => { const v = Math.sin(k) * 43758.5453; return v - Math.floor(v); }, x = rnd(i * 12.9898) * 37, y = rnd(i * 78.233 + 1.7) * 37; if (Math.abs(x - worldSpawn.x) < 2.6 || worldWater(Math.round(x), Math.round(y), biome) || snap.rooms.some(({ room: r }) => x > r.x - 1.2 && x < r.x + r.w + 0.2 && y > r.y - 1.2 && y < r.y + r.h + 1.6)) continue; m4.makeRotationY(i); m4.setPosition(x * S, 0.28, y * S); tufts.setMatrixAt(n++, m4); }
+      tufts.count = n; tufts.receiveShadow = true; world.add(tufts);
+    }
+    for (let i = 0; i < 6; i++) { const b = emojiSprite('🦋', 0.9); b.userData.base = { x: 10 + (i * 11) % 50, z: 12 + (i * 17) % 48, r: 2 + i % 3, ph: i * 1.3 }; world.add(b); flutter.push(b); }
+    for (const [x, y] of [[4, 14], [31, 6], [33, 30], [6, 31], [27, 33]]) if (!worldWater(x, y, biome)) world.add(mesh(G.sphere, std(0xb9b0a2, { roughness: 0.9 }), x * S, 0.35, y * S, 0.9, 0.55, 0.75));
+    // portals that link to the other worlds
+    [[13, 18, 'city/', 'Thành phố Tiếng Anh', 'Chạm để đi 🏙️', '🏙️', 0x6f9fe0], [23, 18, '#rounds', 'Vòng truyện tranh', 'Chạm để đọc 📚', '📚', 0xe07ab0]].forEach(([x, y, href, t, sub, emo, col]) => {
+      const pa = C.portalArch(t, sub, emo, col); pa.position.set(x * S, 0, y * S); pa.rotation.y = Math.PI / 4; pa.scale.setScalar(0.8); world.add(pa);
+      pa.traverse(o => { if (o.isMesh || o.isSprite) o.userData.hit = { portal: href }; }); hitMeshes.push(pa); portals.push(pa);
+    });
     if (snap.landscape) {
       if (biome === 'beach') [[8, 8], [29, 9], [8, 29], [29, 29]].forEach(([x, y]) => world.add(tree(x * S, y * S, 'palm', 0.8)));
       if (biome === 'city' || biome === 'fashion') [[8, 9], [27, 18], [18, 30], [7, 15], [29, 15]].forEach(([x, y]) => { world.add(mesh(G.cyl, std(0x6f7c86), x * S, 1.6, y * S, 0.1, 3.2, 0.1)); world.add(mesh(G.sphere, std(0xfff4c8, { emissive: 0xffe9a0, emissiveIntensity: 0.6 }), x * S, 3.3, y * S, 0.35, 0.35, 0.35)); });
@@ -361,6 +380,9 @@ export async function createWorld3D(host, after = null) {
     if (snap.flash) { ring.visible = true; ring.position.set(snap.flash.x * S, 0.15, snap.flash.y * S - 0.4); const k = 1.3 + Math.sin(t * 6) * 0.12; ring.scale.set(k, k, k); } else ring.visible = false;
     spinners.forEach(w => { w.rotation.z += dt * 0.25; w.children.forEach(c => { if (c.userData.cabin) c.rotation.z = -w.rotation.z; }); });
     bobbers.forEach((b, i) => { if (b.sea) return; b.position.y += Math.sin(t * 2.2 + i) * 0.004; });
+    flutter.forEach(b => { const u = b.userData.base, a = t * 0.6 + u.ph; b.position.set(u.x + Math.cos(a) * u.r, 1.6 + Math.sin(t * 3 + u.ph) * 0.4, u.z + Math.sin(a * 1.3) * u.r); b.material.rotation = Math.sin(t * 9 + u.ph) * 0.3; });
+    clouds.forEach((c, i) => { c.position.x += dt * (0.4 + (i % 3) * 0.15); if (c.position.x > 110) c.position.x = -38; });
+    portals.forEach(p => { p.userData.swirl.rotation.z -= dt * 1.2; });
     // camera
     overview = !!snap.overview;
     const target = overview ? { x: worldSpawn.x * S, z: worldSpawn.y * S } : { x: px, z: pz };

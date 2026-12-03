@@ -1,0 +1,186 @@
+// #rounds: picture-word story rounds. Words first, then pages where pictures sit
+// inside the sentences (like a first picture book), character pop-ups, then 5
+// questions. 3+ right answers open the next round. Saved in localStorage
+// 'bong-rounds-v1' (separate from the garden progress).
+import { storyRounds, roundWorlds, levelNames } from './story-rounds-data.js?v=rounds-20261203-r1';
+import { characterSVG } from './story-rounds-art.js?v=rounds-20261203-r1';
+
+const KEY = 'bong-rounds-v1';
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return { done: s.done && typeof s.done === 'object' ? s.done : {}, vi: s.vi !== false }; } catch { return { done: {}, vi: true }; } };
+const persist = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+
+export function roundsSummary() {
+  const s = load(), done = storyRounds.filter(r => s.done[r.id]?.correct >= 3).length;
+  const next = storyRounds.find(r => !(s.done[r.id]?.correct >= 3)) || storyRounds[storyRounds.length - 1];
+  return { done, total: storyRounds.length, next };
+}
+
+export function createStoryRounds({ escapeHTML: e, toast }) {
+  let state = load(), story = null, step = 0, quiz = null, root = null, speaking = 0, popTimer = 0;
+  const $ = s => document.querySelector(s);
+  const unlocked = i => i === 0 || state.done[storyRounds[i - 1].id]?.correct >= 3;
+  const plain = (t, words) => t.replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_, k, alt) => alt || (words.find(w => w.key === k)?.en ?? k));
+  const rebus = (t, words) => e(t).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_, k, alt) => { const w = words.find(w => w.key === k); return w ? `<span class="rb"><i aria-hidden="true">${w.emoji}</i><b>${e(alt || w.en)}</b></span>` : e(alt || k); });
+
+  // ---------- sound ----------
+  function voice() { const vs = speechSynthesis.getVoices(); return vs.find(v => /en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)); }
+  function say(text, rate = 0.85) {
+    return new Promise(res => {
+      if (!('speechSynthesis' in window)) return res();
+      speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = rate; const v = voice(); if (v) u.voice = v;
+      u.onend = u.onerror = () => res(); speechSynthesis.speak(u); setTimeout(res, 2500 + text.length * 120);
+    });
+  }
+  function chime(ok) {
+    try { const A = window.AudioContext || window.webkitAudioContext; const c = chime.c || (chime.c = new A()); const now = c.currentTime;
+      (ok ? [660, 880, 1175] : [300, 220]).forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(0.0001, now + i * 0.1); g.gain.exponentialRampToValueAtTime(0.18, now + i * 0.1 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.1 + 0.3); o.connect(g).connect(c.destination); o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.35); });
+    } catch {}
+  }
+  function stopSound() { speaking++; try { speechSynthesis.cancel(); } catch {} }
+
+  // ---------- shared bits ----------
+  const worldsBar = (here = 'rounds') => `<nav class="rc-worlds" aria-label="Các thế giới">
+    <span>🌍 Đi tới thế giới khác:</span>
+    <a href="city/">🏙️ Thành phố 3D</a><a href="#princess-world">👑 Vương quốc 3D</a>
+    ${here === 'rounds' ? '' : '<a href="#rounds">📚 Vòng truyện tranh</a>'}<a href="#story-world">✦ Cổ tích & Doraemon</a><a href="#home">🏡 Khu vườn</a></nav>`;
+  const portrait = (r, id, cls = '') => { const c = r.cast[id]; return `<button class="rc-cast ${cls}" data-r="pop" data-who="${id}" aria-label="${e(c.name)}">${characterSVG(c.art, c.name)}<span>${e(c.name)}</span></button>`; };
+  const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+  const starsFor = correct => correct >= 5 ? 3 : correct >= 4 ? 2 : correct >= 3 ? 1 : 0;
+
+  // ---------- hub ----------
+  function hub() {
+    const done = storyRounds.filter(r => state.done[r.id]?.correct >= 3).length;
+    let html = `<section class="rc rc-hub"><header class="rc-top"><a class="rc-back" href="#home">← Khu vườn</a><div><small>PICTURE STORY ROUNDS</small><h1>Vòng truyện tranh</h1></div><div class="rc-score">📚 ${done}/${storyRounds.length} vòng</div></header>
+      <div class="rc-how"><b>Cách chơi:</b> 1) Xem <i>Từ mới có hình</i> · 2) Đọc truyện: chạm câu để nghe, chạm nhân vật để nói chuyện · 3) Trả lời <b>5 câu hỏi</b>. Đúng từ 3 câu là qua vòng mới!</div>
+      ${worldsBar()}`;
+    for (const lv of ['starters', 'movers', 'flyers']) {
+      html += `<h2 class="rc-level rc-${lv}">${levelNames[lv]}</h2><ol class="rc-path">`;
+      storyRounds.forEach((r, i) => {
+        if (r.level !== lv) return;
+        const d = state.done[r.id], open = unlocked(i), w = roundWorlds[r.world];
+        html += `<li><button class="rc-round ${open ? '' : 'locked'} ${d?.correct >= 3 ? 'won' : ''}" data-r="open" data-id="${r.id}" ${open ? '' : 'aria-disabled="true"'}>
+          <span class="rc-num">Vòng ${i + 1}</span>
+          <span class="rc-cover rc-w-${r.world}"><span class="rc-scene" aria-hidden="true">${r.scene}</span><span class="rc-cover-cast">${Object.values(r.cast).slice(0, 3).map(c => characterSVG(c.art, c.name)).join('')}</span></span>
+          <b lang="en">${e(r.title[0])}</b><small>${e(r.title[1])}</small>
+          <span class="rc-meta">${w.emoji} ${e(w.name)} · ${open ? (d ? `<span class="rc-stars">${stars(d.stars)}</span> ${d.correct}/5` : '✨ Mới') : '🔒 Qua vòng trước'}</span></button></li>`;
+      });
+      html += '</ol>';
+    }
+    html += `</section>`;
+    return html;
+  }
+
+  // ---------- story steps ----------
+  // step 0 = words, 1..n = pages, n+1 = quiz, n+2 = result
+  function storyHTML() {
+    const r = story, n = r.pages.length, w = roundWorlds[r.world];
+    const dots = [`<span class="${step === 0 ? 'on' : step > 0 ? 'ok' : ''}">Từ mới</span>`].concat(r.pages.map((_, i) => `<span class="${step === i + 1 ? 'on' : step > i + 1 ? 'ok' : ''}">${i + 1}</span>`), [`<span class="${step === n + 1 ? 'on' : step > n + 1 ? 'ok' : ''}">5 câu hỏi</span>`]).join('');
+    let body = '';
+    if (step === 0) {
+      body = `<div class="rc-book rc-w-${r.world}"><div class="rc-words-head"><h2>Từ mới trong truyện</h2><p>Chạm vào hình để nghe. Trong truyện, các hình này sẽ xuất hiện giữa câu.</p><button class="rc-btn ghost" data-r="say-words">🔊 Nghe tất cả</button></div>
+        <div class="rc-words">${r.words.map(x => `<button class="rc-word" data-r="say" data-text="${e(x.en)}"><i aria-hidden="true">${x.emoji}</i><b lang="en">${e(x.en)}</b><small>${e(x.vi)}</small></button>`).join('')}</div>
+        <div class="rc-cast-row"><span>Nhân vật:</span>${Object.keys(r.cast).map(id => portrait(r, id, 'small')).join('')}</div></div>
+        <div class="rc-nav"><a class="rc-btn ghost" href="#rounds">← Chọn vòng khác</a><button class="rc-btn" data-r="next">Đọc truyện →</button></div>`;
+    } else if (step <= n) {
+      const p = r.pages[step - 1];
+      body = `<div class="rc-book rc-w-${r.world}"><div class="rc-stage"><span class="rc-scene big" aria-hidden="true">${r.scene}</span><div class="rc-stage-cast">${p.cast.map(id => portrait(r, id)).join('')}</div></div>
+        <div class="rc-page"><p class="rc-pageno">Trang ${step}/${n}</p>${p.lines.map(([en, vi], i) => `<button class="rc-line" data-r="line" data-i="${i}"><span lang="en">${rebus(en, r.words)}</span>${state.vi ? `<small>${e(vi)}</small>` : ''}</button>`).join('')}</div>
+        <div class="rc-tools"><button class="rc-btn ghost" data-r="read-page">🔊 Nghe cả trang</button><button class="rc-btn ghost" data-r="vi">${state.vi ? 'Ẩn' : 'Hiện'} tiếng Việt</button>${p.pop ? `<button class="rc-btn ghost" data-r="pop" data-who="${p.pop[0]}">💬 ${e(r.cast[p.pop[0]].name)} nói gì?</button>` : ''}</div></div>
+        <div class="rc-nav"><button class="rc-btn ghost" data-r="prev">← Trang trước</button><button class="rc-btn" data-r="next">${step === n ? 'Trả lời 5 câu hỏi →' : 'Trang sau →'}</button></div>`;
+    } else if (step === n + 1) {
+      const q = r.questions[quiz.i], picked = quiz.picked;
+      body = `<div class="rc-book rc-quiz rc-w-${r.world}"><div class="rc-qhead"><span>Câu ${quiz.i + 1}/5</span><span class="rc-qdots">${r.questions.map((_, i) => `<i class="${i < quiz.i ? (quiz.right[i] ? 'ok' : 'no') : i === quiz.i ? 'on' : ''}"></i>`).join('')}</span><span>✅ ${quiz.right.filter(Boolean).length}</span></div>
+        <h2 lang="en"><button class="rc-say" data-r="say" data-text="${e(q.q)}" aria-label="Nghe câu hỏi">🔊</button> ${e(q.q)}</h2>${state.vi ? `<p class="rc-qvi">${e(q.vi)}</p>` : ''}
+        <div class="rc-options">${q.options.map((o, i) => `<button class="rc-opt ${picked == null ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim'}" data-r="pick" data-i="${i}" ${picked == null ? '' : 'disabled'}>${o.e ? `<i aria-hidden="true">${o.e}</i>` : ''}<b lang="en">${e(o.t)}</b></button>`).join('')}</div>
+        ${picked == null ? '<p class="rc-hint">Chưa chắc? Bấm “Xem lại truyện” rồi quay lại nhé.</p>' : `<div class="rc-why ${picked === q.answer ? 'ok' : 'no'}"><b>${picked === q.answer ? 'Đúng rồi! 🎉' : 'Chưa đúng, mình xem lại nhé:'}</b> ${e(q.why)}</div>`}</div>
+        <div class="rc-nav"><button class="rc-btn ghost" data-r="review">📖 Xem lại truyện</button>${picked == null ? '' : `<button class="rc-btn" data-r="qnext">${quiz.i === 4 ? 'Xem kết quả →' : 'Câu tiếp →'}</button>`}</div>`;
+    } else {
+      const correct = quiz.right.filter(Boolean).length, st = starsFor(correct), idx = r.idx, next = storyRounds[idx + 1], pass = correct >= 3;
+      const hero = Object.keys(r.cast)[0];
+      body = `<div class="rc-book rc-result rc-w-${r.world}"><div class="rc-result-cast">${portrait(r, hero)}</div><h2>${pass ? 'Hoàn thành vòng ' + (idx + 1) + '!' : 'Gần được rồi!'}</h2>
+        <p class="rc-big-stars">${stars(st)}</p><p>Con trả lời đúng <b>${correct}/5</b> câu.${pass ? ' Giỏi quá!' : ' Cần đúng 3 câu để qua vòng. Đọc lại truyện một lần nữa nhé.'}</p>
+        <p class="rc-world-link">${w.emoji} Truyện này ở <b>${e(w.name)}</b>. <a href="${w.link}">Ghé ${e(w.linkLabel)} →</a></p></div>
+        <div class="rc-nav"><button class="rc-btn ghost" data-r="restart">📖 Đọc lại</button><button class="rc-btn ghost" data-r="requiz">🔁 Làm lại câu hỏi</button>${pass && next ? `<button class="rc-btn" data-r="open" data-id="${next.id}">Vòng ${idx + 2}: ${e(next.title[0])} →</button>` : `<a class="rc-btn" href="#rounds">Về bản đồ vòng</a>`}</div>`;
+    }
+    return `<section class="rc rc-story"><header class="rc-top"><a class="rc-back" href="#rounds">← Các vòng</a><div><small>${levelNames[r.level].toUpperCase()} · VÒNG ${r.idx + 1}</small><h1 lang="en">${e(r.title[0])}</h1><p>${e(r.title[1])}</p></div><div class="rc-steps">${dots}</div></header>${body}${worldsBar('story')}<div class="rc-pop" id="rc-pop" hidden></div></section>`;
+  }
+
+  function draw() {
+    if (!root) return;
+    root.innerHTML = story ? storyHTML() : hub();
+    root.scrollIntoView?.({ block: 'start' });
+    if (story && step >= 1 && step <= story.pages.length) {
+      const p = story.pages[step - 1];
+      if (p.pop && !story.seen.has(step)) { story.seen.add(step); clearTimeout(popTimer); popTimer = setTimeout(() => pop(p.pop[0], p.pop[1], p.pop[2]), 700); }
+    }
+  }
+
+  function pop(who, en, vi) {
+    const r = story, c = r.cast[who]; if (!c) return;
+    if (!en) { const own = r.pages.flatMap(p => p.pop && p.pop[0] === who ? [p.pop] : []); const pick = own[0]; en = pick ? pick[1] : `Hello! I am ${c.name}.`; vi = pick ? pick[2] : `Xin chào! Mình là ${c.vi}.`; }
+    const box = $('#rc-pop'); if (!box) return;
+    box.innerHTML = `<div class="rc-pop-card" role="dialog" aria-label="${e(c.name)}"><div class="rc-pop-art">${characterSVG(c.art, c.name)}</div><div class="rc-bubble"><small>${e(c.name)} · ${e(c.vi)}</small><p lang="en">${e(en)}</p>${state.vi ? `<span>${e(vi)}</span>` : ''}<div><button class="rc-btn ghost" data-r="say" data-text="${e(en)}">🔊 Nghe lại</button><button class="rc-btn" data-r="unpop">OK</button></div></div></div>`;
+    box.hidden = false; requestAnimationFrame(() => box.classList.add('show'));
+    say(en, 0.9);
+  }
+  function unpop() { const box = $('#rc-pop'); if (box) { box.classList.remove('show'); box.hidden = true; } }
+
+  async function readPage() {
+    const my = ++speaking, p = story.pages[step - 1];
+    for (let i = 0; i < p.lines.length; i++) {
+      if (my !== speaking) return;
+      highlight(i); await say(plain(p.lines[i][0], story.words));
+    }
+    highlight(-1);
+  }
+  function highlight(i) { document.querySelectorAll('.rc-line').forEach((b, k) => b.classList.toggle('reading', k === i)); }
+
+  function open(id) {
+    const i = storyRounds.findIndex(r => r.id === id); if (i < 0) return hubGo();
+    if (!unlocked(i)) { toast?.('Con hoàn thành vòng trước (đúng 3/5 câu) để mở vòng này nhé.'); return; }
+    story = { ...storyRounds[i], seen: new Set(), idx: i }; step = 0; quiz = null; draw();
+  }
+  function hubGo() { story = null; draw(); }
+
+  function onClick(ev) {
+    const b = ev.target.closest('[data-r]');
+    if (!b) { if (ev.target.id === 'rc-pop') unpop(); return; }
+    const a = b.dataset.r;
+    if (a === 'open') { ev.preventDefault(); if (story?.id !== b.dataset.id) location.hash = 'rounds/' + b.dataset.id; else { story = null; open(b.dataset.id); } return; }
+    if (!story && a !== 'say') return;
+    if (a === 'say') { stopSound(); say(b.dataset.text); return; }
+    if (a === 'say-words') { stopSound(); const my = speaking; (async () => { for (const w of story.words) { if (my !== speaking) return; await say(w.en, 0.8); } })(); return; }
+    if (a === 'pop') { pop(b.dataset.who); return; }
+    if (a === 'unpop') { unpop(); return; }
+    if (a === 'line') { stopSound(); const i = +b.dataset.i; highlight(i); say(plain(story.pages[step - 1].lines[i][0], story.words)).then(() => highlight(-1)); return; }
+    if (a === 'read-page') { stopSound(); readPage(); return; }
+    if (a === 'vi') { state.vi = !state.vi; persist(state); draw(); return; }
+    if (a === 'next') { stopSound(); step++; if (step === story.pages.length + 1 && !quiz) quiz = { i: 0, picked: null, right: [] }; draw(); return; }
+    if (a === 'prev') { stopSound(); step = Math.max(0, step - 1); draw(); return; }
+    if (a === 'review') { stopSound(); quiz.back = true; step = 1; draw(); return; }
+    if (a === 'pick') {
+      const q = story.questions[quiz.i], i = +b.dataset.i; quiz.picked = i; quiz.right[quiz.i] = i === q.answer; chime(i === q.answer);
+      draw(); if (i === q.answer) { const hero = Object.keys(story.cast)[quiz.i % Object.keys(story.cast).length]; setTimeout(() => pop(hero, ['Well done!', 'Great job!', 'Super!', 'You are right!', 'Fantastic!'][quiz.i], 'Giỏi lắm!'), 250); }
+      return;
+    }
+    if (a === 'qnext') {
+      unpop(); if (quiz.i < 4) { quiz.i++; quiz.picked = null; draw(); return; }
+      const correct = quiz.right.filter(Boolean).length, before = state.done[story.id];
+      if (!before || correct >= before.correct) state.done[story.id] = { correct, stars: starsFor(correct), at: Date.now() };
+      persist(state); step = story.pages.length + 2; draw();
+      if (correct >= 3) chime(true);
+      return;
+    }
+    if (a === 'restart') { step = 0; quiz = null; story.seen = new Set(); draw(); return; }
+    if (a === 'requiz') { quiz = { i: 0, picked: null, right: [] }; step = story.pages.length + 1; draw(); return; }
+  }
+
+  function render(arg) {
+    leave(); state = load();
+    $('#main').innerHTML = '<div id="rc-root"></div>'; root = $('#rc-root'); root.addEventListener('click', onClick);
+    document.body.classList.add('rounds-active');
+    if (arg) open(decodeURIComponent(arg)); else { story = null; draw(); }
+  }
+  function leave() { stopSound(); clearTimeout(popTimer); if (root) root.removeEventListener('click', onClick); root = null; story = null; document.body.classList.remove('rounds-active'); }
+  return { render, leave };
+}

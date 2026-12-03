@@ -125,9 +125,16 @@ export function createKidProfile({ escapeHTML: e, toast, modal, setTheme }) {
       <section class="guide-block"><h2>🎯 Mục tiêu nhỏ mỗi ngày</h2><div class="guide-goals"><div><b>3 ⭐</b><span>mỗi ngày (khoảng 15 phút)</span></div><div><b>🔥</b><span>học mỗi ngày để giữ ngọn lửa</span></div><div><b>🦉</b><span>ôn bài trước khi học nhà mới</span></div></div>
         <p>Đi hết 20 nhà ở <b>🌱 Starters</b> là nhận bằng khen. Giúp 10 nhà là mở được <b>🦋 Movers</b>, rồi <b>🌟 Flyers</b>.</p></section>
       <section class="guide-block"><h2>🕹️ Cách điều khiển</h2><ul class="guide-list"><li><b>Điện thoại, máy tính bảng:</b> kéo nút tròn màu vàng để đi, vuốt màn hình để xoay, bấm vào nhà hoặc bạn để nói chuyện.</li><li><b>Máy tính:</b> phím W A S D hoặc mũi tên để đi, phím cách để nhảy, phím E để nói chuyện.</li><li>Bị lạc? Bấm ⛲ để về quảng trường, hoặc 🚀 Đến ngay.</li></ul></section>
+      <section class="guide-block"><h2>📚 Vòng truyện tranh</h2><ol class="guide-steps">
+        ${step('📖', 'Xem bảng từ có hình', 'Trước khi đọc, chạm từng hình để nghe từ mới. Trong truyện, hình nhỏ nằm ngay giữa câu để con nhớ từ.')}
+        ${step('👧', 'Nhân vật hiện ra nói chuyện', 'Đọc tới đoạn của mình, nhân vật bật lên và nói một câu. Chạm vào ảnh nhân vật để gặp lại bạn ấy.')}
+        ${step('🔊', 'Nghe cả trang', 'Bấm 🔊 để máy đọc to. Con chỉ tay theo từng chữ và đọc lại.')}
+        ${step('❓', 'Trả lời 5 câu hỏi', 'Đúng từ 3 câu trở lên là qua vòng và mở truyện tiếp theo.')}
+        ${step('🌀', 'Đi giữa các thế giới', 'Trong Thành phố và Vương quốc công chúa có cổng 🌀: chạm vào cổng để sang thế giới khác hoặc vào Vòng truyện tranh.')}
+      </ol></section>
       <section class="guide-block"><h2>🌷 Các góc khác trong khu vườn</h2><ul class="guide-list"><li><b>Cùng học nhé</b>: bài theo chủ đề, flashcard, Everybody Up.</li><li><b>Góc luyện nghe</b> và <b>Phòng thi nhỏ</b>: đề Starters, Movers, Flyers thật.</li><li><b>Trò chơi</b>: Storyverse, đường đua vườn hoa và thế giới phiêu lưu.</li></ul></section>
       <section class="guide-block parent"><h2>👩‍👧 Dành cho bố mẹ</h2><ul class="guide-list"><li>Đổi tên và chọn <b>bé trai / bé gái</b>: bấm hình đại diện ở góc phải trên cùng. Thành phố 3D dùng chung hồ sơ này.</li><li>Bé đã học trước Movers/Flyers? Trong Thành phố, vào <b>👩‍👧 Bố mẹ → Mở tất cả khu</b>.</li><li>Xem từ bé hay nhầm, chuỗi ngày học và số từ đến hạn ôn ở <b>👩‍👧 Bố mẹ</b> trong Thành phố.</li><li>Tiến độ lưu trên trình duyệt của máy này. Nút 🎤 cần cho phép micro; nếu máy không nghe được, bé nói to theo mẫu rồi tự bấm “Con đã nói xong”.</li></ul></section>
-      <div class="actions"><a class="primary" href="city/">🚀 Vào Thành phố Tiếng Anh</a><a class="secondary" href="city/?guide=1">Xem hướng dẫn bằng hình trong game</a><button class="secondary" data-action="kid-profile">Đổi tên / bé trai – bé gái</button></div>`;
+      <div class="actions"><a class="primary" href="city/">🚀 Vào Thành phố Tiếng Anh</a><a class="secondary" href="#rounds">📚 Vòng truyện tranh</a><a class="secondary" href="city/?guide=1">Xem hướng dẫn bằng hình trong game</a><button class="secondary" data-action="kid-profile">Đổi tên / bé trai – bé gái</button></div>`;
   }
 
   return { boot, apply, action, cityCardHTML, guidePageHTML, get profile() { return profile; } };

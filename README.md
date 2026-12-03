@@ -48,6 +48,12 @@ Tiến độ thành phố lưu ở `localStorage` khóa `bong-city-v1`, tách kh
 
 Bản đồ bảy vùng (Thành phố, Nông thôn, Khu rừng, Sở thú, Công viên, Thành phố Thời Trang, Biển Ngọc) được vẽ 3D bằng `dist/world-3d.js`, dùng chung Three.js và nhân vật khối với Thành phố Tiếng Anh. Luật chơi, nhiệm vụ, lưu tiến độ vẫn nằm trong `princess-world.js`; lớp 3D chỉ vẽ và nhận chạm. Bãi xây chưa mở là khung xanh có rào; nhận nhiệm vụ thì có cột sáng ✨; xây xong hiện ngôi nhà màu, vòng quay, hải đăng, nhà trên cây, chuồng thú… Công chúa (hoặc hoàng tử nếu hồ sơ là bé trai) mặc đúng váy, tóc, vương miện, đũa phép/cánh tiên đã chọn trong Tủ đồ; các bạn trong đội chạy theo phía sau. Máy không có WebGL, hoặc mở với `?flat=1`, tự dùng bản đồ phẳng cũ.
 
+## Vòng truyện tranh (`#rounds`)
+
+Mười hai truyện ngắn kiểu sách tranh (Starters → Movers → Flyers), dữ liệu ở `dist/story-rounds-data.js`, giao diện ở `dist/story-rounds.js` và `dist/story-rounds.css`. Mỗi vòng: bảng từ có hình (chạm để nghe), các trang truyện có hình nhỏ chen giữa câu (`[key]` trong dữ liệu), nhân vật bật lên nói một câu, nút 🔊 đọc to bằng giọng tiếng Anh của máy, rồi 5 câu hỏi. Đúng từ 3/5 là qua vòng và mở truyện kế tiếp. Tiến độ lưu ở khóa `bong-rounds-v1`.
+
+Các thế giới nối với nhau bằng cổng 🌀: trong Thành phố 3D có cổng sang Vương quốc công chúa và Vòng truyện tranh; trong Vương quốc có cổng về Thành phố và Vòng truyện tranh; cuối mỗi truyện có thanh chuyển nhanh giữa các thế giới.
+
 ## Hồ sơ bé trai / bé gái và trang Hướng dẫn
 
 Bấm biểu tượng 👧/👦 ở góc trên để nhập tên bé và chọn bé gái hoặc bé trai (khóa `bong-garden-profile`). Tên mới thay cho “Bông” trong lời chào; bé trai dùng giao diện Bầu trời xanh, ảnh trang chủ và nhân vật 3D bé trai. Đổi hồ sơ không xóa tiến độ. Có thêm hai màu giao diện Bầu trời 🚀 và Khủng long 🦖.

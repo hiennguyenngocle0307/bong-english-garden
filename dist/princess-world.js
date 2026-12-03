@@ -12,7 +12,7 @@ import {worldIcon} from './world-icons.js?v=world-expansion-20261201-r1';
 import {block,tint,drawBlockPrincess} from './world-graphics.js';
 import {createWorldNightCamp} from './world-night-camp.js?v=forest99-20261201-r1';
 import {createWorldSpace} from './world-space.js?v=space-team-20261201-r1';
-import {createWorld3D,canUse3D} from './world-3d.js?v=princess3d-20261203-r1';
+import {createWorld3D,canUse3D} from './world-3d.js?v=princess3d-20261203-r3';
 import {readProfile} from './kid-profile.js';
 
 export function createPrincessWorld(ctx){
@@ -37,7 +37,7 @@ export function createPrincessWorld(ctx){
   const team=teamMembers.filter(t=>j.friends.includes(t.id)).map(t=>({...t,name:state.adventure.teamProfiles?.[t.id]?.name||t.name}));
   w3.frame({biome:state.biome,biomeInfo:b,rooms:rooms().map(r=>({room:r,built:j.completed.includes(r.id),status:questStatus(j,r.id)})),position:state.position,walking:keys.size>0||path.length>0,trail,team,gates:gates(),discoveries:availableDiscoveries(j,state.biome).map(d=>{const m=d.kind==='friend'?teamMembers.find(t=>t.id===d.friend):null;return {...d,colour:m?.colour,friendKind:m?.kind}}),path,overview,flash:fl?fl.door:null,near:near?.id||null,look:princessLook(state.adventure),name:profile.name,gender:profile.gender,landscape});
   for(const portal of document.querySelectorAll('.world-portal')){const r=worldRooms.find(r=>r.id===portal.dataset.quest);if(!r)continue;const p=w3.screenOf(r.door.x,r.door.y,0);portal.hidden=p.behind||p.x<45||p.x>w-45||p.y<90||p.y>h-24;portal.style.left=p.x+'px';portal.style.top=(p.y+10)+'px';portal.classList.toggle('near',near?.id===r.id)}}
- function point3D(event){const hit=w3.pick(event.clientX,event.clientY);if(!hit)return;if(hit.discovery){goDiscovery(hit.discovery);return}if(hit.gate){if(hit.gate.open)changeBiome(hit.gate.target);else view.journal();return}if(hit.room){view.quest(hit.room.id);return}const {x,y}=hit.tile;if(walkable(x,y,state.biome)){cancelTravel();path=worldPath(state.position,{x,y},state.biome);clearKeys();canvas.focus()}}
+ function point3D(event){const hit=w3.pick(event.clientX,event.clientY);if(!hit)return;if(hit.portal){location.href=hit.portal;return}if(hit.discovery){goDiscovery(hit.discovery);return}if(hit.gate){if(hit.gate.open)changeBiome(hit.gate.target);else view.journal();return}if(hit.room){view.quest(hit.room.id);return}const {x,y}=hit.tile;if(walkable(x,y,state.biome)){cancelTravel();path=worldPath(state.position,{x,y},state.biome);clearKeys();canvas.focus()}}
  function viewMode(value){overview=value;$('.princess-world')?.classList.toggle('world-overview',overview);$('[data-action="world-overview"]')?.setAttribute('aria-pressed',String(overview));resize()}
  function resize(){if(!canvas)return;w3?.resize();const rect=canvas.getBoundingClientRect();w=rect.width||canvas.clientWidth||1100;h=rect.height||canvas.clientHeight||650;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);paint?.setTransform(dpr,0,0,dpr,0,0);tile=overview?Math.max(15,Math.min(38,(w-70)/37,(h-100)/18.5)):Math.max(44,Math.min(65,w/19));draw()}
  const project=(x,y)=>({x:(x-y)*tile*.5,y:(x+y)*tile*.25});
