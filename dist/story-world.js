@@ -98,6 +98,11 @@ export function createStoryWorld(ctx) {
     aiBusy = false,
     transcript = "",
     feedback = null,
+    motherRecorder = null,
+    motherStream = null,
+    motherChunks = [],
+    motherClipURL = null,
+    motherClipKey = "",
     position = { x: 49, y: 88 },
     notice = "",
     dialogueReply = null,
@@ -118,6 +123,7 @@ export function createStoryWorld(ctx) {
   };
   const work = () => storyWork(state, mission.id),
     answer = () => work().turns[work().turn];
+  const activeStoryLevel = () => book?.realm === "fairy" ? "a1" : storyLevel(state.learning);
   const decisionsComplete = (m = mission) => !m?.branches?.length || (work().branchAnswers || []).filter(Number.isInteger).length >= m.branches.length;
   const art = (b, cls = "") => {
     const a = sceneSpec(b);
@@ -273,7 +279,7 @@ export function createStoryWorld(ctx) {
               return `<button class="story-realm-gate" data-action="story-realm" data-realm="${r.id}">${art(b)}<div><span>ENTER YOUR WORLD</span><h2 lang="en">${r.en}</h2><h3>${r.vi}</h3><p>${r.copy}</p><b>Mở cánh cửa</b></div></button>`;
             })
             .join("")}</div>`
-        : `${state.realm === "fairy" ? fairyTrailHTML() : ""}<div class="story-book-grid">${catalogue
+        : `${state.realm === "fairy" ? fairyTrailHTML() : `<div class="story-book-grid">${catalogue
             .map((b) => {
               const done = b.missions.filter((m) =>
                 state.completed.includes(m.id),
@@ -283,7 +289,7 @@ export function createStoryWorld(ctx) {
               const unlocked = state.realm !== "fairy" || !previous || previous.missions.every((m) => state.completed.includes(m.id));
               return `<div class="story-book-entry"><button class="story-book" data-action="story-book" data-book="${b.id}" style="--book-colour:${b.colour}" ${unlocked ? "" : "disabled"}>${art(b)}<div class="story-book-portrait">${storyCompanionArt(npcId(b.missions[0].npc))}</div><div><span>${e(realm.en.toUpperCase())}</span><h2 lang="en">${e(b.title[0])}</h2><p>${e(b.title[1])}</p><div class="story-book-progress"><progress value="${done}" max="${b.missions.length}" aria-label="${e(b.title[1])} đã khám phá"></progress><b>${done}/${b.missions.length}</b></div><small>${!unlocked ? "🔒 Hoàn thành truyện trước để mở" : done === b.missions.length ? "✓ Đã hoàn thành · mở nhật ký" : done ? "Tiếp tục hành trình" : "Vào bản đồ & gặp bạn"}</small></div></button><button class="story-open-book-button" data-action="story-open-book" data-book="${b.id}">📖 Mở sách · nghe & kể lại</button></div>`;
             })
-            .join("")}</div>`
+            .join("")}</div>`}`
     }${screen !== "hub" ? castStrip() : ""}<p class="story-hub-note">${missionTotal} nhiệm vụ · ${missionTotal * 3} lượt luyện nói · 48 từ luyện gõ · Xây nhà, kết bạn và giữ lại giọng kể của con.</p></section>`;
   }
   function nextMission(b) {
@@ -320,14 +326,91 @@ export function createStoryWorld(ctx) {
     return index >= 0 ? storyBooks.find((candidate) => candidate.id === fairyJourney[index + 1]) || null : null;
   }
   function fairyTrailHTML() {
-    return `<nav class="fairy-trail-route" aria-label="Các vùng nối liền trong Vương quốc cổ tích">${fairyJourney.map((id, i) => {
+    const order = fairyJourney.map((id, i) => {
       const stop = storyBook(id);
       if (!stop) return "";
       const done = stop.missions.filter((m) => state.completed.includes(m.id)).length;
       const previous = i ? storyBook(fairyJourney[i - 1]) : null;
       const unlocked = !previous || previous.missions.every((m) => state.completed.includes(m.id));
-      return `<button data-action="story-book" data-book="${id}" class="${done === stop.missions.length ? "complete" : done ? "started" : ""} ${unlocked ? "unlocked" : "locked"}" ${unlocked ? "" : "disabled"} aria-label="Chặng ${i + 1}: ${e(stop.title[1])}, ${unlocked ? `${done} trên ${stop.missions.length} công trình` : "hoàn thành chặng trước để mở"}"><span>${String(i + 1).padStart(2, "0")}</span><b>${e(stop.title[1])}</b><small>${!unlocked ? "🔒 Hoàn thành chặng trước" : done === stop.missions.length ? "✓ Đã sáng" : done ? `${done}/${stop.missions.length} công trình` : "Chờ khám phá"}</small></button>`;
-    }).join("")}</nav>`;
+      return { stop, i, done, unlocked };
+    }).filter(Boolean);
+    const rows = [order.slice(0, 4), order.slice(4, 8).reverse(), order.slice(8)];
+    const nodes = rows.map((row, rowIndex) => `<div class="fairy-map-row row-${rowIndex + 1}">${row.map(({ stop, i, done, unlocked }) => {
+      const npc = npcId(stop.missions[0]?.npc || "belle");
+      const stateClass = done === stop.missions.length ? "complete" : done ? "started" : "";
+      return `<button data-action="story-book" data-book="${stop.id}" class="fairy-world-stop ${stateClass} ${unlocked ? "unlocked" : "locked"}" ${unlocked ? "" : "disabled"} aria-label="Chặng ${i + 1}: ${e(stop.title[1])}, ${unlocked ? `${done} trên ${stop.missions.length} nhiệm vụ` : "hoàn thành chặng trước để mở"}"><span class="fairy-stop-art">${art(stop, "fairy-stop-landscape")}<span class="fairy-stop-avatar">${storyCompanionArt(npc)}</span><i>${String(i + 1).padStart(2, "0")}</i></span><b lang="en">${e(stop.title[0])}</b><strong>${e(stop.title[1])}</strong><small>${!unlocked ? "🔒 Mẹ sẽ mở sau chặng trước" : done === stop.missions.length ? "✓ Đã khám phá" : done ? `${done}/${stop.missions.length} nhiệm vụ` : "✨ Chạm để bắt đầu"}</small></button>`;
+    }).join("")}</div>`).join("");
+    return `<section class="fairy-kingdom-map"><header><div><span class="story-eyebrow">BÔNG’S FAIRY TALE WORLD</span><h2>Vương quốc cổ tích của Bông</h2><p>Đi theo con đường sáng qua lâu đài, khu rừng và những miền truyện. Mỗi chặng mở ra sau khi Bông khám phá chặng trước.</p></div><div class="fairy-map-guide">${motherGuideArt()}<span><b>Mẹ Hiền</b><small>Mẹ đi cùng Bông</small></span></div></header><div class="fairy-map-route" aria-label="Bản đồ các truyện cổ tích">${nodes}</div><footer><span>🧭 Chạm vào địa điểm đang sáng để vào truyện</span><span>🔒 Những miền tiếp theo sẽ mở dần</span></footer></section>`;
+  }
+  function motherGuideArt() {
+    return `<svg viewBox="0 0 100 112" role="img" aria-label="Hình minh họa Mẹ Hiền"><defs><linearGradient id="momDress" x2="0" y2="1"><stop stop-color="#f6c4a1"/><stop offset="1" stop-color="#dc8d76"/></linearGradient></defs><ellipse cx="50" cy="105" rx="31" ry="5" fill="#5b47742b"/><path d="M20 53q-4-34 16-42 20-13 39 4 14 13 7 42l-9 20H28Z" fill="#593c37"/><path d="M23 57q0-28 27-30 27 2 27 30v16H23Z" fill="#f5cfb5"/><path d="M17 107q2-35 14-41l19-5 20 5q13 8 14 41Z" fill="url(#momDress)" stroke="#c77770" stroke-width="2"/><path d="m43 63 7 12 8-12" fill="#fff6e8"/><circle cx="40" cy="52" r="2.3" fill="#513b45"/><circle cx="60" cy="52" r="2.3" fill="#513b45"/><path d="M44 62q6 6 12 0" fill="none" stroke="#b45d68" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="58" r="4" fill="#f2a49d" opacity=".65"/><circle cx="68" cy="58" r="4" fill="#f2a49d" opacity=".65"/><path d="M24 38q7-28 29-25 22 2 25 25-11-10-25-10-14 0-29 10" fill="#593c37"/><path d="m26 34-7 27q-5 13 8 17l5-24m40-21 8 26q4 13-9 18l-5-25" fill="#593c37"/></svg>`;
+  }
+  function motherGuideHTML() {
+    if (book?.realm !== "fairy") return "";
+    const notes = {
+      read: "Mẹ đọc cùng con nhé. Nhìn hình trước, rồi nghe một câu ngắn. Con có thể chạm từ mới để nghe lại.",
+      quiz: "Mẹ cùng con tìm đáp án trong tranh và câu chuyện. Mình chọn một câu thôi; nếu chưa đúng, mẹ sẽ cùng con thử lại.",
+      decision: "Mẹ hỏi con nghĩ gì. Không cần trả lời nhanh; mình cùng xem lựa chọn nào tử tế và an toàn.",
+      unlocked: "Con đã mở được chặng mới! Mẹ sẽ đọc yêu cầu trước, rồi mình cùng làm từng bước.",
+      speak: "Mẹ đọc mẫu trước nhé. Con có thể nói một từ hoặc một câu ngắn; mình tập từng lượt, không cần vội.",
+    };
+    const voiceScripts = {
+      read: `${e(state.profile.name)} ơi, mình cùng nhìn tranh nhé. Con tìm một hình con thích, rồi mẹ đọc truyện cho con nghe.`,
+      quiz: `Mình cùng tìm câu trả lời trong tranh nhé. Mẹ đọc từng lựa chọn. Con chọn điều con nhìn thấy. Nếu chưa đúng, mình thử lại cùng nhau.`,
+      decision: `Con nghĩ xem bạn nào cần giúp nhé. Mình chọn cách tử tế và an toàn. Con có thể nói lý do của con.`,
+      unlocked: `Con vừa mở một chặng mới! Mình nhìn bản đồ, tìm nơi đang sáng rồi cùng khám phá nhé.`,
+      speak: `Mẹ đọc mẫu trước nhé. Con nói theo một từ hoặc một câu ngắn cũng được. Mình tập từng lượt, không cần vội.`,
+    };
+    const key = motherGuideKey();
+    const recording = motherRecorder?.state === "recording";
+    return `<aside class="mother-guide-card"><div class="mother-guide-portrait">${motherGuideArt()}</div><div class="mother-guide-copy"><span class="story-eyebrow">MẸ HIỀN · MẸ CỦA BÔNG</span><b>${phase === "read" ? "Mẹ cùng con đọc truyện" : phase === "quiz" ? "Mẹ gợi ý từng bước" : phase === "speak" ? "Mẹ cùng con luyện nói" : "Mẹ đi cùng con"}</b><p>${notes[phase] || notes.read}</p><details class="mother-guide-script"><summary>Lời mẹ có thể thu</summary><p>${voiceScripts[phase] || voiceScripts.read}</p></details><small id="mother-guide-status" role="status">${recording ? "Đang ghi giọng mẹ…" : "Giọng mẹ được lưu riêng trên thiết bị này."}</small><div class="mother-guide-actions"><button class="story-primary" data-action="story-mother-record" ${recording ? "disabled" : ""}>🎙 ${recording ? "Đang thu giọng mẹ" : "Mẹ thu lời nhắc"}</button><button class="story-secondary" data-action="story-mother-stop" ${recording ? "" : "disabled"}>■ Dừng & lưu</button><audio id="mother-guide-audio" controls aria-label="Nghe lời hướng dẫn của Mẹ Hiền" hidden></audio><button class="story-secondary" data-action="story-mother-play" ${motherClipKey === key ? "" : "disabled"}>▶ Nghe giọng mẹ</button></div></div></aside>`;
+  }
+  function motherGuideKey() {
+    return mission ? `parent-guide/fairy/${phase}/audio` : "";
+  }
+  async function loadMotherGuideAudio() {
+    const audio = $("#mother-guide-audio");
+    const blob = await store.get(motherGuideKey());
+    if (!audio || !blob?.size) return;
+    if (motherClipURL) URL.revokeObjectURL(motherClipURL);
+    motherClipURL = URL.createObjectURL(blob);
+    motherClipKey = motherGuideKey();
+    audio.src = motherClipURL;
+    audio.hidden = false;
+    $('[data-action="story-mother-play"]')?.removeAttribute("disabled");
+  }
+  async function recordMotherGuide() {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      ctx.toast("Trình duyệt này chưa hỗ trợ ghi âm. Mẹ thử Chrome hoặc Safari nhé.");
+      return;
+    }
+    try {
+      motherStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      motherChunks = [];
+      motherRecorder = new MediaRecorder(motherStream);
+      motherRecorder.ondataavailable = (event) => { if (event.data?.size) motherChunks.push(event.data); };
+      motherRecorder.onerror = () => { ctx.toast("Chưa ghi được âm thanh. Mẹ kiểm tra quyền dùng micro nhé."); };
+      motherRecorder.onstop = async () => {
+        const type = motherRecorder?.mimeType || motherChunks[0]?.type || "audio/webm";
+        const blob = new Blob(motherChunks, { type });
+        const key = motherGuideKey();
+        const saved = await store.put(key, blob);
+        motherStream?.getTracks().forEach((track) => track.stop());
+        motherStream = null;
+        motherRecorder = null;
+        motherChunks = [];
+        ctx.toast(saved ? "Đã lưu lời hướng dẫn bằng giọng Mẹ Hiền trên thiết bị này." : "Đã thu xong, nhưng trình duyệt không lưu được. Mẹ có thể thử lại.");
+        showMission();
+      };
+      motherRecorder.start();
+      showMission();
+      ctx.toast("Mẹ bắt đầu nói lời nhắn cho bước này nhé.");
+    } catch (error) {
+      motherStream?.getTracks().forEach((track) => track.stop());
+      motherStream = null;
+      motherRecorder = null;
+      ctx.toast(error?.name === "NotAllowedError" ? "Mẹ cho phép dùng micro để ghi giọng nhé." : "Không mở được micro. Mẹ thử lại khi thiết bị sẵn sàng nhé.");
+    }
   }
   function map() {
     const count = book.missions.filter((m) =>
@@ -446,7 +529,7 @@ export function createStoryWorld(ctx) {
     );
   }
   async function playNarration(id, lang = "en") {
-    const level=storyLevel(state.learning),mission=missionForLevel(storyMission(id),level),language=lang === "vi" ? "vi" : "en",
+    const level=activeStoryLevel(),mission=missionForLevel(storyMission(id),level),language=lang === "vi" ? "vi" : "en",
       a = missionAudio(mission,language),
       audio = $("#story-narration");
     if(!a){window.speechSynthesis?.cancel();voice(missionNarration(mission,language),language);return}
@@ -822,7 +905,7 @@ export function createStoryWorld(ctx) {
       return;
     }
     cancelMedia();
-    mission = missionForLevel(m,storyLevel(state.learning));
+    mission = missionForLevel(m,activeStoryLevel());
     lifeLineIndex = -1;
     state.ui.activeMission = m.id;
     lifeTab = state.learning.reading[id]?.tab || "story";
@@ -876,6 +959,9 @@ export function createStoryWorld(ctx) {
   function showMission() {
     if (!mission) return;
     revoke();
+    if (motherClipURL) URL.revokeObjectURL(motherClipURL);
+    motherClipURL = null;
+    motherClipKey = "";
     const w = work(),
       index = w.turn,
       t = mission.turns[index],
@@ -903,10 +989,11 @@ export function createStoryWorld(ctx) {
         task;
     layer(
       mission.title[1],
-      `<div class="story-task-layout"><aside class="story-task-scene">${mission.customWorld ? bongLocationArt(mission) : art(book)}<div class="story-npc">${mission.person ? storyLifePortrait(mission) : storyCompanionArt(npcId(mission.npc))}<span>${e(mission.npc)}</span>${mission.person ? `<small class="story-life-born">Born / Sinh: ${mission.person === "newton" ? "1642/1643" : mission.born}</small>${portraitCredit(mission)}` : ""}</div><div class="story-build-tag"><small>CÔNG TRÌNH CON SẼ XÂY</small>${pair(mission.build, "h3")}<span>3 lượt nói mới · +60 xu</span></div></aside><section class="story-task-work">${levelControl("story-level",storyLevel(state.learning),recording)}<nav class="story-phase-nav"><button data-action="story-task-step" data-phase="read" aria-pressed="${phase === "read" && lifeTab !== "test"}">📖 Đọc truyện</button><button data-action="story-task-step" data-phase="quiz" aria-pressed="${phase === "quiz" || (phase === "read" && lifeTab === "test")}">✦ Hỏi đáp</button><button data-action="story-task-step" data-phase="speak" aria-pressed="${phase === "speak"}" ${!w.read || w.quiz !== mission.quiz.correct || !decisionsComplete(mission) || (mission.reading && readingScore(state, mission) !== 3) ? "disabled" : ""}>🎙 Nói & xây</button><button data-action="story-open-mission-reader">Sách lật · chạm từ</button></nav>${task}</section></div>`,
+      `<div class="story-task-layout"><aside class="story-task-scene">${mission.customWorld ? bongLocationArt(mission) : art(book)}<div class="story-npc">${mission.person ? storyLifePortrait(mission) : storyCompanionArt(npcId(mission.npc))}<span>${e(mission.npc)}</span>${mission.person ? `<small class="story-life-born">Born / Sinh: ${mission.person === "newton" ? "1642/1643" : mission.born}</small>${portraitCredit(mission)}` : ""}</div><div class="story-build-tag"><small>CÔNG TRÌNH CON SẼ XÂY</small>${pair(mission.build, "h3")}<span>3 lượt nói mới · +60 xu</span></div></aside><section class="story-task-work">${book.realm === "fairy" ? '<div class="fairy-easy-level">🌱 Mức dễ · Mẹ đọc cùng con</div>' : levelControl("story-level",storyLevel(state.learning),recording)}<nav class="story-phase-nav"><button data-action="story-task-step" data-phase="read" aria-pressed="${phase === "read" && lifeTab !== "test"}">📖 Đọc truyện</button><button data-action="story-task-step" data-phase="quiz" aria-pressed="${phase === "quiz" || (phase === "read" && lifeTab === "test")}">✦ Hỏi đáp</button><button data-action="story-task-step" data-phase="speak" aria-pressed="${phase === "speak"}" ${!w.read || w.quiz !== mission.quiz.correct || !decisionsComplete(mission) || (mission.reading && readingScore(state, mission) !== 3) ? "disabled" : ""}>🎙 Nói & xây</button><button data-action="story-open-mission-reader">Sách lật · chạm từ</button></nav>${motherGuideHTML()}${task}</section></div>`,
       "story-task-panel" +
         (mission.person && phase === "read" ? " life-reading-panel" : ""),
     );
+    if (book.realm === "fairy") void loadMotherGuideAudio();
     $("#story-script")?.addEventListener("input", (event) => {
       answer().text = event.target.value;
       answer().confirmed = false;
@@ -1318,7 +1405,7 @@ export function createStoryWorld(ctx) {
   }
   async function visit(m) {
     closePanel();
-    m=missionForLevel(m,storyLevel(state.learning));
+    m=missionForLevel(m,activeStoryLevel());
     const epoch = view;
     layer(
       m.title[1],
@@ -1416,9 +1503,22 @@ export function createStoryWorld(ctx) {
   }
   async function action(name, b) {
     if (!active) return;
+    if (name === "story-mother-record" && book?.realm === "fairy") {
+      await recordMotherGuide();
+      return;
+    }
+    if (name === "story-mother-stop" && motherRecorder?.state === "recording") {
+      motherRecorder.stop();
+      return;
+    }
+    if (name === "story-mother-play") {
+      try { await $("#mother-guide-audio")?.play(); }
+      catch { ctx.toast("Chạm nút phát trên thanh âm thanh để nghe lại nhé."); }
+      return;
+    }
     if (
-      (pending || recorder?.state === "recording" || aiBusy) &&
-      !["story-stop", "story-close"].includes(name)
+      (pending || recorder?.state === "recording" || motherRecorder?.state === "recording" || aiBusy) &&
+      !["story-stop", "story-close", "story-mother-stop"].includes(name)
     ) {
       ctx.toast("Con dừng thu trước khi đổi hoạt động nhé.");
       return;
@@ -1764,7 +1864,7 @@ export function createStoryWorld(ctx) {
       return;
     }
     if (name === "story-visit-listen") {
-      const m = missionForLevel(storyMission(b.dataset.mission),storyLevel(state.learning));
+      const m = missionForLevel(storyMission(b.dataset.mission),activeStoryLevel());
       if (m && state.completed.includes(m.id))
         voice(m.story[b.dataset.lang === "vi" ? 1 : 0], b.dataset.lang);
       return;
@@ -1794,7 +1894,7 @@ export function createStoryWorld(ctx) {
       const m = storyMission(b.dataset.mission);
       if (m?.reading) {
         cancelMedia();
-        mission = missionForLevel(m,storyLevel(state.learning));
+        mission = missionForLevel(m,activeStoryLevel());
         lifeTab = "test";
         readingQuestion = 0;
         phase = "read";
