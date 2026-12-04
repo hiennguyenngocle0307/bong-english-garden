@@ -5,7 +5,7 @@ import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
 import {createStoryWorld} from './story-world.js?v=three-pigs-stickers-20261205-r1';
 import {createFutureWorld} from './future-world.js?v=future-speaking-20261204-r1';
-import {createFashionWorld} from './fashion-world.js?v=cultures-195-20261205-r3';
+import {createFashionWorld} from './fashion-world.js?v=cultures-195-20261205-r4';
 import {createLifeTown} from './life-town.js?v=life-town-family-art-20261205-r5';
 import {worldMapHTML,worldRouteIds} from './world-hub.js?v=world-hub-island-20261205-r4';
 import {sanitizeStoryState} from './story-state.js?v=three-pigs-stickers-20261205-r1';

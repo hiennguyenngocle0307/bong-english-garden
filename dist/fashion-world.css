@@ -201,3 +201,7 @@ body.fashion-active #main{padding:0;max-width:none}
 .fashion-topic-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
 .fashion-topic-links a{padding:5px 8px;border:1px solid #ebdfef;border-radius:10px;background:#fff;color:#68528c;font-size:.72rem;font-weight:800;text-decoration:none;}
 .fashion-footer a{color:#5d71ac;font-weight:750;}
+.fashion-map-pin.map-fallback-pin{width:auto;max-width:unset;z-index:2;}
+.fashion-map-pin.map-fallback-pin>span{width:24px;height:24px;border-radius:50%;font-size:.78rem;box-shadow:0 2px 5px #263c594a;}
+.fashion-map-pin.map-fallback-pin>b{top:25px;max-width:92px;font-size:.58rem;}
+.fashion-map-pin.map-fallback-pin.selected>span{width:31px;height:31px;font-size:1rem;}
