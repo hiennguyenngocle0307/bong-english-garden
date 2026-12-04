@@ -24,6 +24,7 @@
 .rc-cover .rc-scene{position:absolute;left:10px;top:6px;font-size:1.6rem;opacity:.9}
 .rc-cover-cast{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;align-items:flex-end;height:110px}
 .rc-cover-cast .rc-art{height:100px;width:auto;margin:0 -10px;filter:drop-shadow(0 4px 4px #0002)}
+.rc-atlas-art{overflow:hidden;filter:drop-shadow(0 5px 5px #46354128)}
 .rc-w-woods{background:linear-gradient(180deg,#d9f1ff 0,#e7f8e3 60%,#bfe3a9 100%)}
 .rc-w-farm{background:linear-gradient(180deg,#e2f3ff 0,#fff6d9 60%,#e8d79a 100%)}
 .rc-w-animals{background:linear-gradient(180deg,#fff1d6 0,#fff8e7 60%,#f4d58e 100%)}

@@ -124,7 +124,49 @@ function draw(art, opt = {}) {
   return `<g stroke="#3a2a3348" stroke-width="1.5" stroke-linejoin="round">${inner}</g>`;
 }
 
+const CHARACTER_ATLASES = {
+  a: { file: 'fairy-cast-a.webp', width: 1247, height: 1261, cellW: 311.75, cellH: 315.25 },
+  b: { file: 'fairy-cast-b.webp', width: 1240, height: 1269, cellW: 310, cellH: 317.25 },
+};
+function storyCharacterSprite(a) {
+  const k = a.kind, acc = a.acc;
+  if (k === 'girl') {
+    if (acc === 'hood') return ['a', 0, 2];
+    if (acc === 'tiara') return String(a.hair).toLowerCase() === '#a0522d' ? ['b', 3, 3] : ['b', 0, 1];
+    if (String(a.hair).toLowerCase() === '#1c1714') return ['b', 1, 1];
+    return ['a', 0, 0];
+  }
+  if (k === 'bear') return acc === 'flower' ? ['a', 2, 0] : acc === 'cap' ? ['a', 3, 0] : ['a', 1, 0];
+  if (k === 'pig') return acc === 'bow' ? ['a', 1, 1] : acc === 'cap' ? ['a', 2, 1] : ['a', 0, 1];
+  if (k === 'wolf') return ['a', 3, 1];
+  if (k === 'oldwoman') return acc === 'glasses' ? ['a', 1, 2] : acc === 'crown' ? ['b', 2, 1] : ['b', 3, 1];
+  if (k === 'man') return ['a', 2, 2];
+  if (k === 'oldman') return acc === 'pointyhat' ? ['b', 2, 3] : ['b', 0, 3];
+  if (k === 'boy') return acc === 'crown' ? ['b', 0, 2] : ['b', 3, 0];
+  if (k === 'woman') return acc === 'crown' ? ['b', 2, 1] : ['b', 3, 1];
+  if (k === 'gingerbread') return ['b', 0, 0];
+  if (k === 'cow') return ['b', 1, 0];
+  if (k === 'fox') return ['a', 1, 3];
+  if (k === 'lion') return ['a', 3, 2];
+  if (k === 'mouse') return ['a', 0, 3];
+  if (k === 'hare') return ['a', 3, 3, 918, 946, 170, 315];
+  if (k === 'tortoise') return ['a', 2, 3];
+  if (k === 'owl') return ['b', 2, 0];
+  if (k === 'giant') return ['b', 1, 2];
+  if (k === 'duck') return ['b', 2, 2];
+  if (k === 'swan') return ['b', 3, 2];
+  if (k === 'elf') return ['b', 1, 3];
+  return null;
+}
+
 export function characterSVG(art = {}, label = '', opt = {}) {
+  const sprite = storyCharacterSprite(art);
+  if (sprite) {
+    const [sheet, col, row, sx, sy, sw, sh] = sprite, atlas = CHARACTER_ATLASES[sheet];
+    const x = sx ?? col * atlas.cellW, y = sy ?? row * atlas.cellH;
+    const width = sw ?? atlas.cellW, height = sh ?? atlas.cellH;
+    return `<svg class="rc-art rc-atlas-art" viewBox="${x} ${y} ${width} ${height}" role="img" aria-label="${label}" preserveAspectRatio="xMidYMid meet"><image href="assets/story-characters/${atlas.file}" width="${atlas.width}" height="${atlas.height}"/></svg>`;
+  }
   const scale = art.small ? 0.86 : 1;
   return `<svg class="rc-art" viewBox="0 0 120 140" role="img" aria-label="${label}"><g transform="translate(${60 - 60 * scale} ${140 - 140 * scale}) scale(${scale})">${draw(art, opt)}</g></svg>`;
 }

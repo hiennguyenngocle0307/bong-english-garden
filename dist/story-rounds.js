@@ -3,7 +3,7 @@
 // questions. 3+ right answers open the next round. Saved in localStorage
 // 'bong-rounds-v1' (separate from the garden progress).
 import { storyRounds, roundWorlds, levelNames } from './story-rounds-data.js?v=rounds-20261205-r1';
-import { characterSVG } from './story-rounds-art.js?v=rounds-20261205-r1';
+import { characterSVG } from './story-rounds-art.js?v=rounds-character-stickers-20261205-r1';
 import { sceneSVG, pictureHTML, iconSVG } from './story-scenes.js?v=rounds-20261205-r1';
 import { fairy, sparkleBurst, portalGo, magicSound, callKid } from './magic-guide.js?v=magic-20261205-r1';
 import { canUse3D } from './world-3d.js?v=princess3d-20261205-r1';
