@@ -1,0 +1,24 @@
+/* Bông's World map (links every game) */
+.whub{margin:18px 0 22px;padding:16px;border-radius:28px;background:linear-gradient(135deg,#fff8e8,#f0f8ff 50%,#fff0f7);box-shadow:0 12px 30px #6c4fa31c}
+.whub-head{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;margin:0 4px 12px}
+.whub-head span{color:#c25a8b;font-size:.76rem;font-weight:950;letter-spacing:.14em}
+.whub-head h2{margin:3px 0;color:#3b4b69;font:800 1.6rem/1.2 Georgia,serif}
+.whub-head p{margin:0;color:#69758c;line-height:1.5}
+.whub-head .primary{flex:none}
+.whub-map{position:relative;aspect-ratio:16/9;container-type:inline-size;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 4px #fff,0 10px 26px #2b6d9a26}
+.whub-ground{position:absolute;inset:0;width:100%;height:100%;display:block}
+.whub-place{position:absolute;z-index:2;display:grid;justify-items:center;width:14cqw;transform:translate(-50%,-62%);color:inherit;text-decoration:none;transition:transform .18s}
+.whub-place svg{width:11.5cqw;overflow:visible;filter:drop-shadow(0 .5cqw .4cqw #2b5a2b33)}
+.whub-place b{margin-top:-.4cqw;padding:.25cqw 1cqw;border-radius:999px;background:#fff;color:#3b4b69;font-size:1.35cqw;white-space:nowrap;box-shadow:0 .3cqw .8cqw #3b4b6922}
+.whub-place small{margin-top:.25cqw;padding:0 .6cqw;border-radius:999px;background:#ffffffb8;color:#5b4a85;font-size:1.05cqw;font-weight:800;white-space:nowrap}
+.whub-place em{position:absolute;right:.6cqw;top:-.6cqw;padding:.15cqw .7cqw;border-radius:999px;background:#ffcf5c;color:#6a4300;font-size:1cqw;font-style:normal;font-weight:900;box-shadow:0 .2cqw .5cqw #0002}
+.whub-place.star svg{width:14cqw}
+.whub-place.star b{font-size:1.6cqw;background:linear-gradient(135deg,#ff8fb1,#c77dff);color:#fff}
+.whub-place:hover,.whub-place:focus-visible{z-index:5;transform:translate(-50%,-66%) scale(1.08);outline:none}
+.whub-place:focus-visible b{box-shadow:0 0 0 .3cqw #c77dff}
+.whub-tip{position:absolute;top:100%;left:50%;width:18cqw;margin-top:.4cqw;padding:.6cqw .9cqw;border-radius:1.2cqw;background:#3b3552ee;color:#fff;font-size:1.05cqw;line-height:1.35;text-align:center;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .15s}
+.whub-place:hover .whub-tip,.whub-place:focus-visible .whub-tip{opacity:1}
+.whub-pin{position:absolute;left:50%;top:-3.2cqw;font-size:2.6cqw;font-style:normal;transform:translateX(-50%);animation:whub-bob 1.4s ease-in-out infinite}
+@keyframes whub-bob{50%{transform:translate(-50%,-.6cqw)}}
+.whub.compact .whub-place small,.whub.compact .whub-tip{display:none}
+@media (max-width:700px){.whub{padding:10px;border-radius:20px}.whub-head{flex-direction:column;align-items:flex-start}.whub-head h2{font-size:1.25rem}.whub-place small{display:none}.whub-place b{font-size:1.7cqw}.whub-tip{display:none}}

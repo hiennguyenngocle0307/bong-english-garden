@@ -323,7 +323,7 @@ export function createLifeTown(ctx) {
     document.body.classList.add("ltown-active");
     if (!overlay && p.introSeen < p.chapter && townChapters[p.chapter]) overlay = { type: "story", mode: "intro", index: p.chapter };
     const place = loc();
-    target.innerHTML = `<main class="ltown"><header class="ltown-top"><a href="#play" class="ltown-back">← Trò chơi</a><div class="ltown-brand"><span>🌈 BÔNG'S LIFE TOWN · SỐNG · CHƠI · HỌC TIẾNG ANH</span><h1>${place ? `${place.emoji} ${e(place.en)}` : "Sunny Hill Town"}</h1></div><div class="ltown-stats"><b class="ltown-coins" title="Xu">🪙 ${p.coins}</b><button data-action="ltown-words" title="Sổ từ">📖 ${p.words.length}</button>${place ? `<button data-action="ltown-map">🗺️ Bản đồ</button>` : ""}</div></header>${place ? placeView() : mapView()}${overlayHTML()}</main>`;
+    target.innerHTML = `<main class="ltown"><header class="ltown-top"><a href="#play" class="ltown-back">🗺️ Bản đồ thế giới</a><div class="ltown-brand"><span>🌈 BÔNG'S LIFE TOWN · SỐNG · CHƠI · HỌC TIẾNG ANH</span><h1>${place ? `${place.emoji} ${e(place.en)}` : "Sunny Hill Town"}</h1></div><div class="ltown-stats"><b class="ltown-coins" title="Xu">🪙 ${p.coins}</b><button data-action="ltown-words" title="Sổ từ">📖 ${p.words.length}</button>${place ? `<button data-action="ltown-map">🗺️ Bản đồ</button>` : ""}</div></header>${place ? placeView() : mapView()}${overlayHTML()}</main>`;
   }
 
   // ---------- drag and drop ----------
