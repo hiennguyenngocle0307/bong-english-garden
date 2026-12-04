@@ -1,6 +1,6 @@
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
 import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=city-20261205-r1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=family-followers-20261205-r2';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
@@ -20,7 +20,11 @@ function nextUnit() {
 function hud() {
   const lv = level(), us = data.byLevel[lv.id], done = levelDone(state, us);
   const total = data.units.reduce((a, u) => a + unitStars(state, u.id), 0);
-  $('#hud-name').textContent = profile.name; $('#hud-avatar').textContent = profile.gender === 'boy' ? '👦' : '👧';
+  $('#hud-name').textContent = 'Bông & Sữa';
+  const duo = $('#hud-avatar'); duo.classList.add('me-avatar-duo');
+  let family = {}; try { family = JSON.parse(localStorage.getItem('bong-family-photos-v1') || '{}') || {}; } catch {}
+  const photo = (person) => typeof family[person] === 'string' && family[person].startsWith('data:image/') ? family[person] : `../assets/family-stickers/${person}.webp`;
+  duo.innerHTML = `<img src="${photo('bong')}" alt="Bông"><img src="${photo('sua')}" alt="Sữa">`;
   $('#hud-coins').textContent = state.coins; $('#hud-stars').textContent = total;
   $('#hud-streak').textContent = state.streak.count || 0;
   $('#hud-level').innerHTML = `${lv.emoji} <b>${lv.name}</b> <span>${done}/20 nhà</span>`;

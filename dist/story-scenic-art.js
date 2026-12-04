@@ -1,4 +1,7 @@
 export function sceneSpec(book) {
+  if (book.id === "snow-white") {
+    return { src: "assets/fairy-stories/snow-white-city-map.webp", x: 0, y: 0, w: 1600, h: 900, iw: 1600, ih: 900 };
+  }
   if (
     [
       "rose-castle",

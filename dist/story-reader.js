@@ -1,6 +1,6 @@
 import {storyLevel,levelControl,readerForLevel,missionForLevel,missionAudio} from './story-levels.js?v=rapunzel-reader-20261202-r1';
 import {storyLevelAudio} from './story-level-audio.js?v=rapunzel-reader-20261202-r1';
-import {levelGlossary} from './story-level-content.js?v=rapunzel-reader-20261202-r1';
+import {levelGlossary} from './story-level-content.js?v=city-family-snowwhite-20261205-r2';
 import { extraReaderGlossary } from "./story-extra-glossary.js?v=kids-levels-20261130-r1";
 import { oppositeGlossary } from "./story-opposites.js?v=kids-levels-20261130-r1";
 import { extendedOppositeGlossary } from "./story-opposites-extra.js?v=opposites-150-20261201-r1";
@@ -11,7 +11,7 @@ import {
 import {
   storyEditions,
   readerGlossary,
-} from "./story-reader-content.js?v=fairy-art-refresh-20261204-r3";
+} from "./story-reader-content.js?v=snow-white-city-20261205-r4";
 import { storyReaderAudio } from "./story-reader-audio.js?v=fairy-storybook-20261201-r1";
 import { storyAudio } from "./story-audio.js";
 import { readerProgress } from "./story-reader-state.js?v=kids-levels-20261130-r1";

@@ -14,8 +14,10 @@ const escAttr = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':
 const storyArt = (r, pageIndex) => illustratedRounds.has(r.id)
   ? `<img class="rc-story-art" src="assets/story-island/${r.id === 'goldilocks' && pageIndex === 0 ? 'goldilocks-cover-flat' : `${r.id}-page-${pageIndex + 1}`}.webp" alt="${escAttr(r.title[1])} · Cảnh ${pageIndex + 1}" ${pageIndex ? 'loading="lazy"' : 'fetchpriority="high"'}>`
   : pictureHTML(r, pageIndex);
-const storyCover = r => illustratedRounds.has(r.id)
-  ? `<img class="rc-story-cover" src="assets/story-island/${r.id === 'goldilocks' ? 'goldilocks-cover-flat' : `${r.id}-page-1`}.webp" alt="Minh họa truyện ${escAttr(r.title[1])}" loading="lazy">`
+const storyCover = r => r.id === 'three-pigs'
+  ? `<img class="rc-story-cover" src="assets/story-island/three-pigs-cover.webp" alt="Ba chú heo con trước những ngôi nhà rơm, gỗ và gạch" loading="lazy">`
+  : illustratedRounds.has(r.id)
+  ? `<img class="rc-story-cover" src="assets/story-island/${r.id === 'three-pigs' ? 'three-pigs-cover' : r.id === 'goldilocks' ? 'goldilocks-cover-flat' : `${r.id}-page-1`}.webp" alt="Minh họa truyện ${escAttr(r.title[1])}" loading="lazy">`
   : sceneSVG(r, 0);
 const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return { done: s.done && typeof s.done === 'object' ? s.done : {}, vi: s.vi !== false }; } catch { return { done: {}, vi: true }; } };
 const persist = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };

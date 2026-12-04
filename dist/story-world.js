@@ -1,5 +1,5 @@
 import {storyLevel,levelControl,missionForLevel,missionAudio,missionNarration} from './story-levels.js?v=bong-world-20261204-r1';
-import {questLevelContent} from './story-level-content.js?v=rapunzel-reader-20261202-r1';
+import {questLevelContent} from './story-level-content.js?v=city-family-snowwhite-20261205-r2';
 import {readerProgress} from './story-reader-state.js?v=kids-levels-20261130-r1';
 import {createLiveSpeech,speechNotice} from './live-speech.js';
 import {speechFeedbackHTML} from './speech-feedback.js';
@@ -10,7 +10,7 @@ import {
   readerWords,
   readingSentences,
   readerEditions,
-} from "./story-reader.js?v=crew80-20261204-r1";
+} from "./story-reader.js?v=city-family-snowwhite-20261205-r2";
 import { createPictureActivities } from "./story-picture-activities.js?v=opposites-150-20261201-r1";
 import {
   blockStoryAvatar,
@@ -39,7 +39,7 @@ import {
   createStoryCompanion,
   buddyKinds,
   buddyColours,
-} from "./story-state.js?v=crew80-20261204-r1";
+} from "./story-state.js?v=city-family-snowwhite-20261205-r2";
 import {
   storyAvatar,
   storyCompanionArt,
@@ -49,7 +49,7 @@ import {
 import {
   sceneSpec,
   storyCastleArt,
-} from "./story-scenic-art.js?v=fairy-secret-garden-20261201-r1";
+} from "./story-scenic-art.js?v=city-family-snowwhite-20261205-r2";
 import {
   renderLifeLesson,
   renderSpelling,

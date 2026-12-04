@@ -1358,35 +1358,35 @@ export const storyBooks = [
  {
   "id": "snow-white",
   "title": [
-   "Snow White’s forest home",
-   "Ngôi nhà rừng của Bạch Tuyết"
+   "Snow White’s City of Lights",
+   "Thành phố ánh sáng của Bạch Tuyết"
   ],
-  "cast": "Snow White · woodland friends",
+  "cast": "Snow White · city friends · Doctor Linh",
   "art": 1,
   "colour": "#bd666b",
   "intro": [
-   "Snow White finds a woodland cottage. The friends make it welcoming, learn about forest food and look after one another.",
-   "Bạch Tuyết tìm thấy căn nhà trong rừng. Các bạn làm nhà ấm áp, tìm hiểu đồ ăn trong rừng và chăm sóc nhau."
+   "Snow White explores a bright city with seven little workshop friends. They visit the flower market, help one another and celebrate together in the plaza.",
+   "Bạch Tuyết khám phá thành phố rực rỡ cùng bảy người bạn ở xưởng nhỏ. Các bạn ghé chợ hoa, quan tâm lẫn nhau và cùng vui ở quảng trường."
   ],
   "missions": [
    {
     "id": "snow-cottage",
     "title": [
-     "Seven places at home",
-     "Bảy chỗ trong nhà"
+     "A welcoming home above the workshop",
+     "Ngôi nhà ấm áp phía trên xưởng"
     ],
     "npc": "Snow White",
     "story": [
-     "The cottage has seven little chairs and a new guest. Snow White asks permission before moving things and makes room for everyone.",
-     "Nhà có bảy ghế nhỏ và một khách mới. Bạch Tuyết xin phép trước khi chuyển đồ và tạo chỗ cho mọi người."
+      "The workshop home has seven little chairs and a new guest. Snow White asks before moving things and helps make a cosy place for everyone.",
+      "Ngôi nhà phía trên xưởng có bảy chiếc ghế nhỏ và một vị khách mới. Bạch Tuyết xin phép trước khi chuyển đồ và cùng dọn chỗ ấm cúng cho mọi người."
     ],
     "fact": [
      "Asking permission respects another person’s home and belongings.",
      "Xin phép thể hiện tôn trọng nhà và đồ của người khác."
     ],
     "build": [
-     "Woodland cottage",
-     "Nhà rừng"
+      "Workshop home above the market",
+      "Nhà trên xưởng cạnh khu chợ"
     ],
     "quiz": {
      "q": [
@@ -1413,46 +1413,46 @@ export const storyBooks = [
      {
       "id": "snow-cottage-0",
       "prompt": [
-       "Ask the cottage friends for permission to add a chair.",
-       "Con xin phép các bạn trong nhà thêm ghế."
+       "Ask the workshop friends for permission to add a chair.",
+       "Con xin phép các bạn ở xưởng để thêm một chiếc ghế."
       ],
       "model": [
        "May I put another chair beside the table? I would like everyone to have a place.",
        "Mình thêm ghế cạnh bàn được không? Mình muốn ai cũng có chỗ."
       ],
       "reply": [
-       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Woodland cottage.",
-       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Nhà rừng."
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to the flower market.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho khu chợ hoa."
       ]
      },
      {
       "id": "snow-cottage-1",
       "prompt": [
-       "Suggest a welcoming job for a new cottage guest.",
-       "Con gợi ý một việc đón khách mới của căn nhà."
+       "Suggest a welcoming job for a new guest in the city home.",
+       "Con gợi ý một việc chào đón khách mới ở nhà trong thành phố."
       ],
       "model": [
        "We could show our guest where to put a bag and offer a glass of water.",
        "Mình chỉ chỗ để túi rồi mời khách một cốc nước."
       ],
       "reply": [
-       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Woodland cottage.",
-       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Nhà rừng."
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to the flower market.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho khu chợ hoa."
       ]
      },
      {
       "id": "snow-cottage-2",
       "prompt": [
-       "Describe how Snow White and the friends share their home.",
-       "Con tả Bạch Tuyết và các bạn dùng chung ngôi nhà thế nào."
+       "Describe how Snow White and her friends share the workshop home.",
+       "Con tả Bạch Tuyết và các bạn chia sẻ ngôi nhà cạnh xưởng thế nào."
       ],
       "model": [
-       "They ask before moving things and make space for each other. Everyone helps the cottage feel welcoming.",
+       "They ask before moving things and make space for each other. Everyone helps the workshop home feel welcoming.",
        "Họ xin phép trước khi chuyển đồ và nhường chỗ. Ai cũng giúp nhà ấm áp."
       ],
       "reply": [
-       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Woodland cottage.",
-       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Nhà rừng."
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our city grow! Our next idea belongs to the market-side home.",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thành phố lớn lên nhé! Ý tiếp theo của đội dành cho ngôi nhà cạnh khu chợ."
       ]
      }
     ]
@@ -1460,26 +1460,26 @@ export const storyBooks = [
    {
     "id": "snow-orchard",
     "title": [
-     "The careful orchard",
-     "Vườn quả cẩn thận"
+     "The flower market and a safe snack",
+     "Chợ hoa và món ăn an toàn"
     ],
     "npc": "Snow White",
     "story": [
-     "In the old tale, a magic apple makes Snow White fall asleep. In our orchard mission, friends learn not to taste unknown plants.",
-     "Trong truyện xưa, táo phép làm Bạch Tuyết ngủ. Ở nhiệm vụ vườn quả, các bạn học không nếm cây quả lạ."
+      "At the colorful city market, a fruit seller offers a shiny apple. Snow White and her friends check with a trusted grown-up before tasting any new food.",
+      "Ở khu chợ rực rỡ, người bán hàng mời một quả táo bóng. Bạch Tuyết và các bạn hỏi người lớn tin cậy trước khi nếm món ăn mới."
     ],
     "fact": [
      "Some wild berries can make people ill; ask a trusted adult before tasting unfamiliar plants.",
      "Một số quả dại có thể gây bệnh; cần hỏi người lớn tin cậy trước khi nếm cây quả lạ."
     ],
     "build": [
-     "Apple orchard",
-     "Vườn táo"
+      "Flower market snack stall",
+      "Quầy ăn nhẹ ở chợ hoa"
     ],
     "quiz": {
      "q": [
-      "What is a sensible choice when a forest berry is unfamiliar?",
-      "Gặp quả rừng chưa biết, con nên chọn cách nào?"
+       "What is a sensible choice when a new fruit is unfamiliar?",
+       "Gặp loại quả mới chưa biết, con nên chọn cách nào?"
      ],
      "options": [
       [
@@ -1501,45 +1501,45 @@ export const storyBooks = [
      {
       "id": "snow-orchard-0",
       "prompt": [
-       "Explain to a woodland friend why you will not taste an unknown berry.",
-       "Con giải thích với bạn rừng vì sao không nếm quả lạ."
+       "Explain to a city friend why you ask before trying a new fruit.",
+       "Con giải thích với bạn trong phố vì sao cần hỏi trước khi thử quả mới."
       ],
       "model": [
-       "I do not know this berry, so I will not taste it. Let us ask a trusted adult.",
+       "I do not know this fruit, so I will not taste it. Let us ask a trusted adult.",
        "Mình không biết quả này nên không nếm. Cùng hỏi người lớn tin cậy nhé."
       ],
       "reply": [
-       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Apple orchard.",
-       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Vườn táo."
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to the sunny city plaza.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho quảng trường thành phố."
       ]
      },
      {
       "id": "snow-orchard-1",
       "prompt": [
-       "Tell Snow White how a real apple differs from the magic apple in her tale.",
-       "Con nói với Bạch Tuyết táo thật khác táo phép thế nào."
+       "Tell Snow White how a real apple differs from a magic apple in a tale.",
+       "Con nói với Bạch Tuyết táo thật khác táo phép trong truyện thế nào."
       ],
       "model": [
        "Real apples grow on trees. A sleeping spell inside an apple belongs to a fairy tale.",
        "Táo thật mọc trên cây. Phép ngủ trong táo thuộc về truyện cổ tích."
       ],
       "reply": [
-       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Apple orchard.",
-       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Vườn táo."
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to the sunny city plaza.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho quảng trường thành phố."
       ]
      },
      {
       "id": "snow-orchard-2",
       "prompt": [
-       "Retell the orchard lesson using the word because.",
-       "Con kể bài học vườn quả với từ because."
+       "Retell the market lesson using the word because.",
+       "Con kể bài học ở khu chợ với từ because."
       ],
       "model": [
        "We asked for help because we did not know the plant. Then we chose fruit that our grown-up knew was safe.",
        "Mình hỏi giúp vì chưa biết cây. Sau đó chọn quả người lớn biết an toàn."
       ],
       "reply": [
-       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Apple orchard.",
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Flower market snack stall.",
        "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Vườn táo."
       ]
      }
@@ -1548,21 +1548,21 @@ export const storyBooks = [
    {
     "id": "snow-kindness",
     "title": [
-     "The friendship picnic",
-     "Bữa dã ngoại tình bạn"
+     "The city plaza celebration",
+     "Lễ hội ở quảng trường"
     ],
-    "npc": "Woodland friends",
+    "npc": "City friends and Doctor Linh",
     "story": [
-     "The friends care for Snow White while she rests. When she is well again, they share a picnic and tell her how much they value her kindness.",
-     "Các bạn chăm Bạch Tuyết lúc cô nghỉ. Khi cô khỏe, cả nhóm dã ngoại và nói mình quý sự tử tế của cô."
+     "Snow White rests at the neighborhood clinic with her friends nearby. When she feels well, the group celebrates together in the sunny city plaza.",
+     "Bạch Tuyết nghỉ ngơi ở phòng khám trong khu phố, bạn bè ở bên. Khi khỏe hơn, cả nhóm cùng vui ở quảng trường thành phố đầy nắng."
     ],
     "fact": [
      "Rest and care help people recover when they are unwell.",
      "Nghỉ ngơi và chăm sóc giúp người không khỏe hồi phục."
     ],
     "build": [
-     "Friendship picnic garden",
-     "Vườn dã ngoại tình bạn"
+     "Sunny city plaza",
+     "Quảng trường thành phố đầy nắng"
     ],
     "quiz": {
      "q": [
@@ -1589,46 +1589,46 @@ export const storyBooks = [
      {
       "id": "snow-kindness-0",
       "prompt": [
-       "Offer a caring choice to Snow White while she rests.",
-       "Con đề nghị điều quan tâm khi Bạch Tuyết nghỉ."
+      "Offer a kind choice to Snow White while she rests at the clinic.",
+      "Con gợi ý một cách quan tâm Bạch Tuyết khi cô nghỉ ở phòng khám."
       ],
       "model": [
        "Would you like some quiet time or a gentle story? We can ask a grown-up what you need.",
        "Bạn muốn yên tĩnh hay nghe truyện nhẹ nhàng? Mình hỏi người lớn xem bạn cần gì."
       ],
       "reply": [
-       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to Friendship picnic garden.",
-       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho Vườn dã ngoại tình bạn."
+       "Your idea has a place in our plan. Shall we explore one more detail together? Our next idea belongs to the sunny city plaza.",
+       "Ý của con có chỗ trong kế hoạch. Mình cùng khám phá thêm một chi tiết nhé? Ý tiếp theo của đội dành cho quảng trường thành phố."
       ]
      },
      {
       "id": "snow-kindness-1",
       "prompt": [
-       "Invite the woodland team to a friendship picnic.",
-       "Con mời cả đội rừng dự bữa dã ngoại tình bạn."
+      "Invite Snow White's city friends to celebrate in the plaza.",
+      "Con mời các bạn trong thành phố cùng vui ở quảng trường."
       ],
       "model": [
-       "Please join our picnic under the trees. We can share fruit and tell kind stories about our friends.",
-       "Mời các bạn dã ngoại dưới cây. Mình cùng ăn quả và kể điều tử tế về bạn."
+       "Please meet us in the sunny plaza. We can share kind stories and celebrate our friendship.",
+       "Mời các bạn gặp nhau ở quảng trường đầy nắng. Mình kể chuyện tử tế và mừng tình bạn nhé."
       ],
       "reply": [
-       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to Friendship picnic garden.",
-       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho Vườn dã ngoại tình bạn."
+       "Thank you for taking a speaking turn with me. Our team is ready for the next part of this adventure. Our next idea belongs to the sunny city plaza.",
+       "Cảm ơn con đã dành lượt nói cùng mình. Đội sẵn sàng cho phần phiêu lưu tiếp. Ý tiếp theo của đội dành cho quảng trường thành phố."
       ]
      },
      {
       "id": "snow-kindness-2",
       "prompt": [
-       "Tell the beginning and ending of Snow White’s cottage journey.",
-       "Con kể mở đầu và kết thúc chuyến đi nhà rừng của Bạch Tuyết."
+       "Tell the beginning and ending of Snow White’s city adventure.",
+       "Con kể mở đầu và kết thúc chuyến khám phá thành phố của Bạch Tuyết."
       ],
       "model": [
        "At first Snow White needed a home. Her friends welcomed her and cared for her. In the end, they celebrated their friendship.",
        "Ban đầu Bạch Tuyết cần chỗ ở. Các bạn đón và chăm cô. Cuối cùng, họ mừng tình bạn."
       ],
       "reply": [
-       "We have collected three speaking memories for this place. Listen again whenever you want, then help our world grow! Our next idea belongs to Friendship picnic garden.",
-       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp thế giới lớn lên nhé! Ý tiếp theo của đội dành cho Vườn dã ngoại tình bạn."
+       "We have collected three speaking memories for this place. Listen again whenever you want, then help our city plaza shine!",
+       "Mình đã giữ ba kỷ niệm luyện nói ở đây. Con nghe lại khi muốn rồi giúp quảng trường thêm rực rỡ nhé!"
       ]
      }
     ]

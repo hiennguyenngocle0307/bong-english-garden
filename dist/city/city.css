@@ -13,6 +13,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb4
 .hud-top>*{pointer-events:auto}
 .me-card{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:22px;padding:8px 14px 8px 8px;box-shadow:0 6px 20px #2f284626}
 .me-avatar{font-size:2rem;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe3ef,#dff1ff)}
+.me-avatar-duo{display:flex;align-items:center;justify-content:center;gap:0;padding:3px 4px;overflow:visible}.me-avatar-duo img{width:30px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 2px #4a345428);margin-inline:-3px}.me-avatar-duo img:first-child{transform:rotate(-5deg)}.me-avatar-duo img:last-child{transform:rotate(5deg)}
 .me-info{display:grid;text-align:left}.me-info>b{font-size:1.1rem;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .me-stats{display:flex;gap:10px;font-size:.95rem;font-weight:800;color:var(--soft)}.me-stats b{color:var(--ink)}
 .quest{flex:1;max-width:560px;display:grid;gap:6px;justify-items:center}
@@ -118,7 +119,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb4
   .word-cards,.pic-grid{grid-template-columns:repeat(2,1fr)}
   .step-tab span{font-size:.7rem}
   .house-emoji{width:60px;height:60px;font-size:2.6rem}.house-head h2{font-size:1.25rem}.house-stars{font-size:1.15rem}
-  .me-avatar{width:42px;height:42px;font-size:1.6rem}.me-info>b{max-width:84px}
+  .me-avatar{width:42px;height:42px;font-size:1.6rem}.me-avatar-duo img{height:36px;width:25px}.me-info>b{max-width:84px}
   .top-btns>:nth-child(5){display:none}
   .house-head{gap:10px;margin-bottom:8px}.house-head p,.house-head small{display:none}.house-stars{font-size:1rem;letter-spacing:0}
   .bubble{font-size:.88rem;padding:9px 12px}.bubble span{display:none}.bubble.big span{display:inline}

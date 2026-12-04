@@ -262,43 +262,51 @@ export const readerLevelContent = {
   "snow-white": {
    "pages": [
     {
-     "en": "Snow White lives in a castle. The Queen has a magic mirror. It says Snow White is the fairest.",
-     "vi": "Bạch Tuyết sống trong lâu đài. Hoàng hậu có gương thần. Gương nói Bạch Tuyết xinh đẹp nhất.",
+     "en": "Snow White lives in a bright city palace. The Queen asks her magic mirror, “Who is kindest?” The mirror says, “Snow White!”",
+     "vi": "Bạch Tuyết sống trong cung điện sáng rực giữa thành phố. Hoàng hậu hỏi gương thần: “Ai tốt bụng nhất?” Gương đáp: “Bạch Tuyết!”",
      "key": [
       "mirror",
       "gương thần"
      ]
     },
     {
-     "en": "The kind huntsman lets Snow White go. “Find a safe home,” he says. “Thank you!” she says. She walks in the forest and finds a small cottage.",
-     "vi": "Người thợ săn tốt bụng để Bạch Tuyết đi. “Hãy tìm một ngôi nhà an toàn,” ông nói. “Cháu cảm ơn!” cô đáp. Cô bước trong rừng và tìm thấy một ngôi nhà nhỏ.",
+     "en": "A kind gardener rides the tram with Snow White to the flower market. They see bright shops and friendly neighbors in the busy square.",
+     "vi": "Người làm vườn tốt bụng đi xe điện cùng Bạch Tuyết đến chợ hoa. Họ ngắm cửa hàng rực rỡ và những người hàng xóm thân thiện ở quảng trường nhộn nhịp.",
      "key": [
-      "forest",
-      "khu rừng"
+      "tram",
+      "xe điện"
      ]
     },
     {
-     "en": "Seven miners come home. They share food. “May I stay?” asks Snow White. “Yes, welcome!” say the dwarfs. She makes warm soup.",
-     "vi": "Bảy người thợ mỏ về nhà. Họ chia sẻ thức ăn. “Tôi ở lại được không?” Bạch Tuyết hỏi. “Được, chào mừng bạn!” các chú lùn đáp. Cô nấu súp ấm.",
+     "en": "Snow White finds a cosy home above a city workshop. Seven friendly dwarf friends welcome her. They share warm soup and funny stories.",
+     "vi": "Bạch Tuyết tìm được ngôi nhà ấm cúng trên một xưởng nhỏ trong phố. Bảy người bạn chú lùn vui vẻ đón cô. Họ cùng ăn súp nóng và kể chuyện vui.",
      "key": [
-      "miners",
-      "những người thợ mỏ"
+      "workshop",
+      "xưởng"
      ]
     },
     {
-     "en": "The Queen brings a red apple. Snow White takes one bite. She falls into a magic sleep.",
-     "vi": "Hoàng hậu mang quả táo đỏ. Bạch Tuyết cắn một miếng. Cô chìm vào giấc ngủ phép thuật.",
+     "en": "The Queen dresses like a fruit seller at the market. Snow White takes one tiny bite of a shiny apple and falls into a magic sleep.",
+     "vi": "Hoàng hậu cải trang thành người bán trái cây ở chợ. Bạch Tuyết cắn một miếng táo bóng nhỏ rồi chìm vào giấc ngủ phép thuật.",
      "key": [
       "apple",
       "quả táo"
      ]
     },
     {
-     "en": "Her friends stay near her. A kind prince arrives. “Are you safe?” he asks. “Yes, my friends help me,” she says. The spell ends, and Snow White wakes.",
-     "vi": "Các bạn ở bên cô. Một hoàng tử hiền lành đến. “Nàng an toàn chứ?” chàng hỏi. “Vâng, bạn bè giúp thiếp,” cô đáp. Lời nguyền tan biến và Bạch Tuyết tỉnh dậy.",
+     "en": "Her friends take her to the neighborhood clinic. A kind doctor checks her. They sing a happy city song, and the spell ends.",
+     "vi": "Các bạn đưa cô đến phòng khám khu phố. Bác sĩ tốt bụng thăm khám. Họ cùng hát bài ca thành phố vui tươi và lời nguyền tan biến.",
      "key": [
-      "wakes",
-      "tỉnh dậy"
+      "clinic",
+      "phòng khám"
+     ]
+    },
+    {
+     "en": "Snow White wakes up with her friends beside her. The neighbors celebrate in the sunny city plaza. She waves and smiles.",
+     "vi": "Bạch Tuyết tỉnh dậy, các bạn vẫn ở bên. Những người hàng xóm cùng vui ở quảng trường đầy nắng. Cô vẫy tay và mỉm cười.",
+     "key": [
+      "plaza",
+      "quảng trường"
      ]
     }
    ],
@@ -330,27 +338,27 @@ export const readerLevelContent = {
     },
     {
      "q": [
-      "Where does Snow White find a small home?",
-      "Bạch Tuyết tìm thấy ngôi nhà nhỏ ở đâu?"
+      "How do Snow White and the gardener travel?",
+      "Bạch Tuyết và người làm vườn đi bằng gì?"
      ],
      "options": [
       [
-       "In the forest",
-       "Trong khu rừng"
+       "By tram",
+       "Bằng xe điện"
       ],
       [
-       "On the sea",
-       "Trên biển"
+       "By boat",
+       "Bằng thuyền"
       ],
       [
-       "In a cloud",
-       "Trong đám mây"
+       "By rocket",
+       "Bằng tên lửa"
       ]
      ],
      "correct": 0,
      "explanation": [
-      "Snow White finds a cottage in the forest.",
-      "Bạch Tuyết tìm thấy ngôi nhà nhỏ trong rừng."
+      "They ride a little tram through the city square.",
+      "Họ đi xe điện nhỏ qua quảng trường thành phố."
      ]
     },
     {
@@ -5536,8 +5544,8 @@ export const questLevelContent = {
   },
   "snow-cottage": {
    "story": [
-    "Snow White visits a little house. Seven friends live there. She asks before moving a chair and makes room for everyone.",
-    "Bạch Tuyết tới ngôi nhà nhỏ. Có bảy người bạn sống ở đó. Cô xin phép trước khi chuyển ghế."
+    "Snow White visits a cosy home above the city workshop. Seven friends live there. She asks before moving a chair and makes room for everyone.",
+    "Bạch Tuyết đến ngôi nhà ấm cúng phía trên xưởng trong phố. Bảy người bạn sống ở đó. Cô xin phép trước khi chuyển ghế."
    ],
    "fact": [
     "Ask before moving other people's things.",
@@ -5611,17 +5619,17 @@ export const questLevelContent = {
   },
   "snow-orchard": {
    "story": [
-    "In the story, a magic apple makes Snow White sleep. Bông sees some unknown berries. She asks an adult before eating.",
-    "Trong truyện, táo phép làm Bạch Tuyết ngủ. Bông thấy quả lạ. Con hỏi người lớn trước khi ăn."
+    "In the story, a magic apple makes Snow White sleep. At the flower market, Bông asks a trusted adult before trying a new fruit.",
+    "Trong truyện, táo phép làm Bạch Tuyết ngủ. Ở chợ hoa, Bông hỏi người lớn tin cậy trước khi thử quả mới."
    ],
    "fact": [
-    "Do not eat plants you do not know.",
-    "Đừng ăn cây quả mà mình không biết."
+    "Ask a trusted grown-up before trying unfamiliar food.",
+    "Hỏi người lớn tin cậy trước khi thử món ăn lạ."
    ],
    "quiz": {
     "q": [
-     "What should you do with unknown berries?",
-     "Con nên làm gì với quả lạ?"
+     "What should you do before trying a new fruit?",
+     "Con nên làm gì trước khi thử quả mới?"
     ],
     "options": [
      [
@@ -5642,12 +5650,12 @@ export const questLevelContent = {
    "turns": [
     {
      "prompt": [
-      "Do you know these berries?",
-      "Con biết những quả này không?"
+      "Do you know this fruit?",
+      "Con biết loại quả này không?"
      ],
      "model": [
-      "No. I will not eat them.",
-      "Không. Mình sẽ không ăn chúng."
+      "I do not know it. I will ask my grown-up.",
+      "Mình chưa biết quả này. Mình sẽ hỏi người lớn."
      ],
      "reply": [
       "Yes. Let’s look together.",
@@ -5686,12 +5694,12 @@ export const questLevelContent = {
   },
   "snow-kindness": {
    "story": [
-    "Snow White is not well. Her friends help her rest. When she feels better, they have a picnic under the trees.",
-    "Bạch Tuyết bị mệt. Các bạn giúp cô nghỉ ngơi. Khi khỏe hơn, cô cùng các bạn ăn ngoài trời dưới cây."
+    "Snow White rests at the neighborhood clinic. Her friends stay nearby. When she feels better, they celebrate together in the sunny city plaza.",
+    "Bạch Tuyết nghỉ ở phòng khám khu phố. Các bạn ở bên cô. Khi cô khỏe hơn, mọi người cùng vui ở quảng trường đầy nắng."
    ],
    "fact": [
-    "A sick friend may need rest.",
-    "Bạn bị mệt có thể cần nghỉ."
+    "A friend who feels unwell can rest while a trusted grown-up helps.",
+    "Bạn không khỏe có thể nghỉ ngơi và nhờ người lớn tin cậy giúp."
    ],
    "quiz": {
     "q": [
@@ -5731,12 +5739,12 @@ export const questLevelContent = {
     },
     {
      "prompt": [
-      "Where can you have a picnic?",
-      "Mình có thể ăn ngoài trời ở đâu?"
+      "Where can you celebrate in the city?",
+      "Mình có thể cùng vui ở đâu trong thành phố?"
      ],
      "model": [
-      "Let's sit under this big tree.",
-      "Mình ngồi dưới cây to này nhé."
+      "Let's meet in the sunny plaza.",
+      "Mình gặp nhau ở quảng trường đầy nắng nhé."
      ],
      "reply": [
       "I can help with that.",
@@ -13985,7 +13993,7 @@ export const questLevelContent = {
    "turns": [
     {
      "prompt": [
-      "Ask the cottage friends for permission to add a chair. Add a reason or one story detail.",
+      "Ask the workshop friends for permission to add a chair. Add a reason or one story detail.",
       "Con xin phép các bạn trong nhà thêm ghế. Con thêm một lý do hoặc chi tiết trong truyện."
      ],
      "model": [
@@ -13999,7 +14007,7 @@ export const questLevelContent = {
     },
     {
      "prompt": [
-      "Suggest a welcoming job for a new cottage guest. Add a reason or one story detail.",
+      "Suggest a welcoming job for a new guest in the city home. Add a reason or one story detail.",
       "Con gợi ý một việc đón khách mới của căn nhà. Con thêm một lý do hoặc chi tiết trong truyện."
      ],
      "model": [
@@ -14017,7 +14025,7 @@ export const questLevelContent = {
       "Con tả Bạch Tuyết và các bạn dùng chung ngôi nhà thế nào. Con thêm một lý do hoặc chi tiết trong truyện."
      ],
      "model": [
-      "They ask before moving things and make space for each other. Everyone helps the cottage feel welcoming. We should ask first because the chairs and other belongings belong to our hosts.",
+      "They ask before moving things and make space for each other. Everyone helps the workshop home feel welcoming. We should ask first because the chairs and other belongings belong to our hosts.",
       "Họ xin phép trước khi chuyển đồ và nhường chỗ. Ai cũng giúp nhà ấm áp. Mình nên hỏi trước vì ghế và đồ đạc là của chủ nhà."
      ],
      "reply": [
@@ -14027,19 +14035,19 @@ export const questLevelContent = {
     }
    ],
    "story": [
-    "The cottage has seven little chairs and a new guest. Snow White asks permission before moving things and makes room for everyone. We should ask first because the chairs and other belongings belong to our hosts.",
+    "The workshop home has seven little chairs and a new guest. Snow White asks before moving things and makes room for everyone. We should ask first because the chairs and other belongings belong to our hosts.",
     "Nhà có bảy ghế nhỏ và một khách mới. Bạch Tuyết xin phép trước khi chuyển đồ và tạo chỗ cho mọi người. Mình nên hỏi trước vì ghế và đồ đạc là của chủ nhà."
    ]
   },
   "snow-orchard": {
    "fact": [
-    "Some wild berries can make people ill; ask a trusted adult before tasting unfamiliar plants.",
-    "Một số quả dại có thể gây bệnh; cần hỏi người lớn tin cậy trước khi nếm cây quả lạ."
+    "Ask a trusted adult before tasting any fruit you do not know.",
+    "Hãy hỏi người lớn tin cậy trước khi nếm loại quả con chưa biết."
    ],
    "quiz": {
     "q": [
-     "What is a sensible choice when a forest berry is unfamiliar?",
-     "Gặp quả rừng chưa biết, con nên chọn cách nào?"
+     "What is a sensible choice when a new fruit is unfamiliar?",
+     "Gặp loại quả mới ở chợ, con nên làm gì?"
     ],
     "options": [
      [
@@ -14060,12 +14068,12 @@ export const questLevelContent = {
    "turns": [
     {
      "prompt": [
-      "Explain to a woodland friend why you will not taste an unknown berry. Add a reason or one story detail.",
-      "Con giải thích với bạn rừng vì sao không nếm quả lạ. Con thêm một lý do hoặc chi tiết trong truyện."
+      "Explain to a city friend why you ask before trying a new fruit. Add a reason or one story detail.",
+      "Con giải thích với bạn trong phố vì sao cần hỏi trước khi thử quả mới. Con thêm một lý do hoặc chi tiết trong truyện."
      ],
      "model": [
-      "I do not know this berry, so I will not taste it. Let us ask a trusted adult. A bright berry may look tasty, but its colour does not show whether it is safe.",
-      "Mình không biết quả này nên không nếm. Cùng hỏi người lớn tin cậy nhé. Quả sáng màu trông ngon, nhưng màu không cho biết quả có an toàn không."
+      "I do not know this fruit, so I will ask a trusted grown-up. Let us ask a trusted adult. A shiny apple may look tasty, but ask a grown-up before you try unfamiliar food.",
+      "Mình không biết quả này nên không nếm. Cùng hỏi người lớn tin cậy nhé. Quả táo bóng trông ngon, nhưng hãy hỏi người lớn trước khi thử món ăn lạ."
      ],
      "reply": [
       "That helps us see what you mean. Let’s look at the next part.",
@@ -14078,8 +14086,8 @@ export const questLevelContent = {
       "Con nói với Bạch Tuyết táo thật khác táo phép thế nào. Con thêm một lý do hoặc chi tiết trong truyện."
      ],
      "model": [
-      "Real apples grow on trees. A sleeping spell inside an apple belongs to a fairy tale. A bright berry may look tasty, but its colour does not show whether it is safe.",
-      "Táo thật mọc trên cây. Phép ngủ trong táo thuộc về truyện cổ tích. Quả sáng màu trông ngon, nhưng màu không cho biết quả có an toàn không."
+      "Real apples grow on trees. A sleeping spell inside an apple belongs to a fairy tale. A shiny apple may look tasty, but ask a grown-up before you try unfamiliar food.",
+      "Táo thật mọc trên cây. Phép ngủ trong táo thuộc về truyện cổ tích. Quả táo bóng trông ngon, nhưng hãy hỏi người lớn trước khi thử món ăn lạ."
      ],
      "reply": [
       "You have given us something to think about. Let’s check it together.",
@@ -14088,11 +14096,11 @@ export const questLevelContent = {
     },
     {
      "prompt": [
-      "Retell the orchard lesson using the word because. Add a reason or one story detail.",
-      "Con kể bài học vườn quả với từ because. Con thêm một lý do hoặc chi tiết trong truyện."
+      "Retell the flower market lesson using the word because. Add a reason or one story detail.",
+      "Con kể bài học ở chợ hoa với từ because. Con thêm một lý do hoặc chi tiết trong truyện."
      ],
      "model": [
-      "We asked for help because we did not know the plant. Then we chose fruit that our grown-up knew was safe.",
+      "We asked for help because we did not know the fruit. Then we chose fruit that our grown-up knew was safe.",
       "Mình hỏi giúp vì chưa biết cây. Sau đó chọn quả người lớn biết an toàn."
      ],
      "reply": [
@@ -14102,8 +14110,8 @@ export const questLevelContent = {
     }
    ],
    "story": [
-    "In the old tale, a magic apple makes Snow White fall asleep. In our orchard mission, friends learn not to taste unknown plants. A bright berry may look tasty, but its colour does not show whether it is safe.",
-    "Trong truyện xưa, táo phép làm Bạch Tuyết ngủ. Ở nhiệm vụ vườn quả, các bạn học không nếm cây quả lạ. Quả sáng màu trông ngon, nhưng màu không cho biết quả có an toàn không."
+    "At the flower market, Snow White and her friends learn to ask a trusted grown-up before trying unfamiliar fruit. A shiny apple may look tasty, but ask a grown-up before you try unfamiliar food.",
+    "Trong truyện xưa, táo phép làm Bạch Tuyết ngủ. Ở nhiệm vụ vườn quả, các bạn học không nếm cây quả lạ. Quả táo bóng trông ngon, nhưng hãy hỏi người lớn trước khi thử món ăn lạ."
    ]
   },
   "snow-kindness": {
@@ -14149,12 +14157,12 @@ export const questLevelContent = {
     },
     {
      "prompt": [
-      "Invite the woodland team to a friendship picnic. Add a reason or one story detail.",
-      "Con mời cả đội rừng dự bữa dã ngoại tình bạn. Con thêm một lý do hoặc chi tiết trong truyện."
+      "Invite Snow White’s city friends to celebrate in the plaza. Add a reason or one story detail.",
+      "Con mời các bạn thành phố cùng vui ở quảng trường. Con thêm một lý do hoặc chi tiết trong truyện."
      ],
      "model": [
-      "Please join our picnic under the trees. We can share fruit and tell kind stories about our friends. A quiet place can help a tired friend, but a grown-up should guide their care.",
-      "Mời các bạn dã ngoại dưới cây. Mình cùng ăn quả và kể điều tử tế về bạn. Chỗ yên giúp bạn mệt, nhưng người lớn nên hướng dẫn cách chăm."
+      "Please meet us in the sunny plaza. We can share kind stories and celebrate our friendship. A quiet place can help a tired friend, but a grown-up should guide their care.",
+      "Mời các bạn gặp nhau ở quảng trường đầy nắng. Mình kể chuyện tử tế và mừng tình bạn nhé."
      ],
      "reply": [
       "You have given us something to think about. Let’s check it together.",
@@ -14163,12 +14171,12 @@ export const questLevelContent = {
     },
     {
      "prompt": [
-      "Tell the beginning and ending of Snow White’s cottage journey. Add a reason or one story detail.",
-      "Con kể mở đầu và kết thúc chuyến đi nhà rừng của Bạch Tuyết. Con thêm một lý do hoặc chi tiết trong truyện."
+      "Tell the beginning and ending of Snow White’s city adventure. Add a reason or one story detail.",
+      "Con kể mở đầu và kết thúc chuyến khám phá thành phố của Bạch Tuyết. Con thêm một lý do hoặc chi tiết trong truyện."
      ],
      "model": [
-      "At first Snow White needed a home. Her friends welcomed her and cared for her. In the end, they celebrated their friendship.",
-      "Ban đầu Bạch Tuyết cần chỗ ở. Các bạn đón và chăm cô. Cuối cùng, họ mừng tình bạn."
+      "At first Snow White found a home above the workshop. Her friends helped at the clinic. In the end, they celebrated in the plaza.",
+      "Ban đầu Bạch Tuyết tìm được nhà trên xưởng. Các bạn cùng chăm cô ở phòng khám. Cuối cùng, mọi người cùng vui ở quảng trường."
      ],
      "reply": [
       "Thank you for sharing your idea. We can return to this story whenever you like.",
@@ -14177,8 +14185,8 @@ export const questLevelContent = {
     }
    ],
    "story": [
-    "The friends care for Snow White while she rests. When she is well again, they share a picnic and tell her how much they value her kindness. A quiet place can help a tired friend, but a grown-up should guide their care.",
-    "Các bạn chăm Bạch Tuyết lúc cô nghỉ. Khi cô khỏe, cả nhóm dã ngoại và nói mình quý sự tử tế của cô. Chỗ yên giúp bạn mệt, nhưng người lớn nên hướng dẫn cách chăm."
+    "The friends care for Snow White while she rests at the clinic. When she feels well, they meet in the sunny plaza and celebrate together.",
+    "Các bạn chăm Bạch Tuyết lúc cô nghỉ ở phòng khám. Khi cô khỏe, cả nhóm gặp nhau ở quảng trường đầy nắng và cùng vui."
    ]
   },
   "rapunzel-stairs": {
@@ -21532,12 +21540,16 @@ export const levelGlossary = {
  "britain": "Anh (Britain)",
  "college": "trường đại học",
  "cook": "nấu ăn; người nấu ăn",
+ "city": "thành phố",
+ "celebrate": "ăn mừng",
+ "clinic": "phòng khám",
  "countries": "các nước",
  "day's": "của ngày",
  "defending": "bảo vệ; giữ ý của mình",
  "deserves": "xứng đáng được",
  "designer": "người thiết kế",
  "doctor": "bác sĩ",
+ "dwarf": "chú lùn",
  "done": "đã làm; đã xong",
  "exactly": "chính xác",
  "germs": "mầm bệnh",
@@ -21546,15 +21558,24 @@ export const levelGlossary = {
  "guesses": "các suy đoán",
  "hearing": "sự nghe; cơ hội được lắng nghe",
  "hosts": "những người chủ đón khách",
+ "kindest": "tốt bụng nhất",
  "inventors": "những người sáng chế",
+ "market": "khu chợ",
+ "neighborhood": "khu phố",
+ "neighbors": "hàng xóm",
  "jump": "nhảy",
  "learner's": "của người học",
  "mattered": "đã có ý nghĩa; đã quan trọng",
  "once": "một lần; cùng lúc hoặc ngay trong một số cụm",
  "pet's": "của thú cưng",
+ "plaza": "quảng trường",
  "proper": "đúng và phù hợp",
  "reasons": "các lý do",
  "release": "thả; giải phóng",
+ "shops": "các cửa hàng",
+ "tram": "xe điện",
+ "waves": "vẫy tay",
+ "workshop": "xưởng",
  "risky": "có rủi ro",
  "roll": "lăn",
  "sciences": "các ngành khoa học",

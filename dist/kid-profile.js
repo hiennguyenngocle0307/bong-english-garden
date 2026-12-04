@@ -38,7 +38,7 @@ function cityStats(store = globalThis.localStorage) {
   return { starters: done('starters'), movers: done('movers'), flyers: done('flyers'), coins: Number.isFinite(s.coins) ? s.coins : 0, streak: s.streak?.count || 0, started: !!s.tutorial };
 }
 
-export function createKidProfile({ escapeHTML: e, toast, modal, setTheme }) {
+export function createKidProfile({ escapeHTML: e, toast, modal, setTheme, familyPhotos }) {
   let profile = readProfile();
   let observer = null, applying = false;
 
@@ -61,7 +61,7 @@ export function createKidProfile({ escapeHTML: e, toast, modal, setTheme }) {
   function apply() {
     document.body.dataset.kid = profile.gender;
     const av = document.querySelector('.topbar .avatar');
-    if (av) { av.textContent = profile.gender === 'boy' ? '👦' : '👧'; av.setAttribute('aria-label', profile.name); av.title = 'Hồ sơ của ' + profile.name; }
+    if (av) { av.innerHTML = familyPhotos ? `${familyPhotos.sticker('bong', 'profile-family-sticker', 'Bông')} ${familyPhotos.sticker('sua', 'profile-family-sticker', 'Sữa')}` : (profile.gender === 'boy' ? '👦' : '👧'); av.classList.toggle('avatar-family', !!familyPhotos); av.setAttribute('aria-label', 'Hồ sơ của Bông và Sữa'); av.title = 'Hồ sơ của Bông và Sữa'; }
     document.title = personalize('Khu vườn tiếng Anh của Bông', profile);
     applying = true; walk(document.body); heroFix(document); applying = false;
   }
@@ -83,7 +83,7 @@ export function createKidProfile({ escapeHTML: e, toast, modal, setTheme }) {
     }
   }
   function openModal() {
-    modal(`<h2 class="modal-title">Hồ sơ của bé</h2><p class="modal-copy">Khu vườn và Thành phố 3D sẽ gọi đúng tên và chọn nhân vật theo bé.</p>
+    modal(`<h2 class="modal-title">Hồ sơ của Bông và Sữa</h2><div class="kid-family-pair">${familyPhotos?.sticker('bong', 'kid-profile-sticker', 'Bông')} ${familyPhotos?.sticker('sua', 'kid-profile-sticker', 'Sữa')}</div><p class="modal-copy">Bông là nhân vật chính trong thành phố; em Sữa cùng theo con khám phá. Hồ sơ bên dưới giữ tên người chơi và hình đại diện đã chọn.</p>
       <label class="kid-field">Tên của bé <input id="kid-name" maxlength="16" value="${e(profile.name)}" autocomplete="off"></label>
       <div class="kid-gender" role="group" aria-label="Bé trai hay bé gái"><button class="kid-choice ${profile.gender === 'girl' ? 'active' : ''}" data-action="kid-gender" data-gender="girl"><span>👧</span>Bé gái</button><button class="kid-choice ${profile.gender === 'boy' ? 'active' : ''}" data-action="kid-gender" data-gender="boy"><span>👦</span>Bé trai</button></div>
       <p class="modal-copy">Tiến độ học giữ nguyên khi đổi tên hoặc nhân vật.</p>
@@ -106,7 +106,7 @@ export function createKidProfile({ escapeHTML: e, toast, modal, setTheme }) {
 
   function cityCardHTML() {
     const s = cityStats(), total = s.starters + s.movers + s.flyers;
-    return `<section class="city-entry" aria-label="Thành phố Tiếng Anh 3D"><div class="city-entry-art" aria-hidden="true"><span>🏘️</span><span>🦉</span><span>🌈</span></div><div class="city-entry-copy"><span class="eyebrow">MỚI · GAME 3D · STARTERS → MOVERS → FLYERS</span><h2>Thành phố Tiếng Anh</h2><p>Màn sương xám đã lấy mất màu của 60 ngôi nhà. Mỗi nhà là một chủ đề: con học 4 từ, nghe, đọc – viết và nói để trả lại màu cho nhà. Cú Ollie nhắc con ôn đúng lúc để nhớ lâu.</p>
+    return `<section class="city-entry" aria-label="Thành phố Tiếng Anh 3D"><div class="city-entry-art"><img src="assets/city-learning-cover.webp" alt="Cú Ollie và Bông khám phá quảng trường thành phố đầy màu sắc" loading="lazy"><span class="city-entry-ribbon">Gặp cú Ollie 🦉</span><i class="city-entry-sparkle one">✦</i><i class="city-entry-sparkle two">✨</i></div><div class="city-entry-copy"><span class="eyebrow">MỚI · GAME 3D · STARTERS → MOVERS → FLYERS</span><h2>Thành phố Tiếng Anh</h2><p>Màn sương xám đã lấy mất màu của 60 ngôi nhà. Mỗi nhà là một chủ đề: con học 4 từ, nghe, đọc – viết và nói để trả lại màu cho nhà. Cú Ollie nhắc con ôn đúng lúc để nhớ lâu.</p>
       <div class="city-progress">${[['starters', '🌱', 'Starters'], ['movers', '🦋', 'Movers'], ['flyers', '🌟', 'Flyers']].map(([id, ico, n]) => `<div><b>${ico} ${n}</b><span class="city-bar"><i style="width:${s[id] / 20 * 100}%"></i></span><small>${s[id]}/20 nhà</small></div>`).join('')}</div>
       <div class="actions"><a class="primary" href="city/">${total ? '▶ Chơi tiếp' : '🚀 Vào thành phố'}</a><a class="secondary" href="#guide">❓ Hướng dẫn cho ${e(profile.name)}</a>${s.streak ? `<span class="city-streak">🔥 ${s.streak} ngày liên tiếp</span>` : ''}</div></div></section>`;
   }

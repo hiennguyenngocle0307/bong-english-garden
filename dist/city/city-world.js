@@ -77,6 +77,31 @@ function emojiSprite(emoji, size = 2) {
   const tex = canvasTex(128, 128, (g) => { g.font = '96px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(emoji, 64, 72); });
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })); s.scale.set(size, size, 1); return s;
 }
+function familyStickerSprite(person, name, side) {
+  const canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = 320;
+  const ctx = canvas.getContext('2d');
+  const drawBase = () => {
+    ctx.clearRect(0, 0, 256, 320);
+    ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.beginPath(); ctx.roundRect(20, 12, 216, 286, 42); ctx.fill();
+    ctx.lineWidth = 10; ctx.strokeStyle = ['#f3a9cc','#94bde4','#8dd7c3'][side]; ctx.stroke();
+    ctx.fillStyle = '#55436f'; ctx.font = '900 25px "Nunito",system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(name, 128, 277);
+    ctx.font = '23px system-ui'; ctx.fillStyle = '#f0b936'; ctx.fillText(side === 0 ? '✦' : side === 1 ? '♥' : '✨', side === 0 ? 208 : 48, 44);
+  };
+  drawBase();
+  const tex = new THREE.CanvasTexture(canvas); tex.encoding = THREE.sRGBEncoding; tex.minFilter = THREE.LinearFilter;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sprite.scale.set(2.35, 2.95, 1); sprite.userData.follow = { side, phase: side * 2.1 };
+  let uploaded = null; try { uploaded = JSON.parse(localStorage.getItem('bong-family-photos-v1') || '{}')?.[person] || null; } catch {}
+  const img = new Image(); img.onload = () => {
+    drawBase();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(50, 48, 156, 190, 28); ctx.clip();
+    if (uploaded) { const scale = Math.max(156 / img.width, 190 / img.height), w = img.width * scale, h = img.height * scale; ctx.drawImage(img, 128 - w / 2, 142 - h / 2, w, h); }
+    else { const scale = Math.min(184 / img.width, 204 / img.height), w = img.width * scale, h = img.height * scale; ctx.drawImage(img, 128 - w / 2, 142 - h / 2, w, h); }
+    ctx.restore(); tex.needsUpdate = true;
+  };
+  img.src = uploaded || `../assets/family-stickers/${person}.webp`;
+  return sprite;
+}
 
 // ---------- world portals (links between the 3D worlds and story rounds) ----------
 export function portalArch(title, sub, emoji, colour = 0x9b6fe0) {
@@ -251,7 +276,7 @@ export function createWorld(canvas) {
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
   scene.add(hemi, sun, sun.target);
 
-  const W = { renderer, scene, camera, houses: [], citizens: [], pickables: [], level: null, group: null, player: null, ply: { x: 0, z: 18, ry: Math.PI, vy: 0, y: 0 }, cam: { yaw: Math.PI, pitch: 0.42, dist: 15 }, fx: [], targetId: null, arrow: null, beacon: null, keys: {}, joy: { x: 0, y: 0 }, quality: 'high' };
+  const W = { renderer, scene, camera, houses: [], citizens: [], familyFollowers: [], pickables: [], level: null, group: null, player: null, ply: { x: 0, z: 18, ry: Math.PI, vy: 0, y: 0 }, cam: { yaw: Math.PI, pitch: 0.42, dist: 15 }, fx: [], targetId: null, arrow: null, beacon: null, keys: {}, joy: { x: 0, y: 0 }, quality: 'high' };
 
   function sky(cols) {
     const tex = canvasTex(4, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, cols[0]); gr.addColorStop(0.55, cols[1]); gr.addColorStop(1, cols[2]); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); });
@@ -365,7 +390,7 @@ export function createWorld(canvas) {
 
   W.build = function (lv, units, state, profileLook) {
     if (W.group) { scene.remove(W.group); W.group.traverse(o => { if (o.geometry && !Object.values(GEO).includes(o.geometry)) o.geometry.dispose(); }); }
-    W.level = lv; W.houses = []; W.citizens = []; W.pickables = []; W.fx = []; W.targetId = null;
+    W.level = lv; W.houses = []; W.citizens = []; W.familyFollowers = []; W.pickables = []; W.fx = []; W.targetId = null;
     const grp = new THREE.Group(); W.group = grp; scene.add(grp);
     scene.background = null; grp.add(sky(lv.sky)); scene.fog = new THREE.Fog(lin(lv.fog), 90, 260);
     scene.environment = null; void env;
@@ -412,6 +437,9 @@ export function createWorld(canvas) {
     // player
     W.setPlayer(profileLook);
     W.ply = { x: 0, z: 19, ry: 0, vy: 0, y: 0 }; W.cam.yaw = 0;
+    [['mom','Mẹ Hiền'],['dad','Ba Thắng'],['sua','Sữa']].forEach(([person, name], i) => {
+      const sprite = familyStickerSprite(person, name, i); sprite.position.set((i - 1) * 2.3, 2.5, 25 + Math.abs(i - 1) * 1.2); grp.add(sprite); W.familyFollowers.push(sprite);
+    });
     W.refreshStars(state, false);
   };
   W.setPlayer = function (look) {
@@ -471,6 +499,14 @@ export function createWorld(canvas) {
     W.ply.vy -= 30 * dt; W.ply.y = Math.max(0, W.ply.y + W.ply.vy * dt); if (W.ply.y === 0) W.ply.vy = 0;
     W.player.position.set(W.ply.x, W.ply.y, W.ply.z); W.player.rotation.y = W.ply.ry;
     animateAvatar(W.player, t, moving);
+    W.familyFollowers.forEach((sticker, i) => {
+      const side = i - 1, back = 8 + (i === 1 ? 1.2 : 0), yaw = W.ply.ry;
+      const tx = W.ply.x - Math.sin(yaw) * back + Math.cos(yaw) * side * 2.7;
+      const tz = W.ply.z - Math.cos(yaw) * back - Math.sin(yaw) * side * 2.7;
+      sticker.position.x += (tx - sticker.position.x) * Math.min(1, dt * 4.2);
+      sticker.position.z += (tz - sticker.position.z) * Math.min(1, dt * 4.2);
+      sticker.position.y += ((moving ? 2.55 : 2.35) + Math.sin(t * (moving ? 8 : 3) + i * 2.1) * 0.12 - sticker.position.y) * Math.min(1, dt * 8);
+    });
     if (W.player.userData.cheer > 0) { W.player.userData.cheer -= dt; W.player.userData.armL.rotation.x = W.player.userData.armR.rotation.x = Math.PI * 0.9; W.player.userData.armL.rotation.z = -0.3; W.player.userData.armR.rotation.z = 0.3; } else { W.player.userData.armL.rotation.z = W.player.userData.armR.rotation.z = 0; }
     // camera
     const c = W.cam, cx = W.ply.x - Math.sin(c.yaw) * c.dist * Math.cos(c.pitch), cz = W.ply.z - Math.cos(c.yaw) * c.dist * Math.cos(c.pitch), cy = W.ply.y + 2.5 + c.dist * Math.sin(c.pitch);

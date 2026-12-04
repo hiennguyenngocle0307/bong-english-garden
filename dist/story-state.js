@@ -1,4 +1,4 @@
-import { storyBooks } from "./story-content.js?v=bong-world-20261204-r1";
+import { storyBooks } from "./story-content.js?v=city-family-snowwhite-20261205-r2";
 import { bongWorldSettings } from "./bong-world-settings.js?v=bong-world-20261204-r1";
 import { storyCrew } from "./story-crew.js?v=crew80-20261204-r1";
 import {

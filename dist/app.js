@@ -3,13 +3,13 @@ import {createPhoneApp} from './phone-app.js?v=realms-mp3-20261129';
 import {createParentReports} from './parent-reports.js';
 import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
-import {createStoryWorld} from './story-world.js?v=family-guide-20261204-r2';
+import {createStoryWorld} from './story-world.js?v=city-family-snowwhite-20261205-r2';
 import {createFutureWorld} from './future-world.js?v=future-speaking-20261204-r1';
 import {createFashionWorld} from './fashion-world.js?v=fashion-map-20261204-r3';
 import {createLifeTown} from './life-town.js?v=life-town-play-20261205-r1';
 import {worldMapHTML,worldRouteIds} from './world-hub.js?v=world-hub-island-20261205-r4';
-import {sanitizeStoryState} from './story-state.js?v=crew80-20261204-r1';
-import {createStoryRounds,roundsSummary} from './story-rounds.js?v=rounds-character-stickers-20261205-r2';
+import {sanitizeStoryState} from './story-state.js?v=city-family-snowwhite-20261205-r2';
+import {createStoryRounds,roundsSummary} from './story-rounds.js?v=city-family-snowwhite-20261205-r2';
 import {characterSVG} from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 import {coverSVG} from './story-scenes.js?v=rounds-character-stickers-20261205-r2';
 import {createPrincessWorld} from './princess-world.js?v=mini-dialogue-20261204-r1';
@@ -28,7 +28,7 @@ import { createCoach } from './coach.js?v=layout-reading-20261201-r1';
 import { createPresentations } from './presentations.js?v=kids-levels-20261207-mom';
 import { createShadowing } from './shadowing.js';
 import { createExamController } from './exam.js?v=kids-levels-20261130-r1';
-import { createKidProfile } from './kid-profile.js?v=fairy-storybook-20261204-r1';
+import { createKidProfile } from './kid-profile.js?v=city-family-snowwhite-20261205-r2';
 import { createMomLessons } from './mom-lessons.js?v=family-stickers-20261204-r6';
 import { createFamilyPhotos } from './family-photos.js?v=family-stickers-20261204-r3';
 import { createFamilyTalk } from './family-talk.js?v=family-talk-20261204-r1';
@@ -63,7 +63,7 @@ const town=createLifeTown({progress:()=>state.lifeTown||{},save:record=>{state.l
 function roundsCardHTML(){const r=roundsSummary(),n=r.next;return `<section class="home-rounds" aria-label="Đảo truyện tranh"><div class="home-rounds-cover">${coverSVG(n)}</div><div><span class="eyebrow">ĐẢO TRUYỆN 3D · TRUYỆN TRANH · 5 CÂU HỎI</span><h2>Đảo truyện tranh</h2><p>12 truyện cổ tích từ Starters đến Flyers, mỗi trang có tranh vẽ riêng. Hình nằm ngay trong câu, nhân vật hiện lên trò chuyện, trả lời 5 câu hỏi để qua vòng. Con đã qua <b>${r.done}/${r.total}</b> vòng.</p><div class="actions"><a class="primary" href="#rounds/${n.id}">📖 Đọc tiếp: ${e(n.title[0])}</a><a class="secondary" href="#rounds">🏝️ Vào Đảo truyện</a></div></div></section>`}
 const mom=createMomLessons({state:new Proxy({},{get:(_,k)=>state[k],set:(_,k,v)=>{state[k]=v;return true}}),save,toast,escapeHTML:e,familyPhotos,onComplete:({id,title,first})=>{const at=Date.now();state.history.unshift({kind:'lesson',id,title:'Học cùng Mẹ · '+title,score:1,total:1,at});state.history=state.history.slice(0,100);save();try{parentReports.record({type:'lesson',title:'Học cùng Mẹ · '+title,score:1,total:1,at,key:'mom-'+id+'-'+at})}catch{}}});
 const familyTalk=createFamilyTalk({state,save,toast,escapeHTML:e,familyPhotos});
-const kid=createKidProfile({escapeHTML:e,toast,modal,setTheme:t=>{state.theme=t;document.body.dataset.theme=t;save()}});
+const kid=createKidProfile({escapeHTML:e,toast,modal,familyPhotos,setTheme:t=>{state.theme=t;document.body.dataset.theme=t;save()}});
 function reportTitle(id){return content?.units.find(u=>u.id===id)?.title||everybodyContent?.lessons.find(u=>u.id===id)?.title_vi||worksheetContent?.units.find(u=>u.id===id)?.title_en||id}
 function labReport(id,old,record){const clip=record.recordings?.[0];if(clip&&clip.id!==old?.recordings?.[0]?.id)parentReports.record({type:'recording',title:reportTitle(id)+' · Luyện nói',seconds:clip.seconds,key:'clip-'+clip.id,at:clip.at});const v=record.versions?.[0];if(v&&v.at!==old?.versions?.[0]?.at)parentReports.record({type:'writing',title:reportTitle(id)+' · '+(v.kind==='paragraph'?'Tự viết đoạn':'Tự viết câu'),words:v.text.trim().split(/\s+/).filter(Boolean).length,key:'writing-'+id+'-'+v.at,at:v.at})}
 const ppt=createPresentations({catalog:()=>catalog,generated:()=>generatedPresentations,escapeHTML:e,toast,completed:()=>state.pptCompleted||[],recent:()=>state.pptRecent||[],complete:id=>{state.pptCompleted??=[];if(!state.pptCompleted.includes(id))state.pptCompleted.push(id);save()},opened:id=>{state.pptRecent=[{id,at:Date.now()},...(state.pptRecent||[]).filter(x=>x.id!==id)].slice(0,20);save()}});
