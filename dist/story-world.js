@@ -10,7 +10,7 @@ import {
   readerWords,
   readingSentences,
   readerEditions,
-} from "./story-reader.js?v=fairy-art-refresh-20261204-r3";
+} from "./story-reader.js?v=crew80-20261204-r1";
 import { createPictureActivities } from "./story-picture-activities.js?v=opposites-150-20261201-r1";
 import {
   blockStoryAvatar,
@@ -39,13 +39,13 @@ import {
   createStoryCompanion,
   buddyKinds,
   buddyColours,
-} from "./story-state.js?v=bong-world-20261204-r1";
+} from "./story-state.js?v=crew80-20261204-r1";
 import {
   storyAvatar,
   storyCompanionArt,
   storyMapArt,
   storyPoints,
-} from "./story-art.js?v=fairy-art-refresh-20261204-r3";
+} from "./story-art.js?v=crew80-20261204-r1";
 import {
   sceneSpec,
   storyCastleArt,
@@ -135,6 +135,10 @@ export function createStoryWorld(ctx) {
       ? '<img class="' + cls + '" src="' + e(image) + '" alt="' + e(b.title[1]) + '" loading="lazy">'
       : art(b, cls);
   };
+  const playerAvatar = () =>
+    '<img class="story-player-photo" src="assets/story-companions/' +
+    (state.profile.gender === "boy" ? "thinh-explorer" : "bong-explorer") +
+    '.webp" alt="" fetchpriority="high">';
   const pair = (value, tag = "p", cls = "") =>
     `<${tag} class="story-en ${cls}" lang="en">${readerWords(value[0], { translation: value[1] })}</${tag}><${tag} class="story-vi ${cls}" lang="vi">${e(value[1])}</${tag}>`;
   const reader = createStoryReader({
@@ -277,7 +281,7 @@ export function createStoryWorld(ctx) {
         if (state.realm !== "fairy") return 0;
         return fairyJourney.indexOf(a.id) - fairyJourney.indexOf(b.id);
       });
-    return `<section class="story-hub"><div class="story-hub-heading"><div><span class="story-eyebrow">ĐI DẠO · GẶP NHÂN VẬT · TRÒ CHUYỆN · XÂY THẾ GIỚI</span><h1>${screen === "hub" ? "Con muốn đi đâu<br>hôm nay?" : e(realm.vi)}</h1><p>${screen === "hub" ? "Four worlds, endless curiosity." : e(realm.en)}<span lang="vi">${screen === "hub" ? "Cổ tích, Doraemon, tiểu sử và thế giới Bông có cánh cửa riêng. Con chọn chuyến đi của mình nhé." : e(realm.copy)}</span></p>${screen !== "hub" ? '<button data-action="story-hub">Chọn một thế giới khác</button>' : ""}</div><div class="story-hero-avatar">${storyAvatar(state)}<span>${e(state.profile.name)} & đội khám phá</span></div></div>${resumeCard()}<div class="story-learning-launchers"><button data-action="story-read-library"><b>📖 Sách mở của Bông</b><span>${Object.keys(readerEditions).length} truyện · chạm từ · nghe & kể</span></button><button data-action="story-picture"><b>✦ Học qua tranh</b><span>Tìm đồ · dán nhãn · gõ từ</span></button><button data-action="story-opposites"><b>↔ 150 cặp từ trái nghĩa</b><span>300 thẻ · ghép cặp · nghe · dùng trong câu</span></button></div>${
+    return `<section class="story-hub"><div class="story-hub-heading"><div><span class="story-eyebrow">ĐI DẠO · GẶP NHÂN VẬT · TRÒ CHUYỆN · XÂY THẾ GIỚI</span><h1>${screen === "hub" ? "Con muốn đi đâu<br>hôm nay?" : e(realm.vi)}</h1><p>${screen === "hub" ? "Four worlds, endless curiosity." : e(realm.en)}<span lang="vi">${screen === "hub" ? "Cổ tích, Doraemon, tiểu sử và thế giới Bông có cánh cửa riêng. Con chọn chuyến đi của mình nhé." : e(realm.copy)}</span></p>${screen !== "hub" ? '<button data-action="story-hub">Chọn một thế giới khác</button>' : ""}</div><div class="story-hero-avatar">${playerAvatar()}<span>${e(state.profile.name)} & đội khám phá</span></div></div>${resumeCard()}<div class="story-learning-launchers"><button data-action="story-read-library"><b>📖 Sách mở của Bông</b><span>${Object.keys(readerEditions).length} truyện · chạm từ · nghe & kể</span></button><button data-action="story-picture"><b>✦ Học qua tranh</b><span>Tìm đồ · dán nhãn · gõ từ</span></button><button data-action="story-opposites"><b>↔ 150 cặp từ trái nghĩa</b><span>300 thẻ · ghép cặp · nghe · dùng trong câu</span></button></div>${
       screen === "hub"
         ? `<div class="story-realm-grid">${storyRealms
             .map((r) => {
@@ -433,7 +437,7 @@ export function createStoryWorld(ctx) {
       })
       .join(
         "",
-      )}<div class="story-actors ${position.x<35?'companions-right':''}" id="story-actors" style="left:${position.x}%;top:${position.y}%"><div class="story-followers">${state.team.map((id) => `<div title="${e(companionName(state, id))}">${storyCompanionArt(id, state.customCompanions)}<small>${e(companionName(state, id))}</small></div>`).join("")}</div><div class="story-player">${storyAvatar(state)}<b>${e(state.profile.name)}</b></div></div></div></div></div><div class="story-touch-pad" aria-label="Nút di chuyển"><button data-action="story-walk" data-x="0" data-y="-5" aria-label="Đi lên">▲</button><button data-action="story-walk" data-x="-5" data-y="0" aria-label="Đi trái">◀</button><button data-action="story-walk" data-x="0" data-y="5" aria-label="Đi xuống">▼</button><button data-action="story-walk" data-x="5" data-y="0" aria-label="Đi phải">▶</button></div><button id="story-interact" class="story-interact" data-action="story-interact">E · Gặp nhân vật</button><div class="story-map-hint"><span>Bấm đường để đi · Mũi tên / W A S D · Chọn ngôi nhà để gặp bạn</span><div class="story-map-tools"><button data-action="story-map-zoom">Phóng to · ${state.ui.zoom}×</button><button data-action="story-map-overview">Toàn cảnh</button></div><button data-action="story-team">${state.team.length} bạn chạy cùng</button></div></div><aside class="story-mission-card">${book.id === "bong-castle" ? `<div class="story-castle-mini"><b>LÂU ĐÀI CỦA CON · ${count}/6 PHẦN</b>${storyCastleArt(state.completed, state.home)}</div>` : bookCover(book, "story-mission-cover")}<span class="story-eyebrow">${next ? "NHIỆM VỤ TIẾP THEO" : "MỘT CÂU CHUYỆN ĐÃ HOÀN THÀNH"}</span><h2>${e(next?.title[1] || "Thế giới của con đã bừng sáng!")}</h2><p lang="en">${e(next?.title[0] || "Your story world is complete.")}</p><p>${e(next?.npc || book.cast)}</p><div class="story-mission-steps"><span><b>1</b> Nghe truyện EN / VI</span><span><b>2</b> Trả lời đúng để mở nhiệm vụ</span><span><b>3</b> Thu 3 câu trả lời</span><span><b>✦</b> Xây công trình & nhận xu</span></div><button class="story-primary" data-action="${next ? "story-place" : "story-journal"}" ${next ? `data-mission="${next.id}"` : ""}>${next ? "Đến gặp " + e(next.npc) : "Mở nhật ký của con"}</button>${nextBook ? `<button class="fairy-next-portal" data-action="story-journey-next" data-book="${nextBook.id}">✨ Qua cổng truyện · ${e(nextBook.title[1])}</button>` : ""}<button class="story-secondary" data-action="story-wardrobe">Trang trí nhân vật</button>${book.realm === "bong" ? '<button class="story-primary" data-action="story-spelling">⌨ Gõ từ & nhớ lâu</button>' : ""}${["princess-home", "bong-castle"].includes(book.id) ? '<button data-action="story-house">Xây & phối màu nhà / lâu đài</button>' : ""}${book.freeOrder ? `<label class="story-person-picker">Con muốn gặp ai?<select id="story-person-choice">${book.missions.map((m) => `<option value="${m.id}">${e(m.npc)}</option>`).join("")}</select><button data-action="story-person-go">Đến phỏng vấn</button></label>` : ""}<p class="story-small">Mỗi công trình có câu hỏi riêng. Nhiệm vụ đã xong được lưu để xem lại truyện và nghe giọng con.</p></aside></section>`;
+      )}<div class="story-actors ${position.x<35?'companions-right':''}" id="story-actors" style="left:${position.x}%;top:${position.y}%"><div class="story-followers">${state.team.map((id) => `<div title="${e(companionName(state, id))}">${storyCompanionArt(id, state.customCompanions)}<small>${e(companionName(state, id))}</small></div>`).join("")}</div><div class="story-player">${playerAvatar()}<b>${e(state.profile.name)}</b></div></div></div></div></div><div class="story-touch-pad" aria-label="Nút di chuyển"><button data-action="story-walk" data-x="0" data-y="-5" aria-label="Đi lên">▲</button><button data-action="story-walk" data-x="-5" data-y="0" aria-label="Đi trái">◀</button><button data-action="story-walk" data-x="0" data-y="5" aria-label="Đi xuống">▼</button><button data-action="story-walk" data-x="5" data-y="0" aria-label="Đi phải">▶</button></div><button id="story-interact" class="story-interact" data-action="story-interact">E · Gặp nhân vật</button><div class="story-map-hint"><span>Bấm đường để đi · Mũi tên / W A S D · Chọn ngôi nhà để gặp bạn</span><div class="story-map-tools"><button data-action="story-map-zoom">Phóng to · ${state.ui.zoom}×</button><button data-action="story-map-overview">Toàn cảnh</button></div><button data-action="story-team">${state.team.length} bạn chạy cùng</button></div></div><aside class="story-mission-card">${book.id === "bong-castle" ? `<div class="story-castle-mini"><b>LÂU ĐÀI CỦA CON · ${count}/6 PHẦN</b>${storyCastleArt(state.completed, state.home)}</div>` : bookCover(book, "story-mission-cover")}<span class="story-eyebrow">${next ? "NHIỆM VỤ TIẾP THEO" : "MỘT CÂU CHUYỆN ĐÃ HOÀN THÀNH"}</span><h2>${e(next?.title[1] || "Thế giới của con đã bừng sáng!")}</h2><p lang="en">${e(next?.title[0] || "Your story world is complete.")}</p><p>${e(next?.npc || book.cast)}</p><div class="story-mission-steps"><span><b>1</b> Nghe truyện EN / VI</span><span><b>2</b> Trả lời đúng để mở nhiệm vụ</span><span><b>3</b> Thu 3 câu trả lời</span><span><b>✦</b> Xây công trình & nhận xu</span></div><button class="story-primary" data-action="${next ? "story-place" : "story-journal"}" ${next ? `data-mission="${next.id}"` : ""}>${next ? "Đến gặp " + e(next.npc) : "Mở nhật ký của con"}</button>${nextBook ? `<button class="fairy-next-portal" data-action="story-journey-next" data-book="${nextBook.id}">✨ Qua cổng truyện · ${e(nextBook.title[1])}</button>` : ""}<button class="story-secondary" data-action="story-wardrobe">Trang trí nhân vật</button>${book.realm === "bong" ? '<button class="story-primary" data-action="story-spelling">⌨ Gõ từ & nhớ lâu</button>' : ""}${["princess-home", "bong-castle"].includes(book.id) ? '<button data-action="story-house">Xây & phối màu nhà / lâu đài</button>' : ""}${book.freeOrder ? `<label class="story-person-picker">Con muốn gặp ai?<select id="story-person-choice">${book.missions.map((m) => `<option value="${m.id}">${e(m.npc)}</option>`).join("")}</select><button data-action="story-person-go">Đến phỏng vấn</button></label>` : ""}<p class="story-small">Mỗi công trình có câu hỏi riêng. Nhiệm vụ đã xong được lưu để xem lại truyện và nghe giọng con.</p></aside></section>`;
   }
   function castStrip() {
     const ids =
@@ -1333,20 +1337,104 @@ export function createStoryWorld(ctx) {
       catalogue = allStoryCompanions(state).filter(
         (c) => c.realm === state.realm || c.realm === "all",
       );
-    layer(
-      "Đội đồng hành · tạo bạn của riêng con",
-      `<div class="story-team-intro"><p>Mỗi thế giới có đội riêng. Con tạo thêm bạn, đặt tên và mời tối đa 3 bạn chạy cùng.</p><span>${state.team.length}/3 đang đồng hành</span></div><form id="story-buddy-creator" class="story-buddy-creator"><div><h3>Tạo người bạn mới</h3><small>${state.customCompanions.length}/12 bạn con tự tạo</small></div><label>Tên bạn<input id="story-new-buddy-name" maxlength="24" placeholder="Con đặt tên nhé" required></label><label>Hình dáng<select id="story-new-buddy-kind">${buddyKinds.map((kind, i) => `<option value="${kind}">${["Bạn tiên", "Rô-bốt", "Mèo", "Cáo", "Tắc kè", "Ma mút"][i]}</option>`).join("")}</select></label><label>Màu của bạn<select id="story-new-buddy-colour">${buddyColours.map((colour, i) => `<option value="${colour}">${["Tím", "Hồng", "Xanh biển", "Vàng", "Xanh lá", "Xanh trời"][i]}</option>`).join("")}</select></label><button type="button" class="story-primary" data-action="story-create-buddy" ${state.customCompanions.length >= 12 ? "disabled" : ""}>Tạo bạn & gặp ngay</button></form><div class="story-companion-grid">${catalogue
-        .map((c) => {
-          const unlocked = friends.some((f) => f.id === c.id);
-          return `<article class="${unlocked ? "" : "locked"}"><div class="story-companion-art">${storyCompanionArt(c.id, state.customCompanions)}</div><h3>${e(companionName(state, c.id))}</h3><small>${e(c.name)} · ${e(c.vi)}${c.age ? ` · ${c.age} tuổi` : ""}</small><p lang="en">${e(c.en)}</p>${unlocked ? `<label>Tên con đặt<input data-story-name="${c.id}" value="${e(companionName(state, c.id))}" maxlength="24"></label><button data-action="story-rename" data-buddy="${c.id}">Lưu tên bạn</button><button data-action="story-follow" data-buddy="${c.id}" aria-pressed="${state.team.includes(c.id)}">${state.team.includes(c.id) ? "✓ Đang chạy cùng · Cho nghỉ" : "Mời chạy cùng"}</button>` : `<p class="story-small">Kết bạn sau chặng<br>${e(storyMission(c.unlock)?.title[1] || "mới")}</p>`}</article>`;
-        })
-        .join("")}</div>`,
-      "story-team-panel",
-    );
+    const groupInfo = {
+      people: ["Bạn nhỏ", "🧒"],
+      animals: ["Thú bạn", "🐾"],
+      babies: ["Em bé", "🍼"],
+      sea: ["Đại dương", "🌊"],
+      fantasy: ["Kỳ ảo vui nhộn", "✨"],
+      robots: ["Rô-bốt sáng tạo", "🤖"],
+      other: ["Bạn thế giới", "🌟"],
+    };
+    const groupOf = (c) => {
+      if (c.category && groupInfo[c.category]) return c.category;
+      if (["girl", "boy", "human"].includes(c.kind)) return "people";
+      if (["cat", "fox", "lizard", "mammoth", "beast"].includes(c.kind)) return "animals";
+      if (["robot"].includes(c.kind)) return "robots";
+      if (["fairy"].includes(c.kind)) return "fantasy";
+      return "other";
+    };
+    const crewCount = catalogue.filter((c) => c.id.startsWith("crew-")).length;
+    const squad = state.team
+      .map((id) => allStoryCompanions(state).find((c) => c.id === id))
+      .filter(Boolean);
+    const filters = [["all", "Tất cả", catalogue.length], ...Object.keys(groupInfo)
+      .filter((id) => catalogue.some((c) => groupOf(c) === id))
+      .map((id) => [id, groupInfo[id][0], catalogue.filter((c) => groupOf(c) === id).length])];
+    const squadMarkup = squad.length
+      ? squad.map((c, i) =>
+          '<article class="story-squad-member"><span class="story-squad-slot">BẠN ' + (i + 1) + '</span><div class="story-squad-avatar">' +
+          storyCompanionArt(c.id, state.customCompanions) + '</div><b>' + e(companionName(state, c.id)) +
+          '</b><button data-action="story-follow" data-buddy="' + e(c.id) + '" aria-label="Cho ' + e(companionName(state, c.id)) + ' nghỉ">Cho nghỉ</button></article>',
+        ).join("")
+      : '<p class="story-squad-empty">Chọn một bạn bên dưới để bắt đầu chuyến đi nhé.</p>';
+    const cards = catalogue.map((c) => {
+      const unlocked = friends.some((f) => f.id === c.id),
+        group = groupOf(c),
+        search = [c.name, c.en, c.vi, groupInfo[group][0]].join(" ").toLocaleLowerCase();
+      return '<article class="story-companion-card ' + (unlocked ? "available" : "locked") +
+        '" data-category="' + e(group) + '" data-search="' + e(search) + '">' +
+        '<div class="story-companion-art">' + storyCompanionArt(c.id, state.customCompanions) +
+        '<span class="story-companion-category">' + groupInfo[group][1] + ' ' + e(groupInfo[group][0]) + '</span>' +
+        (state.team.includes(c.id) ? '<span class="story-companion-picked">ĐANG ĐI CÙNG</span>' : '') + '</div>' +
+        '<h3>' + e(companionName(state, c.id)) + '</h3><small class="story-companion-role">' +
+        e(c.vi || c.en || "Bạn mới") + '</small>' +
+        (c.role ? '<p class="story-companion-ability">✦ ' + e(c.role) + '</p>' : '<p class="story-companion-ability">✦ ' + e(c.en) + '</p>') +
+        (unlocked
+          ? '<button class="story-roster-action ' + (state.team.includes(c.id) ? "picked" : "") + '" data-action="story-follow" data-buddy="' + e(c.id) + '" aria-pressed="' + state.team.includes(c.id) + '">' +
+            (state.team.includes(c.id) ? "✓ Đang trong đội · Cho nghỉ" : "＋ Mời vào đội") + '</button>' +
+            '<details class="story-buddy-rename"><summary>Đặt biệt danh</summary><label>Tên con đặt<input data-story-name="' + e(c.id) + '" value="' + e(companionName(state, c.id)) + '" maxlength="24"></label><button data-action="story-rename" data-buddy="' + e(c.id) + '">Lưu tên</button></details>'
+          : '<p class="story-small story-locked-note">Mở khóa khi con khám phá thêm chặng nhé.</p>') +
+        '</article>';
+    }).join("");
+    const html =
+      '<div class="story-team-intro"><div><p>Chọn bạn cho chuyến phiêu lưu. Tìm kiếm, lọc nhóm rồi mời tối đa ba bạn chạy cùng.</p><small>80 nhân vật mới · người, thú, em bé, rô-bốt và bạn kỳ ảo</small></div><span>' +
+      state.team.length + '/3 trong đội</span></div>' +
+      '<section class="story-squad-banner"><div class="story-squad-heading"><div><span>ĐỘI ĐANG ĐI CÙNG</span><h3>Tiểu đội của con</h3></div><b>' +
+      squad.length + ' / 3 vị trí</b></div><div class="story-squad-list">' + squadMarkup + '</div></section>' +
+      '<form id="story-buddy-creator" class="story-buddy-creator"><div class="story-buddy-heading"><h3>Tạo bạn riêng</h3><small>' +
+      state.customCompanions.length + '/12 bạn tự tạo</small></div><label>Tên bạn<input id="story-new-buddy-name" maxlength="24" placeholder="Con đặt tên nhé" required></label>' +
+      '<label>Hình dáng<select id="story-new-buddy-kind">' + buddyKinds.map((kind, i) => '<option value="' + kind + '">' +
+      ["Bạn tiên", "Rô-bốt", "Mèo", "Cáo", "Tắc kè", "Ma mút"][i] + '</option>').join("") + '</select></label>' +
+      '<label>Màu<select id="story-new-buddy-colour">' + buddyColours.map((colour, i) => '<option value="' + colour + '">' +
+      ["Tím", "Hồng", "Xanh biển", "Vàng", "Xanh lá", "Xanh trời"][i] + '</option>').join("") + '</select></label>' +
+      '<button type="button" class="story-primary" data-action="story-create-buddy" ' +
+      (state.customCompanions.length >= 12 ? "disabled" : "") + '>✨ Tạo bạn</button></form>' +
+      '<div class="story-roster-toolbar"><div><b>80 bạn đang chờ con</b><span id="story-roster-count">' + crewCount + ' nhân vật trong bộ sưu tập</span></div>' +
+      '<label class="story-buddy-search">🔎<input id="story-buddy-search" type="search" placeholder="Tìm tên hoặc vai trò" aria-label="Tìm bạn đồng hành"></label></div>' +
+      '<nav class="story-roster-filters" aria-label="Lọc bạn đồng hành">' +
+      filters.map(([id, title, count], i) => '<button type="button" data-crew-filter="' + e(id) + '" aria-pressed="' + (i === 0) + '">' +
+        (groupInfo[id]?.[1] || "🌈") + ' ' + e(title) + ' <small>' + count + '</small></button>').join("") +
+      '</nav><div class="story-companion-grid" id="story-companion-grid">' + cards + '</div>';
+    layer("Đội thám hiểm · chọn bạn đồng hành", html, "story-team-panel");
     $("#story-buddy-creator").onsubmit = (event) => {
       event.preventDefault();
       action("story-create-buddy", { dataset: {} });
     };
+    const searchBox = $("#story-buddy-search"),
+      roster = $("#story-companion-grid"),
+      countText = $("#story-roster-count");
+    let selectedGroup = "all";
+    const updateRoster = () => {
+      const query = searchBox.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const card of roster.querySelectorAll(".story-companion-card")) {
+        const show = (selectedGroup === "all" || card.dataset.category === selectedGroup) &&
+          (!query || card.dataset.search.includes(query));
+        card.hidden = !show;
+        if (show) visible++;
+      }
+      countText.textContent = visible + " bạn phù hợp · " + visible + " nhân vật";
+    };
+    searchBox.addEventListener("input", updateRoster);
+    for (const button of document.querySelectorAll("[data-crew-filter]"))
+      button.addEventListener("click", () => {
+        selectedGroup = button.dataset.crewFilter;
+        document.querySelectorAll("[data-crew-filter]").forEach((item) =>
+          item.setAttribute("aria-pressed", String(item === button)),
+        );
+        updateRoster();
+      });
   }
   function sourceLinks(m) {
     const sources = [...(m.sources || []), ...(book?.sources || [])];
