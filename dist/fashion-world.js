@@ -1,4 +1,4 @@
-import { fashionCountries, fashionBasics, fashionItemById } from "./fashion-world-data.js?v=fashion-map-20261204-r2";
+import { fashionCountries, fashionBasics, fashionItemById } from "./fashion-world-data.js?v=cultures-195-20261205-r3";
 
 const normalize = (value = {}) => {
   const outfit = { top: "basic-top", bottom: "basic-skirt", shoes: "basic-shoes" };
@@ -29,6 +29,9 @@ export function createFashionWorld(ctx) {
   const e = ctx.escapeHTML;
   const country = () => fashionCountries.find((entry) => entry.id === countryId) || fashionCountries[0];
   const owned = (id) => progress.unlockedItems.includes(id);
+  let mapFeatures = [];
+  const cultureCache = new Map();
+  const cultureLoading = new Set();
 
   function save() {
     progress.selectedCountry = countryId;
@@ -67,13 +70,18 @@ export function createFashionWorld(ctx) {
   }
 
   function mapHTML() {
-    const pins = fashionCountries.map((entry) => {
-      const p = projection(entry.mapCoordinates);
-      const selected = entry.id === countryId;
-      return `<button class="fashion-map-pin ${selected ? "selected" : ""} ${entry.comingSoon ? "coming" : "ready"}" style="--map-x:${p.x}%;--map-y:${p.y}%" data-action="fashion-country" data-country="${entry.id}" aria-label="${entry.name}${entry.comingSoon ? ", sắp mở" : ""}" ${entry.comingSoon ? "disabled" : ""}><span>${entry.comingSoon ? "🔒" : entry.flag}</span><b>${e(entry.name)}</b></button>`;
+    const paths = mapFeatures.map((feature) => {
+      const entry = fashionCountries.find((item) => item.code === feature.properties?.code);
+      if (!entry) return "";
+      const project = (ring) => ring.map(([lon, lat], index) => `${index ? "L" : "M"}${((lon + 180) / 360 * 1000).toFixed(1)} ${(90 - lat) / 180 * 500}`).join("") + "Z";
+      const rings = feature.geometry?.type === "Polygon" ? feature.geometry.coordinates : feature.geometry?.coordinates?.flat() || [];
+      const d = rings.map(project).join("");
+      return `<path class="fashion-land-shape ${entry.id === countryId ? "selected" : ""}" d="${d}" data-action="fashion-country" data-country="${entry.id}" tabindex="0" role="button" aria-label="Khám phá ${e(entry.name)}"/>`;
     }).join("");
-    const countryList = fashionCountries.map((entry) => `<button data-action="fashion-country" data-country="${entry.id}" ${entry.comingSoon ? "disabled" : ""} class="${entry.id === countryId ? "selected" : ""}" title="${e(entry.name)}${entry.comingSoon ? " · sắp mở" : ""}"><span>${entry.comingSoon ? "🔒" : entry.flag}</span>${e(entry.name)}</button>`).join("");
-    return `<div class="fashion-map-shell"><div class="fashion-map-title"><span>🗺️ BẢN ĐỒ THẾ GIỚI</span><b>Chọn một điểm đến</b><small>Ba xưởng đầu tiên đã mở · những miền khác sẽ đến sau</small></div><div class="fashion-map" role="group" aria-label="Bản đồ thời trang thế giới"><svg viewBox="0 0 1000 500" aria-hidden="true" class="fashion-continent-art"><defs><linearGradient id="fashion-ocean" x2="0" y2="1"><stop stop-color="#dff6ff"/><stop offset="1" stop-color="#c4e9f5"/></linearGradient><linearGradient id="fashion-land" x2="1" y2="1"><stop stop-color="#98d9bb"/><stop offset="1" stop-color="#6fbaa9"/></linearGradient></defs><rect width="1000" height="500" rx="30" fill="url(#fashion-ocean)"/><path d="M96 104 131 71l66-10 29 18 54 2 20 33-13 24-46 11-14 34-40 11-22 47-37 10-8-30-31-9-11-40-27-17-7-27zM270 247l36 12 27 42-9 47-29 52-18 61-27-9-11-56-24-30 13-49zM443 95l44-21 60 8 36 26 48-5 43 28-15 28-41 5-15 27-51 9-22 39-38 1-17-38-30-15-18-44-31-14zM496 217l49-16 58 25 23 55-19 62-41 37-16 62-39 14-29-27-10-56-28-38 9-56zM624 98l60-20 74 12 73 30 32 29-22 32-54 1-32 23-50-8-24 24-28-17-5-43-31-20zM846 290l32-5 22 23-9 34-28 7-24-26z" fill="url(#fashion-land)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M467 185q35-16 66 2t39 45q-23 28-55 15t-44-62" fill="#55bcd0" opacity=".8"/><path d="M573 303q22-11 38 3t10 33q-17 17-35 3t-13-39" fill="#55bcd0" opacity=".8"/></svg>${pins}<div class="fashion-map-route" aria-hidden="true"></div><div class="fashion-map-active">${country().flag} <b>${e(country().name)}</b><span>${e(country().continent)}</span></div></div><div class="fashion-map-legend"><span>📍 Xưởng đã mở</span><span>🔒 Điểm đến sắp mở</span><span>🌍 Asia · Africa · Europe · Americas</span></div><div class="fashion-country-list" aria-label="Danh sách 10 điểm đến">${countryList}</div></div>`;
+    const continents = [...new Set(fashionCountries.map((item) => item.continent))].sort();
+    const opts = continents.map((continent) => `<option value="${e(continent)}">${e(continent)}</option>`).join("");
+    const countryList = fashionCountries.map((entry) => `<button data-action="fashion-country" data-country="${entry.id}" class="${entry.id === countryId ? "selected" : ""}" data-search="${e(`${entry.name} ${entry.englishName} ${entry.continent}`.toLowerCase())}" title="${e(entry.officialName || entry.englishName)}"><span>${entry.flag}</span>${e(entry.name)}</button>`).join("");
+    return `<div class="fashion-map-shell"><div class="fashion-map-title"><span>🗺️ BẢN ĐỒ KHÁM PHÁ THẾ GIỚI</span><b>Chọn bất kỳ đất nước nào</b><small>195 quốc gia · chạm vào bản đồ hoặc tìm tên nơi con muốn khám phá</small></div><div class="fashion-map" role="group" aria-label="Bản đồ thế giới tương tác"><svg viewBox="0 0 1000 500" class="fashion-continent-art" aria-label="Bản đồ các quốc gia"><defs><linearGradient id="fashion-ocean" x2="0" y2="1"><stop stop-color="#bcecff"/><stop offset="1" stop-color="#d9f5ff"/></linearGradient><linearGradient id="fashion-land" x2="1" y2="1"><stop stop-color="#a8e1aa"/><stop offset="1" stop-color="#6fc6a2"/></linearGradient></defs><rect width="1000" height="500" rx="30" fill="url(#fashion-ocean)"/><g class="fashion-map-shapes">${paths}</g></svg><div class="fashion-map-active">${country().flag} <b>${e(country().name)}</b><span>${e(country().continent)}</span></div></div><div class="fashion-map-legend"><span>✨ Chạm vùng đất để khám phá</span><span>📚 Ẩm thực · trang phục · ngôn ngữ</span><span>🌍 Cả châu Phi và các đảo đều có</span></div><div class="fashion-country-filters"><input type="search" data-fashion-search placeholder="🔎 Tìm quốc gia bằng tên…" aria-label="Tìm quốc gia"><select data-fashion-continent aria-label="Lọc theo châu lục"><option value="">Tất cả các châu lục</option>${opts}</select><span data-fashion-count>${fashionCountries.length} quốc gia</span></div><div class="fashion-country-list" aria-label="Danh sách 195 quốc gia">${countryList}</div></div>`;
   }
 
   function countryHTML() {
@@ -83,7 +91,11 @@ export function createFashionWorld(ctx) {
       const answered = task.quizIds.filter((id) => progress.answeredQuestions.includes(`${entry.id}:${id}`)).length;
       return `<article class="fashion-task ${done ? "done" : ""}"><span>${done ? "✅" : "✨"}</span><div><small>${e(task.level)} · ${answered}/${task.quizIds.length} câu</small><b>${e(task.title)}</b><p>${e(task.description)}</p><em>🎁 ${e(fashionItemById[task.rewardItem]?.vietnameseName || "Món đồ mới")}</em></div><button data-action="fashion-task" data-task="${task.id}" ${done ? "disabled" : ""}>${done ? "Đã xong" : "Bắt đầu"}</button></article>`;
     }).join("");
-    return `<section class="fashion-country-card" style="--fashion-accent:${entry.palette}"><div class="fashion-country-heading"><span class="fashion-flag">${entry.flag}</span><div><small>${e(entry.continent.toUpperCase())} · ${e(entry.city)}</small><h2>${e(entry.name)} <span>${e(entry.englishName)}</span></h2><p>${e(entry.greeting)}</p></div><button class="fashion-say" data-action="fashion-speak" data-text="${e(entry.englishName)}">🔊 Nghe</button></div><div class="fashion-country-body"><section class="fashion-quests"><h3>🎯 Nhiệm vụ ở đây</h3>${tasks}</section><section class="fashion-culture"><h3>📚 Thẻ khám phá văn hóa</h3>${entry.cultureCards.map((fact) => `<article><b>${e(fact.title)}</b><p>${e(fact.text)}</p><small lang="en">${e(fact.en)}</small><button data-action="fashion-speak" data-text="${e(fact.en)}" aria-label="Nghe câu tiếng Anh">🔊</button></article>`).join("")}</section></div></section>`;
+    const facts = `<div class="fashion-country-facts"><article><span>📍</span><b>Thủ đô</b><small>${e(entry.capital || entry.city || "Chưa có dữ liệu")}</small></article><article><span>🗣️</span><b>Ngôn ngữ được ghi nhận</b><small>${e((entry.languages || []).join(", ") || "Xem nguồn tham khảo")}</small></article><article><span>🧭</span><b>Khu vực</b><small>${e(entry.subregion || entry.continent)}</small></article><article><span>🏳️</span><b>Tên chính thức</b><small>${e(entry.officialName || entry.englishName)}</small></article></div>`;
+    const remote = cultureCache.get(entry.id);
+    const travelStory = `<article class="fashion-culture-story"><b>📖 Cánh cửa kỳ diệu tới ${e(entry.name)}</b><p>Hôm nay Bông và mẹ cùng ghé ${e(entry.capital || entry.city)} ở ${e(entry.continent)}. Mình sẽ nhìn ảnh món ăn và trang phục, nghe một từ mới, rồi kể xem con tò mò điều gì.</p><small>🧭 Thủ đô · 🍲 món ăn · 👘 trang phục · 🗣️ ngôn ngữ</small><nav class="fashion-topic-links" aria-label="Đọc thêm về văn hóa"><a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(`${entry.englishName} cuisine`)}" target="_blank" rel="noopener">🍲 Món ăn</a><a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(`${entry.englishName} traditional clothing`)}" target="_blank" rel="noopener">👘 Trang phục</a><a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(`${entry.englishName} festivals`)}" target="_blank" rel="noopener">🎉 Lễ hội</a></nav></article>`;
+    const remoteHTML = remote ? `<section class="fashion-culture-sources"><h3>🧳 Chuyện kể và ảnh từ ${e(entry.name)}</h3>${remote.summary ? `<article class="fashion-country-summary"><p>${e(remote.summary)}</p><a href="${e(remote.source)}" target="_blank" rel="noopener">Đọc nguồn tham khảo ↗</a></article>` : `<article class="fashion-country-summary">Mẹ và bé có thể mở album ảnh có nguồn để cùng tìm hiểu phong cảnh và đời sống địa phương.</article>`}<div class="fashion-culture-photos">${remote.photos.map((photo) => `<a href="${e(photo.page)}" target="_blank" rel="noopener" class="fashion-culture-photo"><img src="${e(photo.thumb)}" alt="${e(photo.title)}" loading="lazy"><b>${e(photo.topic)}</b><small>${e(photo.title)}${photo.credit ? ` · ${e(photo.credit)}` : ""}${photo.license ? ` · ${e(photo.license)}` : ""} · Wikimedia Commons</small></a>`).join("")}</div><small class="fashion-source-note">Ảnh và nội dung có nguồn dẫn để gia đình tìm hiểu thêm. Trang phục, món ăn và trải nghiệm khác nhau giữa các vùng và từng gia đình.</small></section>` : `<section class="fashion-culture-sources" data-culture-loading><h3>🧳 Mở hành trang khám phá ${e(entry.name)}</h3><p>Đang tìm ảnh và bài đọc có nguồn tham khảo…</p></section>`;
+    return `<section class="fashion-country-card" style="--fashion-accent:${entry.palette}"><div class="fashion-country-heading"><span class="fashion-flag">${entry.flag}</span><div><small>${e(entry.continent.toUpperCase())} · ${e(entry.city)}</small><h2>${e(entry.name)} <span>${e(entry.englishName)}</span></h2><p>${e(entry.greeting)}</p></div><button class="fashion-say" data-action="fashion-speak" data-text="${e(entry.englishName)}">🔊 Nghe</button></div>${facts}${travelStory}<div class="fashion-country-body"><section class="fashion-quests"><h3>🎯 Nhiệm vụ ở đây</h3>${tasks}</section><section class="fashion-culture"><h3>📚 Thẻ khám phá văn hóa</h3>${entry.cultureCards.map((fact) => `<article><b>${e(fact.title)}</b><p>${e(fact.text)}</p><small lang="en">${e(fact.en)}</small><button data-action="fashion-speak" data-text="${e(fact.en)}" aria-label="Nghe câu tiếng Anh">🔊</button></article>`).join("")}</section></div>${remoteHTML}</section>`;
   }
 
   function avatarHTML() {
@@ -114,7 +126,69 @@ export function createFashionWorld(ctx) {
     const target = $("#main");
     if (!target) return;
     document.body.classList.add("fashion-active");
-    target.innerHTML = `<main class="fashion-world" style="--fashion-background:url('assets/fashion-world/atelier.webp')"><header class="fashion-top"><a href="#play" class="fashion-back">← Trở về trò chơi</a><div><span>🌍 BÔNG'S WORLD FASHION & MAKEUP STUDIO</span><h1>Hành trình thời trang thế giới</h1><p>Khám phá trang phục và văn hóa · học từ tiếng Anh · tự do sáng tạo</p></div><div class="fashion-stars" aria-label="Số sao đã nhận">⭐ <b>${progress.stars}</b></div></header><div class="fashion-layout">${mapHTML()}${countryHTML()}</div>${wardrobeHTML()}<footer class="fashion-footer">🌸 Con học về văn hóa với sự tò mò và tôn trọng. Mỗi đất nước có nhiều vùng miền và nhiều cách ăn mặc khác nhau.</footer>${quizHTML()}</main>`;
+    target.innerHTML = `<main class="fashion-world" style="--fashion-background:url('assets/life-town-scenes/world-culture-pavilion.webp')"><header class="fashion-top"><a href="#play" class="fashion-back">← Trở về trò chơi</a><div><span>🌍 BÔNG'S WORLD FASHION & MAKEUP STUDIO</span><h1>Hành trình thời trang thế giới</h1><p>Khám phá trang phục và văn hóa · học từ tiếng Anh · tự do sáng tạo</p></div><div class="fashion-stars" aria-label="Số sao đã nhận">⭐ <b>${progress.stars}</b></div></header><div class="fashion-layout">${mapHTML()}${countryHTML()}</div>${wardrobeHTML()}<footer class="fashion-footer">🌸 Bản đồ: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Hồ sơ: <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">Mledoze Countries</a>. Bài đọc: Wikipedia. Ảnh ghi nguồn: Wikimedia Commons. Mỗi nền văn hóa có nhiều vùng miền và cách sống đa dạng.</footer>${quizHTML()}</main>`;
+    loadMapShapes();
+    loadCountryCulture(country());
+    const search = $("[data-fashion-search]", target), continent = $("[data-fashion-continent]", target);
+    const filterCountries = () => {
+      const term = (search?.value || "").trim().toLocaleLowerCase();
+      const region = continent?.value || "";
+      let count = 0;
+      for (const button of target.querySelectorAll(".fashion-country-list button")) {
+        const entry = fashionCountries.find((item) => item.id === button.dataset.country);
+        const visible = (!term || button.dataset.search.includes(term)) && (!region || entry?.continent === region);
+        button.hidden = !visible;
+        if (visible) count++;
+      }
+      const counter = $("[data-fashion-count]", target);
+      if (counter) counter.textContent = `${count} quốc gia`;
+    };
+    search?.addEventListener("input", filterCountries);
+    continent?.addEventListener("change", filterCountries);
+  }
+
+  async function loadMapShapes() {
+    if (mapFeatures.length) return;
+    try {
+      const response = await fetch(new URL("./assets/world-culture-map.json", import.meta.url));
+      if (!response.ok) return;
+      const data = await response.json();
+      mapFeatures = data.features || [];
+      if (document.body.classList.contains("fashion-active")) render();
+    } catch { /* Keep the country search and list available when offline. */ }
+  }
+
+  async function loadCountryCulture(entry) {
+    if (!entry || cultureCache.has(entry.id) || cultureLoading.has(entry.id)) return;
+    cultureLoading.add(entry.id);
+    const fetchSummary = async () => {
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(entry.englishName)}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return { summary: data.extract || "", source: data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(entry.englishName)}` };
+      } catch { return null; }
+    };
+    const fetchPhotos = async () => {
+      const topics = ["traditional clothing", "traditional food", "people culture"];
+      const results = await Promise.all(topics.map(async (topic) => {
+        try {
+          const query = new URLSearchParams({ action: "query", generator: "search", gsrsearch: `${entry.englishName} ${topic}`, gsrnamespace: "6", gsrlimit: "1", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "520", format: "json", origin: "*" });
+          const res = await fetch(`https://commons.wikimedia.org/w/api.php?${query}`);
+          if (!res.ok) return null;
+          const data = await res.json();
+          const page = Object.values(data.query?.pages || {})[0];
+          const info = page?.imageinfo?.[0];
+          if (!info) return null;
+          return { topic: ({ "traditional clothing": "Trang phục", "traditional food": "Món ăn", "people culture": "Con người & văn hóa" })[topic], title: (page.title || "").replace(/^File:/, "").replaceAll("_", " "), credit: String(info.extmetadata?.Artist?.value || "").replace(/<[^>]*>/g, "").trim(), license: info.extmetadata?.LicenseShortName?.value || "", thumb: info.thumburl || info.url, page: `https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title || "")}` };
+        } catch { return null; }
+      }));
+      return results.filter(Boolean);
+    };
+    const [summary, photos] = await Promise.all([fetchSummary(), fetchPhotos()]);
+    cultureLoading.delete(entry.id);
+    cultureCache.set(entry.id, { ...(summary || {}), photos: photos || [] });
+    if (countryId === entry.id && document.body.classList.contains("fashion-active")) render();
   }
 
   function openTask(id) {

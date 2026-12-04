@@ -1,5 +1,5 @@
 // Hand-drawn SVG art for Sunny Hill Town. Everything here is original vector art.
-import { palettes } from "./life-town-data.js?v=life-town-20261204-r1";
+import { palettes } from "./life-town-data.js?v=life-town-family-art-20261205-r5";
 
 const pick = (list, i, fallback = 0) => list[Number.isInteger(i) && list[i] ? i : fallback];
 
@@ -109,6 +109,11 @@ const scenes = {
     <rect x="148" y="688" width="504" height="152" rx="22" fill="#9a6b45"/>${[0, 1, 2].map((r) => Array.from({ length: 7 }, (_, i) => `<path d="M${190 + i * 68} ${735 + r * 40}q-8 -24 0 -30q8 6 0 30" fill="#5cbf6f"/>`).join("")).join("")}
     <ellipse cx="900" cy="640" rx="60" ry="40" fill="#f2cf63"/><path d="M850 640H950M870 620H930" stroke="#d9ad3a" stroke-width="5"/>`, sky("fsky")),
 };
+
+const townSceneFiles = { bakery: "bakery", market: "market", school: "school", park: "park", clinic: "clinic", salon: "salon", farm: "farm" };
+for (const [id, file] of Object.entries(townSceneFiles)) {
+  scenes[id] = () => svg(`<image href="assets/life-town-scenes/${file}.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>`);
+}
 
 export function sceneSVG(id) { return (scenes[id] || scenes.home)(); }
 

@@ -403,3 +403,5 @@ body.ltown-active #main{padding:0;max-width:none}
 .ltown-sticker-item{width:1.24em;height:1.24em;object-fit:contain;filter:drop-shadow(0 2px 3px #46314c35)}
 .ltown-scene>svg.ltown-bg{display:block}
 .ltown-scene[data-loc="home"] .ltown-prop.k-tv{opacity:0}
+
+.ltown-prop-hitarea{opacity:0!important;pointer-events:none!important;}

@@ -1,6 +1,6 @@
-import { townItems, townItemByRef, townCharacters, townCharacterById, townLocations, townLocationById, townChapters, shopCategories, palettes, hairNames, bottomNames, boardLessons, extraWear, sayChecks, townStories, giftPool } from "./life-town-data.js?v=life-town-family-art-20261205-r2";
-import { charSVG, sceneSVG, mapHTML } from "./life-town-art.js?v=life-town-family-art-20261205-r2";
-import { createPlay, sanitizePlay } from "./life-town-play.js?v=life-town-family-art-20261205-r2";
+import { townItems, townItemByRef, townCharacters, townCharacterById, townLocations, townLocationById, townChapters, shopCategories, palettes, hairNames, bottomNames, boardLessons, extraWear, sayChecks, townStories, giftPool } from "./life-town-data.js?v=life-town-family-art-20261205-r5";
+import { charSVG, sceneSVG, mapHTML } from "./life-town-art.js?v=life-town-family-art-20261205-r5";
+import { createPlay, sanitizePlay } from "./life-town-play.js?v=life-town-family-art-20261205-r5";
 const townStoryById = Object.fromEntries(townStories.map((tale) => [tale.id, tale]));
 const allTasks = () => [...townChapters.flatMap((c) => c.tasks), ...townStories.flatMap((t) => t.tasks)];
 const SECRET_TOTAL = townLocations.reduce((n, l) => n + (l.secrets || []).length, 0);
@@ -254,7 +254,8 @@ export function createLifeTown(ctx) {
       const wear = ["head", "face"].map((slot) => lk.wear?.[slot] && !extraWear[lk.wear[slot]]?.svg ? `<span class="ltown-wear-${slot}">${itemName(lk.wear[slot]).emoji}</span>` : "").join("");
       const x = loc() ? play.charExtras(t, loc()) : { mood: "", cls: "", html: "" };
       const mood = sleeping ? "sleepy" : x.mood;
-      const familyId = loc()?.id === "home" ? ({ mom: "mom", dad: "dad", bong: "bong", bin: "sua" }[t.r]) : "";
+      const placeId = loc()?.id;
+      const familyId = placeId === "home" ? ({ mom: "mom", dad: "dad", bong: "bong", bin: "sua" }[t.r]) : placeId === "bakery" ? ({ bong: "bong", bin: "sua", nam: "uncleNam" }[t.r]) : "";
       const portrait = familyId && ctx.familyPhotos ? ctx.familyPhotos.sticker(familyId, "ltown-home-portrait", t.r === "bin" ? "Sữa" : c.name) : charSVG(lk, mood);
       return `<div class="ltown-thing ltown-char ${familyId ? "ltown-family-character" : ""} ${c.small ? "small" : ""} ${sleeping ? "sleeping" : ""} ${x.cls} ${mood ? `mood-${mood}` : ""}" data-uid="${t.u}" style="left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}" role="img" aria-label="${e(familyId === "sua" ? "Sữa" : c.en)}">${portrait}${familyId ? "" : wear}<span class="ltown-name">${familyId === "sua" ? "Sữa" : e(c.name)}</span>${sleeping ? `<span class="ltown-zzz" aria-hidden="true">💤</span>` : x.html}${children}</div>`;
     }
@@ -661,9 +662,15 @@ export function createLifeTown(ctx) {
     recognition.lang = "en-US"; recognition.interimResults = false; recognition.maxAlternatives = 4;
     overlay.listening = true; render();
     recognition.onresult = (ev) => {
-      const heard = Array.from(ev.results[0] || []).map((a) => a.transcript.toLowerCase());
-      const keys = sayChecks[task.phrase] || task.phrase.toLowerCase().split(/\W+/).filter(Boolean);
-      const ok = heard.some((h) => keys.filter((k) => h.includes(k)).length >= Math.ceil(keys.length / 2));
+      const heard = Array.from(ev.results[0] || []).map((a) => a.transcript || "");
+      const keys = (sayChecks[task.phrase] || task.phrase.toLowerCase().split(/\W+/).filter(Boolean)).map((key) => key.toLowerCase());
+      const normalize = (value) => String(value).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
+      const required = Math.max(1, Math.ceil(keys.length * 0.55));
+      const ok = heard.some((candidate) => {
+        const words = normalize(candidate);
+        const matched = keys.filter((key) => words.some((word) => word === key || (key.length > 3 && word.startsWith(key))));
+        return matched.length >= required;
+      });
       if (!overlay || overlay.type !== "say") return;
       overlay.heard = heard[0] || ""; overlay.ok = ok;
       if (ok) { finishSay(task); return; }

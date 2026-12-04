@@ -173,7 +173,7 @@ export const townCharacters = [
   { id: "tom", name: "Chú Tom", en: "Chef Tom", role: "Thợ làm bánh", line: ["Would you like some cake?", "Con có muốn ăn bánh kem không?"], look: look(3, "short", 1, 6, "pants", 8, 8, { wear: { head: "chefhat" } }) },
   { id: "mai", name: "Bác sĩ Mai", en: "Doctor Mai", role: "Bác sĩ", line: ["How are you feeling today?", "Hôm nay con thấy thế nào?"], look: look(1, "pony", 0, 6, "pants", 4, 6) },
   { id: "sam", name: "Chú Sam", en: "Mr Sam", role: "Chủ tiệm", line: ["Welcome to Sunny Market! What would you like?", "Chào mừng đến chợ Sunny! Con muốn mua gì?"], look: look(4, "curly", 0, 7, "pants", 8, 8) },
-  { id: "nam", name: "Nam", en: "Nam", role: "Bạn thân", line: ["Let's play together!", "Mình cùng chơi nhé!"], look: look(1, "short", 0, 6, "pants", 1, 7) },
+  { id: "nam", name: "Chú Nam", en: "Uncle Nam", role: "Chú · thợ làm bánh", line: ["Welcome to my bakery, Bông! Shall we make fruit juice?", "Chú mời Bông vào tiệm bánh nhé! Mình cùng làm nước ép nào."], look: look(1, "short", 0, 6, "pants", 1, 7, { wear: { head: "chefhat" } }) },
   { id: "mia", name: "Mia", en: "Mia", role: "Bạn thân", line: ["I love pink and flowers!", "Mình thích màu hồng và hoa!"], look: look(0, "pigtails", 3, 3, "skirt", 0, 0) },
   { id: "rosa", name: "Cô Rosa", en: "Farmer Rosa", role: "Nông dân", line: ["The animals are hungry. Can you help me?", "Các con vật đói rồi. Con giúp cô nhé?"], look: look(2, "braid", 1, 3, "pants", 4, 8, { wear: { head: "sunhat" } }) },
   { id: "kiki", name: "Chị Kiki", en: "Kiki", role: "Thợ làm tóc", line: ["Sit down, please. Let's make a new hairstyle!", "Mời ngồi. Mình làm kiểu tóc mới nhé!"], look: look(1, "long", 6, 0, "skirt", 8, 0) },
@@ -188,7 +188,7 @@ const C = (id, x, y) => ({ char: id, x, y });
 export const townLocations = [
   {
     id: "home", en: "Bông's House", vi: "Nhà của Bông", emoji: "🏡", chapter: 0, roof: "#ff8fa3", wall: "#fff1e4", map: { x: 18, y: 30 },
-    props: [{ id: "tv", kind: "tv", en: "TV", vi: "ti vi", x: 57, y: 27, w: 15, h: 21 }],
+    props: [{ id: "tv", kind: "tv", en: "TV", vi: "ti vi", x: 57, y: 27, w: 15, h: 21 }, { id: "bath", kind: "bath", en: "bathtub", vi: "bồn tắm", x: 4, y: 73, w: 16, h: 20 }],
     zones: { bed: { x: 6, y: 50, w: 27, h: 26, en: "bed", vi: "giường" }, table: { x: 50, y: 54, w: 21, h: 13, en: "table", vi: "bàn" } },
     secrets: [{ id: "picture", x: 63, y: 16, w: 10, h: 13, ref: "gem", en: "Look behind the heart picture.", vi: "Nhìn sau bức tranh trái tim." }, { id: "pillow", x: 8, y: 53, w: 9, h: 7, ref: "mouse", en: "Something is sleeping under the pillow.", vi: "Có ai đang ngủ dưới gối." }, { id: "sun", x: 53, y: 15, w: 6, h: 8, ref: "rainbow", en: "Tap the sun in the window.", vi: "Chạm vào ông mặt trời ngoài cửa sổ." }],
     hotspots: [
@@ -201,16 +201,16 @@ export const townLocations = [
   },
   {
     id: "bakery", en: "Honey Bakery", vi: "Tiệm bánh Mật Ong", emoji: "🧁", chapter: 1, roof: "#ffb347", wall: "#fff5dc", map: { x: 47, y: 22 },
-    props: [{ id: "blender", kind: "blender", en: "blender", vi: "máy xay sinh tố", x: 26, y: 38, w: 8, h: 19 }, { id: "fruit", kind: "picker", en: "fruit basket", vi: "giỏ trái cây", x: 77, y: 49, w: 13, h: 12, spawn: ["banana", "strawberry", "apple", "orange", "grapes", "watermelon", "carrot", "tomato", "corn", "egg", "milk", "cheese"] }],
+    props: [{ id: "blender", kind: "blender", en: "blender", vi: "máy xay sinh tố", x: 65, y: 47, w: 8, h: 18 }, { id: "blender-reach", kind: "blender", en: "blender work area", vi: "khu vực máy xay", x: 25, y: 40, w: 37, h: 22, interactionOnly: true }, { id: "fruit", kind: "picker", en: "fruit basket", vi: "giỏ trái cây", x: 77, y: 49, w: 13, h: 12, spawn: ["banana", "strawberry", "apple", "orange", "grapes", "watermelon", "carrot", "tomato", "corn", "egg", "milk", "cheese"] }],
     zones: { counter: { x: 24, y: 55, w: 42, h: 11, en: "counter", vi: "quầy" }, table: { x: 74, y: 60, w: 21, h: 12, en: "table", vi: "bàn" } },
     secrets: [{ id: "flags", x: 0, y: 0, w: 10, h: 8, ref: "star", en: "Count the little flags. Tap the first one!", vi: "Đếm cờ nhỏ. Chạm vào lá cờ đầu tiên!" }, { id: "table", x: 75, y: 70, w: 18, h: 14, ref: "snail", en: "Who is hiding under the table?", vi: "Ai đang trốn dưới gầm bàn?" }, { id: "knobs", x: 6, y: 41, w: 6, h: 6, ref: "magicwand", en: "Turn the oven knobs. Magic!", vi: "Vặn núm lò nướng. Phép màu!" }],
     hotspots: [
-      { id: "display", en: "cake display", vi: "tủ bánh", x: 27, y: 66, w: 36, h: 18, spawn: ["cake", "cupcake", "bread", "croissant", "donut", "cookie"] },
-      { id: "coffee", en: "drinks machine", vi: "máy pha đồ uống", x: 57, y: 44, w: 8, h: 12, spawn: ["milk", "tea", "juice", "water"] },
+      { id: "display", en: "cake display", vi: "tủ bánh", x: 27, y: 40, w: 31, h: 28, spawn: ["cake", "cupcake", "bread", "croissant", "donut", "cookie"] },
+      { id: "coffee", en: "drinks machine", vi: "máy pha đồ uống", x: 57, y: 44, w: 8, h: 12, spawn: ["milk", "tea", "juice", "juice_fruit", "water"] },
       { id: "oven", en: "oven", vi: "lò nướng", x: 4, y: 40, w: 15, h: 44, spawn: ["pizza", "bread", "cookie"], cook: { egg: "cake", corn: "popcorn", tomato: "pizza", apple: "pie", bread: "sandwich", milk: "cupcake" } },
-      { id: "menu", en: "menu", vi: "thực đơn", x: 19, y: 12, w: 25, h: 24, say: "Menu: cake, bread, cookies and milk." },
+      { id: "menu", en: "menu", vi: "thực đơn", x: 17, y: 18, w: 23, h: 28, say: "Menu: cake, bread, cookies and milk." },
     ],
-    seed: [C("tom", 70, 95), C("grandpa", 88, 94)],
+    seed: [C("nam", 69, 95), C("grandpa", 88, 94)],
   },
   {
     id: "market", en: "Sunny Market", vi: "Chợ Sunny", emoji: "🛒", chapter: 2, roof: "#4fc3a1", wall: "#eaf8ef", map: { x: 72, y: 28 },
@@ -234,7 +234,7 @@ export const townLocations = [
       { id: "bookshelf", en: "bookshelf", vi: "kệ sách", x: 2, y: 18, w: 16, h: 44, spawn: ["book", "pencil", "crayon", "ruler", "paintbrush", "scissors"] },
       { id: "clock", en: "clock", vi: "đồng hồ", x: 82, y: 10, w: 9, h: 15, say: "What time is it? It's nine o'clock. Time for school!" },
     ],
-    seed: [C("lily", 90, 96), C("nam", 66, 94), S("schoolbag", 30, 87)],
+    seed: [C("lily", 90, 96), C("tom", 66, 94), S("schoolbag", 30, 87)],
   },
   {
     id: "park", en: "Flower Park", vi: "Công viên Hoa", emoji: "🌳", chapter: 4, roof: "#7fd8a6", wall: "#e8fff0", map: { x: 53, y: 62 },
@@ -308,13 +308,14 @@ export const townChapters = [
     done: ["Our home is beautiful now! Let's have breakfast at Honey Bakery.", "Nhà mình đẹp quá! Mình đi ăn sáng ở tiệm bánh Mật Ong nhé."],
   },
   {
-    id: "c2", loc: "bakery", title: "Breakfast time", vi: "Giờ ăn sáng", speaker: "tom", reward: 20,
-    story: ["Good morning! I'm Chef Tom. I make bread and cakes every morning.", "Chào buổi sáng! Chú là đầu bếp Tom. Sáng nào chú cũng làm bánh mì và bánh kem."],
+    id: "c2", loc: "bakery", title: "Breakfast at Honey Bakery", vi: "Bữa sáng ở Tiệm bánh Mật Ong", speaker: "nam", reward: 20,
+    story: ["Welcome to Honey Bakery! Uncle Nam is baking fresh bread. Grandpa would love a fruit juice with breakfast.", "Chào mừng con đến Tiệm bánh Mật Ong! Chú Nam đang nướng bánh mì thơm phức. Ông muốn uống nước ép trái cây cùng bữa sáng đấy."],
     tasks: [
       { id: "c2-visit", kind: "visit", loc: "bakery", en: "Go to Honey Bakery.", vi: "Đến tiệm bánh Mật Ong.", hint: "Trên bản đồ, chạm vào tiệm bánh.", coins: 3 },
       { id: "c2-cake", kind: "give", ref: "cake", char: "grandpa", en: "Give a cake to Grandpa.", vi: "Đưa một miếng bánh kem cho ông.", hint: "Chạm tủ bánh để lấy 🍰, rồi kéo vào người ông.", coins: 5 },
       { id: "c2-milk", kind: "place", ref: "milk", loc: "bakery", zone: "table", en: "Put the milk on the table.", vi: "Đặt ly sữa lên bàn.", hint: "Chạm máy pha đồ uống để lấy 🥛.", coins: 5 },
-      { id: "c2-say", kind: "say", phrase: "Good morning!", en: "Say: Good morning!", vi: "Nói: Chào buổi sáng!", coins: 5 },
+      { id: "c2-juice", kind: "give", ref: "juice_fruit", char: "grandpa", en: "Make fruit juice and give it to Grandpa.", vi: "Làm nước ép trái cây rồi đưa cho ông.", hint: "Xay táo 🍎 và cam 🍊, sau đó kéo ly nước ép cho ông.", coins: 6 },
+      { id: "c2-say", kind: "say", phrase: "I want a fruit juice, please.", en: "Say what Grandpa wants: I want a fruit juice, please!", vi: "Nói theo lời ông: Ông muốn một ly nước ép trái cây ạ!", coins: 5 },
     ],
     done: ["Yummy breakfast! Now let's go shopping at Sunny Market.", "Bữa sáng ngon quá! Giờ mình đi chợ Sunny nhé."],
   },
@@ -396,7 +397,7 @@ export const townChapters = [
   },
 ];
 
-export const sayChecks = { "Good morning!": ["good", "morning"], "Thank you!": ["thank"], "I like school!": ["like", "school"], "Get well soon!": ["well", "soon"], "You look beautiful!": ["beautiful"], "I love animals!": ["love", "animal"], "Let's have a party!": ["party"] };
+export const sayChecks = { "I want a fruit juice, please.": ["want", "fruit", "juice"], "Good morning!": ["good", "morning"], "Thank you!": ["thank"], "I like school!": ["like", "school"], "Get well soon!": ["well", "soon"], "You look beautiful!": ["beautiful"], "I love animals!": ["love", "animal"], "Let's have a party!": ["party"] };
 
 export const giftPool = ["star", "gem", "balloon", "teddy", "cupcake", "lollipop", "bow", "hairflower", "flowers", "robot", "kite", "butterfly", "ladybug", "shell", "crystal", "sunglasses", "puzzle", "donut", "rainbow", "drum"];
 

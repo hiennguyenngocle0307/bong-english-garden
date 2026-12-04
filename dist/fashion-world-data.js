@@ -1,3 +1,4 @@
+import { worldCountryCatalog } from "./fashion-world-catalog.js?v=cultures-195-20261205-r1";
 const item = (id, en, vi, ipa, emoji, category, rare = false) => ({
   id, englishName: en, vietnameseName: vi, ipa, emoji, category, rare,
   slot: category === "outfit" ? (/trousers|skirt|pants/i.test(en) ? "bottom" : /dress|tunic|robe/i.test(en) ? "dress" : "top") : category,
@@ -11,7 +12,7 @@ export const fashionBasics = [
   item("basic-brush", "makeup brush", "cọ trang điểm", "/ˈmeɪk.ʌp brʌʃ/", "🖌️", "makeup"),
 ];
 
-export const fashionCountries = [
+const featuredCountries = [
   {
     id: "vietnam", name: "Việt Nam", englishName: "Vietnam", flag: "🇻🇳", continent: "Asia",
     mapCoordinates: { lat: 16.05, lon: 108.2 }, city: "Huế · Việt Nam", palette: "rose",
@@ -90,15 +91,47 @@ export const fashionCountries = [
       { id: "ke-greeting", prompt: "What can you say when you meet a new friend?", vi: "Khi gặp bạn mới, con có thể nói gì?", answers: ["Hello! Nice to meet you.", "Move away!", "I don't know you."], correct: 0, hint: "Use a warm greeting.", reward: "ke-beaded-collar" },
     ],
   },
-  // The other destinations are plotted now; their full lessons and wardrobes
-  // can be added as data without changing the map or game engine.
-  { id: "china", name: "Trung Quốc", englishName: "China", flag: "🇨🇳", continent: "Asia", mapCoordinates: { lat: 35.9, lon: 104.2 }, comingSoon: true },
-  { id: "korea", name: "Hàn Quốc", englishName: "South Korea", flag: "🇰🇷", continent: "Asia", mapCoordinates: { lat: 36.3, lon: 127.8 }, comingSoon: true },
-  { id: "japan", name: "Nhật Bản", englishName: "Japan", flag: "🇯🇵", continent: "Asia", mapCoordinates: { lat: 36.2, lon: 138.3 }, comingSoon: true },
-  { id: "india", name: "Ấn Độ", englishName: "India", flag: "🇮🇳", continent: "Asia", mapCoordinates: { lat: 21.1, lon: 78.0 }, comingSoon: true },
-  { id: "france", name: "Pháp", englishName: "France", flag: "🇫🇷", continent: "Europe", mapCoordinates: { lat: 46.2, lon: 2.2 }, comingSoon: true },
-  { id: "russia", name: "Nga", englishName: "Russia", flag: "🇷🇺", continent: "Europe", mapCoordinates: { lat: 61.5, lon: 105.3 }, comingSoon: true },
-  { id: "mexico", name: "Mexico", englishName: "Mexico", flag: "🇲🇽", continent: "North America", mapCoordinates: { lat: 23.6, lon: -102.5 }, comingSoon: true },
+  { id: "china", name: "Trung Quốc", englishName: "China", flag: "🇨🇳", continent: "Asia", mapCoordinates: { lat: 35.9, lon: 104.2 } },
+  { id: "korea", name: "Hàn Quốc", englishName: "South Korea", flag: "🇰🇷", continent: "Asia", mapCoordinates: { lat: 36.3, lon: 127.8 } },
+  { id: "japan", name: "Nhật Bản", englishName: "Japan", flag: "🇯🇵", continent: "Asia", mapCoordinates: { lat: 36.2, lon: 138.3 } },
+  { id: "india", name: "Ấn Độ", englishName: "India", flag: "🇮🇳", continent: "Asia", mapCoordinates: { lat: 21.1, lon: 78.0 } },
+  { id: "france", name: "Pháp", englishName: "France", flag: "🇫🇷", continent: "Europe", mapCoordinates: { lat: 46.2, lon: 2.2 } },
+  { id: "russia", name: "Nga", englishName: "Russia", flag: "🇷🇺", continent: "Europe", mapCoordinates: { lat: 61.5, lon: 105.3 } },
+  { id: "mexico", name: "Mexico", englishName: "Mexico", flag: "🇲🇽", continent: "North America", mapCoordinates: { lat: 23.6, lon: -102.5 } },
 ];
+
+const featuredById = Object.fromEntries(featuredCountries.map((entry) => [entry.id, entry]));
+const vietnamCountryNames = new Intl.DisplayNames(["vi"], { type: "region" });
+const localizedCountryName = (meta) => { if (meta.name !== meta.englishName) return meta.name; try { return vietnamCountryNames.of(meta.id.toUpperCase()) || meta.name; } catch { return meta.name; } };
+const countryPalette = { Asia: "rose", Africa: "gold", Europe: "lavender", "North America": "teal", "South America": "coral", Oceania: "sky" };
+const capitalChoices = (country, index) => {
+  const candidates = [country, worldCountryCatalog[(index + 29) % worldCountryCatalog.length], worldCountryCatalog[(index + 73) % worldCountryCatalog.length]];
+  return [...new Map(candidates.map((entry) => [entry.capital, entry.capital])).keys()].slice(0, 3);
+};
+export const fashionCountries = worldCountryCatalog.map((meta, index) => {
+  const custom = featuredById[meta.id] || featuredCountries.find((entry) => entry.englishName.toLowerCase() === meta.englishName.toLowerCase());
+  const resolvedId = custom?.id || meta.id;
+  const choices = capitalChoices(meta, index);
+  return {
+    ...meta,
+    name: localizedCountryName(meta),
+    id: resolvedId,
+    city: meta.capital,
+    palette: countryPalette[meta.continent] || "sky",
+    greeting: `Hello from ${meta.englishName}!`,
+    cultureCards: [],
+    tasks: custom?.tasks || [{ id: "capital-adventure", title: `A postcard from ${meta.name}`, level: "Khám phá nhanh", description: `Tìm thủ đô và học một điều mới về ${meta.name}.`, quizIds: [`${resolvedId}-capital`, `${resolvedId}-language`], rewardItem: "basic-top" }],
+    wardrobeItems: [],
+    quizQuestions: custom?.quizQuestions || [
+      { id: `${resolvedId}-capital`, prompt: `What is the capital of ${meta.englishName}?`, vi: `Thủ đô của ${meta.name} là thành phố nào?`, answers: choices, correct: choices.indexOf(meta.capital), hint: `Read the capital name on the country card: ${meta.capital}.`, reward: "basic-top" },
+      { id: `${resolvedId}-language`, prompt: `Which language is listed in the ${meta.englishName} profile?`, vi: `Ngôn ngữ nào được ghi nhận trong hồ sơ của ${meta.name}?`, answers: [...new Set([meta.languages[0] || "English", worldCountryCatalog[(index + 51) % worldCountryCatalog.length].languages[0] || "French", worldCountryCatalog[(index + 97) % worldCountryCatalog.length].languages[0] || "Spanish"])].slice(0,3), correct: 0, hint: `The country facts card lists: ${(meta.languages || []).join(", ")}.`, reward: "basic-top" },
+    ],
+    ...(custom || {}),
+    comingSoon: false,
+    officialName: meta.officialName,
+    languages: meta.languages,
+    capital: meta.capital,
+  };
+});
 
 export const fashionItemById = Object.fromEntries([...fashionBasics, ...fashionCountries.flatMap((country) => (country.wardrobeItems || []))].map((wardrobeItem) => [wardrobeItem.id, wardrobeItem]));

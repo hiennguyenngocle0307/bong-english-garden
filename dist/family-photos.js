@@ -4,6 +4,7 @@ const PEOPLE = {
   mom: { name: "Mẹ Hiền", emoji: "👩🏻", src: "assets/family-stickers/mom.webp", shape: "heart" },
   bong: { name: "Bông", emoji: "🌸", src: "assets/family-stickers/bong.webp", shape: "circle" },
   sua: { name: "Sữa", emoji: "🧸", src: "assets/family-stickers/sua.webp", shape: "star" },
+  uncleNam: { name: "Chú Nam", emoji: "👨🏻‍🍳", src: "", shape: "circle" },
 };
 
 function escapeAttr(value) {
@@ -25,7 +26,9 @@ export function createFamilyPhotos({ toast = () => {} } = {}) {
     const p = PEOPLE[person];
     if (!p) return "";
     const hasUpload = !!photos[person];
-    return `<span class="family-sticker family-${person} ${p.shape} ${escapeAttr(className)} ${hasUpload ? "has-photo" : ""} ${hasUpload ? "" : "source-sticker"}" data-family-sticker="${person}" role="img" aria-label="${escapeAttr(label || p.name)}"><span class="family-photo-placeholder" aria-hidden="true">${p.emoji}</span><img class="family-photo" src="${escapeAttr(source(person))}" alt="${escapeAttr(label || p.name)}" data-person="${person}" loading="lazy"><i aria-hidden="true">${person === "mom" ? "💛" : "✨"}</i></span>`;
+    const hasSourceSticker = !!p.src && !hasUpload;
+    const image = source(person) ? `<img class="family-photo" src="${escapeAttr(source(person))}" alt="${escapeAttr(label || p.name)}" data-person="${person}" loading="lazy">` : "";
+    return `<span class="family-sticker family-${person} ${p.shape} ${escapeAttr(className)} ${hasUpload ? "has-photo" : ""} ${hasSourceSticker ? "source-sticker" : ""}" data-family-sticker="${person}" role="img" aria-label="${escapeAttr(label || p.name)}"><span class="family-photo-placeholder" aria-hidden="true">${p.emoji}</span>${image}<i aria-hidden="true">${person === "mom" ? "💛" : "✨"}</i></span>`;
   }
 
   function persist() {
@@ -34,14 +37,15 @@ export function createFamilyPhotos({ toast = () => {} } = {}) {
   }
 
   function refresh() {
-    for (const img of document.querySelectorAll("img.family-photo[data-person]")) {
-      const person = img.dataset.person;
-      const next = source(person);
-      if (next && img.getAttribute("src") !== next) {
-        img.src = next;
-        img.closest(".family-sticker")?.classList.toggle("has-photo", !!photos[person]);
-        img.closest(".family-sticker")?.classList.toggle("source-sticker", !photos[person]);
+    for (const sticker of document.querySelectorAll(".family-sticker[data-family-sticker]")) {
+      const person = sticker.dataset.familySticker, next = source(person);
+      let img = sticker.querySelector("img.family-photo");
+      if (next && !img) {
+        img = document.createElement("img"); img.className = "family-photo"; img.alt = sticker.getAttribute("aria-label") || PEOPLE[person]?.name || ""; img.dataset.person = person; img.loading = "lazy"; sticker.insertBefore(img, sticker.querySelector("i"));
       }
+      if (img && next && img.getAttribute("src") !== next) img.src = next;
+      sticker.classList.toggle("has-photo", !!photos[person]);
+      sticker.classList.toggle("source-sticker", !!PEOPLE[person]?.src && !photos[person]);
     }
   }
 
@@ -54,7 +58,7 @@ export function createFamilyPhotos({ toast = () => {} } = {}) {
   document.addEventListener("error", markLoaded, true);
 
   function html() {
-    return `<dialog class="family-photo-dialog" aria-labelledby="family-photo-title"><form method="dialog" class="family-photo-dialog-head"><div><span>GÓC ẢNH GIA ĐÌNH</span><h2 id="family-photo-title">Mẹ, Bông và Sữa 📷</h2></div><button aria-label="Đóng">✕</button></form><p>Chọn ảnh từ điện thoại hoặc máy tính. Ảnh được thu nhỏ và lưu trên thiết bị này.</p><div class="family-photo-slots">${Object.entries(PEOPLE).map(([id, p]) => `<section class="family-photo-slot"><div class="family-photo-preview">${sticker(id, "family-photo-large")}</div><b>${p.name}</b><label class="family-upload-button" for="family-upload-${id}">📷 Chọn ảnh</label><input id="family-upload-${id}" data-family-upload="${id}" type="file" accept="image/*" hidden>${photos[id] ? `<button type="button" class="family-reset-button" data-action="family-photo-reset" data-person="${id}">Dùng ảnh mặc định</button>` : `<small>Ảnh chưa được thêm</small>`}</section>`).join("")}</div><small class="family-photo-note">Ảnh ở lại trong trình duyệt và không được gửi lên website.</small></dialog>`;
+    return `<dialog class="family-photo-dialog" aria-labelledby="family-photo-title"><form method="dialog" class="family-photo-dialog-head"><div><span>GÓC ẢNH GIA ĐÌNH</span><h2 id="family-photo-title">Ảnh sticker của gia đình 📷</h2></div><button aria-label="Đóng">✕</button></form><p>Chọn ảnh từ điện thoại hoặc máy tính. Ảnh được thu nhỏ và lưu trên thiết bị này.</p><div class="family-photo-slots">${Object.entries(PEOPLE).map(([id, p]) => `<section class="family-photo-slot"><div class="family-photo-preview">${sticker(id, "family-photo-large")}</div><b>${p.name}</b><label class="family-upload-button" for="family-upload-${id}">📷 Chọn ảnh</label><input id="family-upload-${id}" data-family-upload="${id}" type="file" accept="image/*" hidden>${photos[id] ? `<button type="button" class="family-reset-button" data-action="family-photo-reset" data-person="${id}">Dùng ảnh mặc định</button>` : `<small>Ảnh chưa được thêm</small>`}</section>`).join("")}</div><small class="family-photo-note">Ảnh ở lại trong trình duyệt và không được gửi lên website.</small></dialog>`;
   }
 
   function ensureDialog() {

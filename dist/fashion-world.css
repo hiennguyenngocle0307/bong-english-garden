@@ -165,3 +165,39 @@ body.fashion-active #main{padding:0;max-width:none}
 @media(prefers-reduced-motion:reduce){.fashion-avatar-sparkle,.fashion-quiz-finish>span{animation:none}}
 
 @media(max-width:700px){.fashion-map-pin>b{display:none}.fashion-map-active{left:8px;bottom:8px;font-size:.76rem}.fashion-country-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.fashion-country-list button{min-height:39px;padding:5px 8px;font-size:.72rem}.fashion-country-body{grid-template-columns:1fr}.fashion-studio-grid{grid-template-columns:1fr}.fashion-item-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:350px}.fashion-category-tabs{gap:5px}.fashion-category-tabs button{padding:7px 9px;font-size:.72rem}}
+
+/* Interactive world map and country field guide */
+.fashion-continent-art{position:absolute;inset:0;width:100%;height:100%;}
+.fashion-land-shape{fill:url(#fashion-land);stroke:#fff;stroke-width:1;stroke-linejoin:round;cursor:pointer;vector-effect:non-scaling-stroke;transition:fill .15s,filter .15s;}
+.fashion-land-shape:hover{fill:#ffd36e;filter:drop-shadow(0 1px 2px #32445d80);}
+.fashion-land-shape.selected{fill:#ff9ec0;stroke:#fff4c8;stroke-width:2;}
+.fashion-country-filters{display:grid;grid-template-columns:minmax(130px,1fr) minmax(130px,.7fr) auto;gap:8px;align-items:center;padding:0 14px 10px;}
+.fashion-country-filters input,.fashion-country-filters select{min-height:40px;padding:7px 11px;border:1px solid #e4d9ec;border-radius:12px;background:white;color:#51466f;font:inherit;font-size:.84rem;}
+.fashion-country-filters>span{color:#7f8da2;font-size:.8rem;white-space:nowrap;}
+.fashion-country-list{max-height:220px;overflow:auto;scrollbar-width:thin;}
+.fashion-country-list button[hidden]{display:none;}
+.fashion-country-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 2px;}
+.fashion-country-facts article{display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:center;padding:8px;border:1px solid #e6e4ef;border-radius:12px;background:linear-gradient(135deg,#f6fbff,#fff9f1);}
+.fashion-country-facts article>span{grid-row:span 2;font-size:1rem;}
+.fashion-country-facts b{font-size:.72rem;color:#59647e;}
+.fashion-country-facts small{overflow-wrap:anywhere;color:#7b7890;font-size:.68rem;line-height:1.3;}
+.fashion-culture-sources{margin-top:13px;padding-top:12px;border-top:1px solid #eee7f3;}
+.fashion-culture-sources h3{margin:0 0 8px;color:#4d5472;font-size:.95rem;}
+.fashion-culture-sources>p{color:#817b91;font-size:.82rem;}
+.fashion-country-summary{padding:10px 12px;border-radius:12px;background:#f5fbff;color:#615c73;font-size:.82rem;line-height:1.5;}
+.fashion-country-summary p{margin:0 0 5px;}
+.fashion-country-summary a{color:#5c77b7;font-weight:800;}
+.fashion-culture-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;}
+.fashion-culture-photo{display:grid;grid-template-rows:90px auto auto;overflow:hidden;border:1px solid #e7e2ef;border-radius:12px;background:#fff;color:#4c4a66;text-decoration:none;}
+.fashion-culture-photo img{width:100%;height:90px;object-fit:cover;background:#eaf5f8;}
+.fashion-culture-photo b{padding:5px 7px 0;font-size:.75rem;}
+.fashion-culture-photo small{padding:2px 7px 7px;color:#858095;font-size:.62rem;line-height:1.3;}
+.fashion-source-note{display:block;margin-top:8px;color:#8a8291;font-size:.68rem;line-height:1.45;}
+@media(max-width:700px){.fashion-country-filters{grid-template-columns:1fr 1fr;padding:0 8px 9px}.fashion-country-filters input{grid-column:1/-1}.fashion-country-filters>span{font-size:.7rem}.fashion-country-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fashion-culture-photo{grid-template-rows:70px auto auto}.fashion-culture-photo img{height:70px}.fashion-map{aspect-ratio:1.45/1}}
+.fashion-culture-story{margin-top:11px;padding:10px 12px;border:1px solid #f2d9a6;border-radius:14px;background:linear-gradient(120deg,#fff8df,#fff3f7);color:#66576e;}
+.fashion-culture-story>b{color:#725289;font-size:.87rem;}
+.fashion-culture-story p{margin:5px 0;color:#746b7f;font-size:.8rem;line-height:1.45;}
+.fashion-culture-story small{color:#a16a78;font-size:.72rem;font-weight:750;}
+.fashion-topic-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.fashion-topic-links a{padding:5px 8px;border:1px solid #ebdfef;border-radius:10px;background:#fff;color:#68528c;font-size:.72rem;font-weight:800;text-decoration:none;}
+.fashion-footer a{color:#5d71ac;font-weight:750;}
