@@ -35,6 +35,8 @@
 .mom-figure-photo .family-photo-placeholder{font-size:42px}
 .mom-figure-photo>i{font-size:24px}
 .mom-figure .mom-name{display:block}
+.fairy-map-guide .story-mother-sticker{--sticker-size:67px;margin:0 6px}
+.mother-guide-portrait .story-mother-sticker{--sticker-size:88px;margin:0 auto}
 .family-photo-dialog{width:min(760px,calc(100vw - 28px));max-width:none;max-height:min(90vh,800px);padding:0;border:1px solid #ddcde9;border-radius:24px;background:#fff;color:#3e3852;box-shadow:0 24px 80px #30234955}
 .family-photo-dialog::backdrop{background:#21183285;backdrop-filter:blur(4px)}
 .family-photo-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 14px;background:linear-gradient(115deg,#f2f8ff,#fbf0fb);border-bottom:1px solid #eadff0}
@@ -59,3 +61,9 @@
 @media(max-width:700px){.mom-entry{grid-template-columns:82px 1fr;gap:10px;padding:13px}.mom-entry-art{min-height:80px}.mom-entry-family{flex-wrap:wrap;gap:0;padding:3px}.mom-entry-sticker{--sticker-size:44px}.mom-entry-title{gap:6px}.mom-entry h2{font-size:1.12rem}.mom-entry p{font-size:.88rem}.mom-photo-setup{min-width:38px;min-height:36px}.hub-photo-setup{font-size:.88rem;padding:0 9px}.mom-progress-duo .family-sticker{--sticker-size:24px}.mom-practice-duo{right:7px;top:7px}.mom-practice-duo .family-sticker{--sticker-size:32px}.mom-figure-photo{--sticker-size:62px}.mom-figure-photo>i{font-size:17px}.family-photo-dialog-head{padding:15px}.family-photo-dialog>p{margin:13px 15px}.family-photo-slots{gap:7px;padding:0 10px}.family-photo-slot{min-height:172px;padding:10px 5px}.family-photo-preview{height:72px}.family-photo-large{--sticker-size:62px}.family-photo-note{margin:13px 15px 16px}}
 @media(max-width:390px){.mom-entry{grid-template-columns:1fr}.mom-entry-art{min-height:55px}.mom-entry-family{gap:8px}.mom-entry-sticker{--sticker-size:48px}.mom-progress-text{font-size:.9rem}.family-photo-slots{grid-template-columns:1fr}.family-photo-slot{min-height:112px;display:grid;grid-template-columns:70px 1fr auto;justify-items:start;text-align:left}.family-photo-preview{grid-row:span 2;height:72px}.family-photo-slot>b{align-self:end}.family-upload-button,.family-reset-button{grid-column:2/4}}
 @media(prefers-reduced-motion:reduce){.family-bounce,.future-praise-pop,.mom-photo-confetti{animation:none!important}}
+.story-family-stickers{display:flex;align-items:center;justify-content:center;gap:2px;flex:none}
+.story-family-stickers .story-mother-sticker{--sticker-size:58px}
+.story-family-stickers .story-child-sticker{--sticker-size:47px}
+.story-family-photo-button{width:37px;height:37px;flex:none;border:1px solid #dfc8ed;border-radius:12px;background:#fff;color:#624796;font-size:1rem;cursor:pointer}
+@media(max-width:700px){.story-family-stickers .story-mother-sticker{--sticker-size:45px}.story-family-stickers .story-child-sticker{--sticker-size:37px}.story-family-photo-button{width:33px;height:33px}}
+.story-family-art{display:flex;align-items:center;justify-content:center;min-width:62px}
