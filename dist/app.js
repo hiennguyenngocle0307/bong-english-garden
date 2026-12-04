@@ -6,7 +6,7 @@ import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-2026
 import {createStoryWorld} from './story-world.js?v=family-guide-20261204-r2';
 import {createFutureWorld} from './future-world.js?v=future-speaking-20261204-r1';
 import {createFashionWorld} from './fashion-world.js?v=fashion-map-20261204-r3';
-import {createLifeTown} from './life-town.js?v=life-town-20261204-r2';
+import {createLifeTown} from './life-town.js?v=life-town-graphics-20261205-r1';
 import {worldMapHTML,worldRouteIds} from './world-hub.js?v=world-hub-20261204-r1';
 import {sanitizeStoryState} from './story-state.js?v=crew80-20261204-r1';
 import {createStoryRounds,roundsSummary} from './story-rounds.js?v=fairy-island-art-20261203-r1';
@@ -59,7 +59,7 @@ const phoneApp=createPhoneApp({toast});
 const rounds=createStoryRounds({escapeHTML:e,toast});
 const familyPhotos=createFamilyPhotos({toast});
 const fashion=createFashionWorld({progress:()=>state.fashionWorld||{},save:record=>{state.fashionWorld=record;save()},escapeHTML:e,toast});
-const town=createLifeTown({progress:()=>state.lifeTown||{},save:record=>{state.lifeTown=record;save()},escapeHTML:e,toast});
+const town=createLifeTown({progress:()=>state.lifeTown||{},save:record=>{state.lifeTown=record;save()},escapeHTML:e,toast,familyPhotos});
 function roundsCardHTML(){const r=roundsSummary(),n=r.next;return `<section class="home-rounds" aria-label="Đảo truyện tranh"><div class="home-rounds-cover">${coverSVG(n)}</div><div><span class="eyebrow">ĐẢO TRUYỆN 3D · TRUYỆN TRANH · 5 CÂU HỎI</span><h2>Đảo truyện tranh</h2><p>12 truyện cổ tích từ Starters đến Flyers, mỗi trang có tranh vẽ riêng. Hình nằm ngay trong câu, nhân vật hiện lên trò chuyện, trả lời 5 câu hỏi để qua vòng. Con đã qua <b>${r.done}/${r.total}</b> vòng.</p><div class="actions"><a class="primary" href="#rounds/${n.id}">📖 Đọc tiếp: ${e(n.title[0])}</a><a class="secondary" href="#rounds">🏝️ Vào Đảo truyện</a></div></div></section>`}
 const mom=createMomLessons({state:new Proxy({},{get:(_,k)=>state[k],set:(_,k,v)=>{state[k]=v;return true}}),save,toast,escapeHTML:e,familyPhotos,onComplete:({id,title,first})=>{const at=Date.now();state.history.unshift({kind:'lesson',id,title:'Học cùng Mẹ · '+title,score:1,total:1,at});state.history=state.history.slice(0,100);save();try{parentReports.record({type:'lesson',title:'Học cùng Mẹ · '+title,score:1,total:1,at,key:'mom-'+id+'-'+at})}catch{}}});
 const familyTalk=createFamilyTalk({state,save,toast,escapeHTML:e,familyPhotos});

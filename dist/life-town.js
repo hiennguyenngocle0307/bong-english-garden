@@ -82,6 +82,11 @@ export function createLifeTown(ctx) {
   let shownOverlay = "";
   const e = ctx.escapeHTML;
   const $ = (selector, root = document) => root.querySelector(selector);
+  const familyMembers = [{ id: "mom", name: "Mẹ Hiền" }, { id: "dad", name: "Ba Thắng" }, { id: "bong", name: "Bông" }, { id: "sua", name: "Sữa" }];
+  function familyStickers(className = "") {
+    if (!ctx.familyPhotos) return "";
+    return familyMembers.map(({ id, name }) => ctx.familyPhotos.sticker(id, `ltown-family-photo ${className}`, name)).join("");
+  }
 
   const save = () => ctx.save(JSON.parse(JSON.stringify(p)));
   const loc = () => (p.loc ? townLocationById[p.loc] : null);
@@ -281,7 +286,7 @@ export function createLifeTown(ctx) {
       const [en, vi] = overlay.mode === "done" ? chapter.done : chapter.story;
       const speaker = townCharacterById[chapter.speaker];
       const last = overlay.mode === "done" && overlay.index === townChapters.length - 1;
-      body = `<div class="ltown-dialog ltown-story"><div class="ltown-story-char">${charSVG(lookOf(chapter.speaker))}</div><div><span>${overlay.mode === "done" ? `🎉 HOÀN THÀNH CHƯƠNG ${overlay.index + 1} · +${chapter.reward} XU` : `📖 CHƯƠNG ${overlay.index + 1} · ${e(chapter.title.toUpperCase())}`}</span><h2>${e(speaker.en)}</h2><p class="en">“${e(en)}”</p><p class="vi">${e(vi)}</p><div class="ltown-row"><button class="ltown-mini" data-action="ltown-speak" data-text="${e(en)}">🔊 Nghe</button><button class="ltown-primary" data-action="ltown-story-next">${overlay.mode === "done" ? (last ? "🎉 Chơi tự do" : "Chương tiếp theo ▶") : "Bắt đầu ▶"}</button></div></div></div>`;
+      body = `<div class="ltown-dialog ltown-story"><div class="ltown-story-char">${charSVG(lookOf(chapter.speaker))}</div><div><span>${overlay.mode === "done" ? `🎉 HOÀN THÀNH CHƯƠNG ${overlay.index + 1} · +${chapter.reward} XU` : `📖 CHƯƠNG ${overlay.index + 1} · ${e(chapter.title.toUpperCase())}`}</span><h2>${e(speaker.en)}</h2><p class="en">“${e(en)}”</p><p class="vi">${e(vi)}</p><div class="ltown-story-family"><small>Gia đình mình luôn cổ vũ Bông 💛</small><div>${familyStickers("story")}</div></div><div class="ltown-row"><button class="ltown-mini" data-action="ltown-speak" data-text="${e(en)}">🔊 Nghe</button><button class="ltown-primary" data-action="ltown-story-next">${overlay.mode === "done" ? (last ? "🎉 Chơi tự do" : "Chương tiếp theo ▶") : "Bắt đầu ▶"}</button></div></div></div>`;
     } else if (overlay.type === "creator") {
       const c = townCharacterById[overlay.char], lk = lookOf(overlay.char);
       const worn = ["head", "face"].filter((slot) => lk.wear[slot]).map((slot) => `<button class="ltown-mini" data-action="ltown-unwear" data-slot="${slot}">${itemName(lk.wear[slot]).emoji} Tháo ${e(itemName(lk.wear[slot]).vi)}</button>`).join("");
@@ -323,7 +328,7 @@ export function createLifeTown(ctx) {
     document.body.classList.add("ltown-active");
     if (!overlay && p.introSeen < p.chapter && townChapters[p.chapter]) overlay = { type: "story", mode: "intro", index: p.chapter };
     const place = loc();
-    target.innerHTML = `<main class="ltown"><header class="ltown-top"><a href="#play" class="ltown-back">🗺️ Bản đồ thế giới</a><div class="ltown-brand"><span>🌈 BÔNG'S LIFE TOWN · SỐNG · CHƠI · HỌC TIẾNG ANH</span><h1>${place ? `${place.emoji} ${e(place.en)}` : "Sunny Hill Town"}</h1></div><div class="ltown-stats"><b class="ltown-coins" title="Xu">🪙 ${p.coins}</b><button data-action="ltown-words" title="Sổ từ">📖 ${p.words.length}</button>${place ? `<button data-action="ltown-map">🗺️ Bản đồ</button>` : ""}</div></header>${place ? placeView() : mapView()}${overlayHTML()}</main>`;
+    target.innerHTML = `<main class="ltown"><header class="ltown-top"><a href="#play" class="ltown-back">🗺️ Bản đồ thế giới</a><div class="ltown-brand"><span>🌈 BÔNG'S LIFE TOWN · SỐNG · CHƠI · HỌC TIẾNG ANH</span><h1>${place ? `${place.emoji} ${e(place.en)}` : "Sunny Hill Town"}</h1></div><div class="ltown-family"><span class="ltown-family-label">NHÀ MÌNH ĐỒNG HÀNH</span><div class="ltown-family-stickers">${familyStickers()}</div><button class="ltown-family-edit" data-action="ltown-family-photos" aria-label="Đổi ảnh gia đình" title="Đổi ảnh gia đình">📷</button></div><div class="ltown-stats"><b class="ltown-coins" title="Xu">🪙 ${p.coins}</b><button data-action="ltown-words" title="Sổ từ">📖 ${p.words.length}</button>${place ? `<button data-action="ltown-map">🗺️ Bản đồ</button>` : ""}</div></header>${place ? placeView() : mapView()}${overlayHTML()}</main>`;
   }
 
   // ---------- drag and drop ----------
@@ -554,6 +559,7 @@ export function createLifeTown(ctx) {
     const data = button?.dataset || {};
     switch (name) {
       case "ltown-go": overlay = null; go(data.loc); break;
+      case "ltown-family-photos": ctx.familyPhotos?.open(); break;
       case "ltown-map": p.loc = null; overlay = null; save(); render(); break;
       case "ltown-hot": hot(data.spot); break;
       case "ltown-speak": speak(data.text); break;
