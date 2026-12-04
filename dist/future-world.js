@@ -20,6 +20,7 @@ export function createFutureWorld(ctx) {
   let recognition = null;
   let recorder = null;
   let stream = null;
+  let audio = null;
   let chunks = [];
   let moved = false;
   let moveTimer = null;
@@ -43,6 +44,8 @@ export function createFutureWorld(ctx) {
   function stopVoice() {
     recognition?.abort?.();
     recognition = null;
+    try { audio?.pause(); audio.currentTime = 0; } catch {}
+    audio = null;
     if (recorder?.state === "recording") recorder.stop();
     if (stream) stream.getTracks().forEach((track) => track.stop());
     stream = null;
@@ -51,7 +54,47 @@ export function createFutureWorld(ctx) {
     window.speechSynthesis?.cancel();
   }
 
-  function speak(text, rate = 0.84) {
+  function bestEnglishVoice() {
+    const voices = window.speechSynthesis?.getVoices?.() || [];
+    const english = voices.filter((voice) => /^en([_-]|$)/i.test(voice.lang || ""));
+    const natural = english.filter((voice) => !/espeak|zarvox|bad news|boing|deranged|hysterical|pipe|whisper/i.test(voice.name));
+    const match = (pattern) => natural.find((voice) => pattern.test(voice.name));
+    return match(/google us english/i)
+      || match(/microsoft aria/i)
+      || match(/microsoft jenny.*natural|jenny.*natural/i)
+      || match(/microsoft jenny/i)
+      || match(/^samantha/i)
+      || match(/^karen/i)
+      || match(/natural|neural|enhanced|premium|wavenet/i)
+      || match(/female/i)
+      || natural.find((voice) => /^en[-_]US$/i.test(voice.lang))
+      || natural[0]
+      || english[0]
+      || null;
+  }
+
+  function speak(text, rate = 0.89, lineIndex = null) {
+    window.speechSynthesis?.cancel();
+    try { audio?.pause(); } catch {}
+    audio = null;
+    if (lineIndex !== null) {
+      const path = `assets/audio/future-world/${scene().sceneId}-turn-${lineIndex + 1}.mp3`;
+      const clip = new Audio(path);
+      audio = clip;
+      clip.preload = "auto";
+      clip.onended = () => { if (audio === clip) audio = null; };
+      clip.onerror = () => {
+        if (audio !== clip) return;
+        audio = null;
+        speakNative(text, rate);
+      };
+      clip.play().catch(() => { if (audio === clip) { audio = null; speakNative(text, rate); } });
+      return;
+    }
+    speakNative(text, rate);
+  }
+
+  function speakNative(text, rate = 0.89) {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
       setFeedback("Con có thể đọc theo phụ đề nhé. Thiết bị chưa bật giọng đọc tự động.");
       return;
@@ -59,9 +102,41 @@ export function createFutureWorld(ctx) {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "en-US";
-    utterance.rate = rate;
-    utterance.pitch = 1.04;
+    utterance.rate = Math.max(0.85, Math.min(0.92, rate));
+    utterance.pitch = 1.03;
+    const voice = bestEnglishVoice();
+    if (voice) utterance.voice = voice;
     window.speechSynthesis.speak(utterance);
+  }
+
+  function successTing() {
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      successTing.context ||= new AudioContext();
+      const audioContext = successTing.context;
+      audioContext.resume?.();
+      [740, 988].forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const start = audioContext.currentTime + index * 0.085;
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.035, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.22);
+        oscillator.connect(gain); gain.connect(audioContext.destination);
+        oscillator.start(start); oscillator.stop(start + 0.23);
+      });
+    } catch {}
+  }
+
+  function praiseSparkles() {
+    const panel = $("#future-conversation");
+    if (!panel) return;
+    panel.classList.remove("future-praise-pop");
+    void panel.offsetWidth;
+    panel.classList.add("future-praise-pop");
+    setTimeout(() => panel.classList.remove("future-praise-pop"), 750);
   }
 
   function setFeedback(message, className = "") {
@@ -152,7 +227,7 @@ export function createFutureWorld(ctx) {
     exchange = 0;
     feedback = "Nghe bạn nói nhé. Sau đó Bông thử nói câu mẫu của mình.";
     renderPanel();
-    speak(topic().character.dialogue[0].en);
+    window.setTimeout(() => { if (conversation && !destroyed) speak(topic().character.dialogue[0].en, 0.89, 0); }, 380);
   }
 
   function normalizedWords(value) {
@@ -180,6 +255,8 @@ export function createFutureWorld(ctx) {
       return;
     }
     setFeedback(`⭐ Tuyệt lắm, Bông! Mẹ nghe con nói: “${clean}”`, "success");
+    successTing();
+    praiseSparkles();
     const nextExchange = exchange + 1;
     if (nextExchange >= 4) {
       const id = scene().sceneId;
@@ -202,8 +279,8 @@ export function createFutureWorld(ctx) {
       exchange = nextExchange;
       feedback = "Nghe bạn nói nhé. Sau đó đến lượt Bông!";
       renderPanel();
-      speak(topic().character.dialogue[exchange * 2].en);
-    }, 1050);
+      speak(topic().character.dialogue[exchange * 2].en, 0.89, exchange * 2);
+    }, 430);
   }
 
   function startRecognition() {
@@ -388,8 +465,8 @@ export function createFutureWorld(ctx) {
     if (name === "future-start") { beginConversation(); return; }
     if (name === "future-close") { stopVoice(); conversation = false; renderPanel(); return; }
     if (name === "future-nearby") { openNearby(); return; }
-    if (name === "future-say-npc") { speak(topic().character.dialogue[exchange * 2]?.en || ""); return; }
-    if (name === "future-say-child") { speak(topic().character.dialogue[exchange * 2 + 1]?.en || "", 0.78); return; }
+    if (name === "future-say-npc") { speak(topic().character.dialogue[exchange * 2]?.en || "", 0.89, exchange * 2); return; }
+    if (name === "future-say-child") { speak(topic().character.dialogue[exchange * 2 + 1]?.en || "", 0.89, exchange * 2 + 1); return; }
     if (name === "future-mic") { startRecognition(); return; }
     if (name === "future-stop-recording") { if (recorder?.state === "recording") recorder.stop(); button.dataset.action = "future-mic"; button.innerHTML = "🎙 <span>Bông nói</span>"; return; }
     if (name === "future-submit-text") {

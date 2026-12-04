@@ -27,7 +27,7 @@ export function findMomUnit(id) {
   return null;
 }
 
-export function createMomLessons({ state, save, toast, escapeHTML: e, root = () => document.querySelector('#main'), onComplete = () => {} }) {
+export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhotos, root = () => document.querySelector('#main'), onComplete = () => {} }) {
   let audio = null, L = null, viVoice;
   const store = () => (state.momLessons && typeof state.momLessons === 'object' ? state.momLessons : (state.momLessons = {}));
   const rec = id => store()[id] || {};
@@ -69,6 +69,11 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, root = () 
       host.appendChild(s); setTimeout(() => s.remove(), 1000);
     }
   }
+  function celebrateFamily() {
+    document.querySelectorAll('.mom-active .family-sticker').forEach(el => { el.classList.remove('family-bounce'); void el.offsetWidth; el.classList.add('family-bounce'); setTimeout(() => el.classList.remove('family-bounce'), 900); });
+    const host = document.body, symbols = ['✨', '⭐', '💖', '🌸', '🎉'];
+    for (let i = 0; i < 22; i++) { const bit = document.createElement('span'); bit.className = 'mom-photo-confetti'; bit.textContent = pickOne(symbols); bit.style.left = Math.random() * 100 + 'vw'; bit.style.setProperty('--fall-x', (Math.random() * 100 - 50) + 'px'); bit.style.animationDelay = Math.random() * .35 + 's'; host.appendChild(bit); setTimeout(() => bit.remove(), 1700); }
+  }
   function starRain() {
     for (let i = 0; i < 36; i++) {
       const s = document.createElement('span'); s.className = 'mom-star-rain'; s.textContent = pickOne(['⭐', '🌟', '🏆', '🌸', '💖']);
@@ -78,13 +83,14 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, root = () 
   }
 
   // ------------------------------------------------------------ pieces
-  const momFigure = (mood = '') => `<div class="mom-figure ${mood}" aria-hidden="true">${characterSVG(MOM_ART, 'Mẹ', { mood: mood === 'happy' ? 'happy' : '' })}<span class="mom-name">Mẹ</span></div>`;
+  const familyDuo = (className = '') => familyPhotos ? `<div class="mom-family-duo ${className}" aria-label="Bông và Sữa cổ vũ">${familyPhotos.sticker('bong', 'mom-child-sticker', 'Bông')}<span>💞</span>${familyPhotos.sticker('sua', 'mom-child-sticker', 'Sữa')}</div>` : '';
+  const momFigure = (mood = '') => `<div class="mom-figure ${mood}" aria-hidden="true">${familyPhotos?.get('mom') ? familyPhotos.sticker('mom', 'mom-figure-photo', 'Mẹ Hiền') : characterSVG(MOM_ART, 'Mẹ', { mood: mood === 'happy' ? 'happy' : '' })}<span class="mom-name">Mẹ Hiền</span></div>`;
   const bubble = (html, { mood = '', voice = '' } = {}) => `<div class="mom-talk">${momFigure(mood)}<div class="mom-bubble" role="status"><div class="mom-bubble-text">${html}</div>${voice && hasViVoice() ? `<button class="mom-voice" data-action="mom-voice" data-text="${e(voice)}" aria-label="Nghe Mẹ nói">🔈 Nghe Mẹ nói</button>` : ''}</div></div>`;
   const nextBtn = (label, { ready, action = 'mom-next', lock = '' } = {}) =>
     `<div class="mom-next-row"><button class="mom-next ${ready ? 'ready' : ''}" data-action="${action}" ${ready ? '' : 'disabled'} aria-label="${e(label)}">${e(label)}</button>${!ready && lock ? `<div class="mom-lock">🔒 ${e(lock)}</div>` : ''}</div>`;
   function progressBar() {
     const reached = Math.max(rec(L.unit.id).reached || 0, L.step);
-    return `<nav class="mom-progress" aria-label="Các bước của bài học"><div class="mom-progress-text">Bước ${L.step + 1}/5 – ${MOM_STEPS[L.step].label}</div><ol>${MOM_STEPS.map((s, i) => `<li class="${i < L.step ? 'done' : i === L.step ? 'now' : ''}"><button data-action="mom-goto" data-step="${i}" ${i <= reached && i !== L.step ? '' : 'disabled'} aria-label="Bước ${i + 1}: ${s.label}"><span class="mom-dot">${i < L.step ? '✓' : s.icon}</span><span class="mom-step-label">${s.label}</span></button></li>`).join('')}</ol><div class="mom-bar"><i style="width:${(L.step / 4) * 100}%"></i></div></nav>`;
+    return `<nav class="mom-progress" aria-label="Các bước của bài học"><div class="mom-progress-head"><div class="mom-progress-text">Bước ${L.step + 1}/5 – ${MOM_STEPS[L.step].label}</div>${familyDuo("mom-progress-duo")}</div><ol>${MOM_STEPS.map((s, i) => `<li class="${i < L.step ? 'done' : i === L.step ? 'now' : ''}"><button data-action="mom-goto" data-step="${i}" ${i <= reached && i !== L.step ? '' : 'disabled'} aria-label="Bước ${i + 1}: ${s.label}"><span class="mom-dot">${i < L.step ? '✓' : s.icon}</span><span class="mom-step-label">${s.label}</span></button></li>`).join('')}</ol><div class="mom-bar"><i style="width:${(L.step / 4) * 100}%"></i></div></nav>`;
   }
 
   // ------------------------------------------------------------ hub
@@ -100,7 +106,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, root = () 
   function hub(arg) {
     const p = MOM_PROGRAMS.find(x => x.id === arg) || MOM_PROGRAMS[0];
     return `<section class="mom-hub">
-      <div class="mom-hub-head"><div><span class="eyebrow">HỌC TỪNG BƯỚC · 5 CHẶNG MỖI BÀI</span><h1>Học cùng Mẹ 👩‍👧</h1></div></div>
+      <div class="mom-hub-head"><div><span class="eyebrow">HỌC TỪNG BƯỚC · 5 CHẶNG MỖI BÀI</span><h1>Mẹ dạy Bông và Sữa học 👩‍👧‍👦</h1></div><button class="mom-photo-setup hub-photo-setup" data-action="family-photo-open" aria-label="Thêm hoặc đổi ảnh gia đình">📷 Ảnh gia đình</button></div>
       ${bubble(`Bông ơi, mình học từng chút một thôi con nhé: <b>Mẹ mở bài → học từng từ → mẫu câu → bài tập ứng dụng → tổng kết</b>. Con làm xong bước nào thì nút phát sáng mới mở cho bước sau.`, { voice: 'Bông ơi, mình học từng chút một thôi con nhé.' })}
       ${programCards(p.id)}
       <div class="mom-units">${p.units.map(u => `<article class="mom-unit" style="--pc:${p.colour}"><div class="mom-unit-emoji">${u.emoji}</div><div class="mom-unit-body"><div class="mom-unit-kicker">${e(p.name)} · ${unitLabel(u)}</div><h2>${e(u.title_en)}</h2><p>${e(u.title_vi)} · ${u.words.length} từ · ${u.patterns.length} mẫu câu · ${u.practice.length} bài tập</p>${unitStatus(u)}</div><a class="mom-start" href="#mom-lesson/${u.id}">${rec(u.id).done ? 'Học lại cùng Mẹ 🔁' : rec(u.id).reached ? 'Học tiếp cùng Mẹ 👉' : 'Bắt đầu cùng Mẹ 👉'}</a></article>`).join('')}
@@ -109,7 +115,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, root = () 
   }
   function cardHTML(compact = false, level = '') {
     const all = MOM_PROGRAMS.filter(p => !level || p.id === level || !MOM_PROGRAMS.some(x => x.id === level)).flatMap(p => p.units.map(u => ({ p, u }))), next = all.find(x => !rec(x.u.id).done) || all[0];
-    return `<section class="mom-entry ${compact ? 'compact' : ''}"><div class="mom-entry-art">${characterSVG(MOM_ART, 'Mẹ')}</div><div><span class="eyebrow">MỚI · HỌC TỪNG BƯỚC CÙNG MẸ</span><h2>Học cùng Mẹ 👩‍👧</h2><p>Starters · Movers · Flyers · Everybody Up — mỗi bài 5 chặng: Mẹ mở bài, học từng từ, mẫu câu, làm bài tập ứng dụng, nhận huy hiệu.</p><div class="actions"><a class="primary" href="#mom-lesson/${next.u.id}">${rec(next.u.id).reached ? 'Học tiếp' : 'Bắt đầu'}: ${e(next.p.name)} ${unitLabel(next.u)} 👉</a><a class="secondary" href="#mom/${next.p.id}">Chọn bài</a></div></div></section>`;
+    return `<section class="mom-entry ${compact ? 'compact' : ''}"><div class="mom-entry-art">${familyPhotos ? `<div class="mom-entry-family">${familyPhotos.sticker('mom', 'mom-entry-sticker', 'Mẹ Hiền')}${familyPhotos.sticker('bong', 'mom-entry-sticker', 'Bông')}${familyPhotos.sticker('sua', 'mom-entry-sticker', 'Sữa')}</div>` : characterSVG(MOM_ART, 'Mẹ')}</div><div class="mom-entry-copy"><div class="mom-entry-title"><span class="eyebrow">HỌC TỪNG BƯỚC CÙNG MẸ</span><button class="mom-photo-setup" data-action="family-photo-open" aria-label="Thêm hoặc đổi ảnh Mẹ, Bông và Sữa" title="Thêm ảnh gia đình">📷</button></div><h2>Mẹ dạy Bông và Sữa học 👩‍👧‍👦</h2><p>Starters · Movers · Flyers · Everybody Up — mỗi bài 5 chặng: Mẹ mở bài, học từng từ, mẫu câu, làm bài tập ứng dụng, nhận huy hiệu.</p><div class="actions"><a class="primary" href="#mom-lesson/${next.u.id}">${rec(next.u.id).reached ? 'Học tiếp' : 'Bắt đầu'}: ${e(next.p.name)} ${unitLabel(next.u)} 👉</a><a class="secondary" href="#mom/${next.p.id}">Chọn bài</a></div></div></section>`;
   }
 
   // ------------------------------------------------------------ lesson
@@ -126,7 +132,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, root = () 
     host.querySelector('.mom-stage')?.classList.add('mom-enter');
   }
   function markReached(step) { const r = store()[L.unit.id] = { ...rec(L.unit.id) }; r.reached = Math.max(r.reached || 0, step); r.at = Date.now(); save(); }
-  function goStep(s) { stop(); L.step = s; L.mood = ''; if (s === 1) L.wi = 0; if (s === 2) L.pi = 0; if (s === 3) { const r = rec(L.unit.id); L.qi = !r.done && r.qi > 0 && r.qi < L.unit.practice.length ? r.qi : 0; resetQ(); } markReached(s); render(L.unit.id); window.scrollTo({ top: 0, behavior: 'smooth' }); if (s === 3) autoPlay(); }
+  function goStep(s) { stop(); celebrateFamily(); L.step = s; L.mood = ''; if (s === 1) L.wi = 0; if (s === 2) L.pi = 0; if (s === 3) { const r = rec(L.unit.id); L.qi = !r.done && r.qi > 0 && r.qi < L.unit.practice.length ? r.qi : 0; resetQ(); } markReached(s); render(L.unit.id); window.scrollTo({ top: 0, behavior: 'smooth' }); if (s === 3) autoPlay(); }
 
   // Step 1 — warm-up
   function warmup() {
@@ -213,7 +219,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, root = () 
     }
     const groupHead = grp ? `<div class="mom-group"><span>✏️ ${e(grp)}</span><small>Bài tập ${L.qi + 1}/${P.length}</small></div>` : '';
     return `${bubble(momText, { mood: L.solved ? 'happy' : '', voice: L.solved ? (L.praise || 'Giỏi lắm con yêu!') : L.tries ? q.hint : ask })}
-      <div class="mom-card mom-practice ${L.flash || ''}">${groupHead}<div class="mom-word-count">Câu ${gpos + 1}/${gi.length}<span>${gi.map((i, k) => `<i class="${i < L.qi || (i === L.qi && L.solved) ? 'ok' : i === L.qi ? 'now' : ''}"></i>`).join('')}</span></div>${body}</div>
+      <div class="mom-card mom-practice ${L.flash || ''}">${groupHead}<div class="mom-word-count">Câu ${gpos + 1}/${gi.length}<span>${gi.map((i, k) => `<i class="${i < L.qi || (i === L.qi && L.solved) ? 'ok' : i === L.qi ? 'now' : ''}"></i>`).join('')}</span></div>${body}${familyDuo('mom-practice-duo')}</div>
       ${L.solved ? nextBtn(last ? 'Xem tổng kết 🏆' : (P[L.qi + 1].group || '') !== grp ? `Sang ${P[L.qi + 1].group.split('·')[0].trim()} ➡️` : 'Câu tiếp theo ➡️', { ready: true }) : ''}`;
   }
   function shuffleNot(words) { let s; let guard = 0; do { s = [...words].sort(() => Math.random() - 0.5); } while (s.join(' ') === words.join(' ') && guard++ < 20); return s; }
@@ -225,7 +231,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, root = () 
       if (q.type === 'order') sayEn(q.words.join(' '), null);
       if (q.type === 'spell') sayEn(q.after || q.word, null);
       else if (q.after) sayEn(q.after, null);
-      render(L.unit.id); setTimeout(() => stars(document.querySelector('.mom-practice')), 30);
+      render(L.unit.id); setTimeout(() => { stars(document.querySelector('.mom-practice')); celebrateFamily(); }, 30);
     } else {
       L.tries++; chime(false); L.flash = 'shake'; render(L.unit.id); L.flash = '';
       if (q.type === 'order' || q.type === 'spell') { const at = L.qi, unit = L.unit.id; const n = L.built.length; setTimeout(() => { if (L && L.unit.id === unit && L.qi === at && !L.solved && L.built.length === n) { L.built = []; render(unit); } }, 1100); }
@@ -295,7 +301,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, root = () 
       case 'mom-finish': {
         const first = !rec(u.id).done;
         store()[u.id] = { ...rec(u.id), reached: 4, done: true, stars: 3, at: Date.now() }; save();
-        starRain(); chime(true);
+        starRain(); chime(true); celebrateFamily();
         toast(first ? `🏆 Bông nhận ${u.summary.badge}! Mẹ yêu con!` : '🏆 Ôn bài xong rồi! Giỏi lắm con yêu!');
         try { onComplete({ id: u.id, title: `${L.program.name} Unit ${u.unit} · ${u.title_en}`, first }); } catch {}
         const pid = L.program.id; L = null; setTimeout(() => { location.hash = 'mom/' + pid; }, 1200);

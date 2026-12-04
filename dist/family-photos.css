@@ -1,0 +1,61 @@
+/* Family photo stickers: uploads stay in this browser's local storage. */
+.family-sticker{--sticker-size:72px;position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--sticker-size);height:var(--sticker-size);overflow:visible;isolation:isolate;transform:rotate(-3deg);filter:drop-shadow(0 6px 8px #43305a28)}
+.family-sticker:before{content:"";position:absolute;inset:1px;background:#fff;border:4px solid #fff;border-radius:23px;box-shadow:0 0 0 1px #ddc8ed,0 5px 12px #4b376526;z-index:-1}
+.family-sticker img,.family-photo-placeholder{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);border-radius:19px;object-fit:cover;background:linear-gradient(145deg,#e7f8ff,#fae9f6);z-index:0}
+.family-photo-placeholder{display:flex;align-items:center;justify-content:center;font-size:calc(var(--sticker-size)*.52);line-height:1}
+.family-sticker img{opacity:0;transition:opacity .2s ease}
+.family-sticker.has-photo img{opacity:1}
+.family-sticker.has-photo .family-photo-placeholder{opacity:0}
+.family-sticker>i{position:absolute;right:-5px;top:-7px;font-style:normal;font-size:calc(var(--sticker-size)*.27);filter:drop-shadow(0 2px 2px #fff);z-index:2}
+.family-sticker.heart:before,.family-sticker.heart img,.family-sticker.heart .family-photo-placeholder{clip-path:polygon(50% 94%,42% 87%,9% 54%,2% 40%,3% 24%,12% 12%,26% 8%,39% 13%,50% 25%,61% 13%,74% 8%,88% 12%,97% 24%,98% 40%,91% 54%,58% 87%)}
+.family-sticker.circle:before,.family-sticker.circle img,.family-sticker.circle .family-photo-placeholder{border-radius:50%}
+.family-sticker.star:before,.family-sticker.star img,.family-sticker.star .family-photo-placeholder{clip-path:polygon(50% 0%,62% 32%,98% 36%,71% 59%,79% 96%,50% 76%,21% 96%,29% 59%,2% 36%,38% 32%)}
+.family-sticker.family-mom{transform:rotate(2deg)}
+.family-sticker.family-sua{transform:rotate(4deg)}
+.family-sticker.family-mom:before{box-shadow:0 0 0 1px #f0cb65,0 5px 12px #4b376526}
+.family-sticker.family-bong:before{box-shadow:0 0 0 1px #f4a7cf,0 5px 12px #4b376526}
+.family-sticker.family-sua:before{box-shadow:0 0 0 1px #8bd5cb,0 5px 12px #4b376526}
+.mom-entry{grid-template-columns:130px 1fr}
+.mom-entry-art{display:flex;align-items:center;justify-content:center;min-height:112px}
+.mom-entry-family{display:flex;align-items:center;justify-content:center;gap:2px;padding:8px 5px}
+.mom-entry-sticker{--sticker-size:66px}
+.mom-entry-title,.mom-hub-head,.mom-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mom-entry-title .eyebrow{margin:0}
+.mom-photo-setup{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:40px;padding:0 11px;border:1px solid #dfc8ed;border-radius:13px;background:#fff;color:#624796;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #eee4f4}
+.mom-photo-setup:hover{background:#f7efff;transform:translateY(-1px)}
+.hub-photo-setup{min-height:46px;white-space:nowrap}
+.mom-family-duo{display:flex;align-items:center;justify-content:center;gap:5px;pointer-events:none}
+.mom-family-duo>span:not(.family-sticker){font-size:14px}
+.mom-progress-duo{margin-left:auto}
+.mom-progress-duo .family-sticker{--sticker-size:30px}
+.mom-progress-duo>span:not(.family-sticker){font-size:11px}
+.mom-practice-duo{display:flex;width:max-content;margin:8px 4px 0 auto}
+.mom-practice-duo .family-sticker{--sticker-size:42px}
+.mom-figure-photo{--sticker-size:92px;display:flex;margin:0 auto 5px}
+.mom-figure-photo .family-photo-placeholder{font-size:42px}
+.mom-figure-photo>i{font-size:24px}
+.mom-figure .mom-name{display:block}
+.family-photo-dialog{width:min(760px,calc(100vw - 28px));max-width:none;max-height:min(90vh,800px);padding:0;border:1px solid #ddcde9;border-radius:24px;background:#fff;color:#3e3852;box-shadow:0 24px 80px #30234955}
+.family-photo-dialog::backdrop{background:#21183285;backdrop-filter:blur(4px)}
+.family-photo-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 14px;background:linear-gradient(115deg,#f2f8ff,#fbf0fb);border-bottom:1px solid #eadff0}
+.family-photo-dialog-head span{color:#8c6fa5;font-weight:900;font-size:.8rem;letter-spacing:.12em}
+.family-photo-dialog-head h2{margin:4px 0 0;font-size:1.35rem}
+.family-photo-dialog-head button{width:42px;height:42px;border:1px solid #e6daee;border-radius:14px;background:#fff;font-size:1.2rem;cursor:pointer}
+.family-photo-dialog>p{margin:16px 24px;color:#71677e}
+.family-photo-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 20px}
+.family-photo-slot{display:flex;min-width:0;min-height:205px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px 10px;border:1px solid #e9e1ef;border-radius:18px;background:#fcfaff;text-align:center}
+.family-photo-preview{height:90px;display:flex;align-items:center;justify-content:center}
+.family-photo-large{--sticker-size:76px}
+.family-upload-button,.family-reset-button{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 13px;border:1px solid #dfc8ed;border-radius:12px;background:white;color:#624796;font:inherit;font-size:.9rem;font-weight:800;cursor:pointer}
+.family-upload-button:hover,.family-reset-button:hover{background:#f6edff}
+.family-photo-slot small,.family-photo-note{color:#7d7489;font-size:.82rem}
+.family-photo-note{display:block;margin:16px 24px 20px}
+.mom-photo-confetti{position:fixed;top:-35px;z-index:9999;font-size:22px;pointer-events:none;animation:momPhotoConfetti 1.6s cubic-bezier(.2,.7,.4,1) forwards}
+.family-bounce{animation:familyStickerBounce .72s cubic-bezier(.2,.8,.3,1.3)}
+.future-praise-pop{animation:futurePraisePop .7s ease-out}
+@keyframes momPhotoConfetti{to{transform:translate(var(--fall-x),110vh) rotate(540deg);opacity:0}}
+@keyframes familyStickerBounce{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.16)}65%{transform:translateY(2px) scale(.96)}}
+@keyframes futurePraisePop{0%{box-shadow:0 0 0 0 #ffd95b00}35%{box-shadow:0 0 0 10px #ffd95b75;transform:scale(1.015)}100%{box-shadow:0 0 0 0 #ffd95b00;transform:scale(1)}}
+@media(max-width:700px){.mom-entry{grid-template-columns:82px 1fr;gap:10px;padding:13px}.mom-entry-art{min-height:80px}.mom-entry-family{flex-wrap:wrap;gap:0;padding:3px}.mom-entry-sticker{--sticker-size:44px}.mom-entry-title{gap:6px}.mom-entry h2{font-size:1.12rem}.mom-entry p{font-size:.88rem}.mom-photo-setup{min-width:38px;min-height:36px}.hub-photo-setup{font-size:.88rem;padding:0 9px}.mom-progress-duo .family-sticker{--sticker-size:24px}.mom-practice-duo{right:7px;top:7px}.mom-practice-duo .family-sticker{--sticker-size:32px}.mom-figure-photo{--sticker-size:62px}.mom-figure-photo>i{font-size:17px}.family-photo-dialog-head{padding:15px}.family-photo-dialog>p{margin:13px 15px}.family-photo-slots{gap:7px;padding:0 10px}.family-photo-slot{min-height:172px;padding:10px 5px}.family-photo-preview{height:72px}.family-photo-large{--sticker-size:62px}.family-photo-note{margin:13px 15px 16px}}
+@media(max-width:390px){.mom-entry{grid-template-columns:1fr}.mom-entry-art{min-height:55px}.mom-entry-family{gap:8px}.mom-entry-sticker{--sticker-size:48px}.mom-progress-text{font-size:.9rem}.family-photo-slots{grid-template-columns:1fr}.family-photo-slot{min-height:112px;display:grid;grid-template-columns:70px 1fr auto;justify-items:start;text-align:left}.family-photo-preview{grid-row:span 2;height:72px}.family-photo-slot>b{align-self:end}.family-upload-button,.family-reset-button{grid-column:2/4}}
+@media(prefers-reduced-motion:reduce){.family-bounce,.future-praise-pop,.mom-photo-confetti{animation:none!important}}
