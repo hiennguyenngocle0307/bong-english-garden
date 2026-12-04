@@ -24,13 +24,18 @@ const art = {
   island: `<ellipse cx="60" cy="88" rx="56" ry="12" fill="#ffe7a8"/><ellipse cx="60" cy="88" rx="56" ry="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M58 86c2-22 6-40 14-56" stroke="#9a6b45" stroke-width="6" fill="none"/><path d="M72 30c-14-8-30-4-36 4 12-2 24 0 36-4Zm0 0c4-14 18-20 30-16-12 2-22 8-30 16Zm0 0c14 0 24 8 26 18-8-8-18-14-26-18Zm0 0c-10 6-16 16-16 26 4-10 10-20 16-26Z" fill="#5cbf6f"/><rect x="24" y="68" width="22" height="16" rx="2" fill="#ff8fa3"/><path d="M35 68v16" stroke="#fff" stroke-width="2"/>`,
 };
 
-const ground = `<svg class="whub-ground" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="whub-sea" x2="0" y2="1"><stop stop-color="#9fe0ff"/><stop offset="1" stop-color="#6ec6ee"/></linearGradient><linearGradient id="whub-land" x2="0" y2="1"><stop stop-color="#c6f2b4"/><stop offset="1" stop-color="#99db8a"/></linearGradient><radialGradient id="whub-glow"><stop stop-color="#fff9c4"/><stop offset="1" stop-color="#fff9c400"/></radialGradient></defs>
+const ground = `<svg class="whub-ground" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="whub-sea" x2="0" y2="1"><stop stop-color="#9fe5ff"/><stop offset=".52" stop-color="#72ceef"/><stop offset="1" stop-color="#48addc"/></linearGradient><linearGradient id="whub-land" x2="0" y2="1"><stop stop-color="#d2f8b7"/><stop offset=".55" stop-color="#b0e99b"/><stop offset="1" stop-color="#91d982"/></linearGradient><linearGradient id="whub-cliff" x2="0" y2="1"><stop stop-color="#9cbf72"/><stop offset=".5" stop-color="#78a85d"/><stop offset="1" stop-color="#678f58"/></linearGradient><radialGradient id="whub-glow"><stop stop-color="#fff9c4"/><stop offset="1" stop-color="#fff9c400"/></radialGradient><filter id="whub-land-shadow" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="15"/><feOffset dy="19"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="whub-soft-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   <rect width="1600" height="900" fill="url(#whub-sea)"/>
   <g fill="#fff" opacity=".45">${[[140, 820], [520, 860], [980, 830], [1180, 120], [1500, 420], [90, 300]].map(([x, y]) => `<path d="M${x} ${y}q15-10 30 0t30 0" stroke="#fff" stroke-width="5" fill="none"/>`).join("")}</g>
-  <path d="M120 230C150 110 340 60 520 90S820 40 1000 70 1360 60 1420 170 1360 400 1300 470 1420 640 1290 760 980 820 760 800 420 860 250 800 60 640 90 480 90 330 120 230Z" fill="url(#whub-land)" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M120 230C150 110 340 60 520 90S820 40 1000 70 1360 60 1420 170 1360 400 1300 470 1420 640 1290 760 980 820 760 800 420 860 250 800 60 640 90 480 90 330 120 230Z" transform="translate(0 20)" fill="url(#whub-cliff)" stroke="#fff" stroke-width="18" stroke-linejoin="round" filter="url(#whub-land-shadow)"/>
+  <path d="M120 230C150 110 340 60 520 90S820 40 1000 70 1360 60 1420 170 1360 400 1300 470 1420 640 1290 760 980 820 760 800 420 860 250 800 60 640 90 480 90 330 120 230Z" fill="url(#whub-land)" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M139 236C172 130 345 83 520 108S820 64 1002 88 1340 79 1399 180 1345 397 1281 472 1399 633 1279 738 976 796 762 777 428 834 263 779 82 635 111 482 106 340 139 236Z" fill="none" stroke="#f5e3b2" stroke-width="10" opacity=".92"/>
   <path d="M1330 690c60-30 200-20 240 30s-30 120-130 120-170-30-170-80 20-50 60-70Z" fill="#c6f2b4" stroke="#fff" stroke-width="10"/>
   <circle cx="784" cy="450" r="190" fill="url(#whub-glow)"/>
-  <g fill="none" stroke="#f3e2c4" stroke-width="30" stroke-linecap="round">
+  <g fill="none" stroke="#67985b" stroke-width="42" stroke-linecap="round" opacity=".2" transform="translate(0 8)">
+    <path d="M784 450Q800 300 816 160"/><path d="M784 450Q560 360 310 220"/><path d="M784 450Q640 400 530 330"/><path d="M784 450Q520 520 270 570"/><path d="M784 450Q700 620 610 720"/><path d="M784 450Q1050 330 1265 210"/><path d="M784 450Q980 470 1185 520"/>
+  </g>
+  <g fill="none" stroke="#f3e2c4" stroke-width="34" stroke-linecap="round" filter="url(#whub-soft-shadow)">
     <path d="M784 450Q800 300 816 160"/><path d="M784 450Q560 360 310 220"/><path d="M784 450Q640 400 530 330"/><path d="M784 450Q520 520 270 570"/><path d="M784 450Q700 620 610 720"/><path d="M784 450Q1050 330 1265 210"/><path d="M784 450Q980 470 1185 520"/>
   </g>
   <g fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="18 16">
@@ -38,15 +43,18 @@ const ground = `<svg class="whub-ground" viewBox="0 0 1600 900" preserveAspectRa
   </g>
   <path d="M1210 560Q1300 680 1380 700" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
   <text x="1290" y="650" font-size="44">⛵</text>
+  <g fill="#70cce2" opacity=".95"><ellipse cx="1110" cy="614" rx="56" ry="24"/><ellipse cx="1110" cy="610" rx="43" ry="13" fill="#b7edec"/><ellipse cx="390" cy="700" rx="44" ry="18"/><ellipse cx="390" cy="697" rx="32" ry="10" fill="#c9f1df"/></g>
+  <g fill="none" stroke="#fff" stroke-width="4" opacity=".45"><path d="M1080 611q28-13 56 0t56 0M360 698q22-10 44 0t44 0"/></g>
   <g>${[[300, 420], [430, 120], [660, 200], [980, 230], [1100, 700], [470, 650], [1360, 360], [900, 760], [180, 720]].map(([x, y]) => `<rect x="${x - 6}" y="${y}" width="12" height="28" fill="#9a6b45"/><circle cx="${x}" cy="${y - 8}" r="26" fill="#5cbf6f"/>`).join("")}</g>
   <g>${[[560, 560], [1000, 380], [700, 120], [260, 360], [1150, 280], [880, 640]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="8" fill="${["#ff8fa3", "#ffd36e", "#fff", "#c77dff"][i % 4]}"/><circle cx="${x + 18}" cy="${y + 6}" r="8" fill="${["#ffd36e", "#fff", "#ff8fa3", "#ffb347"][i % 4]}"/>`).join("")}</g>
   <g fill="#fff" opacity=".9"><ellipse cx="1080" cy="60" rx="70" ry="22"/><ellipse cx="1120" cy="46" rx="40" ry="24"/><ellipse cx="300" cy="40" rx="60" ry="18"/></g>
 </svg>`;
 
-export function worldMapHTML({ escapeHTML: e = (s) => s, badges = {}, here = "", compact = false } = {}) {
+export function worldMapHTML({ escapeHTML: e = (s) => s, badges = {}, here = "", compact = false, familyPhotos } = {}) {
   const buttons = worldDistricts.map((d) => {
     const badge = badges[d.id];
     return `<a class="whub-place ${d.star ? "star" : ""} ${here === d.id ? "here" : ""}" href="${d.href}" style="left:${d.x}%;top:${d.y}%" aria-label="${e(d.en)} · ${e(d.vi)}"><svg viewBox="0 -10 120 110" aria-hidden="true">${art[d.art]}</svg>${here === d.id ? `<i class="whub-pin" aria-hidden="true">📍</i>` : ""}${badge ? `<em>${e(badge)}</em>` : ""}<b>${e(d.en)}</b><small>${e(d.vi)}</small><span class="whub-tip">${e(d.note)}</span></a>`;
   }).join("");
-  return `<section class="whub ${compact ? "compact" : ""}" aria-label="Bản đồ thế giới của Bông"><div class="whub-head"><div><span>🗺️ BẢN ĐỒ THẾ GIỚI CỦA BÔNG</span><h2>Bông's World</h2><p>Chạm vào một vùng đất để vào chơi. Sunny Hill ở giữa, mọi con đường đều dẫn về nhà.</p></div>${compact ? `<a class="primary" href="#play">Mở bản đồ lớn</a>` : ""}</div><div class="whub-map">${ground}${buttons}</div></section>`;
+  const family = familyPhotos ? `<aside class="whub-family" aria-label="Gia đình của Bông cùng khám phá"><span>ĐỘI THÁM HIỂM NHÀ MÌNH</span><div>${["mom", "dad", "bong", "sua"].map((id) => familyPhotos.sticker(id, "whub-family-photo", ({ mom: "Mẹ Hiền", dad: "Ba Thắng", bong: "Bông", sua: "Sữa" })[id])).join("")}</div><button data-action="family-photo-open" aria-label="Quản lý ảnh gia đình" title="Quản lý ảnh gia đình">📷</button></aside>` : "";
+  return `<section class="whub ${compact ? "compact" : ""}" aria-label="Bản đồ thế giới của Bông"><div class="whub-head"><div><span>🗺️ BẢN ĐỒ THẾ GIỚI CỦA BÔNG</span><h2>Bông's World <i aria-hidden="true">✦</i></h2><p>Chọn một nơi để khám phá. Đường cầu vồng sẽ dẫn con tới những thế giới mới.</p></div><div class="whub-head-side">${family}${compact ? `<a class="primary" href="#play">Mở bản đồ lớn ↗</a>` : `<span class="whub-hint">🌈 9 nơi chờ Bông khám phá</span>`}</div></div><div class="whub-map">${ground}<div class="whub-map-ribbon" aria-hidden="true">BÔNG'S HAPPY WORLD</div>${buttons}</div></section>`;
 }
