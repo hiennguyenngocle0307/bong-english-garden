@@ -1,8 +1,8 @@
 const STORAGE_KEY = "bong-family-photos-v1";
 const PEOPLE = {
-  mom: { name: "Mẹ Hiền", emoji: "👩🏻", src: "assets/images/me.png", shape: "heart" },
-  bong: { name: "Bông", emoji: "🌸", src: "assets/images/bong.png", shape: "circle" },
-  sua: { name: "Sữa", emoji: "🧸", src: "assets/images/sua.png", shape: "star" },
+  mom: { name: "Mẹ Hiền", emoji: "👩🏻", src: "assets/family-stickers/mom.webp", shape: "heart" },
+  bong: { name: "Bông", emoji: "🌸", src: "assets/family-stickers/bong.webp", shape: "circle" },
+  sua: { name: "Sữa", emoji: "🧸", src: "assets/family-stickers/sua.webp", shape: "star" },
 };
 
 function escapeAttr(value) {
@@ -24,7 +24,7 @@ export function createFamilyPhotos({ toast = () => {} } = {}) {
     const p = PEOPLE[person];
     if (!p) return "";
     const hasUpload = !!photos[person];
-    return `<span class="family-sticker family-${person} ${p.shape} ${escapeAttr(className)} ${hasUpload ? "has-photo" : ""}" data-family-sticker="${person}" role="img" aria-label="${escapeAttr(label || p.name)}"><span class="family-photo-placeholder" aria-hidden="true">${p.emoji}</span><img class="family-photo" src="${escapeAttr(source(person))}" alt="${escapeAttr(label || p.name)}" data-person="${person}" loading="lazy"><i aria-hidden="true">${person === "mom" ? "💛" : "✨"}</i></span>`;
+    return `<span class="family-sticker family-${person} ${p.shape} ${escapeAttr(className)} ${hasUpload ? "has-photo" : ""} ${hasUpload ? "" : "source-sticker"}" data-family-sticker="${person}" role="img" aria-label="${escapeAttr(label || p.name)}"><span class="family-photo-placeholder" aria-hidden="true">${p.emoji}</span><img class="family-photo" src="${escapeAttr(source(person))}" alt="${escapeAttr(label || p.name)}" data-person="${person}" loading="lazy"><i aria-hidden="true">${person === "mom" ? "💛" : "✨"}</i></span>`;
   }
 
   function persist() {
@@ -39,6 +39,7 @@ export function createFamilyPhotos({ toast = () => {} } = {}) {
       if (next && img.getAttribute("src") !== next) {
         img.src = next;
         img.closest(".family-sticker")?.classList.toggle("has-photo", !!photos[person]);
+        img.closest(".family-sticker")?.classList.toggle("source-sticker", !photos[person]);
       }
     }
   }

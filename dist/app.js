@@ -28,7 +28,7 @@ import { createShadowing } from './shadowing.js';
 import { createExamController } from './exam.js?v=kids-levels-20261130-r1';
 import { createKidProfile } from './kid-profile.js?v=fairy-storybook-20261204-r1';
 import { createMomLessons } from './mom-lessons.js?v=family-stickers-20261204-r3';
-import { createFamilyPhotos } from './family-photos.js?v=fashion-map-20261204-r1';
+import { createFamilyPhotos } from './family-photos.js?v=family-stickers-20261204-r2';
 
 const $=s=>document.querySelector(s);
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
