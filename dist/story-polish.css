@@ -397,3 +397,8 @@
 .story-companion-art{overflow:hidden;background:linear-gradient(145deg,#fffdf8,#f6efff 70%,#e6f7f5)}
 .story-companion-art>svg.story-3d-buddy{display:block;width:100%;height:100%;border-radius:inherit;filter:drop-shadow(0 7px 5px #49375b24)}
 .story-followers svg.story-3d-buddy,.fairy-stop-avatar svg.story-3d-buddy{border-radius:50%;background:#fff8}
+/* Carry the new illustrated story pages through the story cards and journey map. */
+.story-book>img.story-card-cover{display:block;width:100%;aspect-ratio:1.9;object-fit:cover;object-position:center 42%}
+.fairy-stop-art>img.fairy-stop-landscape{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 42%}
+.story-mission-card>img.story-mission-cover{display:block;width:100%;height:clamp(145px,22vh,250px);flex:none;object-fit:cover;object-position:center 42%;border-radius:15px;box-shadow:0 5px 14px #49375b20}
+@media(max-width:780px){.story-mission-card>img.story-mission-cover{display:none}}
