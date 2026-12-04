@@ -84,13 +84,56 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
 
   // ------------------------------------------------------------ pieces
   const familyDuo = (className = '') => familyPhotos ? `<div class="mom-family-duo ${className}" aria-label="Bông và Sữa cổ vũ">${familyPhotos.sticker('bong', 'mom-child-sticker', 'Bông')}<span>💞</span>${familyPhotos.sticker('sua', 'mom-child-sticker', 'Sữa')}</div>` : '';
+  const allMomUnits = MOM_PROGRAMS.flatMap(program => program.units.map(unit => ({ program, unit })));
+  const stickerPeople = ['bong', 'sua', 'mom'];
+  const personNames = { bong: 'Bông', sua: 'Sữa', mom: 'Mẹ Hiền' };
+  const personEmojis = { bong: '🌸', sua: '🧸', mom: '💛' };
+  function stickerMember(unit) {
+    const saved = rec(unit.id).familySticker;
+    if (stickerPeople.includes(saved)) return saved;
+    const index = allMomUnits.findIndex(item => item.unit.id === unit.id);
+    return stickerPeople[(Math.max(index, 0)) % stickerPeople.length];
+  }
+  function stickerArt(person, className = '') {
+    return familyPhotos ? familyPhotos.sticker(person, className, personNames[person]) : `<span class="mom-collectible-fallback ${className}" aria-label="${personNames[person]}">${personEmojis[person]}</span>`;
+  }
+  function levelHint(program) {
+    return ({
+      starters: 'Starters · Nhìn tranh, nghe Mẹ đọc rồi thử một từ hoặc câu ngắn. Nếu khó, mở gợi ý và làm chậm từng bước.',
+      movers: 'Movers · Tìm từ khóa trong câu. Mẹ đọc mẫu, con ghép từng phần rồi đọc lại cả câu.',
+      flyers: 'Flyers · Chia câu dài thành cụm nhỏ, tìm chủ ngữ và động từ. Con có thể xin Mẹ gợi ý trước khi thử lại.',
+      everybody: 'Everybody Up · Ôn từ quen thuộc rồi dùng câu mẫu trong tình huống mới. Bông thử nói cả câu nhé.',
+    })[program.id] || 'Mình làm từng bước. Mẹ sẽ gợi ý thêm nếu con cần.';
+  }
+  function levelCard(program) {
+    const done = program.units.filter(unit => rec(unit.id).done).length;
+    const total = program.units.length;
+    const percent = total ? Math.round(done / total * 100) : 0;
+    const next = program.units.find(unit => !rec(unit.id).done);
+    const isComplete = done === total;
+    return `<article class="mom-level-card ${isComplete ? 'complete' : ''}" style="--pc:${program.colour}"><div class="mom-level-emblem">${isComplete ? '🏆' : program.emoji}</div><div class="mom-level-copy"><span>${e(program.name)} · ${e(program.note)}</span><b>${isComplete ? 'Cấp độ đã hoàn thành!' : `Sticker ${done}/${total}`}</b><small>${e(isComplete ? 'Bông đã mở huy hiệu cấp độ và bộ 3 sticker gia đình.' : `Còn ${total - done} bài để mở huy hiệu ${program.name} cùng bộ sticker thưởng. ${levelHint(program)}`)}</small><div class="mom-level-track"><i style="width:${percent}%"></i></div></div><a href="#mom/${program.id}" aria-label="Mở cấp độ ${e(program.name)}">${isComplete ? 'Xem lại' : 'Khám phá'} →</a></article>`;
+  }
+  function stickerAlbum() {
+    const lessons = allMomUnits.filter(({ unit }) => rec(unit.id).done).map(({ program, unit }) => ({ kind: 'lesson', program, unit, person: stickerMember(unit) }));
+    const completedLevels = MOM_PROGRAMS.filter(program => program.units.length && program.units.every(unit => rec(unit.id).done));
+    const levelRewards = completedLevels.flatMap(program => stickerPeople.map(person => ({ kind: 'level', program, person })));
+    const earned = [...lessons, ...levelRewards];
+    const counts = Object.fromEntries(stickerPeople.map(person => [person, earned.filter(sticker => sticker.person === person).length]));
+    return `<section class="mom-sticker-album" aria-label="Bộ sưu tập sticker gia đình"><header><div><span>💌 NHẬT KÝ NHỎ CỦA GIA ĐÌNH</span><h2>Bộ sưu tập sticker</h2><p>Mỗi bài hoàn thành tặng 1 sticker; hoàn tất cả cấp độ nhận thêm bộ 3 sticker gia đình.</p><div class="mom-sticker-family-counts"><span>🌸 Bông <b>${counts.bong}</b></span><span>🧸 Sữa <b>${counts.sua}</b></span><span>💛 Mẹ <b>${counts.mom}</b></span></div></div><b class="mom-sticker-count">${earned.length} <small>sticker</small> ✨</b></header>${earned.length ? `<div class="mom-sticker-grid">${earned.map(({ kind, program, unit, person }) => `<article class="mom-earned-sticker ${kind === 'level' ? 'level-reward' : ''}">${stickerArt(person, 'mom-collectible-sticker')}<b>${e(personNames[person])}</b><small>${e(program.name)} · ${kind === 'level' ? 'Thưởng hoàn tất cấp độ' : unitLabel(unit)}</small><span>${kind === 'level' ? `Cùng Mẹ chinh phục ${e(program.name)}!` : e(unit.title_vi)}</span></article>`).join('')}</div>` : `<div class="mom-sticker-empty">${stickerArt('bong', 'mom-empty-sticker')}<p>Sticker đầu tiên đang chờ Bông! Hoàn thành một bài rồi cùng Mẹ mở món quà nhé 🌟</p></div>`}</section>`;
+  }
+  function familyStoryCard() {
+    return `<div class="mom-family-story"><div class="mom-story-stickers">${stickerArt('mom', 'mom-story-sticker')}${stickerArt('bong', 'mom-story-sticker')}${stickerArt('sua', 'mom-story-sticker')}</div><div><span>CHUYỆN NHÀ MÌNH</span><b>Mẹ, Bông và Sữa cùng khám phá</b><small>Nhìn sticker gia đình, nghe câu chuyện của bài học rồi chọn một việc con muốn thử.</small></div><span class="mom-story-sparkle" aria-hidden="true">✨</span></div>`;
+  }
+  function levelPrompt() {
+    return `<aside class="mom-level-prompt"><span>${L.program.emoji}</span><div><b>Gợi ý của Mẹ · ${e(L.program.name)}</b><small>${e(levelHint(L.program))}</small></div>${stickerArt('mom', 'mom-prompt-sticker')}</aside>`;
+  }
   const momFigure = (mood = '') => `<div class="mom-figure ${mood}" aria-hidden="true">${familyPhotos?.get('mom') ? familyPhotos.sticker('mom', 'mom-figure-photo', 'Mẹ Hiền') : characterSVG(MOM_ART, 'Mẹ', { mood: mood === 'happy' ? 'happy' : '' })}<span class="mom-name">Mẹ Hiền</span></div>`;
   const bubble = (html, { mood = '', voice = '' } = {}) => `<div class="mom-talk">${momFigure(mood)}<div class="mom-bubble" role="status"><div class="mom-bubble-text">${html}</div>${voice && hasViVoice() ? `<button class="mom-voice" data-action="mom-voice" data-text="${e(voice)}" aria-label="Nghe Mẹ nói">🔈 Nghe Mẹ nói</button>` : ''}</div></div>`;
   const nextBtn = (label, { ready, action = 'mom-next', lock = '' } = {}) =>
     `<div class="mom-next-row"><button class="mom-next ${ready ? 'ready' : ''}" data-action="${action}" ${ready ? '' : 'disabled'} aria-label="${e(label)}">${e(label)}</button>${!ready && lock ? `<div class="mom-lock">🔒 ${e(lock)}</div>` : ''}</div>`;
   function progressBar() {
     const reached = Math.max(rec(L.unit.id).reached || 0, L.step);
-    return `<nav class="mom-progress" aria-label="Các bước của bài học"><div class="mom-progress-head"><div class="mom-progress-text">Bước ${L.step + 1}/5 – ${MOM_STEPS[L.step].label}</div>${familyDuo("mom-progress-duo")}</div><ol>${MOM_STEPS.map((s, i) => `<li class="${i < L.step ? 'done' : i === L.step ? 'now' : ''}"><button data-action="mom-goto" data-step="${i}" ${i <= reached && i !== L.step ? '' : 'disabled'} aria-label="Bước ${i + 1}: ${s.label}"><span class="mom-dot">${i < L.step ? '✓' : s.icon}</span><span class="mom-step-label">${s.label}</span></button></li>`).join('')}</ol><div class="mom-bar"><i style="width:${(L.step / 4) * 100}%"></i></div></nav>`;
+    return `<nav class="mom-progress" aria-label="Các bước của bài học"><div class="mom-progress-head"><div class="mom-progress-text">Bước ${L.step + 1}/5 – ${MOM_STEPS[L.step].label}</div>${familyDuo("mom-progress-duo")}</div><ol>${MOM_STEPS.map((s, i) => `<li class="${i < L.step ? 'done' : i === L.step ? 'now' : ''}"><button data-action="mom-goto" data-step="${i}" ${i <= reached && i !== L.step ? '' : 'disabled'} aria-label="Bước ${i + 1}: ${s.label}"><span class="mom-dot">${i < L.step ? '✓' : s.icon}</span><span class="mom-step-label">${s.label}</span></button></li>`).join('')}</ol><div class="mom-bar"><i style="width:${(L.step / 4) * 100}%"></i></div></nav>${levelPrompt()}`;
   }
 
   // ------------------------------------------------------------ hub
@@ -108,14 +151,19 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
     return `<section class="mom-hub">
       <div class="mom-hub-head"><div><span class="eyebrow">HỌC TỪNG BƯỚC · 5 CHẶNG MỖI BÀI</span><h1>Mẹ dạy Bông và Sữa học 👩‍👧‍👦</h1></div><button class="mom-photo-setup hub-photo-setup" data-action="family-photo-open" aria-label="Thêm hoặc đổi ảnh gia đình">📷 Ảnh gia đình</button></div>
       ${bubble(`Bông ơi, mình học từng chút một thôi con nhé: <b>Mẹ mở bài → học từng từ → mẫu câu → bài tập ứng dụng → tổng kết</b>. Con làm xong bước nào thì nút phát sáng mới mở cho bước sau.`, { voice: 'Bông ơi, mình học từng chút một thôi con nhé.' })}
+      <section class="mom-level-path"><header><div><span>🌱 TỪNG BƯỚC LÊN CẤP</span><h2>Hành trình học và nhận quà</h2><p>Con tự chọn cấp độ. Hoàn thành bài để sưu tập sticker; xong tất cả bài trong một cấp sẽ nhận huy hiệu của cấp đó.</p></div>${stickerArt('bong', 'mom-path-sticker')}</header><div class="mom-level-grid">${MOM_PROGRAMS.map(levelCard).join('')}</div></section>
+      ${stickerAlbum()}
       ${programCards(p.id)}
-      <div class="mom-units">${p.units.map(u => `<article class="mom-unit" style="--pc:${p.colour}"><div class="mom-unit-emoji">${u.emoji}</div><div class="mom-unit-body"><div class="mom-unit-kicker">${e(p.name)} · ${unitLabel(u)}</div><h2>${e(u.title_en)}</h2><p>${e(u.title_vi)} · ${u.words.length} từ · ${u.patterns.length} mẫu câu · ${u.practice.length} bài tập</p>${unitStatus(u)}</div><a class="mom-start" href="#mom-lesson/${u.id}">${rec(u.id).done ? 'Học lại cùng Mẹ 🔁' : rec(u.id).reached ? 'Học tiếp cùng Mẹ 👉' : 'Bắt đầu cùng Mẹ 👉'}</a></article>`).join('')}
+      <div class="mom-units">${p.units.map(u => `<article class="mom-unit" style="--pc:${p.colour}"><div class="mom-unit-emoji">${u.emoji}</div><div class="mom-unit-body"><div class="mom-unit-kicker">${e(p.name)} · ${unitLabel(u)}</div><h2>${e(u.title_en)}</h2><p>${e(u.title_vi)} · ${u.words.length} từ · ${u.patterns.length} mẫu câu · ${u.practice.length} bài tập</p>${unitStatus(u)}${rec(u.id).done ? `<div class="mom-unit-sticker">Đã sưu tập: ${e(personNames[stickerMember(u)])} ${personEmojis[stickerMember(u)]}</div>` : ''}</div><a class="mom-start" href="#mom-lesson/${u.id}">${rec(u.id).done ? 'Học lại cùng Mẹ 🔁' : rec(u.id).reached ? 'Học tiếp cùng Mẹ 👉' : 'Bắt đầu cùng Mẹ 👉'}</a></article>`).join('')}
         <article class="mom-unit soon" style="--pc:${p.colour}"><div class="mom-unit-emoji">📚</div><div class="mom-unit-body"><div class="mom-unit-kicker">${e(p.name)} · ${e(p.soon || `Unit ${p.units.length + 1} trở đi`)}</div><h2>Mẹ đang soạn tiếp</h2><p>Các bài sau sẽ được thêm theo đúng cấu trúc 5 bước này.</p></div></article>
       </div></section>`;
   }
   function cardHTML(compact = false, level = '') {
     const all = MOM_PROGRAMS.filter(p => !level || p.id === level || !MOM_PROGRAMS.some(x => x.id === level)).flatMap(p => p.units.map(u => ({ p, u }))), next = all.find(x => !rec(x.u.id).done) || all[0];
-    return `<section class="mom-entry ${compact ? 'compact' : ''}"><div class="mom-entry-art">${familyPhotos ? `<div class="mom-entry-family">${familyPhotos.sticker('mom', 'mom-entry-sticker', 'Mẹ Hiền')}${familyPhotos.sticker('bong', 'mom-entry-sticker', 'Bông')}${familyPhotos.sticker('sua', 'mom-entry-sticker', 'Sữa')}</div>` : characterSVG(MOM_ART, 'Mẹ')}</div><div class="mom-entry-copy"><div class="mom-entry-title"><span class="eyebrow">HỌC TỪNG BƯỚC CÙNG MẸ</span><button class="mom-photo-setup" data-action="family-photo-open" aria-label="Thêm hoặc đổi ảnh Mẹ, Bông và Sữa" title="Thêm ảnh gia đình">📷</button></div><h2>Mẹ dạy Bông và Sữa học 👩‍👧‍👦</h2><p>Starters · Movers · Flyers · Everybody Up — mỗi bài 5 chặng: Mẹ mở bài, học từng từ, mẫu câu, làm bài tập ứng dụng, nhận huy hiệu.</p><div class="actions"><a class="primary" href="#mom-lesson/${next.u.id}">${rec(next.u.id).reached ? 'Học tiếp' : 'Bắt đầu'}: ${e(next.p.name)} ${unitLabel(next.u)} 👉</a><a class="secondary" href="#mom/${next.p.id}">Chọn bài</a></div></div></section>`;
+    const collectedLessons = allMomUnits.filter(({ unit }) => rec(unit.id).done).length;
+    const collectedLevelSets = MOM_PROGRAMS.filter(program => program.units.length && program.units.every(unit => rec(unit.id).done)).length * stickerPeople.length;
+    const collected = collectedLessons + collectedLevelSets;
+    return `<section class="mom-entry ${compact ? 'compact' : ''}"><div class="mom-entry-art">${familyPhotos ? `<div class="mom-entry-family">${familyPhotos.sticker('mom', 'mom-entry-sticker', 'Mẹ Hiền')}${familyPhotos.sticker('bong', 'mom-entry-sticker', 'Bông')}${familyPhotos.sticker('sua', 'mom-entry-sticker', 'Sữa')}</div>` : characterSVG(MOM_ART, 'Mẹ')}</div><div class="mom-entry-copy"><div class="mom-entry-title"><span class="eyebrow">HỌC TỪNG BƯỚC CÙNG MẸ</span><button class="mom-photo-setup" data-action="family-photo-open" aria-label="Thêm hoặc đổi ảnh gia đình" title="Thêm ảnh gia đình">📷</button></div><h2>Mẹ dạy Bông và Sữa học 👩‍👧‍👦</h2><p>Starters · Movers · Flyers · Everybody Up — học từng bước cùng ảnh gia đình. Hoàn thành một bài nhận 1 sticker và 3 sao; hoàn tất cấp độ nhận huy hiệu. Bông đã sưu tập ${collected} sticker.</p><div class="actions"><a class="primary" href="#mom-lesson/${next.u.id}">${rec(next.u.id).reached ? 'Học tiếp' : 'Bắt đầu'}: ${e(next.p.name)} ${unitLabel(next.u)} 👉</a><a class="secondary" href="#mom/${next.p.id}">Chọn bài</a></div></div></section>`;
   }
 
   // ------------------------------------------------------------ lesson
@@ -138,7 +186,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
   function warmup() {
     const w = L.unit.warmup;
     return `${bubble(w.mom.map(t => `<p>${e(t)}</p>`).join(''), { voice: w.mom.join(' ') })}
-      <div class="mom-card mom-warm"><div class="mom-scene">${w.scene.map((s, i) => `<span style="animation-delay:${i * 0.15}s">${s}</span>`).join('')}</div><h3>Hôm nay Bông sẽ học:</h3><ul>${w.goals.map(g => `<li>${e(g)}</li>`).join('')}</ul><small class="mom-source">Nguồn bài: ${e(L.unit.source)}</small></div>
+      <div class="mom-card mom-warm">${familyStoryCard()}<div class="mom-scene">${w.scene.map((s, i) => `<span style="animation-delay:${i * 0.15}s">${s}</span>`).join('')}</div><h3>Hôm nay Bông sẽ học:</h3><ul>${w.goals.map(g => `<li>${e(g)}</li>`).join('')}</ul><small class="mom-source">Nguồn bài: ${e(L.unit.source)}</small></div>
       ${nextBtn('Bắt đầu cùng Mẹ 👉', { ready: true })}`;
   }
 
@@ -243,10 +291,10 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
   function summary() {
     const u = L.unit, r = rec(u.id);
     return `${bubble(`<p>${e(u.summary.mom)}</p>`, { mood: 'happy', voice: u.summary.mom })}
-      <div class="mom-card mom-summary"><div class="mom-medal"><span>🏅</span><b>${e(u.summary.badge)}</b><small>${'⭐'.repeat(3)}</small></div>
+      <div class="mom-card mom-summary">${familyStoryCard()}<div class="mom-medal"><span>🏅</span><b>${e(u.summary.badge)}</b><small>${'⭐'.repeat(3)}</small></div>
         <h3>Từ vựng vừa học</h3><div class="mom-sum-words">${u.words.map((w, i) => `<button class="mom-sum-word" data-action="mom-sum-word" data-i="${i}"><span>${w.emoji}</span><b>${e(w.en)}</b><small>${w.ipa ? e(w.ipa) + ' · ' : ''}${e(w.vi)}</small></button>`).join('')}</div>
         <h3>Mẫu câu vừa học</h3><div class="mom-sum-pats">${u.patterns.map((p, pi) => `<div class="mom-sum-pat"><div class="mom-sum-pat-t">${e(p.title)}</div>${p.rows.map(row => `<div class="mom-line small">${row.parts.map(x => typeof x === 'object' ? `<span class="mom-slot filled">${e(x.same !== undefined ? '(như trên)' : x.slot.filter(c => c.ok !== false).map(c => c.w).join(' / '))}</span>` : /^[.?!,]+$/.test(x) ? `<span class="mom-punct">${e(x)}</span>` : `<span class="mom-fixed">${e(x)}</span>`).join(' ')}</div>`).join('')}${p.examples.map((x, k) => `<button class="mom-example" data-action="mom-sum-example" data-p="${pi}" data-k="${k}">🔊 <span>${e(x.en)}</span><small>${e(x.vi)}</small></button>`).join('')}</div>`).join('')}</div>
-        ${r.done ? '<div class="mom-done-note">✅ Bông đã hoàn thành bài này rồi — học lại để nhớ lâu hơn nhé!</div>' : ''}
+        ${r.done ? `<div class="mom-sticker-reward collected">${stickerArt(stickerMember(u), 'mom-reward-preview')}<div><b>Sticker đã thuộc về Bông!</b><small>Sticker ${e(personNames[stickerMember(u)])} đã được cất vào album gia đình.</small></div><span>✅</span></div>` : `<div class="mom-sticker-reward">${stickerArt(stickerMember(u), 'mom-reward-preview')}<div><b>Quà đang chờ Bông</b><small>Hoàn thành bài để nhận sticker ${e(personNames[stickerMember(u)])} và 3 ngôi sao.</small></div><span>🎁</span></div>`}
       </div>
       ${nextBtn('Hoàn thành bài học 🏆', { ready: true, action: 'mom-finish' })}`;
   }
@@ -300,10 +348,13 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
       case 'mom-sum-example': { const x = u.patterns[Number(b.dataset.p)].examples[Number(b.dataset.k)]; sayEn(x.en, x.audio); break; }
       case 'mom-finish': {
         const first = !rec(u.id).done;
-        store()[u.id] = { ...rec(u.id), reached: 4, done: true, stars: 3, at: Date.now() }; save();
+        const sticker = stickerMember(u);
+        store()[u.id] = { ...rec(u.id), reached: 4, done: true, stars: 3, familySticker: rec(u.id).familySticker || sticker, at: Date.now() };
+        const levelComplete = first && L.program.units.every(unit => unit.id === u.id || rec(unit.id).done);
+        save();
         starRain(); chime(true); celebrateFamily();
-        toast(first ? `🏆 Bông nhận ${u.summary.badge}! Mẹ yêu con!` : '🏆 Ôn bài xong rồi! Giỏi lắm con yêu!');
-        try { onComplete({ id: u.id, title: `${L.program.name} Unit ${u.unit} · ${u.title_en}`, first }); } catch {}
+        toast(first ? `🏆 Bông nhận ${u.summary.badge}, 3 ngôi sao và sticker ${personNames[sticker]}!${levelComplete ? ` Con đã hoàn thành cấp ${L.program.name}, mở huy hiệu và bộ 3 sticker gia đình!` : ''}` : '🏆 Ôn bài xong rồi! Giỏi lắm con yêu!');
+        try { onComplete({ id: u.id, title: `${L.program.name} Unit ${u.unit} · ${u.title_en}`, first, sticker: first ? sticker : null, levelComplete }); } catch {}
         const pid = L.program.id; L = null; setTimeout(() => { location.hash = 'mom/' + pid; }, 1200);
         break;
       }

@@ -172,6 +172,68 @@
 .mom-active #app-music-launcher{bottom:auto;top:10px;right:10px;font-size:0;padding:6px 10px;min-height:40px}
 .mom-active #app-music-launcher>span{font-size:1.3rem;margin:0}
 
+/* Family photo story, collectible stickers, and level-sized encouragement. */
+.mom-level-path,.mom-sticker-album{margin:18px 0;padding:22px;border:1px solid #e3d4ef;border-radius:26px;background:linear-gradient(135deg,#fffaf0 0%,#fff 48%,#f2f7ff 100%);box-shadow:0 10px 26px #70549a12}
+.mom-level-path>header,.mom-sticker-album>header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.mom-level-path>header>div>span,.mom-sticker-album>header>div>span{font-size:.75rem;letter-spacing:.1em;font-weight:900;color:#9c6c99}
+.mom-level-path h2,.mom-sticker-album h2{margin:3px 0;font-size:1.3rem;color:#463c62}
+.mom-level-path p,.mom-sticker-album p{margin:3px 0 0;color:#756c86;font-size:.92rem;line-height:1.55}
+.mom-path-sticker{--sticker-size:64px;margin:0 8px;transform:rotate(6deg)}
+.mom-level-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mom-level-card{display:grid;grid-template-columns:43px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid color-mix(in srgb,var(--pc) 28%,#fff);border-radius:18px;background:color-mix(in srgb,var(--pc) 7%,#fff)}
+.mom-level-card.complete{background:linear-gradient(120deg,#fff6d8,#fff);border-color:#e6c56d}
+.mom-level-emblem{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:#fff;font-size:1.35rem;box-shadow:0 3px 10px #44345a16}
+.mom-level-copy{display:grid;gap:3px;min-width:0}
+.mom-level-copy>span{font-size:.67rem;font-weight:900;letter-spacing:.035em;color:var(--pc)}
+.mom-level-copy>b{font-size:.9rem;color:#493e61}
+.mom-level-copy>small{font-size:.75rem;line-height:1.4;color:#746c82}
+.mom-level-track{height:6px;margin-top:4px;border-radius:99px;background:#ebe5f2;overflow:hidden}
+.mom-level-track i{display:block;height:100%;border-radius:inherit;background:var(--pc);transition:width .35s ease}
+.mom-level-card>a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border:1px solid #e5d7ef;border-radius:12px;background:#fff;color:#665182;font-size:.78rem;font-weight:900;text-decoration:none;white-space:nowrap}
+.mom-level-card>a:hover{transform:translateY(-1px);box-shadow:0 4px 12px #53416b1c}
+.mom-sticker-count{display:inline-flex;align-items:baseline;gap:4px;padding:8px 13px;border:1px solid #f0d58a;border-radius:999px;background:#fff8df;color:#765525;font-size:1.05rem}
+.mom-sticker-count small{font-size:.75rem}
+.mom-sticker-family-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.mom-sticker-family-counts>span{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #e7dcee;border-radius:999px;background:#fff;color:#6d5c7b;font-size:.73rem;font-weight:800}
+.mom-sticker-family-counts b{color:#58406e}
+.mom-sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.mom-earned-sticker{display:grid;justify-items:center;gap:4px;padding:12px 9px 10px;border:1px solid #e8def0;border-radius:18px;background:#fff;text-align:center;box-shadow:0 5px 15px #5540640c}
+.mom-earned-sticker .mom-collectible-sticker{--sticker-size:66px}
+.mom-earned-sticker>b{font-size:.9rem;color:#51436c}
+.mom-earned-sticker>small{font-size:.68rem;color:#937ca7;font-weight:800}
+.mom-earned-sticker>span:last-child{font-size:.76rem;line-height:1.35;color:#746b80}
+.mom-earned-sticker.level-reward{border-color:#e6c56d;background:linear-gradient(145deg,#fff7de,#fff)}
+.mom-earned-sticker.level-reward .mom-collectible-sticker{--sticker-size:72px;transform:rotate(3deg) scale(1.06)}
+.mom-sticker-empty{display:flex;align-items:center;justify-content:center;gap:12px;padding:15px;border:1px dashed #d7c3e4;border-radius:18px;background:#fff;text-align:left}
+.mom-empty-sticker{--sticker-size:58px;display:grid;place-items:center;border:4px solid #fff;border-radius:18px;background:linear-gradient(135deg,#ffe1ef,#fff1c6);font-size:1.75rem;box-shadow:0 2px 10px #60516a26}
+.mom-sticker-empty p{max-width:430px;margin:0}
+.mom-level-prompt{display:flex;align-items:center;gap:10px;margin:-4px 0 14px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--pc) 28%,#fff);border-radius:17px;background:color-mix(in srgb,var(--pc) 9%,#fff)}
+.mom-level-prompt>span:first-child{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:#fff;font-size:1.2rem;flex:none}
+.mom-level-prompt>div{display:grid;gap:2px;min-width:0;flex:1}
+.mom-level-prompt b{font-size:.88rem;color:#51436c}
+.mom-level-prompt small{font-size:.8rem;line-height:1.45;color:#746a81}
+.mom-prompt-sticker{--sticker-size:36px;flex:none}
+.mom-family-story{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:15px;border:1px solid #efd9eb;border-radius:20px;background:linear-gradient(110deg,#fff4ea,#fff4fa 55%,#eef8ff);overflow:hidden}
+.mom-story-stickers{display:flex;align-items:center;flex:none;padding:5px 2px}
+.mom-story-sticker{--sticker-size:54px;margin-right:-7px}
+.mom-story-sticker:nth-child(2){z-index:1;transform:rotate(3deg)}
+.mom-family-story>div:nth-child(2){display:grid;gap:3px;max-width:460px}
+.mom-family-story>div:nth-child(2)>span{color:#a86c9b;font-size:.68rem;font-weight:900;letter-spacing:.11em}
+.mom-family-story>div:nth-child(2)>b{color:#4c4264;font-size:.96rem}
+.mom-family-story>div:nth-child(2)>small{color:#766d84;font-size:.8rem;line-height:1.45}
+.mom-story-sparkle{margin-left:auto;color:#e6ad4f;font-size:1.5rem}
+.mom-sticker-reward{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px;border:1px dashed #ddb86c;border-radius:18px;background:linear-gradient(110deg,#fff7df,#fffaf0)}
+.mom-sticker-reward.collected{border-style:solid;border-color:#a8d9b5;background:linear-gradient(110deg,#eefbf1,#fbfff8)}
+.mom-reward-preview{--sticker-size:56px;flex:none}
+.mom-sticker-reward>div{display:grid;gap:3px;flex:1}
+.mom-sticker-reward>div>b{font-size:.91rem;color:#4d4265}
+.mom-sticker-reward>div>small{font-size:.8rem;line-height:1.45;color:#786e82}
+.mom-sticker-reward>span:last-child{font-size:1.4rem}
+.mom-unit-sticker{margin-top:7px;color:#856190;font-size:.8rem;font-weight:800}
+.mom-collectible-fallback{display:inline-grid;place-items:center;width:var(--sticker-size,56px);height:var(--sticker-size,56px);border:4px solid white;border-radius:20px;background:linear-gradient(145deg,#ffe4f1,#e9f6ff);font-size:calc(var(--sticker-size,56px)*.48);box-shadow:0 3px 11px #44305a26}
+@media(max-width:700px){.mom-level-path,.mom-sticker-album{padding:14px;border-radius:20px}.mom-level-path>header,.mom-sticker-album>header{align-items:flex-start}.mom-level-grid{grid-template-columns:1fr}.mom-level-card{grid-template-columns:36px minmax(0,1fr) auto;gap:7px;padding:9px}.mom-level-emblem{width:34px;height:34px}.mom-level-copy>small{font-size:.72rem}.mom-level-card>a{min-height:34px;padding:0 8px;font-size:.72rem}.mom-path-sticker{--sticker-size:46px;margin:0}.mom-sticker-grid{grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:7px}.mom-earned-sticker{padding:9px 6px}.mom-earned-sticker .mom-collectible-sticker{--sticker-size:54px}.mom-earned-sticker.level-reward .mom-collectible-sticker{--sticker-size:58px}.mom-sticker-family-counts{gap:4px}.mom-sticker-family-counts>span{padding:4px 6px;font-size:.68rem}.mom-story-stickers .mom-story-sticker{--sticker-size:43px}.mom-family-story{gap:8px;padding:10px}.mom-family-story>div:nth-child(2)>b{font-size:.85rem}.mom-family-story>div:nth-child(2)>small{font-size:.74rem}.mom-story-sparkle{display:none}.mom-level-prompt{gap:7px;padding:9px}.mom-level-prompt small{font-size:.75rem}.mom-prompt-sticker{--sticker-size:30px}.mom-reward-preview{--sticker-size:47px}}
+@media(max-width:390px){.mom-level-path>header,.mom-sticker-album>header{gap:6px}.mom-level-card{grid-template-columns:32px minmax(0,1fr)}.mom-level-card>a{grid-column:2;justify-self:start}.mom-level-copy>span{font-size:.62rem}.mom-sticker-empty{justify-content:flex-start;padding:10px}.mom-family-story{align-items:flex-start}.mom-story-stickers .mom-story-sticker{--sticker-size:36px;margin-right:-9px}}
+
 /* ---- Bài tập ứng dụng theo file bài giảng: nhóm Activity, tranh vị trí, viết chữ ---- */
 .mom-group{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 10px;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--pc) 14%,#fff);color:#3f3355}
 .mom-group span{font-weight:900}.mom-group small{font-weight:800;color:#6b6380}

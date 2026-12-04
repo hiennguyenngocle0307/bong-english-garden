@@ -27,7 +27,7 @@ import { createPresentations } from './presentations.js?v=kids-levels-20261207-m
 import { createShadowing } from './shadowing.js';
 import { createExamController } from './exam.js?v=kids-levels-20261130-r1';
 import { createKidProfile } from './kid-profile.js?v=fairy-storybook-20261204-r1';
-import { createMomLessons } from './mom-lessons.js?v=family-photos-20261204-r1';
+import { createMomLessons } from './mom-lessons.js?v=family-stickers-20261204-r3';
 import { createFamilyPhotos } from './family-photos.js?v=fashion-map-20261204-r1';
 
 const $=s=>document.querySelector(s);
