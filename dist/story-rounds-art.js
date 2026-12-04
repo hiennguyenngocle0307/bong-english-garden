@@ -125,19 +125,19 @@ function draw(art, opt = {}) {
 }
 
 const CHARACTER_ATLASES = {
-  a: { file: 'fairy-cast-a.webp', width: 1247, height: 1261, cellW: 311.75, cellH: 315.25 },
-  b: { file: 'fairy-cast-b.webp', width: 1240, height: 1269, cellW: 310, cellH: 317.25 },
+  a: { file: 'fairy-cast-flat-a.webp', width: 1261, height: 1247, cellW: 315.25, cellH: 311.75 },
+  b: { file: 'fairy-cast-flat-b.webp', width: 1261, height: 1247, cellW: 315.25, cellH: 311.75 },
 };
 function storyCharacterSprite(a) {
   const k = a.kind, acc = a.acc;
   if (k === 'girl') {
     if (acc === 'hood') return ['a', 0, 2];
-    if (acc === 'tiara') return String(a.hair).toLowerCase() === '#a0522d' ? ['b', 3, 3] : ['b', 0, 1];
+    if (acc === 'tiara') return String(a.hair).toLowerCase() === '#a0522d' ? ['b', 2, 1] : ['b', 0, 1];
     if (String(a.hair).toLowerCase() === '#1c1714') return ['b', 1, 1];
     return ['a', 0, 0];
   }
   if (k === 'bear') return acc === 'flower' ? ['a', 2, 0] : acc === 'cap' ? ['a', 3, 0] : ['a', 1, 0];
-  if (k === 'pig') return acc === 'bow' ? ['a', 1, 1] : acc === 'cap' ? ['a', 2, 1] : ['a', 0, 1];
+  if (k === 'pig') return acc === 'bow' ? ['a', 0, 1] : acc === 'cap' ? ['a', 2, 1] : ['a', 1, 1];
   if (k === 'wolf') return ['a', 3, 1];
   if (k === 'oldwoman') return acc === 'glasses' ? ['a', 1, 2] : acc === 'crown' ? ['b', 2, 1] : ['b', 3, 1];
   if (k === 'man') return ['a', 2, 2];
@@ -149,7 +149,7 @@ function storyCharacterSprite(a) {
   if (k === 'fox') return ['a', 1, 3];
   if (k === 'lion') return ['a', 3, 2];
   if (k === 'mouse') return ['a', 0, 3];
-  if (k === 'hare') return ['a', 3, 3, 918, 946, 170, 315];
+  if (k === 'hare') return ['a', 3, 3];
   if (k === 'tortoise') return ['a', 2, 3];
   if (k === 'owl') return ['b', 2, 0];
   if (k === 'giant') return ['b', 1, 2];

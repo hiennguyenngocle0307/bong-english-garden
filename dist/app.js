@@ -9,9 +9,9 @@ import {createFashionWorld} from './fashion-world.js?v=fashion-map-20261204-r3';
 import {createLifeTown} from './life-town.js?v=life-town-tales-20261205-r2';
 import {worldMapHTML,worldRouteIds} from './world-hub.js?v=world-hub-island-20261205-r4';
 import {sanitizeStoryState} from './story-state.js?v=crew80-20261204-r1';
-import {createStoryRounds,roundsSummary} from './story-rounds.js?v=rounds-character-stickers-20261205-r1';
-import {characterSVG} from './story-rounds-art.js?v=rounds-character-stickers-20261205-r1';
-import {coverSVG} from './story-scenes.js?v=rounds-20261205-r1';
+import {createStoryRounds,roundsSummary} from './story-rounds.js?v=rounds-character-stickers-20261205-r2';
+import {characterSVG} from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
+import {coverSVG} from './story-scenes.js?v=rounds-character-stickers-20261205-r2';
 import {createPrincessWorld} from './princess-world.js?v=mini-dialogue-20261204-r1';
 import {createPrincessSalon} from './princess-salon.js';
 import {sanitizeSalonState} from './salon-game-state.js';
@@ -29,7 +29,7 @@ import { createPresentations } from './presentations.js?v=kids-levels-20261207-m
 import { createShadowing } from './shadowing.js';
 import { createExamController } from './exam.js?v=kids-levels-20261130-r1';
 import { createKidProfile } from './kid-profile.js?v=fairy-storybook-20261204-r1';
-import { createMomLessons } from './mom-lessons.js?v=family-stickers-20261204-r5';
+import { createMomLessons } from './mom-lessons.js?v=family-stickers-20261204-r6';
 import { createFamilyPhotos } from './family-photos.js?v=family-stickers-20261204-r3';
 import { createFamilyTalk } from './family-talk.js?v=family-talk-20261204-r1';
 

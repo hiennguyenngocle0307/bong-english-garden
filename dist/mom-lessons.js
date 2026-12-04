@@ -2,7 +2,7 @@
 // Chỉ chứa giao diện + logic chạy bài. Nội dung bài nằm ở mom-lessons-data.js.
 // Routes: #mom[/programId]  ·  #mom-lesson/<unitId>
 import { MOM_PROGRAMS, MOM_STEPS } from './mom-lessons-data.js?v=mom-20261207-r1';
-import { characterSVG } from './story-rounds-art.js?v=rounds-20261205-r1';
+import { characterSVG } from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 
 const MOM_ART = { kind: 'woman', hair: '#3b2a20', hairStyle: 'long', outfit: '#f28cb1', acc: 'flower' };
 const PRAISE = ['Giỏi lắm con yêu!', 'Đúng rồi, Bông giỏi quá!', 'Tuyệt vời, con nghe rất kỹ!', 'Mẹ tự hào về con!', 'Chính xác luôn, con yêu!'];

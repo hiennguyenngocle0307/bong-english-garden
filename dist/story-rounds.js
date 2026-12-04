@@ -3,7 +3,7 @@
 // questions. 3+ right answers open the next round. Saved in localStorage
 // 'bong-rounds-v1' (separate from the garden progress).
 import { storyRounds, roundWorlds, levelNames } from './story-rounds-data.js?v=rounds-20261205-r1';
-import { characterSVG } from './story-rounds-art.js?v=rounds-character-stickers-20261205-r1';
+import { characterSVG } from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 import { sceneSVG, pictureHTML, iconSVG } from './story-scenes.js?v=rounds-20261205-r1';
 import { fairy, sparkleBurst, portalGo, magicSound, callKid } from './magic-guide.js?v=magic-20261205-r1';
 import { canUse3D } from './world-3d.js?v=princess3d-20261205-r1';
@@ -12,10 +12,10 @@ const KEY = 'bong-rounds-v1';
 const illustratedRounds = new Set(['goldilocks','red-hood','gingerbread','lion-mouse','tortoise-hare','beanstalk','ugly-duckling','cinderella','elves-shoemaker','snow-white','princess-pea']);
 const escAttr = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storyArt = (r, pageIndex) => illustratedRounds.has(r.id)
-  ? `<img class="rc-story-art" src="assets/story-island/${r.id}-page-${pageIndex + 1}.webp" alt="${escAttr(r.title[1])} · Cảnh ${pageIndex + 1}" ${pageIndex ? 'loading="lazy"' : 'fetchpriority="high"'}>`
+  ? `<img class="rc-story-art" src="assets/story-island/${r.id === 'goldilocks' && pageIndex === 0 ? 'goldilocks-cover-flat' : `${r.id}-page-${pageIndex + 1}`}.webp" alt="${escAttr(r.title[1])} · Cảnh ${pageIndex + 1}" ${pageIndex ? 'loading="lazy"' : 'fetchpriority="high"'}>`
   : pictureHTML(r, pageIndex);
 const storyCover = r => illustratedRounds.has(r.id)
-  ? `<img class="rc-story-cover" src="assets/story-island/${r.id}-page-1.webp" alt="Minh họa truyện ${escAttr(r.title[1])}" loading="lazy">`
+  ? `<img class="rc-story-cover" src="assets/story-island/${r.id === 'goldilocks' ? 'goldilocks-cover-flat' : `${r.id}-page-1`}.webp" alt="Minh họa truyện ${escAttr(r.title[1])}" loading="lazy">`
   : sceneSVG(r, 0);
 const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return { done: s.done && typeof s.done === 'object' ? s.done : {}, vi: s.vi !== false }; } catch { return { done: {}, vi: true }; } };
 const persist = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };

@@ -4,7 +4,7 @@
 // the text talks about (three bowls, a broken chair, a straw house, a net…) and
 // the cast in poses and moods. Everything is SVG, so it stays sharp on any screen.
 // iconSVG(word) draws the small picture used in the glossary and inside sentences.
-import { figureSVG, headSVG } from './story-rounds-art.js?v=rounds-20261205-r1';
+import { figureSVG, headSVG } from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 
 let uid = 0;
 const T = (x, y, s = 1, inner = '', flip = false, rot = 0) => `<g transform="translate(${x} ${y})${rot ? ` rotate(${rot})` : ''} scale(${flip ? -s : s} ${s})">${inner}</g>`;
