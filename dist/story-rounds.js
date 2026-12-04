@@ -9,7 +9,9 @@ import { fairy, sparkleBurst, portalGo, magicSound, callKid } from './magic-guid
 import { canUse3D } from './world-3d.js?v=princess3d-20261205-r1';
 
 const KEY = 'bong-rounds-v1';
-const illustratedRounds = new Set(['goldilocks','red-hood','gingerbread','lion-mouse','tortoise-hare','beanstalk','ugly-duckling','cinderella','elves-shoemaker','snow-white','princess-pea']);
+const illustratedRounds = new Set(['three-pigs','goldilocks','red-hood','gingerbread','lion-mouse','tortoise-hare','beanstalk','ugly-duckling','cinderella','elves-shoemaker','snow-white','princess-pea']);
+const pigSticker = { pig: 'pig-straw', pig1: 'pig-straw', pig2: 'pig-straw', pig3: 'pig-glasses', wolf: 'wolf', straw: 'house-straw', sticks: 'house-sticks', bricks: 'house-brick', house: 'brick-house' };
+const pigStickerHTML = key => pigSticker[key] ? `<img class="rc-picture-sticker" src="assets/life-town-stickers/${pigSticker[key]}.webp" alt="" aria-hidden="true">` : '';
 const escAttr = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storyArt = (r, pageIndex) => illustratedRounds.has(r.id)
   ? `<img class="rc-story-art" src="assets/story-island/${r.id === 'goldilocks' && pageIndex === 0 ? 'goldilocks-cover-flat' : `${r.id}-page-${pageIndex + 1}`}.webp" alt="${escAttr(r.title[1])} · Cảnh ${pageIndex + 1}" ${pageIndex ? 'loading="lazy"' : 'fetchpriority="high"'}>`
@@ -34,10 +36,14 @@ export function createStoryRounds({ escapeHTML: e, toast }) {
   const $ = s => document.querySelector(s);
   const unlocked = i => i === 0 || state.done[storyRounds[i - 1].id]?.correct >= 3;
   const plain = (t, words) => t.replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_, k, alt) => alt || (words.find(w => w.key === k)?.en ?? k));
-  const rebus = (t, words) => e(t).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_, k, alt) => { const w = words.find(w => w.key === k); return w ? `<span class="rb"><i aria-hidden="true">${iconSVG(w)}</i><b>${e(alt || w.en)}</b></span>` : e(alt || k); });
+  const rebus = (t, words) => e(t).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_, k, alt) => { const w = words.find(w => w.key === k); return w ? `<span class="rb"><i aria-hidden="true">${story?.id === 'three-pigs' ? pigStickerHTML(k) || iconSVG(w) : iconSVG(w)}</i><b>${e(alt || w.en)}</b></span>` : e(alt || k); });
   const pageWords = (p, words) => { const keys = new Set(); p.lines.forEach(([en]) => en.replace(/\[([^\]|]+)/g, (_, k) => keys.add(k))); return words.filter(w => keys.has(w.key)); };
   const optIcon = (o, words) => {
     if (!o.e) return '';
+    if (story?.id === 'three-pigs') {
+      const key = /wolf/i.test(o.t) ? 'wolf' : /pig/i.test(o.t) ? 'pig' : /straw/i.test(o.t) ? 'straw' : /stick/i.test(o.t) ? 'sticks' : /brick/i.test(o.t) ? 'bricks' : '';
+      if (key) return `<i aria-hidden="true">${pigStickerHTML(key)}</i>`;
+    }
     const w = words.find(w => w.emoji === o.e); if (w) return `<i aria-hidden="true">${iconSVG(w)}</i>`;
     const parts = Intl.Segmenter ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(o.e)].map(x => x.segment) : Array.from(o.e);
     const one = parts.length > 1 && parts.every(x => x === parts[0]) ? words.find(w => w.emoji === parts[0]) : null;
@@ -66,7 +72,7 @@ export function createStoryRounds({ escapeHTML: e, toast }) {
     <span>🌍 Các thế giới của con:</span>
     <a href="city/" data-portal="🏙️ Thành phố Tiếng Anh">🏙️ Thành phố</a><a href="#princess-world" data-portal="👑 Vương quốc công chúa">👑 Vương quốc</a><a href="#rounds" class="${here === 'hub' ? 'here' : ''}" ${here === 'hub' ? 'aria-current="page"' : ''}>📚 Đảo truyện</a>
     <a href="#story-world">✦ Cổ tích & Doraemon</a><a href="#home">🏡 Khu vườn</a></nav>`;
-  const portrait = (r, id, cls = '') => { const c = r.cast[id]; return `<button class="rc-cast ${cls}" data-r="pop" data-who="${id}" aria-label="${e(c.name)}">${characterSVG(c.art, c.name)}<span>${e(c.name)}</span></button>`; };
+  const portrait = (r, id, cls = '') => { const c = r.cast[id]; const sticker = r.id === 'three-pigs' ? pigStickerHTML(id) : ''; return `<button class="rc-cast ${cls}" data-r="pop" data-who="${id}" aria-label="${e(c.name)}">${sticker || characterSVG(c.art, c.name)}<span>${e(c.name)}</span></button>`; };
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   const starsFor = correct => correct >= 5 ? 3 : correct >= 4 ? 2 : correct >= 3 ? 1 : 0;
 

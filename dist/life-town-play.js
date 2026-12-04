@@ -1,10 +1,10 @@
 // Life Town play layer: living people with wishes, jobs with customers and stars,
 // machines that react, a kitchen lab, a farm that grows, multi-step puzzles,
 // hide and seek, a colour-memory piano, night time and sound effects.
-import { townItemByRef, townCharacterById, townLocationById, townLocations } from "./life-town-data.js?v=life-town-play-20261205-r1";
-import { blenderRecipes, ovenRecipes, wishFoods, wishDrinks, wishToys, wishKinds, helperBadges, townJobs, jobLevels, visitorNames, cafeMenu, shopShelf, schoolThings, doctorCases, doctorTools, hairLength, stylistWear, farmRequests, hideSpots, hiders, tvChannels, townPuzzles, gumballPrizes, fountainWishes, pianoKeys } from "./life-town-play-data.js?v=life-town-play-20261205-r1";
-import { propParts, skeletonSVG, itemArt } from "./life-town-props.js?v=life-town-play-20261205-r1";
-import { charSVG } from "./life-town-art.js?v=life-town-play-20261205-r1";
+import { townItemByRef, townCharacterById, townLocationById, townLocations } from "./life-town-data.js?v=life-town-family-art-20261205-r2";
+import { blenderRecipes, ovenRecipes, wishFoods, wishDrinks, wishToys, wishKinds, helperBadges, townJobs, jobLevels, visitorNames, cafeMenu, shopShelf, schoolThings, doctorCases, doctorTools, hairLength, stylistWear, farmRequests, hideSpots, hiders, tvChannels, townPuzzles, gumballPrizes, fountainWishes, pianoKeys } from "./life-town-play-data.js?v=life-town-family-art-20261205-r2";
+import { propParts, skeletonSVG, itemArt } from "./life-town-props.js?v=life-town-family-art-20261205-r2";
+import { charSVG } from "./life-town-art.js?v=life-town-family-art-20261205-r2";
 
 const jobById = Object.fromEntries(townJobs.map((j) => [j.id, j]));
 const puzzleById = Object.fromEntries(townPuzzles.map((z) => [z.id, z]));
@@ -19,7 +19,7 @@ const plural = (en) => (/y$/.test(en) ? en.replace(/y$/, "ies") : /(s|sh|ch|x)$/
 const an = (en) => (/^[aeiou]/i.test(en) ? "an" : "a");
 const ADULTS = new Set(["mom", "dad", "grandpa", "lily", "tom", "mai", "sam", "rosa", "kiki"]);
 const WEIGHT = { dog: 15, cat: 4, kitten: 1, rabbit: 2, hamster: 1, turtle: 2, parrot: 1, duck: 2, cow: 600, hen: 2, pig: 90, sheep: 50, chick: 1, mouse: 1, snail: 1, owl: 2, ladybug: 1, frog: 1, butterfly: 1, puppy: 5, unicorn: 400, dinosaur: 2000, teddy: 1 };
-export const PLAY_VERSION = "life-town-play-20261205-r1";
+export const PLAY_VERSION = "life-town-family-art-20261205-r2";
 
 export function sanitizePlay(v = {}) {
   const wishes = {};

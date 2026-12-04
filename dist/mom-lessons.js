@@ -38,8 +38,14 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate;
-      const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()) && (lang !== 'en-US' || /en[-_](US|GB)/i.test(v.lang)));
-      if (v) u.voice = v;
+      const voices = speechSynthesis.getVoices();
+      const isVietnamese = /^vi/i.test(lang);
+      const voice = isVietnamese ? voices.filter(v => /^vi(?:-|$)/i.test(v.lang || '')).sort((a, b) => {
+        const score = v => (/female|woman|linh|mai|hoai.?my|thuy|google/i.test(v.name) ? 5 : 0) - (/male|man|nam/i.test(v.name) ? 8 : 0) + (/vi[-_]VN/i.test(v.lang) ? 2 : 0);
+        return score(b) - score(a);
+      })[0] : voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()) && (lang !== 'en-US' || /en[-_](US|GB)/i.test(v.lang)));
+      if (voice) u.voice = voice;
+      if (isVietnamese) { u.lang = 'vi-VN'; u.rate = 0.9; u.pitch = 1.04; u.volume = 1; }
       speechSynthesis.speak(u); return true;
     } catch { return false; }
   }
@@ -51,7 +57,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
     a.play().catch(() => { if (audio === a) tts(text); });
   }
   function hasViVoice() {
-    if (viVoice === undefined) { try { const vs = speechSynthesis.getVoices(); if (vs.length) viVoice = vs.some(v => /^vi/i.test(v.lang)); } catch { viVoice = false; } }
+    if (viVoice === undefined) { try { const vs = speechSynthesis.getVoices(); viVoice = vs.some(v => /^vi/i.test(v.lang)) || !!window.SpeechSynthesisUtterance; } catch { viVoice = false; } }
     return !!viVoice;
   }
   function chime(ok) {
@@ -132,7 +138,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
     return `<aside class="mom-level-prompt"><span>${L.program.emoji}</span><div><b>Gợi ý của Mẹ · ${e(L.program.name)}</b><small>${e(levelHint(L.program))}</small></div>${stickerArt('mom', 'mom-prompt-sticker')}</aside>`;
   }
   const momFigure = (mood = '') => `<div class="mom-figure ${mood}" aria-hidden="true">${familyPhotos ? familyPhotos.sticker('mom', 'mom-figure-photo', 'Mẹ Hiền') : characterSVG(MOM_ART, 'Mẹ', { mood: mood === 'happy' ? 'happy' : '' })}<span class="mom-name">Mẹ Hiền</span></div>`;
-  const bubble = (html, { mood = '', voice = '' } = {}) => `<div class="mom-talk">${momFigure(mood)}<div class="mom-bubble" role="status"><div class="mom-bubble-text">${html}</div>${voice && hasViVoice() ? `<button class="mom-voice" data-action="mom-voice" data-text="${e(voice)}" aria-label="Nghe Mẹ nói">🔈 Nghe Mẹ nói</button>` : ''}</div></div>`;
+  const bubble = (html, { mood = '', voice = '' } = {}) => `<div class="mom-talk">${momFigure(mood)}<div class="mom-bubble" role="status"><div class="mom-bubble-text">${html}</div>${familyDuo('mom-bubble-family')}${voice && hasViVoice() ? `<button class="mom-voice" data-action="mom-voice" data-text="${e(voice)}" aria-label="Nghe Mẹ nói">🔈 Nghe Mẹ nói</button>` : ''}</div></div>`;
   const nextBtn = (label, { ready, action = 'mom-next', lock = '' } = {}) =>
     `<div class="mom-next-row"><button class="mom-next ${ready ? 'ready' : ''}" data-action="${action}" ${ready ? '' : 'disabled'} aria-label="${e(label)}">${e(label)}</button>${!ready && lock ? `<div class="mom-lock">🔒 ${e(lock)}</div>` : ''}</div>`;
   function progressBar() {

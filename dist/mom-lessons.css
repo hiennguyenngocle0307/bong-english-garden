@@ -278,3 +278,16 @@
 .mom-prep.flat.p-under .b{top:18px}.mom-prep.flat.p-under .a{bottom:2px;font-size:2.3rem}
 .mom-prep.p-behind .a{bottom:66px}
 .mom-prep.p-behind.flat .a{bottom:54px}
+/* Storybook toy-world level cards and family cheer stickers. */
+.mom-level-card{position:relative;grid-template-columns:58px minmax(0,1fr) auto;gap:13px;min-height:118px;padding:15px;border:2px solid color-mix(in srgb,var(--pc) 32%,#fff);border-radius:24px;background:radial-gradient(circle at 96% 0%,color-mix(in srgb,var(--pc) 16%,white),transparent 36%),linear-gradient(145deg,#fff 0%,color-mix(in srgb,var(--pc) 8%,white) 100%);box-shadow:0 5px 0 color-mix(in srgb,var(--pc) 24%,#fff),0 12px 20px #55406410;transition:transform .2s,box-shadow .2s}
+.mom-level-card:hover{transform:translateY(-3px) rotate(-.3deg);box-shadow:0 8px 0 color-mix(in srgb,var(--pc) 24%,#fff),0 16px 24px #55406418}
+.mom-level-card.complete{background:linear-gradient(135deg,#fff8df,#fff 62%,#fff1c7);border-color:#e6c56d;box-shadow:0 5px 0 #efd78e,0 12px 20px #8b6b2714}
+.mom-level-emblem{width:54px;height:54px;border-radius:19px;background:linear-gradient(145deg,#fff,#fff3d5);font-size:1.8rem;box-shadow:0 4px 0 color-mix(in srgb,var(--pc) 20%,#fff),0 7px 14px #44345a18}
+.mom-level-copy>b{font-size:1rem}.mom-level-track{height:8px;background:#ede7f4}.mom-level-track i{box-shadow:0 0 10px color-mix(in srgb,var(--pc) 40%,transparent)}
+.mom-level-card>a{min-height:42px;padding:0 14px;border:0;border-radius:15px;background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 76%,#8b5dd3));color:white;box-shadow:0 4px 0 color-mix(in srgb,var(--pc) 65%,#493363);transition:transform .15s}
+.mom-level-card>a:hover{transform:translateY(-2px);box-shadow:0 6px 0 color-mix(in srgb,var(--pc) 65%,#493363)}
+.mom-bubble-family{--sticker-size:48px;display:flex;align-items:center;gap:0;margin:8px 0 2px;padding:5px 8px;width:max-content;border:1px solid #f1d8e7;border-radius:18px;background:linear-gradient(120deg,#fff6fb,#fffdf3)}
+.mom-bubble-family>span:not(.family-sticker){margin:0 -3px;font-size:.8rem;z-index:2}
+.mom-child-sticker{--sticker-size:54px}
+@media(max-width:700px){.mom-level-card{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;min-height:0;padding:10px;border-radius:19px}.mom-level-emblem{width:42px;height:42px;font-size:1.4rem}.mom-level-card>a{min-height:35px;padding:0 9px}.mom-bubble-family{--sticker-size:39px}}
+@media(max-width:390px){.mom-level-card{grid-template-columns:38px minmax(0,1fr)}.mom-level-card>a{grid-column:2}.mom-level-emblem{width:36px;height:36px}}

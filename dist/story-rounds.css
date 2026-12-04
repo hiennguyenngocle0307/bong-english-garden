@@ -234,3 +234,10 @@
 .rounds-active .rc-top{padding-right:52px}
 .rounds-active .mg-bubble{max-width:330px}
 @media(max-width:640px){.rounds-active .mg-bubble{max-width:240px}}
+
+/* Soft white sticker cuts for Three Little Pigs story art and answers. */
+.rc-picture-sticker{display:block;width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 4px 3px #44324b22)}
+.rb .rc-picture-sticker{width:52px;height:52px;margin:auto}
+.rc-cast .rc-picture-sticker{width:96px;height:112px}
+.rc-cast.small .rc-picture-sticker{width:64px;height:76px}
+.rc-opt i .rc-picture-sticker{width:64px;height:64px}

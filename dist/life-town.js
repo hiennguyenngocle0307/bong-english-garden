@@ -1,6 +1,6 @@
-import { townItems, townItemByRef, townCharacters, townCharacterById, townLocations, townLocationById, townChapters, shopCategories, palettes, hairNames, bottomNames, boardLessons, extraWear, sayChecks, townStories, giftPool } from "./life-town-data.js?v=life-town-play-20261205-r1";
-import { charSVG, sceneSVG, mapHTML } from "./life-town-art.js?v=life-town-play-20261205-r1";
-import { createPlay, sanitizePlay } from "./life-town-play.js?v=life-town-play-20261205-r1";
+import { townItems, townItemByRef, townCharacters, townCharacterById, townLocations, townLocationById, townChapters, shopCategories, palettes, hairNames, bottomNames, boardLessons, extraWear, sayChecks, townStories, giftPool } from "./life-town-data.js?v=life-town-family-art-20261205-r2";
+import { charSVG, sceneSVG, mapHTML } from "./life-town-art.js?v=life-town-family-art-20261205-r2";
+import { createPlay, sanitizePlay } from "./life-town-play.js?v=life-town-family-art-20261205-r2";
 const townStoryById = Object.fromEntries(townStories.map((tale) => [tale.id, tale]));
 const allTasks = () => [...townChapters.flatMap((c) => c.tasks), ...townStories.flatMap((t) => t.tasks)];
 const SECRET_TOTAL = townLocations.reduce((n, l) => n + (l.secrets || []).length, 0);
@@ -254,7 +254,9 @@ export function createLifeTown(ctx) {
       const wear = ["head", "face"].map((slot) => lk.wear?.[slot] && !extraWear[lk.wear[slot]]?.svg ? `<span class="ltown-wear-${slot}">${itemName(lk.wear[slot]).emoji}</span>` : "").join("");
       const x = loc() ? play.charExtras(t, loc()) : { mood: "", cls: "", html: "" };
       const mood = sleeping ? "sleepy" : x.mood;
-      return `<div class="ltown-thing ltown-char ${c.small ? "small" : ""} ${sleeping ? "sleeping" : ""} ${x.cls} ${mood ? `mood-${mood}` : ""}" data-uid="${t.u}" style="left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}" role="img" aria-label="${e(c.en)}">${charSVG(lk, mood)}${wear}<span class="ltown-name">${e(c.name)}</span>${sleeping ? `<span class="ltown-zzz" aria-hidden="true">💤</span>` : sleeping ? "" : x.html}${children}</div>`;
+      const familyId = loc()?.id === "home" ? ({ mom: "mom", dad: "dad", bong: "bong", bin: "sua" }[t.r]) : "";
+      const portrait = familyId && ctx.familyPhotos ? ctx.familyPhotos.sticker(familyId, "ltown-home-portrait", t.r === "bin" ? "Sữa" : c.name) : charSVG(lk, mood);
+      return `<div class="ltown-thing ltown-char ${familyId ? "ltown-family-character" : ""} ${c.small ? "small" : ""} ${sleeping ? "sleeping" : ""} ${x.cls} ${mood ? `mood-${mood}` : ""}" data-uid="${t.u}" style="left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}" role="img" aria-label="${e(familyId === "sua" ? "Sữa" : c.en)}">${portrait}${familyId ? "" : wear}<span class="ltown-name">${familyId === "sua" ? "Sữa" : e(c.name)}</span>${sleeping ? `<span class="ltown-zzz" aria-hidden="true">💤</span>` : x.html}${children}</div>`;
     }
     const item = townItemByRef[t.r];
     const style = t.h == null ? `left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}` : "";

@@ -39,6 +39,8 @@ export function skeletonSVG(kind = "person") {
 
 // Items without a good emoji are drawn: blender cups, dye bottles and seed packets.
 export function itemArt(item) {
+  const sticker = { ball: "ball", balloon: "balloon", car: "toy-car", yoyo: "yoyo", puzzle: "puzzle", teddy: "teddy", gift: "gift", plant: "plant" }[item?.ref];
+  if (sticker) return `<img class="ltown-item-art ltown-sticker-item" src="assets/life-town-stickers/${sticker}.webp" alt="" aria-hidden="true">`;
   if (item?.cup) {
     const id = `cup${Math.random().toString(36).slice(2, 7)}`;
     const fill = item.cup === "rainbow" ? `url(#${id})` : item.cup;

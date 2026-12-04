@@ -69,26 +69,32 @@ export const storyRounds = [
     words: [W('pig', '🐷', 'con heo'), W('wolf', '🐺', 'chó sói'), W('straw', '🌾', 'rơm'), W('sticks', '🪵', 'cành cây'), W('bricks', '🧱', 'gạch'), W('house', '🏠', 'ngôi nhà'), W('door', '🚪', 'cửa')],
     pages: [
       { cast: ['pig1', 'pig2', 'pig3'], lines: [
-        ['Three little [pig|pigs] wanted new houses.', 'Ba chú heo con muốn có nhà mới.'],
-        ['The first [pig] made a [house] of [straw].', 'Chú heo thứ nhất làm nhà bằng rơm.'],
-        ['The second [pig] made a [house] of [sticks].', 'Chú heo thứ hai làm nhà bằng cành cây.'],
-        ['The third [pig] made a [house] of [bricks].', 'Chú heo thứ ba làm nhà bằng gạch.'],
-      ], pop: ['pig3', 'Bricks are strong!', 'Gạch thì chắc chắn!'] },
-      { cast: ['wolf', 'pig1'], lines: [
-        ['A hungry [wolf] came to the [straw] [house].', 'Một con sói đói đến ngôi nhà rơm.'],
-        ['"Little [pig], let me in!" He blew and blew.', '"Heo con, cho ta vào!" Nó thổi và thổi.'],
-        ['The [straw] [house] fell down! The [pig] ran away.', 'Nhà rơm sập! Chú heo chạy mất.'],
-      ], pop: ['wolf', 'I will huff and puff!', 'Ta sẽ thổi phù phù!'] },
-      { cast: ['wolf', 'pig2'], lines: [
-        ['The [wolf] went to the [sticks] [house].', 'Sói đến ngôi nhà cành cây.'],
-        ['He blew and blew. The [house] fell down too!', 'Nó thổi và thổi. Ngôi nhà cũng sập!'],
-        ['Two [pig|pigs] ran to the [bricks] [house].', 'Hai chú heo chạy đến nhà gạch.'],
+        ['Three little [pig|pigs] wave goodbye to their mother.', 'Ba chú heo con vẫy tay chào mẹ.'],
+        ['They want to build three cosy homes.', 'Các chú muốn xây ba ngôi nhà ấm cúng.'],
       ] },
-      { cast: ['pig1', 'pig2', 'pig3'], lines: [
-        ['The [wolf] blew and blew, but the [bricks] [house] did not fall.', 'Sói thổi mãi nhưng nhà gạch không sập.'],
-        ['The tired [wolf] went away.', 'Sói mệt lử bỏ đi.'],
-        ['The three [pig|pigs] closed the [door] and danced.', 'Ba chú heo đóng cửa lại và nhảy múa.'],
-      ], pop: ['pig1', 'Thank you, little brother!', 'Cảm ơn em út nhé!'] },
+      { cast: ['pig1'], lines: [
+        ['The first [pig] makes a [house] from [straw].', 'Chú heo thứ nhất làm nhà bằng rơm.'],
+        ['The sunny [straw] [house] looks warm and bright.', 'Ngôi nhà rơm đầy nắng trông thật ấm áp.'],
+      ] },
+      { cast: ['wolf', 'pig1'], lines: [
+        ['A hungry [wolf] visits the little [pig].', 'Một chú sói đói ghé thăm heo con.'],
+        ['He huffs and puffs. The [straw] [house] falls down!', 'Sói thổi phù phù. Ngôi nhà rơm đổ xuống!'],
+        ['The little [pig] runs to a friend.', 'Chú heo chạy đến chỗ người bạn.'],
+      ], pop: ['wolf', 'I can huff and puff!', 'Ta sẽ thổi phù phù!'] },
+      { cast: ['pig2', 'wolf'], lines: [
+        ['The second [pig] builds a [house] from [sticks].', 'Chú heo thứ hai làm nhà bằng cành cây.'],
+        ['The [wolf] blows. The [sticks] [house] falls too!', 'Sói thổi. Ngôi nhà cành cây cũng đổ!'],
+        ['Both [pig|pigs] hurry to the brick home.', 'Hai chú heo vội chạy đến nhà gạch.'],
+      ] },
+      { cast: ['pig3', 'wolf'], lines: [
+        ['The third [pig] has built a [house] from [bricks].', 'Chú heo thứ ba đã xây nhà bằng gạch.'],
+        ['The [wolf] huffs and puffs, but the [bricks] [house] stays strong.', 'Sói thổi phù phù nhưng nhà gạch vẫn vững vàng.'],
+      ], pop: ['pig3', 'Our brick house is strong!', 'Nhà gạch của chúng mình thật chắc!'] },
+      { cast: ['pig1', 'pig2', 'pig3', 'wolf'], lines: [
+        ['The tired [wolf] stops and asks for help.', 'Chú sói mệt nghỉ lại và xin giúp đỡ.'],
+        ['The [pig|pigs] open the [door] and share a snack.', 'Ba chú heo mở cửa và cùng chia sẻ bữa ăn nhẹ.'],
+        ['Everyone smiles, sings and dances together.', 'Mọi người mỉm cười, ca hát và cùng nhảy múa.'],
+      ], pop: ['pig1', 'Let us be friends!', 'Chúng mình làm bạn nhé!'] },
     ],
     questions: [
       Q('What did the first pig use?', 'Chú heo thứ nhất dùng gì làm nhà?', [O('straw', '🌾'), O('bricks', '🧱'), O('sticks', '🪵')], 0, 'The first pig made a house of straw.'),

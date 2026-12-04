@@ -173,7 +173,7 @@ export const townCharacters = [
   { id: "tom", name: "Chú Tom", en: "Chef Tom", role: "Thợ làm bánh", line: ["Would you like some cake?", "Con có muốn ăn bánh kem không?"], look: look(3, "short", 1, 6, "pants", 8, 8, { wear: { head: "chefhat" } }) },
   { id: "mai", name: "Bác sĩ Mai", en: "Doctor Mai", role: "Bác sĩ", line: ["How are you feeling today?", "Hôm nay con thấy thế nào?"], look: look(1, "pony", 0, 6, "pants", 4, 6) },
   { id: "sam", name: "Chú Sam", en: "Mr Sam", role: "Chủ tiệm", line: ["Welcome to Sunny Market! What would you like?", "Chào mừng đến chợ Sunny! Con muốn mua gì?"], look: look(4, "curly", 0, 7, "pants", 8, 8) },
-  { id: "nam", name: "Nam", en: "Nam", role: "Bạn thân", line: ["Let's play together!", "Mình cùng chơi nhé!"], look: look(1, "spiky", 0, 1, "shorts", 4, 7) },
+  { id: "nam", name: "Nam", en: "Nam", role: "Bạn thân", line: ["Let's play together!", "Mình cùng chơi nhé!"], look: look(1, "short", 0, 6, "pants", 1, 7) },
   { id: "mia", name: "Mia", en: "Mia", role: "Bạn thân", line: ["I love pink and flowers!", "Mình thích màu hồng và hoa!"], look: look(0, "pigtails", 3, 3, "skirt", 0, 0) },
   { id: "rosa", name: "Cô Rosa", en: "Farmer Rosa", role: "Nông dân", line: ["The animals are hungry. Can you help me?", "Các con vật đói rồi. Con giúp cô nhé?"], look: look(2, "braid", 1, 3, "pants", 4, 8, { wear: { head: "sunhat" } }) },
   { id: "kiki", name: "Chị Kiki", en: "Kiki", role: "Thợ làm tóc", line: ["Sit down, please. Let's make a new hairstyle!", "Mời ngồi. Mình làm kiểu tóc mới nhé!"], look: look(1, "long", 6, 0, "skirt", 8, 0) },
@@ -188,13 +188,13 @@ const C = (id, x, y) => ({ char: id, x, y });
 export const townLocations = [
   {
     id: "home", en: "Bông's House", vi: "Nhà của Bông", emoji: "🏡", chapter: 0, roof: "#ff8fa3", wall: "#fff1e4", map: { x: 18, y: 30 },
-    props: [{ id: "bath", kind: "bath", en: "bathtub", vi: "bồn tắm", x: 2, y: 79, w: 19, h: 19 }, { id: "tv", kind: "tv", en: "TV", vi: "ti vi", x: 57, y: 27, w: 15, h: 21 }],
+    props: [{ id: "tv", kind: "tv", en: "TV", vi: "ti vi", x: 57, y: 27, w: 15, h: 21 }],
     zones: { bed: { x: 6, y: 50, w: 27, h: 26, en: "bed", vi: "giường" }, table: { x: 50, y: 54, w: 21, h: 13, en: "table", vi: "bàn" } },
     secrets: [{ id: "picture", x: 63, y: 16, w: 10, h: 13, ref: "gem", en: "Look behind the heart picture.", vi: "Nhìn sau bức tranh trái tim." }, { id: "pillow", x: 8, y: 53, w: 9, h: 7, ref: "mouse", en: "Something is sleeping under the pillow.", vi: "Có ai đang ngủ dưới gối." }, { id: "sun", x: 53, y: 15, w: 6, h: 8, ref: "rainbow", en: "Tap the sun in the window.", vi: "Chạm vào ông mặt trời ngoài cửa sổ." }],
     hotspots: [
       { id: "fridge", en: "fridge", vi: "tủ lạnh", x: 81, y: 28, w: 14, h: 57, spawn: ["apple", "banana", "orange", "grapes", "strawberry", "watermelon", "carrot", "milk", "juice", "water", "cheese", "egg", "sandwich", "icecream"] },
       { id: "toybox", en: "toy box", vi: "thùng đồ chơi", x: 35, y: 70, w: 11, h: 15, spawn: ["ball", "balloon", "car", "yoyo", "puzzle", "teddy", "gift"] },
-      { id: "lamp", en: "lamp", vi: "cây đèn", x: 34, y: 34, w: 5, h: 36, light: true },
+      { id: "lamp", en: "lamp", vi: "cây đèn", x: 18, y: 34, w: 6, h: 36, light: true },
       { id: "mirror", en: "mirror", vi: "cái gương", x: 74, y: 11, w: 6, h: 17, style: true },
     ],
     seed: [S("teddy", 49, 80), S("apple", 58, 59), S("plant", 46, 50), C("mom", 70, 93), C("dad", 14, 94), C("bin", 58, 95), C("bong", 27, 96)],

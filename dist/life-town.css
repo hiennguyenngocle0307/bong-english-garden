@@ -396,3 +396,10 @@ body.ltown-active #main{padding:0;max-width:none}
 .ltown-key b{color:#3b3552;font-size:.95rem}.ltown-key small{color:#3b3552b0;font-size:.75rem}
 .ltown-key:active,.ltown-key.lit{transform:translateY(5px);box-shadow:0 1px 0 #0003;filter:brightness(1.25) drop-shadow(0 0 14px var(--c))}
 @media(max-width:640px){.ltown-key{height:110px}.ltown-key b{font-size:.75rem}.ltown-key small{display:none}.ltown-peek{width:70cqw}.ltown-peek-grid{grid-template-columns:repeat(auto-fill,minmax(10cqw,1fr))}.ltown-peek-grid span{font-size:5cqw}.ltown-peek-grid small{font-size:1.8cqw}}
+/* Polished family photo stickers in Bông's House. */
+.ltown-family-character .ltown-home-portrait{--sticker-size:1em;flex:none;filter:drop-shadow(0 .35cqw .35cqw #31314a40);transform:rotate(-3deg)}
+.ltown-family-character:nth-of-type(even) .ltown-home-portrait{transform:rotate(3deg)}
+.ltown-family-character .ltown-home-portrait:before{border-width:4px;box-shadow:0 0 0 2px #fff,0 5px 12px #44334e30}
+.ltown-sticker-item{width:1.24em;height:1.24em;object-fit:contain;filter:drop-shadow(0 2px 3px #46314c35)}
+.ltown-scene>svg.ltown-bg{display:block}
+.ltown-scene[data-loc="home"] .ltown-prop.k-tv{opacity:0}
