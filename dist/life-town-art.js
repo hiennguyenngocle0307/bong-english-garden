@@ -3,7 +3,7 @@ import { palettes } from "./life-town-data.js?v=life-town-20261204-r1";
 
 const pick = (list, i, fallback = 0) => list[Number.isInteger(i) && list[i] ? i : fallback];
 
-export function charSVG(look = {}) {
+export function charSVG(look = {}, mood = "") {
   const skin = pick(palettes.skin, look.skin), hair = pick(palettes.hair, look.hairColor), top = pick(palettes.cloth, look.top);
   const bottom = pick(palettes.cloth, look.bottomColor, 4), shoe = pick(palettes.cloth, look.shoes, 8), ink = "#3b2f45";
   const h = look.hair || "short";
@@ -28,7 +28,26 @@ export function charSVG(look = {}) {
   const legs = `<rect x="37" y="126" width="11" height="34" rx="5.5" fill="${legColour}"/><rect x="52" y="126" width="11" height="34" rx="5.5" fill="${legColour}"/>${bottomKind === "shorts" ? `<rect x="35" y="124" width="30" height="16" rx="6" fill="${bottom}"/><rect x="49" y="128" width="2" height="12" fill="#0002"/>` : ""}`;
   const lower = bottomKind === "skirt" ? `<path d="M30 116H70L80 145Q50 152 20 145Z" fill="${bottom}"/>` : bottomKind === "pants" ? `<rect x="33" y="116" width="34" height="18" rx="7" fill="${bottom}"/>` : "";
   const chef = look.wear?.head === "chefhat" ? `<path d="M28 27Q19 8 35 9Q40-4 53 3Q66-4 71 10Q85 12 72 27Z" fill="#fff" stroke="#e3e3ea" stroke-width="2"/><rect x="29" y="23" width="42" height="9" rx="3" fill="#fff" stroke="#e3e3ea" stroke-width="2"/>` : "";
-  return `<svg class="ltown-char-svg" viewBox="0 -8 100 178" aria-hidden="true">${back}${legs}<ellipse cx="42" cy="161" rx="9" ry="5" fill="${shoe}" stroke="#0002"/><ellipse cx="58" cy="161" rx="9" ry="5" fill="${shoe}" stroke="#0002"/><rect x="19" y="94" width="11" height="33" rx="5.5" fill="${top}" transform="rotate(9 24 94)"/><rect x="70" y="94" width="11" height="33" rx="5.5" fill="${top}" transform="rotate(-9 76 94)"/><circle cx="20" cy="128" r="6" fill="${skin}"/><circle cx="80" cy="128" r="6" fill="${skin}"/>${lower}<rect x="29" y="89" width="42" height="34" rx="14" fill="${top}"/><path d="M42 90Q50 98 58 90" stroke="#0002" stroke-width="2" fill="none"/><rect x="45" y="82" width="10" height="9" fill="${skin}"/><circle cx="17" cy="59" r="6" fill="${skin}"/><circle cx="83" cy="59" r="6" fill="${skin}"/><circle cx="50" cy="55" r="33" fill="${skin}"/><ellipse cx="39" cy="61" rx="4.3" ry="5.2" fill="${ink}"/><ellipse cx="61" cy="61" rx="4.3" ry="5.2" fill="${ink}"/><circle cx="40.6" cy="59" r="1.6" fill="#fff"/><circle cx="62.6" cy="59" r="1.6" fill="#fff"/><ellipse cx="30" cy="70" rx="5" ry="3" fill="#ff8fa6" opacity=".55"/><ellipse cx="70" cy="70" rx="5" ry="3" fill="#ff8fa6" opacity=".55"/><path d="M44 72Q50 78 56 72" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${front}${chef}</svg>`;
+  return `<svg class="ltown-char-svg" viewBox="0 -8 100 178" aria-hidden="true">${back}${legs}<ellipse cx="42" cy="161" rx="9" ry="5" fill="${shoe}" stroke="#0002"/><ellipse cx="58" cy="161" rx="9" ry="5" fill="${shoe}" stroke="#0002"/><rect x="19" y="94" width="11" height="33" rx="5.5" fill="${top}" transform="rotate(9 24 94)"/><rect x="70" y="94" width="11" height="33" rx="5.5" fill="${top}" transform="rotate(-9 76 94)"/><circle cx="20" cy="128" r="6" fill="${skin}"/><circle cx="80" cy="128" r="6" fill="${skin}"/>${lower}<rect x="29" y="89" width="42" height="34" rx="14" fill="${top}"/><path d="M42 90Q50 98 58 90" stroke="#0002" stroke-width="2" fill="none"/><rect x="45" y="82" width="10" height="9" fill="${skin}"/><circle cx="17" cy="59" r="6" fill="${skin}"/><circle cx="83" cy="59" r="6" fill="${skin}"/><circle cx="50" cy="55" r="33" fill="${skin}"/>${faceSVG(mood, ink)}${front}${chef}</svg>`;
+}
+
+// Faces for feelings: happy (default), joy, sad, sleepy, sick, hungry, yuck, chew, wow.
+function faceSVG(mood, ink) {
+  const line = (d, w = 2.8) => `<path d="${d}" stroke="${ink}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const dots = `<ellipse cx="39" cy="61" rx="4.3" ry="5.2" fill="${ink}"/><ellipse cx="61" cy="61" rx="4.3" ry="5.2" fill="${ink}"/><circle cx="40.6" cy="59" r="1.6" fill="#fff"/><circle cx="62.6" cy="59" r="1.6" fill="#fff"/>`;
+  const cheeks = (c = "#ff8fa6", o = ".55") => `<ellipse cx="30" cy="70" rx="5" ry="3" fill="${c}" opacity="${o}"/><ellipse cx="70" cy="70" rx="5" ry="3" fill="${c}" opacity="${o}"/>`;
+  const happyEyes = line("M34 62Q39 55 44 62M56 62Q61 55 66 62", 3);
+  switch (mood) {
+    case "joy": return happyEyes + cheeks("#ff6f8f", ".75") + `<path d="M41 70Q50 84 59 70Z" fill="#c2405a"/><path d="M45 75Q50 80 55 75" fill="#ff8fa6"/>`;
+    case "chew": return happyEyes + cheeks() + `<ellipse class="ltown-chew" cx="50" cy="74" rx="5.5" ry="3" fill="#c2405a"/>`;
+    case "sad": return dots + line("M33 52L43 50M67 52L57 50", 2.4) + cheeks() + `<path d="M35 67q-2.6 6 0 8q2.6-2 0-8z" fill="#58b7e8"/>` + line("M44 77Q50 71 56 77");
+    case "sleepy": return line("M34 61Q39 65 44 61M56 61Q61 65 66 61", 3) + cheeks() + `<ellipse cx="50" cy="75" rx="3" ry="3.6" fill="#c2405a"/>`;
+    case "sick": return `<ellipse cx="39" cy="62" rx="4.3" ry="2.6" fill="${ink}"/><ellipse cx="61" cy="62" rx="4.3" ry="2.6" fill="${ink}"/>` + cheeks("#9ad47a", ".8") + line("M42 75q2-3 4 0t4 0t4 0t4 0", 2.4) + `<path d="M77 38q-3.5 7 0 9q3.5-2 0-9z" fill="#9fe0ff"/>`;
+    case "hungry": return dots + cheeks() + `<ellipse cx="50" cy="74" rx="4.6" ry="5.2" fill="#c2405a"/><path d="M57 76q1 5 -1 7" stroke="#9fe0ff" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    case "yuck": return line("M35 57L43 61L35 65M65 57L57 61L65 65", 2.6) + cheeks() + line("M42 72Q50 70 58 72", 2.4) + `<path d="M46.5 72.5q3.5 8 7 0" fill="#ff7b93"/>`;
+    case "wow": return `<circle cx="39" cy="61" r="5.6" fill="${ink}"/><circle cx="61" cy="61" r="5.6" fill="${ink}"/><circle cx="41" cy="59" r="2" fill="#fff"/><circle cx="63" cy="59" r="2" fill="#fff"/>` + cheeks() + `<ellipse cx="50" cy="75" rx="3.4" ry="4" fill="#c2405a"/>`;
+    default: return dots + cheeks() + line("M44 72Q50 78 56 72", 2.6);
+  }
 }
 
 const svg = (body, defs = "") => `<svg class="ltown-bg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;

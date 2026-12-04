@@ -1,5 +1,6 @@
-import { townItems, townItemByRef, townCharacters, townCharacterById, townLocations, townLocationById, townChapters, shopCategories, palettes, hairNames, bottomNames, boardLessons, extraWear, sayChecks, townStories, giftPool } from "./life-town-data.js?v=life-town-tales-20261205-r2";
-import { charSVG, sceneSVG, mapHTML } from "./life-town-art.js?v=life-town-20261204-r1";
+import { townItems, townItemByRef, townCharacters, townCharacterById, townLocations, townLocationById, townChapters, shopCategories, palettes, hairNames, bottomNames, boardLessons, extraWear, sayChecks, townStories, giftPool } from "./life-town-data.js?v=life-town-play-20261205-r1";
+import { charSVG, sceneSVG, mapHTML } from "./life-town-art.js?v=life-town-play-20261205-r1";
+import { createPlay, sanitizePlay } from "./life-town-play.js?v=life-town-play-20261205-r1";
 const townStoryById = Object.fromEntries(townStories.map((tale) => [tale.id, tale]));
 const allTasks = () => [...townChapters.flatMap((c) => c.tasks), ...townStories.flatMap((t) => t.tasks)];
 const SECRET_TOTAL = townLocations.reduce((n, l) => n + (l.secrets || []).length, 0);
@@ -38,7 +39,7 @@ export function sanitizeLifeTown(value = {}) {
     const k = raw.k === "c" ? "c" : "i";
     if (k === "c" ? !townCharacterById[raw.r] || seen.has(raw.r) : !townItemByRef[raw.r]) return null;
     if (k === "c") seen.add(raw.r);
-    return { u: 0, k, r: raw.r, x: clamp(num(raw.x, 50), 2, 98), y: clamp(num(raw.y, 70), 3, 99), h: Number.isInteger(raw.h) ? raw.h : null, old: raw.u };
+    return { u: 0, k, r: raw.r, x: clamp(num(raw.x, 50), 2, 98), y: clamp(num(raw.y, 70), 3, 99), h: Number.isInteger(raw.h) ? raw.h : null, b: int(raw.b, 0, 2, 0), old: raw.u };
   };
   const fresh = !v.scenes || typeof v.scenes !== "object";
   const scenes = {};
@@ -62,7 +63,7 @@ export function sanitizeLifeTown(value = {}) {
     chapter,
     introSeen: int(v.introSeen, -1, townChapters.length, -1),
     done: list(v.done),
-    events: list(v.events).slice(-400),
+    events: list(v.events).slice(-1500),
     words: list(v.words),
     created: !!v.created,
     loc: townLocationById[v.loc] ? v.loc : null,
@@ -76,6 +77,7 @@ export function sanitizeLifeTown(value = {}) {
     sev: list(v.sev).slice(-120),
     storyDone: list(v.storyDone).filter((id) => townStoryById[id]),
     giftDay: typeof v.giftDay === "string" ? v.giftDay : "",
+    ...sanitizePlay(v),
     chars, scenes, bag, nextUid: uid,
   };
 }
@@ -106,13 +108,23 @@ export function createLifeTown(ctx) {
     return t ? { t, where: "bag", things: p.bag } : null;
   };
   const charThing = (charId) => { for (const [where, things] of [...Object.entries(p.scenes), ["bag", p.bag]]) { const t = things.find((x) => x.k === "c" && x.r === charId); if (t) return { t, where }; } return null; };
-  const event = (key) => { if (!p.events.includes(key)) p.events.push(key); p.events = p.events.slice(-400); if (p.story && !p.sev.includes(key)) p.sev.push(key); };
+  const event = (key) => { if (!p.events.includes(key)) p.events.push(key); p.events = p.events.slice(-1500); if (p.story && !p.sev.includes(key)) p.sev.push(key); play.onEvent(key); };
   const has = (key, scoped = false) => (scoped ? p.sev : p.events).includes(key);
   const secretsFound = () => p.events.filter((k) => k.startsWith("secret:")).length;
   const activeTale = () => (p.story ? townStoryById[p.story] : null);
   const today = () => new Date().toLocaleDateString("en-CA");
   const learn = (key) => { if (!p.words.includes(key)) p.words.push(key); };
   const itemName = (ref) => townItemByRef[ref] || extraWear[ref] || { emoji: "✨", en: ref, vi: ref };
+  const commit = () => { save(); checkProgress(); save(); render(); };
+  // The play layer (wishes, jobs, machines, puzzles) lives in life-town-play.js.
+  const play = createPlay({
+    p: () => p, e, $, MAX_SCENE, zoneHas: (t, z) => zoneHas(t, z),
+    thingsAt, findThing, charThing, event, has, learn, loc, unlocked,
+    speak: (t) => speak(t), bubble: (el, en, vi) => bubble(el, en, vi), toast: (m) => ctx.toast(m),
+    hearts: (el) => hearts(el), celebrate: () => celebrate(), giveItem: (r) => giveItem(r),
+    save: () => save(), checkProgress: () => checkProgress(), render: () => render(), commit,
+    setOverlay: (o) => { overlay = o; }, busy: () => !!drag || !!overlay,
+  });
 
   // ---------- voice ----------
   function speak(text) {
@@ -240,11 +252,13 @@ export function createLifeTown(ctx) {
     if (t.k === "c") {
       const c = townCharacterById[t.r], lk = lookOf(t.r);
       const wear = ["head", "face"].map((slot) => lk.wear?.[slot] && !extraWear[lk.wear[slot]]?.svg ? `<span class="ltown-wear-${slot}">${itemName(lk.wear[slot]).emoji}</span>` : "").join("");
-      return `<div class="ltown-thing ltown-char ${c.small ? "small" : ""} ${sleeping ? "sleeping" : ""}" data-uid="${t.u}" style="left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}" role="img" aria-label="${e(c.en)}">${charSVG(lk)}${wear}<span class="ltown-name">${e(c.name)}</span>${sleeping ? `<span class="ltown-zzz" aria-hidden="true">💤</span>` : ""}${children}</div>`;
+      const x = loc() ? play.charExtras(t, loc()) : { mood: "", cls: "", html: "" };
+      const mood = sleeping ? "sleepy" : x.mood;
+      return `<div class="ltown-thing ltown-char ${c.small ? "small" : ""} ${sleeping ? "sleeping" : ""} ${x.cls} ${mood ? `mood-${mood}` : ""}" data-uid="${t.u}" style="left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}" role="img" aria-label="${e(c.en)}">${charSVG(lk, mood)}${wear}<span class="ltown-name">${e(c.name)}</span>${sleeping ? `<span class="ltown-zzz" aria-hidden="true">💤</span>` : sleeping ? "" : x.html}${children}</div>`;
     }
     const item = townItemByRef[t.r];
     const style = t.h == null ? `left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}` : "";
-    return `<div class="ltown-thing ltown-item ${item.pet ? "ltown-pet" : ""} ${t.h != null ? "held" : ""}" data-uid="${t.u}" style="${style}" role="img" aria-label="${e(item.en)}">${item.emoji}</div>`;
+    return `<div class="ltown-thing ltown-item ${item.pet ? "ltown-pet" : ""} ${t.h != null ? "held" : ""} ${t.b ? `bite-${t.b}` : ""}" data-uid="${t.u}" style="${style}" role="img" aria-label="${e(item.en)}">${play.face(t.r)}</div>`;
   }
   function sceneThingsHTML(place) {
     const things = thingsAt(place.id);
@@ -274,7 +288,7 @@ export function createLifeTown(ctx) {
   function bagHTML() {
     const slots = p.bag.map((t) => {
       const label = t.k === "c" ? townCharacterById[t.r].en : townItemByRef[t.r].en;
-      const face = t.k === "c" ? `<span class="ltown-bag-face">${charSVG(lookOf(t.r))}</span>` : townItemByRef[t.r].emoji;
+      const face = t.k === "c" ? `<span class="ltown-bag-face">${charSVG(lookOf(t.r))}</span>` : play.face(t.r);
       return `<button data-action="ltown-unbag" data-uid="${t.u}" title="${e(label)}" aria-label="Lấy ${e(label)} ra">${face}</button>`;
     }).join("");
     const empty = Array.from({ length: Math.max(0, 6 - p.bag.length) }, () => `<span class="ltown-slot-empty"></span>`).join("");
@@ -318,11 +332,11 @@ export function createLifeTown(ctx) {
   }
   function toolsPanel() {
     const place = loc();
-    return `<section class="ltown-card ltown-tools">${place ? `<button data-action="ltown-pick">👗 Thay đồ · làm tóc</button>` : `<button data-action="ltown-style" data-char="bong">👗 Nhân vật của Bông</button>`}<button data-action="ltown-shop" ${place?.id === "market" ? "" : "disabled title=\"Đến chợ Sunny để mua sắm\""}>🛒 Cửa hàng${place?.id === "market" ? "" : " (ở chợ)"}</button><button data-action="ltown-words">📖 Sổ từ · ${p.words.length}</button><button data-action="ltown-secrets">🔍 Bí mật · ${secretsFound()}/${SECRET_TOTAL}</button><button data-action="ltown-gift" class="${p.giftDay === today() ? "" : "ltown-gift-ready"}">🎁 ${p.giftDay === today() ? "Mai có quà mới" : "Quà hôm nay!"}</button>${place ? `<button data-action="ltown-map">🗺️ Bản đồ thị trấn</button>` : ""}</section><p class="ltown-tip">💡 Chạm vào đồ vật để nghe tiếng Anh. Kéo đồ thả vào người để <b>đưa cho họ</b>, thả lên thú cưng để <b>cho ăn</b>, thả vào lò nướng để <b>nấu</b>, đặt bạn lên giường để <b>đi ngủ</b>. Kéo vào 🎒 để mang đi nơi khác. Chạm khắp nơi để tìm 🔍 bí mật!</p>`;
+    return `<section class="ltown-card ltown-tools">${place ? `<button data-action="ltown-pick">👗 Thay đồ · làm tóc</button>` : `<button data-action="ltown-style" data-char="bong">👗 Nhân vật của Bông</button>`}<button data-action="ltown-shop" ${place?.id === "market" ? "" : "disabled title=\"Đến chợ Sunny để mua sắm\""}>🛒 Cửa hàng${place?.id === "market" ? "" : " (ở chợ)"}</button><button data-action="ltown-words">📖 Sổ từ · ${p.words.length}</button><button data-action="ltown-secrets">🔍 Bí mật · ${secretsFound()}/${SECRET_TOTAL}</button><button data-action="ltown-gift" class="${p.giftDay === today() ? "" : "ltown-gift-ready"}">🎁 ${p.giftDay === today() ? "Mai có quà mới" : "Quà hôm nay!"}</button>${play.toolButtons()}${place ? `<button data-action="ltown-map">🗺️ Bản đồ thị trấn</button>` : ""}</section><p class="ltown-tip">💡 Ai có bong bóng trên đầu là đang cần Bông giúp: chạm để nghe họ nói. Chạm tủ, kệ, giỏ để <b>chọn đồ</b>. Kéo đồ ăn thả vào người để <b>cho ăn</b> (chạm người đó để cắn từng miếng), thả vào máy xay hay lò để <b>nấu</b>. Đặt bạn vào bồn tắm, xích đu, máy X-quang, cân, giường… để xem điều gì xảy ra. Chạm khắp nơi để tìm 🔍 bí mật!</p>`;
   }
   function placeView() {
     const place = loc();
-    return `<div class="ltown-body"><section class="ltown-stage"><div class="ltown-scene" data-loc="${place.id}">${sceneSVG(place.id)}${place.id === "home" && p.lamp ? `<div class="ltown-glow"></div>` : ""}${boardHTML(place)}${hotspotsHTML(place)}${secretsHTML(place)}${activeZones(place)}${sceneThingsHTML(place)}<div class="ltown-place-tag">${place.emoji} <b>${e(place.en)}</b> <small>${e(place.vi)}</small></div></div><p class="ltown-rotate">📱 Xoay ngang điện thoại để thị trấn to hơn nhé!</p>${bagHTML()}</section><aside class="ltown-side">${storyPanel()}${talePanel()}${chorePanel()}${toolsPanel()}</aside></div>`;
+    return `<div class="ltown-body"><section class="ltown-stage"><div class="ltown-scene" data-loc="${place.id}">${sceneSVG(place.id)}${place.id === "home" && p.lamp ? `<div class="ltown-glow"></div>` : ""}${boardHTML(place)}${hotspotsHTML(place)}${secretsHTML(place)}${activeZones(place)}${sceneThingsHTML(place)}${play.sceneHTML(place)}<div class="ltown-place-tag">${place.emoji} <b>${e(place.en)}</b> <small>${e(place.vi)}</small></div></div><p class="ltown-rotate">📱 Xoay ngang điện thoại để thị trấn to hơn nhé!</p>${bagHTML()}</section><aside class="ltown-side">${storyPanel()}${play.sideHTML(place)}${talePanel()}${chorePanel()}${toolsPanel()}</aside></div>`;
   }
   function mapView() {
     return `<div class="ltown-body"><section class="ltown-stage"><div class="ltown-map-wrap">${mapHTML(townLocations, unlocked, null, e)}<div class="ltown-map-title">🗺️ <b>Sunny Hill Town</b> <small>Chạm vào một ngôi nhà để vào chơi</small></div></div>${bagHTML()}</section><aside class="ltown-side">${storyPanel()}${talePanel()}${toolsPanel()}</aside></div>`;
@@ -392,6 +406,8 @@ export function createLifeTown(ctx) {
     } else if (overlay.type === "gift") {
       const item = townItemByRef[overlay.ref];
       body = `<div class="ltown-dialog ltown-gift"><span>🎁 QUÀ HÔM NAY</span><div class="ltown-gift-box">${item.emoji}</div><h2>${/^[aeiou]/i.test(item.en) ? "An" : "A"} ${e(item.en)}!</h2><p>${e(item.vi)} · +5 xu. Quà đã vào túi 🎒. Ngày mai quay lại nhận quà mới nhé!</p><div class="ltown-row center"><button class="ltown-mini" data-action="ltown-speak" data-text="${e(item.en)}">🔊 Nghe</button><button class="ltown-primary" data-action="ltown-close">Cảm ơn! 💖</button></div></div>`;
+    } else {
+      body = play.overlayBody(overlay) || "";
     }
     const key = `${overlay.type}:${overlay.char || overlay.id || overlay.index || ""}:${overlay.mode || ""}`;
     const fresh = key !== shownOverlay; shownOverlay = key;
@@ -422,7 +438,7 @@ export function createLifeTown(ctx) {
   }
   function onDown(ev) {
     const el = ev.target.closest?.(".ltown-scene .ltown-thing");
-    if (!el || overlay || ev.button > 0) return;
+    if (!el || overlay || ev.button > 0 || el.dataset.visitor || ev.target.closest?.("button")) return;
     ev.preventDefault();
     drag = { uid: Number(el.dataset.uid), el, sx: ev.clientX, sy: ev.clientY, moved: false, id: ev.pointerId };
   }
@@ -470,9 +486,21 @@ export function createLifeTown(ctx) {
       }
     } else {
       const target = t.k === "i" ? targetUnder(ev.clientX, ev.clientY, d.el) : null;
-      const other = target && findThing(Number(target.dataset.uid))?.t;
+      dropInScene(t, things, pt, target?.dataset.visitor ? "visitor" : target ? Number(target.dataset.uid) : null, target);
+    }
+    save(); checkProgress(); save(); render();
+  }
+  // What happens when something is put down in the scene. onto: a thing's uid, "visitor" or null.
+  function dropInScene(t, things, pt, onto, targetEl = null) {
+    {
+      const other = typeof onto === "number" ? findThing(onto)?.t : null;
       const item = t.k === "i" && townItemByRef[t.r];
-      if (other?.k === "c" && item) {
+      const spot = item && !other && onto !== "visitor" ? cookSpot(pt, t.r) : null;
+      if (onto === "visitor" && item && play.dropOnVisitor(t, things)) {
+        // handled by the job customer
+      } else if (other?.k === "c" && item && play.dropOnChar(t, other, things)) {
+        // handled: wishes, salon tools, magic
+      } else if (other?.k === "c" && item) {
         if (item.wear) {
           const look = p.chars[other.r];
           const old = look.wear[item.wear];
@@ -485,8 +513,7 @@ export function createLifeTown(ctx) {
           t.h = other.u;
           speak(`Here you are, ${townCharacterById[other.r].en}. A ${item.en}!`);
         }
-      } else if (!other && item && cookSpot(ev.clientX, ev.clientY, t.r)) {
-        const spot = cookSpot(ev.clientX, ev.clientY, t.r);
+      } else if (spot) {
         const out = spot.cook[t.r], dish = townItemByRef[out];
         t.r = out; t.h = null;
         t.x = clamp(spot.x + spot.w / 2 + 4, 4, 96); t.y = clamp(spot.y + spot.h + 3, 8, 94);
@@ -496,24 +523,22 @@ export function createLifeTown(ctx) {
       } else if (other?.k === "i" && townItemByRef[other.r].pet && item?.food) {
         things.splice(things.indexOf(t), 1);
         event(`feed:${other.r}:${t.r}`);
-        hearts(target);
+        hearts(targetEl);
         speak(`Yummy! The ${townItemByRef[other.r].en} likes the ${item.en}.`);
+        play.onFeed(other, t.r);
+      } else if (item && play.dropItemAt(t, pt, things)) {
+        // handled by a machine: blender, garden bed, nest, chest, X-ray, scale, bath
       } else {
         t.h = null;
         t.x = clamp(pt.x, 3, 97);
         t.y = t.k === "c" ? clamp(pt.y + 12, 22, 99) : clamp(pt.y, 4, 97);
+        if (t.k === "c") play.placeChar(t, pt);
       }
     }
-    save(); checkProgress(); save(); render();
   }
-  function cookSpot(x, y, ref) {
+  function cookSpot(pt, ref) {
     const place = loc();
-    for (const el of document.elementsFromPoint?.(x, y) || []) {
-      const id = el.closest?.(".ltown-hot")?.dataset.spot;
-      const spot = id && place?.hotspots.find((h) => h.id === id);
-      if (spot?.cook?.[ref]) return spot;
-    }
-    return null;
+    return place?.hotspots.find((h) => h.cook?.[ref] && pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) || null;
   }
   function hearts(el) {
     if (!el) return;
@@ -539,15 +564,14 @@ export function createLifeTown(ctx) {
       const things = thingsAt(p.loc);
       const food = things.find((x) => x.h === t.u && townItemByRef[x.r].food);
       if (food) {
-        const item = townItemByRef[food.r];
-        things.splice(things.indexOf(food), 1);
-        event(`eat:${t.r}:${food.r}`);
-        speak(`Yummy! I love the ${item.en}. Thank you!`);
-        save(); render();
-        bubble($(`.ltown-thing[data-uid="${t.u}"]`), `Yummy! I love the ${item.en}.`, `Ngon quá! Cảm ơn Bông nhé.`);
+        const said = play.bite(t, food, things);
+        speak(said.en);
+        save(); checkProgress(); save(); render();
+        bubble($(`.ltown-thing[data-uid="${t.u}"]`), said.en, said.vi);
         return;
       }
       if (el.classList.contains("sleeping")) { speak("Zzz... Good night!"); bubble(el, "Zzz... Good night!", `${c.name} đang ngủ`); return; }
+      if (play.tapChar(t, el)) return;
       speak(c.line[0]); bubble(el, c.line[0], c.line[1]);
       return;
     }
@@ -565,6 +589,7 @@ export function createLifeTown(ctx) {
     if (!unlocked(place)) { ctx.toast(`🔒 ${place.vi} mở ở chương ${place.chapter + 1}. Con làm xong nhiệm vụ trước nhé!`); return; }
     p.loc = id; event(`visit:${id}`);
     speak(`Welcome to ${place.en}!`);
+    play.onEnter(place);
     checkProgress(); save(); render(); window.scrollTo?.(0, 0);
   }
   function hot(id) {
@@ -572,6 +597,7 @@ export function createLifeTown(ctx) {
     const spot = place?.hotspots.find((h) => h.id === id);
     if (!spot) return;
     event(`tap:${place.id}:${spot.id}`); learn(`spot:${place.id}:${spot.id}`);
+    if (play.onHot(spot)) { save(); checkProgress(); save(); render(); speak(spot.spawn ? `The ${spot.en}. What do you want?` : spot.en); return; }
     if (spot.spawn) {
       const things = thingsAt(place.id);
       if (things.length >= MAX_SCENE) { ctx.toast("Phòng đầy đồ rồi! Kéo bớt vào thùng rác 🗑️ hoặc túi 🎒 nhé."); return; }
@@ -661,6 +687,7 @@ export function createLifeTown(ctx) {
   function closeOverlay() {
     if (overlay?.type === "creator" && overlay.char === "bong" && !p.created) { p.created = true; event("create"); speak("I love my new look!"); }
     try { recognition?.abort?.(); } catch {}
+    play.closeOverlay();
     overlay = null; save(); checkProgress(); save(); render();
   }
 
@@ -669,7 +696,7 @@ export function createLifeTown(ctx) {
     switch (name) {
       case "ltown-go": overlay = null; go(data.loc); break;
       case "ltown-family-photos": ctx.familyPhotos?.open(); break;
-      case "ltown-map": p.loc = null; overlay = null; save(); render(); break;
+      case "ltown-map": p.loc = null; overlay = null; play.onLeave(); save(); render(); break;
       case "ltown-hot": hot(data.spot); break;
       case "ltown-speak": speak(data.text); break;
       case "ltown-unbag": {
@@ -742,6 +769,7 @@ export function createLifeTown(ctx) {
       case "ltown-say": overlay = { type: "say", task: data.task }; render(); speak(allTasks().find((t) => t.id === data.task)?.phrase); break;
       case "ltown-listen": listen(); break;
       case "ltown-said": { const task = allTasks().find((t) => t.id === overlay?.task); if (task) finishSay(task); break; }
+      default: play.action(name, data);
     }
   }
 
@@ -753,6 +781,7 @@ export function createLifeTown(ctx) {
     window.addEventListener("pointermove", onMove, { passive: false });
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onCancel);
+    play.start();
   }
   function detach() {
     if (!listening) return;
@@ -761,13 +790,17 @@ export function createLifeTown(ctx) {
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerup", onUp);
     window.removeEventListener("pointercancel", onCancel);
+    play.stop();
   }
   function onCancel() { if (drag) { drag = null; render(); } }
 
   return {
-    render() { p = sanitizeLifeTown(ctx.progress?.()); attach(); render(); },
+    render() { p = sanitizeLifeTown(ctx.progress?.()); attach(); if (loc()) play.onEnter(loc()); render(); },
     action,
     leave() { detach(); drag = null; document.body.classList.remove("ltown-active"); try { recognition?.abort?.(); } catch {} window.speechSynthesis?.cancel?.(); },
     _state: () => p,
+    _play: play,
+    _drop(uid, x, y, onto = null) { const f = findThing(uid); if (!f) return; dropInScene(f.t, f.things, { x, y }, onto); save(); checkProgress(); save(); render(); },
+    _tap(uid) { const f = findThing(uid); if (f) tapThing(f.t, $(`.ltown-thing[data-uid="${uid}"]`) || { classList: { contains: () => false } }); },
   };
 }

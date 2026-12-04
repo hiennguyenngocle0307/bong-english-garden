@@ -15,9 +15,10 @@ export const townItems = [
   I("corn", "🌽", "corn", "bắp ngô", "food", { food: true, price: 2 }),
   I("tomato", "🍅", "tomato", "quả cà chua", "food", { food: true, price: 2 }),
   I("egg", "🥚", "egg", "quả trứng", "food", { food: true, price: 2 }),
-  I("milk", "🥛", "milk", "sữa", "food", { food: true, price: 3 }),
-  I("juice", "🧃", "juice", "nước ép", "food", { food: true, price: 3 }),
-  I("tea", "🍵", "tea", "trà", "food", { food: true }),
+  I("milk", "🥛", "milk", "sữa", "food", { food: true, drink: true, price: 3 }),
+  I("juice", "🧃", "juice", "nước ép", "food", { food: true, drink: true, price: 3 }),
+  I("water", "💧", "water", "nước", "food", { food: true, drink: true }),
+  I("tea", "🍵", "tea", "trà", "food", { food: true, drink: true }),
   I("bread", "🍞", "bread", "bánh mì", "food", { food: true, price: 3 }),
   I("croissant", "🥐", "croissant", "bánh sừng bò", "food", { food: true }),
   I("cake", "🍰", "cake", "bánh kem", "food", { food: true, price: 5 }),
@@ -117,6 +118,28 @@ export const townItems = [
   I("puppy", "🐶", "puppy", "cún con", "pet", { pet: true, sound: "Woof! Woof!" }),
   I("unicorn", "🦄", "unicorn", "kỳ lân", "pet", { pet: true, sound: "Neigh! I am magic!" }),
   I("dinosaur", "🦕", "dinosaur", "khủng long", "pet", { pet: true, sound: "Roar! I'm friendly!" }),
+  // Kitchen lab: blender drinks (drawn as coloured cups)
+  I("shake_banana", "🥤", "banana milkshake", "sữa lắc chuối", "food", { food: true, drink: true, cup: "#ffe066" }),
+  I("shake_strawberry", "🥤", "strawberry milkshake", "sữa lắc dâu", "food", { food: true, drink: true, cup: "#ff8fb1" }),
+  I("juice_fruit", "🥤", "fruit juice", "nước ép trái cây", "food", { food: true, drink: true, cup: "#ffb347" }),
+  I("smoothie_grape", "🥤", "grape smoothie", "sinh tố nho", "food", { food: true, drink: true, cup: "#9b6cf0" }),
+  I("smoothie_melon", "🥤", "watermelon smoothie", "sinh tố dưa hấu", "food", { food: true, drink: true, cup: "#ef5b5b" }),
+  I("juice_carrot", "🥤", "carrot juice", "nước ép cà rốt", "food", { food: true, drink: true, cup: "#ff8a3d" }),
+  I("smoothie_green", "🥤", "green smoothie", "sinh tố xanh", "food", { food: true, drink: true, cup: "#7fd8a6" }),
+  I("smoothie_rainbow", "🥤", "rainbow smoothie", "sinh tố cầu vồng", "food", { food: true, drink: true, cup: "rainbow" }),
+  I("smoothie_mystery", "🥤", "mystery smoothie", "sinh tố bí ẩn", "food", { food: true, drink: true, cup: "#9c7b5b" }),
+  // Farm and salon tools
+  I("seeds", "🌱", "seeds", "hạt giống", "farm", { packet: "#7fd8a6" }),
+  I("sunflower", "🌻", "sunflower", "hoa hướng dương", "home"),
+  I("shampoo", "🧴", "shampoo", "dầu gội", "beauty"),
+  I("grower", "🧴", "hair grower", "thuốc mọc tóc", "beauty", { bottle: "#7fd8a6", tool: "grow" }),
+  I("dye_pink", "🧴", "pink hair dye", "thuốc nhuộm hồng", "beauty", { bottle: "#ff8fc4", tool: "dye", hair: 5, colour: "pink" }),
+  I("dye_purple", "🧴", "purple hair dye", "thuốc nhuộm tím", "beauty", { bottle: "#9b7cf0", tool: "dye", hair: 6, colour: "purple" }),
+  I("dye_blue", "🧴", "blue hair dye", "thuốc nhuộm xanh dương", "beauty", { bottle: "#58b7e8", tool: "dye", hair: 7, colour: "blue" }),
+  I("dye_yellow", "🧴", "yellow hair dye", "thuốc nhuộm vàng", "beauty", { bottle: "#f2cf63", tool: "dye", hair: 3, colour: "yellow" }),
+  I("dye_brown", "🧴", "brown hair dye", "thuốc nhuộm nâu", "beauty", { bottle: "#6b3f22", tool: "dye", hair: 1, colour: "brown" }),
+  I("medal", "🏅", "medal", "huy chương", "secret"),
+  I("trophy", "🏆", "trophy", "cúp vàng", "secret"),
 ];
 export const townItemByRef = Object.fromEntries(townItems.map((item) => [item.ref, item]));
 
@@ -165,10 +188,11 @@ const C = (id, x, y) => ({ char: id, x, y });
 export const townLocations = [
   {
     id: "home", en: "Bông's House", vi: "Nhà của Bông", emoji: "🏡", chapter: 0, roof: "#ff8fa3", wall: "#fff1e4", map: { x: 18, y: 30 },
+    props: [{ id: "bath", kind: "bath", en: "bathtub", vi: "bồn tắm", x: 2, y: 79, w: 19, h: 19 }, { id: "tv", kind: "tv", en: "TV", vi: "ti vi", x: 57, y: 27, w: 15, h: 21 }],
     zones: { bed: { x: 6, y: 50, w: 27, h: 26, en: "bed", vi: "giường" }, table: { x: 50, y: 54, w: 21, h: 13, en: "table", vi: "bàn" } },
     secrets: [{ id: "picture", x: 63, y: 16, w: 10, h: 13, ref: "gem", en: "Look behind the heart picture.", vi: "Nhìn sau bức tranh trái tim." }, { id: "pillow", x: 8, y: 53, w: 9, h: 7, ref: "mouse", en: "Something is sleeping under the pillow.", vi: "Có ai đang ngủ dưới gối." }, { id: "sun", x: 53, y: 15, w: 6, h: 8, ref: "rainbow", en: "Tap the sun in the window.", vi: "Chạm vào ông mặt trời ngoài cửa sổ." }],
     hotspots: [
-      { id: "fridge", en: "fridge", vi: "tủ lạnh", x: 81, y: 28, w: 14, h: 57, spawn: ["apple", "milk", "cheese", "orange", "juice", "egg", "watermelon", "sandwich"] },
+      { id: "fridge", en: "fridge", vi: "tủ lạnh", x: 81, y: 28, w: 14, h: 57, spawn: ["apple", "banana", "orange", "grapes", "strawberry", "watermelon", "carrot", "milk", "juice", "water", "cheese", "egg", "sandwich", "icecream"] },
       { id: "toybox", en: "toy box", vi: "thùng đồ chơi", x: 35, y: 70, w: 11, h: 15, spawn: ["ball", "balloon", "car", "yoyo", "puzzle", "teddy", "gift"] },
       { id: "lamp", en: "lamp", vi: "cây đèn", x: 34, y: 34, w: 5, h: 36, light: true },
       { id: "mirror", en: "mirror", vi: "cái gương", x: 74, y: 11, w: 6, h: 17, style: true },
@@ -177,11 +201,12 @@ export const townLocations = [
   },
   {
     id: "bakery", en: "Honey Bakery", vi: "Tiệm bánh Mật Ong", emoji: "🧁", chapter: 1, roof: "#ffb347", wall: "#fff5dc", map: { x: 47, y: 22 },
+    props: [{ id: "blender", kind: "blender", en: "blender", vi: "máy xay sinh tố", x: 26, y: 38, w: 8, h: 19 }, { id: "fruit", kind: "picker", en: "fruit basket", vi: "giỏ trái cây", x: 77, y: 49, w: 13, h: 12, spawn: ["banana", "strawberry", "apple", "orange", "grapes", "watermelon", "carrot", "tomato", "corn", "egg", "milk", "cheese"] }],
     zones: { counter: { x: 24, y: 55, w: 42, h: 11, en: "counter", vi: "quầy" }, table: { x: 74, y: 60, w: 21, h: 12, en: "table", vi: "bàn" } },
     secrets: [{ id: "flags", x: 0, y: 0, w: 10, h: 8, ref: "star", en: "Count the little flags. Tap the first one!", vi: "Đếm cờ nhỏ. Chạm vào lá cờ đầu tiên!" }, { id: "table", x: 75, y: 70, w: 18, h: 14, ref: "snail", en: "Who is hiding under the table?", vi: "Ai đang trốn dưới gầm bàn?" }, { id: "knobs", x: 6, y: 41, w: 6, h: 6, ref: "magicwand", en: "Turn the oven knobs. Magic!", vi: "Vặn núm lò nướng. Phép màu!" }],
     hotspots: [
       { id: "display", en: "cake display", vi: "tủ bánh", x: 27, y: 66, w: 36, h: 18, spawn: ["cake", "cupcake", "bread", "croissant", "donut", "cookie"] },
-      { id: "coffee", en: "drinks machine", vi: "máy pha đồ uống", x: 57, y: 44, w: 8, h: 12, spawn: ["milk", "tea", "juice"] },
+      { id: "coffee", en: "drinks machine", vi: "máy pha đồ uống", x: 57, y: 44, w: 8, h: 12, spawn: ["milk", "tea", "juice", "water"] },
       { id: "oven", en: "oven", vi: "lò nướng", x: 4, y: 40, w: 15, h: 44, spawn: ["pizza", "bread", "cookie"], cook: { egg: "cake", corn: "popcorn", tomato: "pizza", apple: "pie", bread: "sandwich", milk: "cupcake" } },
       { id: "menu", en: "menu", vi: "thực đơn", x: 19, y: 12, w: 25, h: 24, say: "Menu: cake, bread, cookies and milk." },
     ],
@@ -189,6 +214,7 @@ export const townLocations = [
   },
   {
     id: "market", en: "Sunny Market", vi: "Chợ Sunny", emoji: "🛒", chapter: 2, roof: "#4fc3a1", wall: "#eaf8ef", map: { x: 72, y: 28 },
+    props: [{ id: "gumball", kind: "gumball", en: "gumball machine", vi: "máy kẹo bất ngờ", x: 89, y: 36, w: 9, h: 36 }],
     zones: { counter: { x: 56, y: 56, w: 31, h: 10, en: "counter", vi: "quầy tính tiền" } },
     secrets: [{ id: "awning", x: 5, y: 19, w: 38, h: 5, ref: "butterfly", en: "Something is flying above the shelf.", vi: "Có gì bay phía trên kệ hàng." }, { id: "floor", x: 58, y: 80, w: 28, h: 6, ref: "key", en: "Look on the floor in front of the counter.", vi: "Nhìn sàn nhà trước quầy." }, { id: "screen", x: 75.5, y: 49, w: 7, h: 4.5, ref: "gem", en: "The cash register screen is shiny.", vi: "Màn hình máy tính tiền sáng lấp lánh." }],
     hotspots: [
@@ -200,6 +226,7 @@ export const townLocations = [
   },
   {
     id: "school", en: "Rainbow School", vi: "Trường Cầu Vồng", emoji: "🏫", chapter: 3, roof: "#6cc4f0", wall: "#eef4ff", map: { x: 28, y: 66 },
+    props: [{ id: "piano", kind: "piano", en: "piano", vi: "đàn piano", x: 60, y: 56, w: 16, h: 22 }],
     zones: { desk: { x: 8, y: 66, w: 49, h: 10, en: "desk", vi: "bàn học" }, teacherdesk: { x: 78, y: 58, w: 19, h: 9, en: "teacher's desk", vi: "bàn cô giáo" } },
     secrets: [{ id: "letterc", x: 55, y: 52, w: 5, h: 9, ref: "owl", en: "The letter C card is wobbly.", vi: "Thẻ chữ C đang lung lay." }, { id: "arc", x: 82, y: 50, w: 17, h: 8, ref: "crystal", en: "Tap the pink rainbow on the wall.", vi: "Chạm cầu vồng hồng trên tường." }, { id: "chalk", x: 29, y: 44.5, w: 4, h: 3, ref: "star", en: "Pick up the white chalk.", vi: "Nhặt viên phấn trắng." }],
     hotspots: [
@@ -211,6 +238,7 @@ export const townLocations = [
   },
   {
     id: "park", en: "Flower Park", vi: "Công viên Hoa", emoji: "🌳", chapter: 4, roof: "#7fd8a6", wall: "#e8fff0", map: { x: 53, y: 62 },
+    props: [{ id: "fountain", kind: "fountain", en: "wishing fountain", vi: "đài phun nước ước nguyện", x: 47, y: 49, w: 13, h: 23 }, { id: "chest", kind: "chest", en: "treasure chest", vi: "rương kho báu", x: 89, y: 83, w: 9, h: 12 }],
     zones: { sky: { x: 20, y: 3, w: 60, h: 33, en: "sky", vi: "bầu trời" }, pond: { x: 37, y: 73, w: 26, h: 18, en: "pond", vi: "cái ao" }, bench: { x: 27, y: 57, w: 17, h: 11, en: "bench", vi: "ghế đá" } },
     secrets: [{ id: "flower", x: 3.5, y: 70, w: 4, h: 6, ref: "ladybug", en: "Look at the little flower on the grass.", vi: "Nhìn bông hoa nhỏ trên cỏ." }, { id: "lily", x: 43, y: 78, w: 5, h: 5, ref: "frog", en: "Tap the green leaf in the pond.", vi: "Chạm chiếc lá xanh trong ao." }, { id: "bench", x: 27, y: 55, w: 17, h: 5, ref: "puppy", en: "Woof! Something is behind the bench.", vi: "Gâu! Có gì phía sau ghế đá." }],
     hotspots: [
@@ -222,31 +250,33 @@ export const townLocations = [
   },
   {
     id: "clinic", en: "Teddy Clinic", vi: "Phòng khám Gấu Bông", emoji: "🏥", chapter: 5, roof: "#ef5b5b", wall: "#eefcff", map: { x: 78, y: 68 },
+    props: [{ id: "xray", kind: "xray", en: "X-ray machine", vi: "máy chụp X-quang", x: 43, y: 45, w: 15, h: 37 }, { id: "scale", kind: "scale", en: "scale", vi: "cái cân", x: 76, y: 76, w: 12, h: 11 }],
     zones: { bed: { x: 8, y: 49, w: 33, h: 24, en: "bed", vi: "giường bệnh" } },
     secrets: [{ id: "plant", x: 64, y: 44, w: 6, h: 24, ref: "shell", en: "Look in the green plant.", vi: "Tìm trong chậu cây xanh." }, { id: "bigE", x: 51, y: 13, w: 7, h: 9, ref: "glasses", en: "Read the big letter E.", vi: "Đọc chữ E thật to." }, { id: "wheel", x: 9.5, y: 72, w: 3, h: 4, ref: "turtle", en: "Who is next to the bed wheel?", vi: "Ai đứng cạnh bánh xe giường?" }],
     hotspots: [
-      { id: "cabinet", en: "medicine cabinet", vi: "tủ thuốc", x: 75, y: 26, w: 19, h: 46, spawn: ["thermometer", "bandage", "medicine", "stethoscope"] },
+      { id: "cabinet", en: "medicine cabinet", vi: "tủ thuốc", x: 75, y: 26, w: 19, h: 46, spawn: ["thermometer", "stethoscope", "bandage", "medicine", "glasses", "water"] },
       { id: "chart", en: "eye chart", vi: "bảng đo mắt", x: 47, y: 12, w: 15, h: 32, say: "E, F, P, T, O, Z. Can you read the letters?" },
     ],
     seed: [S("kitten", 58, 88), C("mai", 68, 92)],
   },
   {
     id: "salon", en: "Star Salon", vi: "Tiệm tóc Ngôi Sao", emoji: "💇", chapter: 6, roof: "#c77dff", wall: "#fdeaf6", map: { x: 90, y: 22 },
+    props: [{ id: "sink", kind: "sink", en: "hair wash sink", vi: "bồn gội đầu", x: 44, y: 56, w: 12, h: 18 }],
     zones: { chair: { x: 23, y: 52, w: 16, h: 30, en: "chair", vi: "ghế làm tóc" } },
     secrets: [{ id: "sign", x: 58, y: 8, w: 6, h: 7, ref: "crown", en: "A crown is hiding in the stars of the sign.", vi: "Vương miện trốn trong ngôi sao trên biển hiệu." }, { id: "chairbase", x: 26, y: 77, w: 11, h: 6, ref: "unicorn", en: "Something magic is under the chair.", vi: "Có gì kỳ diệu dưới chân ghế." }, { id: "corner", x: 91, y: 88, w: 9, h: 12, ref: "star", en: "Check the corner of the floor.", vi: "Kiểm tra góc sàn nhà." }],
     hotspots: [
-      { id: "shelf", en: "beauty shelf", vi: "kệ làm đẹp", x: 58, y: 18, w: 36, h: 36, spawn: ["bow", "sunglasses", "lipstick", "nailpolish", "hairflower", "mirror"] },
+      { id: "shelf", en: "beauty shelf", vi: "kệ làm đẹp", x: 58, y: 18, w: 36, h: 36, spawn: ["scissors", "grower", "dye_pink", "dye_purple", "dye_blue", "dye_yellow", "dye_brown", "shampoo", "bow", "hairflower", "cap", "sunglasses", "glasses", "lipstick", "nailpolish", "mirror"] },
       { id: "mirror", en: "mirror", vi: "cái gương", x: 19, y: 12, w: 24, h: 37, style: true },
     ],
     seed: [C("kiki", 52, 92)],
   },
   {
     id: "farm", en: "Happy Farm", vi: "Nông trại Vui Vẻ", emoji: "🐮", chapter: 7, roof: "#d9534f", wall: "#fff8e6", map: { x: 10, y: 74 },
+    props: [{ id: "patch1", kind: "patch", crop: "carrot", en: "garden bed", vi: "luống rau", x: 10, y: 76, w: 9.5, h: 17 }, { id: "patch2", kind: "patch", crop: "strawberry", en: "garden bed", vi: "luống rau", x: 20.5, y: 76, w: 9.5, h: 17 }, { id: "patch3", kind: "patch", crop: "sunflower", en: "garden bed", vi: "luống rau", x: 31, y: 76, w: 9.5, h: 17 }, { id: "nest", kind: "nest", en: "nest", vi: "cái tổ", x: 43, y: 80, w: 8, h: 9 }],
     zones: { garden: { x: 9, y: 76, w: 32, h: 18, en: "garden", vi: "vườn rau" } },
     secrets: [{ id: "hay", x: 53, y: 66, w: 7, h: 8, ref: "chick", en: "Peep peep! Look in the hay.", vi: "Chiêm chiếp! Tìm trong đống rơm." }, { id: "loft", x: 77.5, y: 41, w: 5, h: 7, ref: "owl", en: "Look at the little window of the barn.", vi: "Nhìn ô cửa sổ nhỏ của nhà kho." }, { id: "sun", x: 6, y: 5, w: 8, h: 14, ref: "dinosaur", en: "The sun is very hot. Is that an egg?", vi: "Mặt trời nóng quá. Kia có phải quả trứng?" }],
     hotspots: [
-      { id: "barn", en: "barn", vi: "nhà kho", x: 66, y: 22, w: 28, h: 50, spawn: ["egg", "milk", "corn", "cheese"] },
-      { id: "garden", en: "vegetable garden", vi: "vườn rau", x: 9, y: 76, w: 32, h: 18, spawn: ["carrot", "corn", "tomato"] },
+      { id: "barn", en: "barn", vi: "nhà kho", x: 66, y: 22, w: 28, h: 50, spawn: ["seeds", "water", "corn", "carrot", "tomato", "egg", "milk", "cheese", "apple"] },
     ],
     seed: [S("rabbit", 50, 80), S("hen", 60, 88), S("cow", 84, 82), S("pig", 30, 64), S("basket", 70, 92), S("egg", 45, 94), C("rosa", 58, 70)],
   },

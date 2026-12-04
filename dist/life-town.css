@@ -274,3 +274,125 @@ body.ltown-active #main{padding:0;max-width:none}
 .ltown-gift{width:min(460px,100%);text-align:center}
 .ltown-gift-box{margin:8px auto;font-size:5rem;animation:ltown-gift .7s ease-out}
 @keyframes ltown-gift{0%{transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+
+/* ---------- Play layer: machines, wishes, jobs, puzzles (life-town-play.js) ---------- */
+.ltown-item-art{display:block;width:1em;height:1.15em}
+.ltown-prop{position:absolute;z-index:3;padding:0;border:0;background:transparent;cursor:pointer;border-radius:1.2cqw;transition:transform .15s,filter .15s}
+.ltown-prop:hover,.ltown-prop:focus-visible{filter:drop-shadow(0 0 .5cqw #fff) brightness(1.05);outline:none}
+.ltown-prop:active{transform:scale(.96)}
+.ltown-prop-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 .4cqw .3cqw #28365033)}
+.ltown-prop-front{position:absolute;pointer-events:none}
+.ltown-prop.ready::after{content:"✨";position:absolute;right:-.6cqw;top:-1cqw;font-size:2cqw;animation:ltown-twinkle 1.2s ease-in-out infinite}
+.ltown-prop.k-patch.ready::after{content:"👆";animation:ltown-bob 1s ease-in-out infinite}
+.ltown-foam circle{animation:ltown-foam 1.6s ease-in-out infinite alternate}
+.ltown-foam circle:nth-child(2n){animation-delay:.4s}
+@keyframes ltown-foam{to{transform:translateY(-3px) scale(1.05)}}
+.ltown-tv-screen{position:absolute;left:10%;right:10%;top:12%;height:60%;display:grid;place-items:center;border-radius:.6cqw;background:radial-gradient(circle,#59c2ff,#1f5fa8);overflow:hidden;pointer-events:none}
+.ltown-tv-screen i{font-style:normal;font-size:3.4cqw;animation:ltown-tv 1.2s ease-in-out infinite}
+.ltown-tv-screen.ch-music{background:conic-gradient(from 0deg,#ff8fb1,#ffd166,#7fd8a6,#6cc4f0,#9b7cf0,#ff8fb1);animation:ltown-spin 4s linear infinite}
+.ltown-tv-screen.ch-music i{animation:ltown-spin 4s linear infinite reverse}
+.ltown-tv-screen.ch-rain{background:linear-gradient(#7d8ca3,#b8c7d9)}.ltown-tv-screen.ch-snow{background:linear-gradient(#cfe6ff,#fff)}.ltown-tv-screen.ch-weather{background:linear-gradient(#7fd3ff,#ffe9a8)}.ltown-tv-screen.ch-animals{background:linear-gradient(#a9e88f,#f2cf63)}.ltown-tv-screen.ch-cooking{background:linear-gradient(#ffd6a5,#fff1e4)}
+@keyframes ltown-tv{50%{transform:translateY(-8%) rotate(-6deg) scale(1.08)}}
+@keyframes ltown-spin{to{transform:rotate(360deg)}}
+.ltown-blender-in{position:absolute;left:24%;right:24%;top:24%;display:flex;flex-wrap:wrap;justify-content:center;gap:.1cqw;pointer-events:none}
+.ltown-blender-in i{font-style:normal;font-size:1.7cqw;line-height:1}.ltown-blender-in .ltown-item-art{width:1.6cqw}
+.ltown-basket-top{position:absolute;left:8%;right:8%;top:-6%;display:flex;justify-content:center;pointer-events:none}
+.ltown-basket-top i{font-style:normal;font-size:2.1cqw;margin:0 -.25cqw}
+.ltown-crop{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:3cqw;pointer-events:none;animation:ltown-grow .5s ease-out}
+.ltown-crop.st2{font-size:2.2cqw;top:40%}.ltown-crop.st4{font-size:3.8cqw;top:12%}
+@keyframes ltown-grow{from{transform:translateX(-50%) scale(.2)}}
+.ltown-xray-screen{position:absolute;left:14%;right:14%;top:8%;height:70%;display:grid;place-items:center;border-radius:.5cqw;background:#1b3d63;box-shadow:0 0 1.6cqw #6cc4f0 inset;pointer-events:none;animation:ltown-xray .3s steps(2) 3}
+.ltown-xray-screen svg{width:80%;height:90%}
+@keyframes ltown-xray{50%{background:#e8f6ff}}
+.ltown-water-jet{animation:ltown-jet 1.4s ease-in-out infinite}
+.ltown-water-jet.night path{stroke:#ffe680}
+@keyframes ltown-jet{50%{transform:translateY(-3px);opacity:.75}}
+/* Feelings and wishes */
+.ltown .ltown-wish{position:absolute;left:50%;top:-6%;z-index:4;display:flex;align-items:center;gap:.04em;padding:.03em .08em;border:.012em solid #fff;border-radius:999px;background:#fffef6;box-shadow:0 .1em .25em #3b4b6933;font-size:2.3cqw;line-height:1;transform:translate(-50%,-100%);cursor:pointer;animation:ltown-wish 1.6s ease-in-out infinite;white-space:nowrap}
+.ltown-wish::after{content:"";position:absolute;left:50%;bottom:-.22em;width:.24em;height:.24em;border-radius:50%;background:#fffef6;transform:translateX(-50%)}
+.ltown-wish .k{font-size:.8em}.ltown-wish .w{display:grid;place-items:center;font-size:1em}.ltown-wish .w b{font-size:.6em;color:#3b4b69;padding:0 .2em}
+.ltown-wish .ltown-item-art{width:1em;height:1.1em}
+@keyframes ltown-wish{50%{transform:translate(-50%,-112%)}}
+.ltown .ltown-char.small .ltown-wish{font-size:2.1cqw}
+.ltown-mud{position:absolute;inset:0;pointer-events:none}
+.ltown-mud i{position:absolute;width:.13em;height:.09em;border-radius:50%;background:#8a5a32;opacity:.75}
+.ltown-mud i:nth-child(1){left:28%;top:22%}.ltown-mud i:nth-child(2){left:58%;top:30%;width:.09em}.ltown-mud i:nth-child(3){left:36%;top:62%;width:.16em}.ltown-mud i:nth-child(4){left:55%;top:80%}
+.ltown-char.mood-chew .ltown-char-svg{animation:ltown-chew .26s ease-in-out infinite}
+@keyframes ltown-chew{50%{transform:scaleY(.97) translateY(1.5%)}}
+.ltown-char.mood-joy .ltown-char-svg{animation:ltown-hop .45s ease-in-out 3}
+@keyframes ltown-hop{50%{transform:translateY(-8%)}}
+.ltown-char.mood-yuck .ltown-char-svg{animation:ltown-shake .18s linear 4}
+@keyframes ltown-shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.ltown-char.swinging .ltown-char-svg{transform-origin:50% -60%;animation:ltown-swing 1.6s ease-in-out infinite}
+@keyframes ltown-swing{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+.ltown-char.dancing .ltown-char-svg{animation:ltown-dance .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes ltown-dance{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-4%)}}
+.ltown-thing.bite-1{-webkit-mask:radial-gradient(circle at 88% 14%,transparent 0 24%,#000 25%);mask:radial-gradient(circle at 88% 14%,transparent 0 24%,#000 25%)}
+.ltown-thing.bite-2{-webkit-mask:radial-gradient(circle at 88% 14%,transparent 0 46%,#000 47%);mask:radial-gradient(circle at 88% 14%,transparent 0 46%,#000 47%)}
+/* Job customers */
+.ltown-visitor{cursor:default}
+.ltown-visitor.leaving{transition:opacity 1.2s;opacity:.5}
+.ltown .ltown-order{position:absolute;left:50%;bottom:104%;z-index:5;display:grid;justify-items:center;gap:.03em;min-width:6cqw;width:max-content;max-width:26cqw;padding:.5cqw .9cqw;border:.2cqw solid #ffd166;border-radius:1.2cqw;background:#fff;box-shadow:0 .4cqw 1cqw #3b4b6940;font-size:1.5cqw;line-height:1.15;color:#3b4b69;transform:translateX(-50%);cursor:pointer;animation:ltown-pop .3s ease-out}
+.ltown-order::after{content:"";position:absolute;left:50%;bottom:-.8cqw;border:.8cqw solid transparent;border-top-color:#fff;border-bottom:0;transform:translateX(-50%)}
+.ltown-order .pic{display:flex;gap:.3cqw;align-items:center;font-size:2.6cqw}.ltown-order .pic em{font-size:1.3cqw;font-style:normal;font-weight:900}
+.ltown-order .pic .ltown-item-art{width:.9em}.ltown-order .pic .dot{display:inline-block;width:.42em;height:.42em;border-radius:50%;border:.04em solid #fff;box-shadow:0 0 0 .02em #0002}
+.ltown-order b{font-size:1.45cqw;font-weight:900;text-align:center}.ltown-order b.listen{font-size:2cqw;letter-spacing:.05em}
+.ltown-order small{font-size:1.15cqw;color:#9a6388;text-align:center}
+.ltown-got{position:absolute;left:50%;top:102%;display:flex;gap:.03em;transform:translate(-50%,1.8cqw);font-size:1.8cqw;white-space:nowrap}
+.ltown-got i{position:relative;display:grid;place-items:center;font-style:normal;padding:.04em;border-radius:.12em;background:#ffffffd9;opacity:.55}
+.ltown-got i.ok{opacity:1;box-shadow:0 0 0 .03em #7fd8a6}
+.ltown-got small{position:absolute;right:-.2em;bottom:-.2em;font-size:.35em;font-weight:900;background:#3b4b69;color:#fff;border-radius:999px;padding:0 .2em}
+.ltown-got .ltown-item-art{width:.9em}
+.ltown-job-banner{position:absolute;left:50%;top:1.2cqw;z-index:9500;display:flex;gap:1cqw;align-items:center;padding:.6cqw 1.2cqw;border-radius:999px;background:#3b3552e6;color:#fff;font-size:1.35cqw;font-weight:800;transform:translateX(-50%);white-space:nowrap}
+.ltown-job-banner .stars{color:#ffd166}
+.ltown .ltown-job-banner button{border:0;border-radius:999px;padding:.2cqw .7cqw;background:#ffffff26;color:#fff;font-size:1.3cqw;cursor:pointer}
+.ltown-scene:has(.ltown-job-banner) .ltown-place-tag{display:none}
+.ltown-job-req{position:absolute;left:50%;top:5.2cqw;z-index:9500;display:grid;justify-items:center;gap:.2cqw;max-width:60cqw;padding:.8cqw 1.6cqw;border-radius:1.4cqw;background:#fff;box-shadow:0 .5cqw 1.4cqw #3b4b6933;transform:translateX(-50%);text-align:center}
+.ltown-job-req .pic{font-size:3cqw}.ltown-job-req b{font-size:1.8cqw;color:#3b4b69}.ltown-job-req small{font-size:1.3cqw;color:#9a6388}
+.ltown-hide{position:absolute;z-index:9000;padding:0;border:0;border-radius:1.2cqw;background:transparent;cursor:pointer}
+.ltown-hide:hover{background:#ffffff26;box-shadow:inset 0 0 0 .25cqw #ffffffaa}
+.ltown-found{position:absolute;z-index:9600;font-size:5cqw;transform:translate(-50%,-50%);animation:ltown-found .7s ease-out;pointer-events:none}
+@keyframes ltown-found{from{transform:translate(-50%,10%) scale(.2)}70%{transform:translate(-50%,-70%) scale(1.3)}}
+/* Containers: choose what to take */
+.ltown-peek{position:absolute;z-index:9700;width:42cqw;max-width:96%;padding:.9cqw;border-radius:1.6cqw;background:#fffdf7f5;box-shadow:0 1cqw 2.4cqw #3b4b6955,0 0 0 .25cqw #ffd166;transform:translateX(-50%);animation:ltown-pop .2s ease-out}
+.ltown-peek-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5cqw;color:#5b4a85;font-size:1.3cqw}
+.ltown .ltown-peek-head button{border:0;border-radius:999px;background:#f1ecff;padding:.2cqw .8cqw;font-size:1.3cqw;cursor:pointer}
+.ltown-peek-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4cqw,1fr));gap:.5cqw}
+.ltown-peek-grid button{display:grid;justify-items:center;gap:.1cqw;padding:.4cqw .2cqw;border:0;border-radius:1cqw;background:#fff;box-shadow:0 .2cqw .5cqw #3b4b6922;cursor:pointer;transition:transform .12s}
+.ltown-peek-grid button:hover{transform:translateY(-.3cqw) scale(1.05)}
+.ltown-peek-grid span{font-size:3cqw;line-height:1}.ltown-peek-grid .ltown-item-art{width:2.8cqw;height:3.2cqw}
+.ltown-peek-grid small{font-size:1cqw;font-weight:800;color:#3b4b69;text-align:center;line-height:1.1}
+/* Night */
+.ltown-night{position:absolute;inset:0;z-index:995;background:#16204acc;mix-blend-mode:multiply;pointer-events:none}
+.ltown-night:not(.out){background:#2a2f6699}
+.ltown-night i{position:absolute;color:#fff6c2;font-style:normal;font-size:1.3cqw;mix-blend-mode:normal;animation:ltown-twinkle 2s ease-in-out infinite}
+.ltown-moon{position:absolute;font-size:5cqw;transform:translate(-50%,-50%);filter:drop-shadow(0 0 1.6cqw #fff6c2)}
+.ltown-scene:has(.ltown-night) .ltown-glow{z-index:996}
+/* Side cards */
+.ltown-job-card{background:linear-gradient(135deg,#fff8e1,#fff)}
+.ltown-job-card.live{box-shadow:0 0 0 3px #ffd166,0 10px 24px #ffb34733}
+.ltown-job-card h3 small{font:700 .8rem system-ui;color:#9a6388}
+.ltown-job-text b{display:block;color:#3b4b69;font-size:1.05rem}.ltown-job-text small{display:block;color:#9a6388}
+.ltown-help-card{background:linear-gradient(135deg,#fff0f6,#fff)}
+.ltown-levels{flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.ltown-levels b{font-size:.8rem;color:#5b4a85}
+.ltown-job-levels{display:grid;gap:8px;margin:10px 0}
+.ltown-job-levels button{display:grid;gap:2px;text-align:left;padding:10px 14px;border:0;border-radius:16px;background:linear-gradient(135deg,#fff3c4,#ffe0ef);box-shadow:0 4px 12px #3b4b6922;cursor:pointer;font:inherit}
+.ltown-job-levels button b{color:#3b4b69}.ltown-job-levels button small{color:#7a6a8f}
+.ltown-job-levels button.locked{background:#f1f1f5;cursor:not-allowed;opacity:.7}
+.ltown-bigstars{display:flex;justify-content:center;gap:8px;font-size:2.4rem;margin:6px 0}
+.ltown-bigstars i{font-style:normal;animation:ltown-zoom .5s ease-out both}
+@keyframes ltown-zoom{from{transform:scale(.2);opacity:0}}
+@keyframes ltown-bob{50%{transform:translateY(-.5cqw)}}
+.ltown-recipe-list{display:grid;gap:8px;margin:8px 0 14px;padding:0;list-style:none}
+.ltown-recipe-list li{display:flex;gap:12px;align-items:center;padding:8px 12px;border-radius:14px;background:#f7f4ff}
+.ltown-recipe-list li.found{background:#eafbf1}
+.ltown-recipe-list li>span{display:grid;place-items:center;width:44px;font-size:2rem}.ltown-recipe-list li>span .ltown-item-art{width:34px;height:40px}
+.ltown-recipe-list li div{flex:1}.ltown-recipe-list li b{display:block;color:#3b4b69}.ltown-recipe-list li small{color:#7a6a8f}
+.ltown-recipe-list li em{font-style:normal}
+.ltown-recipes h3{margin:6px 0 0;color:#5b4a85}
+.ltown-recipes{max-height:86vh;overflow:auto}
+.ltown-keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.ltown .ltown-key{display:grid;align-content:end;justify-items:center;height:150px;padding:8px 2px;border:0;border-radius:14px;background:var(--c);box-shadow:0 6px 0 #0003;cursor:pointer;transition:transform .08s,box-shadow .08s,filter .08s;font:inherit}
+.ltown-key b{color:#3b3552;font-size:.95rem}.ltown-key small{color:#3b3552b0;font-size:.75rem}
+.ltown-key:active,.ltown-key.lit{transform:translateY(5px);box-shadow:0 1px 0 #0003;filter:brightness(1.25) drop-shadow(0 0 14px var(--c))}
+@media(max-width:640px){.ltown-key{height:110px}.ltown-key b{font-size:.75rem}.ltown-key small{display:none}.ltown-peek{width:70cqw}.ltown-peek-grid{grid-template-columns:repeat(auto-fill,minmax(10cqw,1fr))}.ltown-peek-grid span{font-size:5cqw}.ltown-peek-grid small{font-size:1.8cqw}}

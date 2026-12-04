@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
 import { townItems, townItemByRef, townCharacterById, townLocations, townLocationById, townChapters, townStories, giftPool, sayChecks } from './dist/life-town-data.js';
 import { createLifeTown, sanitizeLifeTown } from './dist/life-town.js';
+import { blenderRecipes, townJobs, townPuzzles, tvChannels, hairLength } from './dist/life-town-play-data.js';
 import { charSVG, sceneSVG } from './dist/life-town-art.js';
 
 // Data integrity
@@ -59,6 +60,7 @@ const spoken = [];
 window.speechSynthesis = { cancel() {}, getVoices: () => [], speak: (u) => spoken.push(u.text) };
 
 globalThis.setTimeout = (fn) => 0;
+globalThis.setInterval = () => 0;
 let saved = {}; const toasts = [];
 const town = createLifeTown({ progress: () => saved, save: (r) => { saved = r; }, escapeHTML: (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), toast: (m) => toasts.push(m) });
 const act = (name, data = {}) => town.action(name, { dataset: data });
@@ -107,7 +109,7 @@ const crown = p().scenes.market.find((t) => t.r === 'crown');
 p().scenes.market.splice(p().scenes.market.indexOf(crown), 1); p().bag.push(crown);
 act('ltown-go', { loc: 'home' }); act('ltown-unbag', { uid: String(crown.u) });
 assert.ok(p().scenes.home.some((t) => t.r === 'crown') && !p().bag.length, 'bag carries things between places');
-act('ltown-hot', { spot: 'fridge' }); assert.ok(p().words.includes('apple'));
+act('ltown-hot', { spot: 'fridge' }); assert.ok(document.querySelector('.ltown-peek'), 'the fridge opens'); act('ltown-take', { ref: 'apple' }); assert.ok(p().words.includes('apple') && p().scenes.home.some((t) => t.r === 'apple')); act('ltown-peek-close');
 act('ltown-words'); assert.ok(document.querySelector('.ltown-word-grid button'));
 act('ltown-close');
 // Toca-style stories, secrets, cooking and gifts
@@ -156,6 +158,163 @@ for (const tale of townStories) {
 assert.equal(p().events.filter((k) => k.startsWith('secret:')).length >= 15, true);
 act('ltown-secrets'); assert.ok(document.querySelectorAll('.ltown-secret-grid li.found').length >= 15); act('ltown-close');
 act('ltown-tales'); assert.equal(document.querySelectorAll('.ltown-tale.done').length, 10); act('ltown-close');
+// ---------- Play layer: containers, wishes, machines, puzzles, jobs ----------
+{
+  const play = town._play, T = play._test;
+  const solvedP = (id) => p().events.includes(`puzzle:${id}`);
+  const go = (loc) => act('ltown-go', { loc });
+  const petAt = (ref, loc, x = 60, y = 85) => p().scenes[loc].find((t) => t.r === ref) || thing(ref, loc, x, y);
+  for (const l of townLocations) p().scenes[l.id] = p().scenes[l.id].filter((x) => x.k === 'c');
+  // every machine is drawn
+  for (const l of townLocations) { go(l.id); for (const pr of l.props || []) assert.ok(document.querySelector(`.ltown-prop[data-prop="${pr.id}"]`), `${l.id}.${pr.id} drawn`); }
+  // every container offers items that exist
+  for (const l of townLocations) for (const h of [...l.hotspots, ...(l.props || [])]) for (const r of h.spawn || []) assert.ok(townItemByRef[r], `${l.id}.${h.id}: ${r}`);
+  // wishes: wrong food refused, right food accepted
+  go('home');
+  moveChar('mom', 'home', 70, 93); moveChar('dad', 'home', 60, 93); moveChar('bin', 'home', 50, 95); moveChar('nam', 'home', 40, 94);
+  p().wishes = {};
+  T.newWish('mom', ['hungry']); nudge();
+  assert.ok(document.querySelector('.ltown-wish'), 'wish bubble shows');
+  const want = p().wishes.mom.ref;
+  const wrong = thing(want === 'apple' ? 'banana' : 'apple', 'home', 50, 80);
+  town._drop(wrong.u, 0, 0, charAt('mom').u);
+  assert.ok(p().wishes.mom && wrong.h === null, 'wrong food is refused');
+  const helped = p().helped;
+  const right = thing(want, 'home', 50, 80);
+  town._drop(right.u, 0, 0, charAt('mom').u);
+  assert.ok(!p().wishes.mom && p().helped === helped + 1, 'right food makes Mom happy');
+  // sleepy → bed, dirty → bath, tv → right channel, sick → medicine, sad → toy, bored → swing
+  T.newWish('dad', ['sleepy']); town._drop(charAt('dad').u, 15, 50); assert.ok(!p().wishes.dad, 'sleepy → bed');
+  T.newWish('bin', ['dirty']); nudge(); assert.ok(document.querySelector('.ltown-mud'), 'dirty shows mud');
+  town._drop(charAt('bin').u, 10, 86); assert.ok(!p().wishes.bin, 'dirty → bath');
+  T.newWish('nam', ['tv']); const ch = p().wishes.nam.ref;
+  for (let i = 0; i < tvChannels.length && p().wishes.nam; i++) act('ltown-prop', { prop: 'tv' });
+  assert.ok(!p().wishes.nam && tvChannels[p().tv].id === ch, 'tv wish → right channel');
+  T.newWish('mom', ['sick']); const med = thing('medicine', 'home', 50, 80); town._drop(med.u, 0, 0, charAt('mom').u); assert.ok(!p().wishes.mom, 'sick → medicine');
+  T.newWish('mom', ['sad']); const toy = thing(p().wishes.mom.ref, 'home', 50, 80); town._drop(toy.u, 0, 0, charAt('mom').u); assert.ok(!p().wishes.mom && toy.h === charAt('mom').u, 'sad → toy');
+  go('park'); moveChar('mia', 'park', 40, 93); p().wishes = {};
+  T.newWish('mia', ['bored']); town._drop(charAt('mia').u, 76, 55); assert.ok(!p().wishes.mia, 'bored → swing');
+  nudge(); assert.ok(document.querySelector('.ltown-char.swinging'), 'Mia swings');
+  // three bites and the food is gone
+  go('home');
+  const cookie = thing('cookie', 'home', 0, 0, charAt('nam').u);
+  town._tap(charAt('nam').u); assert.equal(cookie.b, 1);
+  town._tap(charAt('nam').u); town._tap(charAt('nam').u);
+  assert.ok(!p().scenes.home.includes(cookie), 'eaten in three bites');
+  // party puzzle: music + three friends near the TV
+  p().tv = tvChannels.findIndex((c) => c.id === 'music') - 1;
+  ['mom', 'dad', 'nam'].forEach((id, i) => moveChar(id, 'home', 58 + i * 6, 92));
+  act('ltown-prop', { prop: 'tv' }); assert.ok(solvedP('party'), 'dance party');
+  // bubble bath for the puppy
+  const pup = thing('puppy', 'home', 50, 80); town._drop(pup.u, 10, 86); assert.ok(solvedP('bubbles'), 'bubble bath');
+  // kitchen lab: every recipe, rainbow puzzle, mystery mix, oven
+  go('bakery');
+  for (const r of blenderRecipes) {
+    for (const ref of r.inputs) { const t = thing(ref, 'bakery', 30, 48); town._drop(t.u, 30, 48); }
+    assert.equal(p().blender.length, r.inputs.length, `${r.id} inputs`);
+    act('ltown-prop', { prop: 'blender' });
+    assert.ok(p().events.includes(`recipe:${r.id}`) && p().scenes.bakery.some((t) => t.r === r.id), `blend ${r.id}`);
+  }
+  assert.ok(solvedP('rainbow'), 'rainbow smoothie puzzle');
+  for (const ref of ['cheese', 'tomato']) { const t = thing(ref, 'bakery', 30, 48); town._drop(t.u, 30, 48); }
+  act('ltown-prop', { prop: 'blender' }); assert.ok(p().scenes.bakery.some((t) => t.r === 'smoothie_mystery'), 'mystery smoothie');
+  const nonFood = thing('teddy', 'bakery', 30, 48); town._drop(nonFood.u, 30, 48); assert.equal(p().blender.length, 0, 'no teddy in the blender');
+  const egg = thing('egg', 'bakery', 10, 60); town._drop(egg.u, 10, 60); assert.equal(egg.r, 'cake', 'oven bakes a cake');
+  act('ltown-recipes'); assert.ok(document.querySelectorAll('.ltown-recipe-list li.found').length >= blenderRecipes.length + 1); act('ltown-close');
+  // farm: plant, water, grow, pick; hatch a chick; hens lay, cows give milk
+  go('farm'); p().farm = { patch1: 0, patch2: 0, patch3: 0 }; p().nest = 0;
+  const seeds = thing('seeds', 'farm', 35, 85); town._drop(seeds.u, 35, 85); assert.equal(p().farm.patch3, 1, 'planted');
+  for (let i = 0; i < 3; i++) { const w = thing('water', 'farm', 35, 85); town._drop(w.u, 35, 85); }
+  assert.equal(p().farm.patch3, 4, 'grown');
+  act('ltown-prop', { prop: 'patch3' }); assert.ok(p().scenes.farm.some((t) => t.r === 'sunflower') && solvedP('sunflower'), 'sunflower picked');
+  const egg2 = thing('egg', 'farm', 47, 85); town._drop(egg2.u, 47, 85); assert.equal(p().nest, 1);
+  const hen = petAt('hen', 'farm'); town._drop(hen.u, 47, 85); assert.ok(solvedP('chick') && p().nest === 0, 'chick hatched');
+  const eggs = p().scenes.farm.filter((t) => t.r === 'egg').length;
+  const corn = thing('corn', 'farm', 50, 80); town._drop(corn.u, 0, 0, hen.u); assert.equal(p().scenes.farm.filter((t) => t.r === 'egg').length, eggs + 1, 'the hen lays an egg');
+  // park: treasure chest, night wish, gumball machine
+  go('park');
+  const key = thing('key', 'park', 93, 88); town._drop(key.u, 93, 88); assert.ok(solvedP('treasure'), 'treasure chest');
+  act('ltown-night'); assert.ok(p().night && document.querySelector('.ltown-night'));
+  act('ltown-prop', { prop: 'fountain' }); assert.ok(solvedP('starwish'), 'night wish'); act('ltown-night');
+  go('market'); const c0 = p().coins; act('ltown-prop', { prop: 'gumball' }); assert.equal(p().coins, c0 - 2, 'gumball costs 2');
+  // clinic: X-ray teddy, weigh a dinosaur
+  go('clinic');
+  const ted = thing('teddy', 'clinic', 50, 60); town._drop(ted.u, 50, 60); assert.ok(solvedP('teddyxray'), 'teddy x-ray');
+  const dino = thing('dinosaur', 'clinic', 82, 80); town._drop(dino.u, 82, 80); assert.ok(solvedP('bigdino'), 'weigh dinosaur');
+  // salon: tools change hair, the magic wand gives a crown
+  go('salon'); moveChar('kiki', 'salon', 52, 92);
+  p().chars.kiki.hair = 'long';
+  const sc = thing('scissors', 'salon', 50, 80); town._drop(sc.u, 0, 0, charAt('kiki').u); assert.equal(p().chars.kiki.hair, 'bob', 'snip');
+  const dye = thing('dye_blue', 'salon', 50, 80); town._drop(dye.u, 0, 0, charAt('kiki').u); assert.equal(p().chars.kiki.hairColor, 7, 'blue hair');
+  const wand = thing('magicwand', 'salon', 50, 80); town._drop(wand.u, 0, 0, charAt('kiki').u); assert.ok(p().chars.kiki.wear.head === 'crown' && solvedP('crown'), 'magic crown');
+  assert.equal(townPuzzles.filter((z) => solvedP(z.id)).length, townPuzzles.length, 'every puzzle solved');
+  act('ltown-puzzles'); assert.equal(document.querySelectorAll('.ltown-recipe-list li.found').length, townPuzzles.length); act('ltown-close');
+  // colour memory piano
+  go('school'); act('ltown-prop', { prop: 'piano' }); assert.ok(document.querySelector('.ltown-keys')); act('ltown-simon');
+  const sim = play._simon(); sim.playing = false; act('ltown-key', { key: sim.seq[0].id }); assert.equal(play._simon().score, 1, 'remembered one colour'); act('ltown-close');
+
+  // Jobs: play every job at every level with no mistakes → 15 stars and the next level opens.
+  const solve = (req) => {
+    const job = play._job(), loc = job.loc;
+    const give = (ref) => { const t = thing(ref, loc, 50, 80); town._drop(t.u, 0, 0, 'visitor'); };
+    if (req.kind === 'items') for (const [ref, n] of Object.entries(req.items)) for (let i = 0; i < n; i++) give(ref);
+    else if (req.kind === 'steps') for (const s of req.steps) { if (townItemByRef[s]) give(s); else if (s === 'chart') act('ltown-hot', { spot: 'chart' }); else act('ltown-prop', { prop: s }); }
+    else if (req.kind === 'look') {
+      const look = job.visitor.look;
+      for (let i = 0; i < 3 && req.want.len && (hairLength[look.hair] || 'short') !== req.want.len; i++) give(req.want.len === 'long' ? 'grower' : 'scissors');
+      if (req.want.dye) give(req.want.dye);
+      if (req.want.wear) give(req.want.wear);
+    } else if (req.kind === 'seek') act('ltown-seek', { id: req.spot });
+    else if (req.kind === 'farm') {
+      const ev = req.event;
+      if (ev?.startsWith('feed:')) { const [, pet, food] = ev.split(':'); const target = petAt(pet, 'farm'); const f = thing(food, 'farm', 50, 80); town._drop(f.u, 0, 0, target.u); }
+      else if (ev === 'plant') { p().farm.patch1 = 0; const sd = thing('seeds', 'farm', 14, 85); town._drop(sd.u, 14, 85); }
+      else if (ev === 'water') { p().farm.patch1 = 1; const w = thing('water', 'farm', 14, 85); town._drop(w.u, 14, 85); }
+      else if (ev === 'hatch') { p().nest = 0; const e1 = thing('egg', 'farm', 47, 85); town._drop(e1.u, 47, 85); town._drop(petAt('hen', 'farm').u, 47, 85); }
+      else if (ev === 'harvest:carrot') { p().farm.patch1 = 4; act('ltown-prop', { prop: 'patch1' }); }
+      for (const [ref, n] of Object.entries(req.items || {})) for (let i = 0; i < n; i++) give(ref);
+    } else if (req.kind === 'wish') {
+      const w = p().wishes.bin, bin = () => charAt('bin');
+      if (w.k === 'hungry' || w.k === 'thirsty' || w.k === 'sad') { const t = thing(w.ref, 'home', 50, 80); town._drop(t.u, 0, 0, bin().u); }
+      else if (w.k === 'sleepy') town._drop(bin().u, 15, 50);
+      else if (w.k === 'dirty') town._drop(bin().u, 10, 86);
+      else if (w.k === 'tv') for (let i = 0; i < tvChannels.length && p().wishes.bin; i++) act('ltown-prop', { prop: 'tv' });
+      moveChar('bin', 'home', 50, 95);
+    }
+  };
+  for (const j of townJobs) {
+    go(j.loc);
+    for (const lvl of [1, 2, 3]) {
+      act('ltown-job', { job: j.id }); assert.ok(document.querySelector('.ltown-job-levels'), `${j.id} menu`);
+      act('ltown-job-start', { job: j.id, level: String(lvl) });
+      for (let n = 0; n < 5; n++) {
+        const job = play._job(); assert.ok(job && job.req, `${j.id} L${lvl} customer ${n + 1}`);
+        assert.ok(job.req.en, `${j.id} request text`);
+        if (job.visitor) assert.ok(document.querySelector('.ltown-visitor .ltown-order'), `${j.id} customer drawn`);
+        solve(job.req);
+        assert.equal(job.stars.length, n + 1, `${j.id} L${lvl} #${n + 1} done: ${job.req.en}`);
+        T.next();
+      }
+      assert.equal(play._job(), null, `${j.id} shift over`);
+      assert.ok(document.querySelector('.ltown-bigstars'), 'stars summary');
+      assert.equal(p().jobs[j.id].best, 15, `${j.id} L${lvl} perfect`);
+      assert.equal(p().jobs[j.id].lvl, Math.min(3, lvl + 1), `${j.id} next level opens`);
+      act('ltown-close');
+    }
+  }
+  // a mistake costs a star
+  go('bakery'); act('ltown-job-start', { job: 'cafe', level: '1' });
+  const bad = thing('teddy', 'bakery', 50, 80); town._drop(bad.u, 0, 0, 'visitor'); solve(play._job().req);
+  assert.equal(play._job().stars[0], 2, 'one mistake → two stars'); act('ltown-job-stop');
+  // listening levels hide the words
+  p().level = 3; go('home'); p().wishes = {}; T.newWish('mom', ['hungry']); nudge();
+  assert.ok(document.querySelector('.ltown-wish').textContent.includes('🔊'), 'hard level: listen only');
+  act('ltown-level', { level: '1' }); assert.equal(p().level, 1);
+  // saved play state survives
+  const back = sanitizeLifeTown(JSON.parse(JSON.stringify(saved)));
+  assert.equal(back.jobs.cafe.lvl, 3); assert.ok(back.helped >= 5 && back.wishes.mom);
+  console.log(`play ok: ${townJobs.length} jobs × 3 levels, ${blenderRecipes.length} blender recipes, ${townPuzzles.length} puzzles, helped ${p().helped}`);
+}
 // Saved data survives a round trip.
 const again = sanitizeLifeTown(JSON.parse(JSON.stringify(saved)));
 assert.equal(again.chapter, 9); assert.equal(again.storyDone.length, 10); assert.deepEqual(allChars(again), Object.keys(townCharacterById).sort());
