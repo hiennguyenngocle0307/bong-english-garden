@@ -9,7 +9,7 @@ body.ltown-active #main{padding:0;max-width:none}
 .ltown-back{flex:none;padding:8px 14px;border-radius:999px;background:#fff;color:#6c4fa3;font-weight:900;text-decoration:none;box-shadow:0 4px 12px #6c4fa31a}
 .ltown-brand{flex:1;min-width:0}
 .ltown-brand span{display:block;color:#c25a8b;font-size:.72rem;font-weight:950;letter-spacing:.12em}
-.ltown-brand h1{margin:2px 0 0;font:800 1.55rem/1.2 Georgia,serif;color:#3b4b69}
+.ltown-brand h1{margin:2px 0 0;font:800 1.55rem/1.2 'Nunito','Be Vietnam Pro',system-ui,sans-serif;color:#3b4b69}
 .ltown-stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .ltown-stats button,.ltown-coins{padding:8px 13px;border:0;border-radius:999px;background:#fff;color:#5b4a85;font-weight:900;box-shadow:0 4px 12px #6c4fa31a}
 .ltown-coins{background:linear-gradient(135deg,#fff6cf,#ffe08a);color:#7a5200}
@@ -87,7 +87,7 @@ body.ltown-active #main{padding:0;max-width:none}
 .ltown-side{display:grid;gap:10px}
 .ltown-card{padding:14px 15px;border-radius:20px;background:#fff;box-shadow:0 8px 22px #6c4fa314}
 .ltown-card>span{display:block;color:#c25a8b;font-size:.7rem;font-weight:950;letter-spacing:.12em}
-.ltown-card h3{margin:4px 0 2px;font:800 1.25rem/1.25 Georgia,serif;color:#3b4b69}
+.ltown-card h3{margin:4px 0 2px;font:800 1.25rem/1.25 'Nunito','Be Vietnam Pro',system-ui,sans-serif;color:#3b4b69}
 .ltown-card>small{display:block;color:#7a7394}
 .ltown-progress{height:8px;margin:9px 0 6px;border-radius:99px;background:#f1ecfa;overflow:hidden}
 .ltown-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff8fb1,#ffb347)}
@@ -117,7 +117,7 @@ body.ltown-active #main{padding:0;max-width:none}
 .ltown-dialog{width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px;border-radius:26px;background:#fff;box-shadow:0 24px 60px #2b244055}
 .ltown-overlay.fresh .ltown-dialog{animation:ltown-in .25s ease-out}
 @keyframes ltown-in{from{transform:translateY(16px) scale(.97);opacity:0}}
-.ltown-dialog h2{margin:2px 0 8px;font:800 1.45rem/1.25 Georgia,serif;color:#3b4b69}
+.ltown-dialog h2{margin:2px 0 8px;font:800 1.45rem/1.25 'Nunito','Be Vietnam Pro',system-ui,sans-serif;color:#3b4b69}
 .ltown-dialog>span,.ltown-story span{display:block;color:#c25a8b;font-size:.72rem;font-weight:950;letter-spacing:.12em}
 .ltown-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:6px 0}
 .ltown-row.end{justify-content:flex-end;margin-top:14px}
@@ -163,7 +163,7 @@ body.ltown-active #main{padding:0;max-width:none}
 .ltown-entry{display:grid;grid-template-columns:110px 1fr;gap:17px;align-items:center;margin:20px 0;padding:18px 20px;border:1px solid #f3cfe0;border-radius:24px;background:radial-gradient(ellipse at 92% 10%,#fff1b8,transparent 40%),linear-gradient(120deg,#eafff1,#fff4fb 55%,#eef6ff);box-shadow:0 10px 25px #c25a8b16}
 .ltown-entry-art{display:grid;place-items:center;width:100px;height:100px;border-radius:28px;background:linear-gradient(145deg,#fff,#ffeef6);font-size:1.75rem;letter-spacing:-.1em;box-shadow:inset 0 0 0 1px #fff,0 8px 18px #c25a8b22}
 .ltown-entry span{color:#c25a8b;font-size:.78rem;font-weight:950;letter-spacing:.14em}
-.ltown-entry h2{margin:4px 0;color:#3b4b69;font:700 1.4rem/1.3 Georgia,serif}
+.ltown-entry h2{margin:4px 0;color:#3b4b69;font:700 1.4rem/1.3 'Nunito','Be Vietnam Pro',system-ui,sans-serif}
 .ltown-entry p{margin:5px 0 10px;color:#69758c;line-height:1.55}
 .ltown-entry a{min-height:42px;padding:9px 14px}
 @media (max-width:1050px){.ltown-body{grid-template-columns:1fr}.ltown-side{grid-template-columns:1fr 1fr}.ltown-tip{grid-column:1/-1}}
@@ -239,3 +239,38 @@ body.ltown-active #main{padding:0;max-width:none}
 @media(max-width:1050px){.ltown-top{flex-wrap:wrap}.ltown-brand{min-width:240px}.ltown-family{margin-left:auto}.ltown-stats{margin-left:auto}.ltown-body{gap:12px}}
 @media(max-width:640px){.ltown-top{gap:7px;padding:8px;border-radius:18px}.ltown-back{padding:8px 10px;font-size:.82rem}.ltown-brand{flex:1;min-width:0}.ltown-brand h1{font-size:1.1rem}.ltown-family{order:4;width:100%;display:flex;justify-content:center;padding:3px 8px}.ltown-family-label{grid-column:auto}.ltown-family-stickers{margin-left:3px}.ltown-family-photo{--sticker-size:36px}.ltown-family-edit{width:30px;height:30px}.ltown-stats{margin-left:auto;gap:5px}.ltown-stats button,.ltown-coins{padding:7px 9px;font-size:.82rem}.ltown-scene,.ltown-map-wrap{border-radius:18px}.ltown-card{border-radius:17px}.ltown-story-family{flex-direction:column;gap:0}.ltown-family-photo.story{--sticker-size:32px}.ltown-entry{grid-template-columns:72px 1fr;gap:10px;padding:13px}.ltown-entry-art{width:66px;height:66px;border-radius:20px;font-size:1.1rem}.ltown-entry h2{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){.ltown-entry-art,.ltown-entry-art:after{animation:none}}
+/* Toca-style extras: secrets, sleeping, stories, gifts */
+.ltown-secret{position:absolute;z-index:4;padding:0;border:0;border-radius:1cqw;background:transparent;cursor:pointer}
+.ltown-secret:hover,.ltown-secret:focus-visible{background:radial-gradient(circle,#fff8 0,transparent 70%);outline:none}
+.ltown-char.sleeping .ltown-char-svg{transform:rotate(-14deg);transform-origin:50% 90%}
+.ltown-zzz{position:absolute;right:-.12em;top:.05em;font-size:.32em;animation:ltown-zzz 2s ease-in-out infinite;pointer-events:none}
+@keyframes ltown-zzz{0%{transform:translate(0,0);opacity:.3}60%{opacity:1}100%{transform:translate(.25em,-.4em);opacity:0}}
+.ltown-tale-card{background:linear-gradient(135deg,#fff,#f2f9ff)}
+.ltown-progress.tale i{background:linear-gradient(90deg,#6cc4f0,#9b8cf2)}
+.ltown-row .ltown-link{margin-right:10px}
+.ltown-tools .ltown-gift-ready{background:linear-gradient(135deg,#fff0b8,#ffd1e1);animation:ltown-pulse 1.6s ease-in-out infinite}
+@keyframes ltown-pulse{50%{transform:scale(1.04)}}
+.ltown-tales{width:min(900px,100%)}
+.ltown-tale-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
+.ltown-tale{display:grid;gap:3px;justify-items:start;padding:12px;border:0;border-radius:18px;background:#f7f2ff;text-align:left;box-shadow:inset 0 0 0 2px #efe6fb}
+.ltown-tale:hover:not(:disabled){background:#fff1f7;transform:translateY(-2px)}
+.ltown-tale span{font-size:2rem}
+.ltown-tale b{color:#3b4b69;font-size:.98rem}
+.ltown-tale small{color:#7a7394;font-size:.8rem}
+.ltown-tale em{margin-top:4px;padding:2px 9px;border-radius:999px;background:#fff;color:#8a5a00;font-style:normal;font-weight:900;font-size:.78rem}
+.ltown-tale.done{background:#effaf2}
+.ltown-tale.locked{opacity:.55;cursor:default}
+.ltown-secret-book{width:min(920px,100%)}
+.ltown-secret-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}
+.ltown-secret-grid section{padding:10px 12px;border-radius:16px;background:#fbf8ff}
+.ltown-secret-grid h3{margin:0 0 6px;color:#3b4b69;font-size:.95rem}
+.ltown-secret-grid h3 small{color:#8a7aa8;font-weight:600}
+.ltown-secret-grid ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ltown-secret-grid li{display:grid;grid-template-columns:30px 1fr;column-gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:#fff}
+.ltown-secret-grid li span{grid-row:span 2;font-size:1.4rem;text-align:center}
+.ltown-secret-grid li b{color:#3b4b69;font-size:.84rem}
+.ltown-secret-grid li small{color:#8a7aa8;font-size:.76rem}
+.ltown-secret-grid li.found{background:#effaf2}
+.ltown-gift{width:min(460px,100%);text-align:center}
+.ltown-gift-box{margin:8px auto;font-size:5rem;animation:ltown-gift .7s ease-out}
+@keyframes ltown-gift{0%{transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}

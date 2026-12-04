@@ -98,6 +98,25 @@ export const townItems = [
   I("pig", "🐖", "pig", "con heo", "pet", { pet: true, sound: "Oink oink!" }),
   I("sheep", "🐑", "sheep", "con cừu", "pet", { pet: true, sound: "Baa!" }),
   I("chick", "🐤", "chick", "gà con", "pet", { pet: true, sound: "Cheep cheep!" }),
+  // Secret finds, cooking results and magic pets
+  I("star", "⭐", "star", "ngôi sao", "secret"),
+  I("gem", "💎", "gem", "viên đá quý", "secret"),
+  I("rainbow", "🌈", "rainbow", "cầu vồng", "secret"),
+  I("key", "🗝️", "key", "chìa khóa", "secret"),
+  I("magicwand", "🪄", "magic wand", "đũa phép", "secret"),
+  I("crystal", "🔮", "crystal ball", "quả cầu pha lê", "secret"),
+  I("shell", "🐚", "shell", "vỏ ốc", "secret"),
+  I("popcorn", "🍿", "popcorn", "bỏng ngô", "food", { food: true }),
+  I("pie", "🥧", "pie", "bánh nướng", "food", { food: true }),
+  I("mouse", "🐭", "mouse", "chú chuột", "pet", { pet: true, sound: "Squeak squeak!" }),
+  I("snail", "🐌", "snail", "con ốc sên", "pet", { pet: true, sound: "Slowly, slowly!" }),
+  I("owl", "🦉", "owl", "con cú", "pet", { pet: true, sound: "Hoo hoo!" }),
+  I("ladybug", "🐞", "ladybird", "bọ rùa", "pet", { pet: true, sound: "Buzz!" }),
+  I("frog", "🐸", "frog", "con ếch", "pet", { pet: true, sound: "Ribbit!" }),
+  I("butterfly", "🦋", "butterfly", "con bướm", "pet", { pet: true, sound: "Flutter flutter!" }),
+  I("puppy", "🐶", "puppy", "cún con", "pet", { pet: true, sound: "Woof! Woof!" }),
+  I("unicorn", "🦄", "unicorn", "kỳ lân", "pet", { pet: true, sound: "Neigh! I am magic!" }),
+  I("dinosaur", "🦕", "dinosaur", "khủng long", "pet", { pet: true, sound: "Roar! I'm friendly!" }),
 ];
 export const townItemByRef = Object.fromEntries(townItems.map((item) => [item.ref, item]));
 
@@ -147,9 +166,10 @@ export const townLocations = [
   {
     id: "home", en: "Bông's House", vi: "Nhà của Bông", emoji: "🏡", chapter: 0, roof: "#ff8fa3", wall: "#fff1e4", map: { x: 18, y: 30 },
     zones: { bed: { x: 6, y: 50, w: 27, h: 26, en: "bed", vi: "giường" }, table: { x: 50, y: 54, w: 21, h: 13, en: "table", vi: "bàn" } },
+    secrets: [{ id: "picture", x: 63, y: 16, w: 10, h: 13, ref: "gem", en: "Look behind the heart picture.", vi: "Nhìn sau bức tranh trái tim." }, { id: "pillow", x: 8, y: 53, w: 9, h: 7, ref: "mouse", en: "Something is sleeping under the pillow.", vi: "Có ai đang ngủ dưới gối." }, { id: "sun", x: 53, y: 15, w: 6, h: 8, ref: "rainbow", en: "Tap the sun in the window.", vi: "Chạm vào ông mặt trời ngoài cửa sổ." }],
     hotspots: [
       { id: "fridge", en: "fridge", vi: "tủ lạnh", x: 81, y: 28, w: 14, h: 57, spawn: ["apple", "milk", "cheese", "orange", "juice", "egg", "watermelon", "sandwich"] },
-      { id: "toybox", en: "toy box", vi: "thùng đồ chơi", x: 35, y: 70, w: 11, h: 15, spawn: ["ball", "balloon", "car", "yoyo", "puzzle", "teddy"] },
+      { id: "toybox", en: "toy box", vi: "thùng đồ chơi", x: 35, y: 70, w: 11, h: 15, spawn: ["ball", "balloon", "car", "yoyo", "puzzle", "teddy", "gift"] },
       { id: "lamp", en: "lamp", vi: "cây đèn", x: 34, y: 34, w: 5, h: 36, light: true },
       { id: "mirror", en: "mirror", vi: "cái gương", x: 74, y: 11, w: 6, h: 17, style: true },
     ],
@@ -158,10 +178,11 @@ export const townLocations = [
   {
     id: "bakery", en: "Honey Bakery", vi: "Tiệm bánh Mật Ong", emoji: "🧁", chapter: 1, roof: "#ffb347", wall: "#fff5dc", map: { x: 47, y: 22 },
     zones: { counter: { x: 24, y: 55, w: 42, h: 11, en: "counter", vi: "quầy" }, table: { x: 74, y: 60, w: 21, h: 12, en: "table", vi: "bàn" } },
+    secrets: [{ id: "flags", x: 0, y: 0, w: 10, h: 8, ref: "star", en: "Count the little flags. Tap the first one!", vi: "Đếm cờ nhỏ. Chạm vào lá cờ đầu tiên!" }, { id: "table", x: 75, y: 70, w: 18, h: 14, ref: "snail", en: "Who is hiding under the table?", vi: "Ai đang trốn dưới gầm bàn?" }, { id: "knobs", x: 6, y: 41, w: 6, h: 6, ref: "magicwand", en: "Turn the oven knobs. Magic!", vi: "Vặn núm lò nướng. Phép màu!" }],
     hotspots: [
       { id: "display", en: "cake display", vi: "tủ bánh", x: 27, y: 66, w: 36, h: 18, spawn: ["cake", "cupcake", "bread", "croissant", "donut", "cookie"] },
       { id: "coffee", en: "drinks machine", vi: "máy pha đồ uống", x: 57, y: 44, w: 8, h: 12, spawn: ["milk", "tea", "juice"] },
-      { id: "oven", en: "oven", vi: "lò nướng", x: 4, y: 40, w: 15, h: 44, spawn: ["pizza", "bread", "cookie"] },
+      { id: "oven", en: "oven", vi: "lò nướng", x: 4, y: 40, w: 15, h: 44, spawn: ["pizza", "bread", "cookie"], cook: { egg: "cake", corn: "popcorn", tomato: "pizza", apple: "pie", bread: "sandwich", milk: "cupcake" } },
       { id: "menu", en: "menu", vi: "thực đơn", x: 19, y: 12, w: 25, h: 24, say: "Menu: cake, bread, cookies and milk." },
     ],
     seed: [C("tom", 70, 95), C("grandpa", 88, 94)],
@@ -169,6 +190,7 @@ export const townLocations = [
   {
     id: "market", en: "Sunny Market", vi: "Chợ Sunny", emoji: "🛒", chapter: 2, roof: "#4fc3a1", wall: "#eaf8ef", map: { x: 72, y: 28 },
     zones: { counter: { x: 56, y: 56, w: 31, h: 10, en: "counter", vi: "quầy tính tiền" } },
+    secrets: [{ id: "awning", x: 5, y: 19, w: 38, h: 5, ref: "butterfly", en: "Something is flying above the shelf.", vi: "Có gì bay phía trên kệ hàng." }, { id: "floor", x: 58, y: 80, w: 28, h: 6, ref: "key", en: "Look on the floor in front of the counter.", vi: "Nhìn sàn nhà trước quầy." }, { id: "screen", x: 75.5, y: 49, w: 7, h: 4.5, ref: "gem", en: "The cash register screen is shiny.", vi: "Màn hình máy tính tiền sáng lấp lánh." }],
     hotspots: [
       { id: "register", en: "cash register", vi: "máy tính tiền", x: 74, y: 44, w: 10, h: 14, shop: true },
       { id: "shelf", en: "shelf", vi: "kệ hàng", x: 5, y: 20, w: 38, h: 58, shop: true },
@@ -179,6 +201,7 @@ export const townLocations = [
   {
     id: "school", en: "Rainbow School", vi: "Trường Cầu Vồng", emoji: "🏫", chapter: 3, roof: "#6cc4f0", wall: "#eef4ff", map: { x: 28, y: 66 },
     zones: { desk: { x: 8, y: 66, w: 49, h: 10, en: "desk", vi: "bàn học" }, teacherdesk: { x: 78, y: 58, w: 19, h: 9, en: "teacher's desk", vi: "bàn cô giáo" } },
+    secrets: [{ id: "letterc", x: 55, y: 52, w: 5, h: 9, ref: "owl", en: "The letter C card is wobbly.", vi: "Thẻ chữ C đang lung lay." }, { id: "arc", x: 82, y: 50, w: 17, h: 8, ref: "crystal", en: "Tap the pink rainbow on the wall.", vi: "Chạm cầu vồng hồng trên tường." }, { id: "chalk", x: 29, y: 44.5, w: 4, h: 3, ref: "star", en: "Pick up the white chalk.", vi: "Nhặt viên phấn trắng." }],
     hotspots: [
       { id: "board", en: "board", vi: "bảng", x: 25, y: 10, w: 50, h: 37, board: true },
       { id: "bookshelf", en: "bookshelf", vi: "kệ sách", x: 2, y: 18, w: 16, h: 44, spawn: ["book", "pencil", "crayon", "ruler", "paintbrush", "scissors"] },
@@ -189,6 +212,7 @@ export const townLocations = [
   {
     id: "park", en: "Flower Park", vi: "Công viên Hoa", emoji: "🌳", chapter: 4, roof: "#7fd8a6", wall: "#e8fff0", map: { x: 53, y: 62 },
     zones: { sky: { x: 20, y: 3, w: 60, h: 33, en: "sky", vi: "bầu trời" }, pond: { x: 37, y: 73, w: 26, h: 18, en: "pond", vi: "cái ao" }, bench: { x: 27, y: 57, w: 17, h: 11, en: "bench", vi: "ghế đá" } },
+    secrets: [{ id: "flower", x: 3.5, y: 70, w: 4, h: 6, ref: "ladybug", en: "Look at the little flower on the grass.", vi: "Nhìn bông hoa nhỏ trên cỏ." }, { id: "lily", x: 43, y: 78, w: 5, h: 5, ref: "frog", en: "Tap the green leaf in the pond.", vi: "Chạm chiếc lá xanh trong ao." }, { id: "bench", x: 27, y: 55, w: 17, h: 5, ref: "puppy", en: "Woof! Something is behind the bench.", vi: "Gâu! Có gì phía sau ghế đá." }],
     hotspots: [
       { id: "tree", en: "apple tree", vi: "cây táo", x: 3, y: 12, w: 20, h: 50, spawn: ["apple", "apple", "tulip"] },
       { id: "cart", en: "ice cream cart", vi: "xe kem", x: 87, y: 52, w: 12, h: 26, spawn: ["icecream", "lollipop", "cookie"] },
@@ -199,6 +223,7 @@ export const townLocations = [
   {
     id: "clinic", en: "Teddy Clinic", vi: "Phòng khám Gấu Bông", emoji: "🏥", chapter: 5, roof: "#ef5b5b", wall: "#eefcff", map: { x: 78, y: 68 },
     zones: { bed: { x: 8, y: 49, w: 33, h: 24, en: "bed", vi: "giường bệnh" } },
+    secrets: [{ id: "plant", x: 64, y: 44, w: 6, h: 24, ref: "shell", en: "Look in the green plant.", vi: "Tìm trong chậu cây xanh." }, { id: "bigE", x: 51, y: 13, w: 7, h: 9, ref: "glasses", en: "Read the big letter E.", vi: "Đọc chữ E thật to." }, { id: "wheel", x: 9.5, y: 72, w: 3, h: 4, ref: "turtle", en: "Who is next to the bed wheel?", vi: "Ai đứng cạnh bánh xe giường?" }],
     hotspots: [
       { id: "cabinet", en: "medicine cabinet", vi: "tủ thuốc", x: 75, y: 26, w: 19, h: 46, spawn: ["thermometer", "bandage", "medicine", "stethoscope"] },
       { id: "chart", en: "eye chart", vi: "bảng đo mắt", x: 47, y: 12, w: 15, h: 32, say: "E, F, P, T, O, Z. Can you read the letters?" },
@@ -208,6 +233,7 @@ export const townLocations = [
   {
     id: "salon", en: "Star Salon", vi: "Tiệm tóc Ngôi Sao", emoji: "💇", chapter: 6, roof: "#c77dff", wall: "#fdeaf6", map: { x: 90, y: 22 },
     zones: { chair: { x: 23, y: 52, w: 16, h: 30, en: "chair", vi: "ghế làm tóc" } },
+    secrets: [{ id: "sign", x: 58, y: 8, w: 6, h: 7, ref: "crown", en: "A crown is hiding in the stars of the sign.", vi: "Vương miện trốn trong ngôi sao trên biển hiệu." }, { id: "chairbase", x: 26, y: 77, w: 11, h: 6, ref: "unicorn", en: "Something magic is under the chair.", vi: "Có gì kỳ diệu dưới chân ghế." }, { id: "corner", x: 91, y: 88, w: 9, h: 12, ref: "star", en: "Check the corner of the floor.", vi: "Kiểm tra góc sàn nhà." }],
     hotspots: [
       { id: "shelf", en: "beauty shelf", vi: "kệ làm đẹp", x: 58, y: 18, w: 36, h: 36, spawn: ["bow", "sunglasses", "lipstick", "nailpolish", "hairflower", "mirror"] },
       { id: "mirror", en: "mirror", vi: "cái gương", x: 19, y: 12, w: 24, h: 37, style: true },
@@ -217,6 +243,7 @@ export const townLocations = [
   {
     id: "farm", en: "Happy Farm", vi: "Nông trại Vui Vẻ", emoji: "🐮", chapter: 7, roof: "#d9534f", wall: "#fff8e6", map: { x: 10, y: 74 },
     zones: { garden: { x: 9, y: 76, w: 32, h: 18, en: "garden", vi: "vườn rau" } },
+    secrets: [{ id: "hay", x: 53, y: 66, w: 7, h: 8, ref: "chick", en: "Peep peep! Look in the hay.", vi: "Chiêm chiếp! Tìm trong đống rơm." }, { id: "loft", x: 77.5, y: 41, w: 5, h: 7, ref: "owl", en: "Look at the little window of the barn.", vi: "Nhìn ô cửa sổ nhỏ của nhà kho." }, { id: "sun", x: 6, y: 5, w: 8, h: 14, ref: "dinosaur", en: "The sun is very hot. Is that an egg?", vi: "Mặt trời nóng quá. Kia có phải quả trứng?" }],
     hotspots: [
       { id: "barn", en: "barn", vi: "nhà kho", x: 66, y: 22, w: 28, h: 50, spawn: ["egg", "milk", "corn", "cheese"] },
       { id: "garden", en: "vegetable garden", vi: "vườn rau", x: 9, y: 76, w: 32, h: 18, spawn: ["carrot", "corn", "tomato"] },
@@ -340,3 +367,121 @@ export const townChapters = [
 ];
 
 export const sayChecks = { "Good morning!": ["good", "morning"], "Thank you!": ["thank"], "I like school!": ["like", "school"], "Get well soon!": ["well", "soon"], "You look beautiful!": ["beautiful"], "I love animals!": ["love", "animal"], "Let's have a party!": ["party"] };
+
+export const giftPool = ["star", "gem", "balloon", "teddy", "cupcake", "lollipop", "bow", "hairflower", "flowers", "robot", "kite", "butterfly", "ladybug", "shell", "crystal", "sunglasses", "puzzle", "donut", "rainbow", "drum"];
+
+// Free stories, Toca-style: little role-play scenes with steps. unlock = chapters finished.
+const st = (id, en, vi, extra = {}) => ({ id, en, vi, coins: 5, ...extra });
+export const townStories = [
+  {
+    id: "bedtime", title: "Good night, Baby Bin", vi: "Chúc bé Bin ngủ ngon", emoji: "🌙", loc: "home", speaker: "mom", unlock: 1, reward: 15, gift: "star",
+    story: ["It's late. Baby Bin is tired. Let's help him go to sleep.", "Khuya rồi. Bé Bin buồn ngủ. Mình giúp em đi ngủ nhé."],
+    done: ["Shh... Baby Bin is sleeping. Sweet dreams!", "Suỵt... Bé Bin ngủ rồi. Chúc em ngủ ngon!"],
+    tasks: [
+      st("bed-milk", "Give some milk to Baby Bin.", "Đưa sữa cho bé Bin.", { kind: "give", ref: "milk", char: "bin", hint: "Chạm tủ lạnh để lấy 🥛." }),
+      st("bed-bed", "Put Baby Bin in bed.", "Đặt bé Bin lên giường.", { kind: "putchar", char: "bin", loc: "home", zone: "bed" }),
+      st("bed-lamp", "Turn off the lamp.", "Tắt đèn đi.", { kind: "event", key: "lamp:off", hint: "Chạm cây đèn cho tới khi tắt." }),
+      st("bed-say", "Say: Good night, Bin!", "Nói: Chúc Bin ngủ ngon!", { kind: "say", phrase: "Good night, Bin!" }),
+    ],
+  },
+  {
+    id: "secrets", title: "Secret hunter", vi: "Thám tử săn bí mật", emoji: "🔍", loc: "home", speaker: "grandpa", unlock: 1, reward: 30, gift: "crystal",
+    story: ["Sunny Hill is full of secrets! Tap everywhere. Some pictures, leaves and flowers hide surprises.", "Thị trấn Sunny Hill có rất nhiều bí mật! Chạm khắp nơi nhé. Tranh, lá cây, bông hoa có thể giấu bất ngờ."],
+    done: ["You are a super secret hunter!", "Con là thám tử săn bí mật siêu giỏi!"],
+    tasks: [
+      st("sec-3", "Find 3 secrets.", "Tìm 3 bí mật.", { kind: "secrets", n: 3, hint: "Mở 🔍 Sổ bí mật để đọc gợi ý." }),
+      st("sec-8", "Find 8 secrets.", "Tìm 8 bí mật.", { kind: "secrets", n: 8 }),
+      st("sec-15", "Find 15 secrets.", "Tìm 15 bí mật.", { kind: "secrets", n: 15 }),
+    ],
+  },
+  {
+    id: "birthday", title: "A cake for Mom", vi: "Bánh sinh nhật tặng mẹ", emoji: "🎂", loc: "bakery", speaker: "dad", unlock: 2, reward: 20, gift: "flowers",
+    story: ["Shh! Today is Mom's birthday. Let's bake a cake and make a surprise.", "Suỵt! Hôm nay là sinh nhật mẹ. Mình nướng bánh và làm bất ngờ cho mẹ nhé."],
+    done: ["Mom is so happy! Happy birthday, Mom!", "Mẹ vui quá! Chúc mừng sinh nhật mẹ!"],
+    tasks: [
+      st("bd-bake", "Bake a cake in the oven.", "Nướng một chiếc bánh kem trong lò.", { kind: "cook", ref: "cake", hint: "Thả 🥚 trứng vào lò nướng ở tiệm bánh. Trứng có trong tủ lạnh nhà mình." }),
+      st("bd-home", "Bring the cake home.", "Mang bánh về nhà.", { kind: "at", ref: "cake", loc: "home", hint: "Kéo 🍰 vào túi 🎒, về nhà rồi lấy ra." }),
+      st("bd-gift", "Give a present to Mom.", "Tặng quà cho mẹ.", { kind: "give", ref: "gift", char: "mom", hint: "Thùng đồ chơi có 🎁." }),
+      st("bd-say", "Say: Happy birthday, Mom!", "Nói: Chúc mừng sinh nhật mẹ!", { kind: "say", phrase: "Happy birthday, Mom!" }),
+    ],
+  },
+  {
+    id: "art", title: "Art day", vi: "Ngày hội vẽ tranh", emoji: "🎨", loc: "school", speaker: "lily", unlock: 4, reward: 20, gift: "guitar",
+    story: ["Today is art day! Let's draw and paint together.", "Hôm nay là ngày hội vẽ! Mình cùng vẽ và tô màu nhé."],
+    done: ["What beautiful pictures! You are an artist.", "Tranh đẹp quá! Con là họa sĩ rồi."],
+    tasks: [
+      st("art-crayon", "Give a crayon to Nam.", "Đưa bút sáp cho Nam.", { kind: "give", ref: "crayon", char: "nam", hint: "Kệ sách có 🖍️." }),
+      st("art-brush", "Give a paintbrush to Bông.", "Đưa cọ vẽ cho Bông.", { kind: "give", ref: "paintbrush", char: "bong", hint: "Mang Bông tới trường bằng túi 🎒." }),
+      st("art-desk", "Put a book on the desk.", "Đặt sách lên bàn học.", { kind: "place", ref: "book", loc: "school", zone: "desk" }),
+      st("art-say", "Say: I love art!", "Nói: Con thích vẽ!", { kind: "say", phrase: "I love art!" }),
+    ],
+  },
+  {
+    id: "puppy", title: "Where is the puppy?", vi: "Cún con ở đâu?", emoji: "🐶", loc: "park", speaker: "mia", unlock: 4, reward: 20, gift: "ball",
+    story: ["Oh no! My puppy is lost in the park. Can you help me find him?", "Ôi không! Cún con của mình bị lạc trong công viên. Bạn giúp mình tìm nhé?"],
+    done: ["My puppy! Thank you, Bông. You are my best friend!", "Cún của mình đây rồi! Cảm ơn Bông. Bạn là bạn thân nhất!"],
+    tasks: [
+      st("pup-find", "Find the puppy.", "Tìm cún con.", { kind: "secret", loc: "park", id2: "bench", hint: "Nghe tiếng gâu gâu sau ghế đá…" }),
+      st("pup-feed", "Give a cookie to the puppy.", "Cho cún ăn bánh quy.", { kind: "feed", ref: "cookie", pet: "puppy", hint: "Xe kem có 🍪." }),
+      st("pup-give", "Give the puppy to Mia.", "Đưa cún cho Mia.", { kind: "give", ref: "puppy", char: "mia" }),
+      st("pup-say", "Say: Here is your puppy!", "Nói: Cún của bạn đây!", { kind: "say", phrase: "Here is your puppy!" }),
+    ],
+  },
+  {
+    id: "sicknam", title: "Nam feels sick", vi: "Nam bị đau bụng", emoji: "🩺", loc: "clinic", speaker: "mai", unlock: 5, reward: 20, gift: "robot",
+    story: ["Nam has a tummy ache. Please bring him to the clinic.", "Nam bị đau bụng. Con đưa bạn ấy đến phòng khám nhé."],
+    done: ["Nam feels better now. Good job, little doctor!", "Nam khỏe hơn rồi. Giỏi lắm, bác sĩ nhí!"],
+    tasks: [
+      st("sick-bed", "Put Nam on the bed.", "Đặt Nam lên giường bệnh.", { kind: "putchar", char: "nam", loc: "clinic", zone: "bed", hint: "Nam ở trường. Kéo Nam vào túi 🎒 rồi mang đến đây." }),
+      st("sick-med", "Give the medicine to Nam.", "Đưa thuốc cho Nam.", { kind: "give", ref: "medicine", char: "nam", hint: "Tủ thuốc có 💊." }),
+      st("sick-tea", "Give some tea to Doctor Mai.", "Mời bác sĩ Mai một tách trà.", { kind: "give", ref: "tea", char: "mai", hint: "Máy pha đồ uống ở tiệm bánh có 🍵." }),
+      st("sick-say", "Say: I feel better!", "Nói: Mình khỏe hơn rồi!", { kind: "say", phrase: "I feel better!" }),
+    ],
+  },
+  {
+    id: "fashion", title: "Fashion show", vi: "Buổi trình diễn thời trang", emoji: "👑", loc: "salon", speaker: "kiki", unlock: 6, reward: 25, gift: "sunhat",
+    story: ["Let's have a fashion show! First, find the hidden crown.", "Mình tổ chức trình diễn thời trang nhé! Trước tiên, tìm vương miện bị giấu."],
+    done: ["Wow! What a beautiful fashion show!", "Oa! Buổi trình diễn đẹp quá!"],
+    tasks: [
+      st("fs-crown", "Find the hidden crown.", "Tìm vương miện bị giấu.", { kind: "secret", loc: "salon", id2: "sign", hint: "Nhìn những ngôi sao trên biển hiệu." }),
+      st("fs-wear", "Put the crown on Bông.", "Đội vương miện cho Bông.", { kind: "wear", ref: "crown", char: "bong", hint: "Mang Bông đến tiệm bằng túi 🎒." }),
+      st("fs-hair", "Give Bông purple hair.", "Nhuộm tóc tím cho Bông.", { kind: "style", char: "bong", key: "hairColor", value: 6, hint: "Chạm gương rồi chọn Bông." }),
+      st("fs-friends", "Bring Bông and Mia to the salon.", "Đưa Bông và Mia đến tiệm tóc.", { kind: "gather", chars: ["bong", "mia"], loc: "salon" }),
+      st("fs-say", "Say: Welcome to the fashion show!", "Nói: Chào mừng đến buổi trình diễn!", { kind: "say", phrase: "Welcome to the fashion show!" }),
+    ],
+  },
+  {
+    id: "farmday", title: "Farm breakfast", vi: "Bữa sáng ở nông trại", emoji: "🌽", loc: "farm", speaker: "rosa", unlock: 8, reward: 25, gift: "chick",
+    story: ["Good morning! Let's make breakfast for the animals, and for Grandpa too.", "Chào buổi sáng! Mình làm bữa sáng cho các con vật, và cho ông nữa nhé."],
+    done: ["Everyone is full and happy. Thank you!", "Ai cũng no và vui. Cảm ơn con!"],
+    tasks: [
+      st("fd-cow", "Give some corn to the cow.", "Cho bò ăn ngô.", { kind: "feed", ref: "corn", pet: "cow" }),
+      st("fd-pig", "Give a tomato to the pig.", "Cho heo ăn cà chua.", { kind: "feed", ref: "tomato", pet: "pig" }),
+      st("fd-pop", "Make popcorn in the oven.", "Làm bỏng ngô trong lò nướng.", { kind: "cook", ref: "popcorn", hint: "Mang 🌽 tới lò nướng ở tiệm bánh." }),
+      st("fd-milk", "Give some milk to Grandpa.", "Mang sữa cho ông.", { kind: "give", ref: "milk", char: "grandpa", hint: "Ông ở tiệm bánh. Nhà kho có 🥛." }),
+    ],
+  },
+  {
+    id: "unicorn", title: "The magic unicorn", vi: "Chú kỳ lân phép thuật", emoji: "🦄", loc: "salon", speaker: "kiki", unlock: 7, reward: 30, gift: "rainbow",
+    story: ["People say a magic unicorn lives in Sunny Hill. Maybe it is in my salon!", "Người ta nói có một chú kỳ lân sống ở Sunny Hill. Có khi nó ở trong tiệm chị đấy!"],
+    done: ["The unicorn loves you! Now it lives at your house.", "Kỳ lân yêu con lắm! Giờ nó sống ở nhà con rồi."],
+    tasks: [
+      st("uni-find", "Find the unicorn.", "Tìm chú kỳ lân.", { kind: "secret", loc: "salon", id2: "chairbase", hint: "Nhìn dưới chân ghế làm tóc." }),
+      st("uni-feed", "Give a strawberry to the unicorn.", "Cho kỳ lân ăn dâu tây.", { kind: "feed", ref: "strawberry", pet: "unicorn", hint: "Mua 🍓 ở chợ Sunny." }),
+      st("uni-home", "Take the unicorn home.", "Đưa kỳ lân về nhà.", { kind: "at", ref: "unicorn", loc: "home" }),
+      st("uni-say", "Say: I love you, unicorn!", "Nói: Tớ yêu cậu, kỳ lân!", { kind: "say", phrase: "I love you, unicorn!" }),
+    ],
+  },
+  {
+    id: "dino", title: "A dinosaur on the farm", vi: "Khủng long ở nông trại", emoji: "🦕", loc: "farm", speaker: "rosa", unlock: 9, reward: 40, gift: "crown",
+    story: ["Look at the sun! Something big is hiding up there...", "Nhìn ông mặt trời kìa! Có cái gì to lắm đang trốn trên đó..."],
+    done: ["A friendly dinosaur at school! Everybody is happy.", "Một chú khủng long thân thiện ở trường! Ai cũng vui."],
+    tasks: [
+      st("dino-find", "Find the dinosaur.", "Tìm chú khủng long.", { kind: "secret", loc: "farm", id2: "sun", hint: "Chạm vào mặt trời trên bầu trời nông trại." }),
+      st("dino-feed", "Give a watermelon to the dinosaur.", "Cho khủng long ăn dưa hấu.", { kind: "feed", ref: "watermelon", pet: "dinosaur", hint: "Tủ lạnh nhà mình có 🍉." }),
+      st("dino-school", "Take the dinosaur to school.", "Đưa khủng long đến trường.", { kind: "at", ref: "dinosaur", loc: "school" }),
+      st("dino-say", "Say: Hello, dinosaur!", "Nói: Xin chào khủng long!", { kind: "say", phrase: "Hello, dinosaur!" }),
+    ],
+  },
+];
+Object.assign(sayChecks, { "Good night, Bin!": ["good", "night"], "Happy birthday, Mom!": ["happy", "birthday"], "I love art!": ["love", "art"], "Here is your puppy!": ["puppy"], "I feel better!": ["feel", "better"], "Welcome to the fashion show!": ["welcome", "fashion", "show"], "I love you, unicorn!": ["love", "unicorn"], "Hello, dinosaur!": ["hello", "dinosaur"] });
