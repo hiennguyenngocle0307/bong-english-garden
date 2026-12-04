@@ -1,5 +1,6 @@
 const STORAGE_KEY = "bong-family-photos-v1";
 const PEOPLE = {
+  dad: { name: "Ba Thắng", emoji: "👨🏻", src: "assets/family-stickers/dad.webp", shape: "circle" },
   mom: { name: "Mẹ Hiền", emoji: "👩🏻", src: "assets/family-stickers/mom.webp", shape: "heart" },
   bong: { name: "Bông", emoji: "🌸", src: "assets/family-stickers/bong.webp", shape: "circle" },
   sua: { name: "Sữa", emoji: "🧸", src: "assets/family-stickers/sua.webp", shape: "star" },

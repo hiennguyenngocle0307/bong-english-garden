@@ -13,6 +13,8 @@
 /* Source assets are already finished die-cut stickers; preserve their silhouette and caption. */
 .family-sticker.source-sticker:before{inset:0;background:transparent;border:0;border-radius:12px;box-shadow:none}
 .family-sticker.source-sticker img{inset:0;width:100%;height:100%;object-fit:contain;border-radius:0;background:transparent;clip-path:none}
+.family-sticker.family-dad{transform:rotate(-2deg)}
+.family-sticker.family-dad:before{box-shadow:0 0 0 1px #91b8dc,0 5px 12px #4b376526}
 .family-sticker.family-mom{transform:rotate(2deg)}
 .family-sticker.family-sua{transform:rotate(4deg)}
 .family-sticker.family-mom:before{box-shadow:0 0 0 1px #f0cb65,0 5px 12px #4b376526}
