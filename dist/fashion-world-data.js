@@ -1,5 +1,6 @@
 const item = (id, en, vi, ipa, emoji, category, rare = false) => ({
   id, englishName: en, vietnameseName: vi, ipa, emoji, category, rare,
+  slot: category === "outfit" ? (/trousers|skirt|pants/i.test(en) ? "bottom" : /dress|tunic|robe/i.test(en) ? "dress" : "top") : category,
   audio: `assets/audio/fashion/${id}.mp3`,
 });
 

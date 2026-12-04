@@ -1,19 +1,27 @@
 import { fashionCountries, fashionBasics, fashionItemById } from "./fashion-world-data.js?v=fashion-map-20261204-r2";
 
-const normalize = (value = {}) => ({
-  selectedCountry: fashionCountries.some((country) => country.id === value.selectedCountry && !country.comingSoon) ? value.selectedCountry : "vietnam",
-  completedTasks: Array.isArray(value.completedTasks) ? [...new Set(value.completedTasks)] : [],
-  answeredQuestions: Array.isArray(value.answeredQuestions) ? [...new Set(value.answeredQuestions)] : [],
-  unlockedItems: [...new Set([...(value.unlockedItems || []), ...fashionBasics.map((item) => item.id)])].filter((id) => fashionItemById[id]),
-  outfit: value.outfit && typeof value.outfit === "object" ? Object.fromEntries(Object.entries(value.outfit).filter(([slot, id]) => ["outfit", "hair", "shoes", "accessory", "makeup"].includes(slot) && fashionItemById[id])) : {},
-  savedLooks: Array.isArray(value.savedLooks) ? value.savedLooks.slice(0, 12) : [],
-  stars: Math.max(0, Number(value.stars) || 0),
-});
+const normalize = (value = {}) => {
+  const outfit = { top: "basic-top", bottom: "basic-skirt", shoes: "basic-shoes" };
+  if (value.outfit && typeof value.outfit === "object") for (const [oldSlot, id] of Object.entries(value.outfit)) {
+    const thing = fashionItemById[id];
+    if (thing) outfit[thing.slot || (oldSlot === "outfit" ? "top" : oldSlot)] = id;
+  }
+  return {
+    selectedCountry: fashionCountries.some((country) => country.id === value.selectedCountry && !country.comingSoon) ? value.selectedCountry : "vietnam",
+    completedTasks: Array.isArray(value.completedTasks) ? [...new Set(value.completedTasks)] : [],
+    answeredQuestions: Array.isArray(value.answeredQuestions) ? [...new Set(value.answeredQuestions)] : [],
+    unlockedItems: [...new Set([...(value.unlockedItems || []), ...fashionBasics.map((item) => item.id)])].filter((id) => fashionItemById[id]),
+    outfit,
+    savedLooks: Array.isArray(value.savedLooks) ? value.savedLooks.slice(0, 12) : [],
+    stars: Math.max(0, Number(value.stars) || 0),
+  };
+};
 
 export function createFashionWorld(ctx) {
   let progress = normalize(ctx.progress?.());
   let countryId = progress.selectedCountry;
   let activeTaskId = null;
+  let selectedCategory = "all";
   let notice = "";
   let noticeType = "";
   let voice = null;
@@ -62,17 +70,18 @@ export function createFashionWorld(ctx) {
     const pins = fashionCountries.map((entry) => {
       const p = projection(entry.mapCoordinates);
       const selected = entry.id === countryId;
-      return `<button class="fashion-map-pin ${selected ? "selected" : ""} ${entry.comingSoon ? "coming" : "ready"}" style="--map-x:${p.x}%;--map-y:${p.y}%" data-action="fashion-country" data-country="${entry.id}" aria-label="${entry.name}${entry.comingSoon ? ", bientôt" : ""}" ${entry.comingSoon ? "disabled" : ""}><span>${entry.flag}</span><b>${e(entry.name)}</b>${entry.comingSoon ? "<small>Bientôt</small>" : ""}</button>`;
+      return `<button class="fashion-map-pin ${selected ? "selected" : ""} ${entry.comingSoon ? "coming" : "ready"}" style="--map-x:${p.x}%;--map-y:${p.y}%" data-action="fashion-country" data-country="${entry.id}" aria-label="${entry.name}${entry.comingSoon ? ", sắp mở" : ""}" ${entry.comingSoon ? "disabled" : ""}><span>${entry.comingSoon ? "🔒" : entry.flag}</span><b>${e(entry.name)}</b></button>`;
     }).join("");
     const countryList = fashionCountries.map((entry) => `<button data-action="fashion-country" data-country="${entry.id}" ${entry.comingSoon ? "disabled" : ""} class="${entry.id === countryId ? "selected" : ""}" title="${e(entry.name)}${entry.comingSoon ? " · sắp mở" : ""}"><span>${entry.comingSoon ? "🔒" : entry.flag}</span>${e(entry.name)}</button>`).join("");
-    return `<div class="fashion-map-shell"><div class="fashion-map-title"><span>🗺️ BẢN ĐỒ THẾ GIỚI</span><b>Chọn một điểm đến</b><small>Ba xưởng đầu tiên đã mở · những miền khác sẽ đến sau</small></div><div class="fashion-map" role="group" aria-label="Bản đồ thời trang thế giới"><svg viewBox="0 0 1000 500" aria-hidden="true" class="fashion-continent-art"><defs><linearGradient id="fashion-ocean" x2="0" y2="1"><stop stop-color="#dff6ff"/><stop offset="1" stop-color="#c4e9f5"/></linearGradient><linearGradient id="fashion-land" x2="1" y2="1"><stop stop-color="#98d9bb"/><stop offset="1" stop-color="#6fbaa9"/></linearGradient></defs><rect width="1000" height="500" rx="30" fill="url(#fashion-ocean)"/><path d="M96 104 131 71l66-10 29 18 54 2 20 33-13 24-46 11-14 34-40 11-22 47-37 10-8-30-31-9-11-40-27-17-7-27zM270 247l36 12 27 42-9 47-29 52-18 61-27-9-11-56-24-30 13-49zM443 95l44-21 60 8 36 26 48-5 43 28-15 28-41 5-15 27-51 9-22 39-38 1-17-38-30-15-18-44-31-14zM496 217l49-16 58 25 23 55-19 62-41 37-16 62-39 14-29-27-10-56-28-38 9-56zM624 98l60-20 74 12 73 30 32 29-22 32-54 1-32 23-50-8-24 24-28-17-5-43-31-20zM846 290l32-5 22 23-9 34-28 7-24-26z" fill="url(#fashion-land)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M467 185q35-16 66 2t39 45q-23 28-55 15t-44-62" fill="#55bcd0" opacity=".8"/><path d="M573 303q22-11 38 3t10 33q-17 17-35 3t-13-39" fill="#55bcd0" opacity=".8"/></svg>${pins}<div class="fashion-map-route" aria-hidden="true"></div></div><div class="fashion-map-legend"><span>📍 Xưởng đã mở</span><span>🔒 Điểm đến sắp mở</span><span>🌍 Asia · Africa · Europe · Americas</span></div><div class="fashion-country-list" aria-label="Danh sách 10 điểm đến">${countryList}</div></div>`;
+    return `<div class="fashion-map-shell"><div class="fashion-map-title"><span>🗺️ BẢN ĐỒ THẾ GIỚI</span><b>Chọn một điểm đến</b><small>Ba xưởng đầu tiên đã mở · những miền khác sẽ đến sau</small></div><div class="fashion-map" role="group" aria-label="Bản đồ thời trang thế giới"><svg viewBox="0 0 1000 500" aria-hidden="true" class="fashion-continent-art"><defs><linearGradient id="fashion-ocean" x2="0" y2="1"><stop stop-color="#dff6ff"/><stop offset="1" stop-color="#c4e9f5"/></linearGradient><linearGradient id="fashion-land" x2="1" y2="1"><stop stop-color="#98d9bb"/><stop offset="1" stop-color="#6fbaa9"/></linearGradient></defs><rect width="1000" height="500" rx="30" fill="url(#fashion-ocean)"/><path d="M96 104 131 71l66-10 29 18 54 2 20 33-13 24-46 11-14 34-40 11-22 47-37 10-8-30-31-9-11-40-27-17-7-27zM270 247l36 12 27 42-9 47-29 52-18 61-27-9-11-56-24-30 13-49zM443 95l44-21 60 8 36 26 48-5 43 28-15 28-41 5-15 27-51 9-22 39-38 1-17-38-30-15-18-44-31-14zM496 217l49-16 58 25 23 55-19 62-41 37-16 62-39 14-29-27-10-56-28-38 9-56zM624 98l60-20 74 12 73 30 32 29-22 32-54 1-32 23-50-8-24 24-28-17-5-43-31-20zM846 290l32-5 22 23-9 34-28 7-24-26z" fill="url(#fashion-land)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M467 185q35-16 66 2t39 45q-23 28-55 15t-44-62" fill="#55bcd0" opacity=".8"/><path d="M573 303q22-11 38 3t10 33q-17 17-35 3t-13-39" fill="#55bcd0" opacity=".8"/></svg>${pins}<div class="fashion-map-route" aria-hidden="true"></div><div class="fashion-map-active">${country().flag} <b>${e(country().name)}</b><span>${e(country().continent)}</span></div></div><div class="fashion-map-legend"><span>📍 Xưởng đã mở</span><span>🔒 Điểm đến sắp mở</span><span>🌍 Asia · Africa · Europe · Americas</span></div><div class="fashion-country-list" aria-label="Danh sách 10 điểm đến">${countryList}</div></div>`;
   }
 
   function countryHTML() {
     const entry = country();
     const tasks = entry.tasks.map((task) => {
       const done = progress.completedTasks.includes(`${entry.id}:${task.id}`);
-      return `<article class="fashion-task ${done ? "done" : ""}"><span>${done ? "✅" : "✨"}</span><div><small>${e(task.level)}</small><b>${e(task.title)}</b><p>${e(task.description)}</p></div><button data-action="fashion-task" data-task="${task.id}" ${done ? "disabled" : ""}>${done ? "Đã xong" : "Bắt đầu"}</button></article>`;
+      const answered = task.quizIds.filter((id) => progress.answeredQuestions.includes(`${entry.id}:${id}`)).length;
+      return `<article class="fashion-task ${done ? "done" : ""}"><span>${done ? "✅" : "✨"}</span><div><small>${e(task.level)} · ${answered}/${task.quizIds.length} câu</small><b>${e(task.title)}</b><p>${e(task.description)}</p><em>🎁 ${e(fashionItemById[task.rewardItem]?.vietnameseName || "Món đồ mới")}</em></div><button data-action="fashion-task" data-task="${task.id}" ${done ? "disabled" : ""}>${done ? "Đã xong" : "Bắt đầu"}</button></article>`;
     }).join("");
     return `<section class="fashion-country-card" style="--fashion-accent:${entry.palette}"><div class="fashion-country-heading"><span class="fashion-flag">${entry.flag}</span><div><small>${e(entry.continent.toUpperCase())} · ${e(entry.city)}</small><h2>${e(entry.name)} <span>${e(entry.englishName)}</span></h2><p>${e(entry.greeting)}</p></div><button class="fashion-say" data-action="fashion-speak" data-text="${e(entry.englishName)}">🔊 Nghe</button></div><div class="fashion-country-body"><section class="fashion-quests"><h3>🎯 Nhiệm vụ ở đây</h3>${tasks}</section><section class="fashion-culture"><h3>📚 Thẻ khám phá văn hóa</h3>${entry.cultureCards.map((fact) => `<article><b>${e(fact.title)}</b><p>${e(fact.text)}</p><small lang="en">${e(fact.en)}</small><button data-action="fashion-speak" data-text="${e(fact.en)}" aria-label="Nghe câu tiếng Anh">🔊</button></article>`).join("")}</section></div></section>`;
   }
@@ -80,14 +89,15 @@ export function createFashionWorld(ctx) {
   function avatarHTML() {
     const outfit = progress.outfit;
     const itemBySlot = Object.fromEntries(Object.entries(outfit).map(([slot, id]) => [slot, fashionItemById[id]]).filter(([, thing]) => thing));
-    return `<div class="fashion-avatar-stage"><span class="fashion-avatar-sparkle sparkle-a">✦</span><span class="fashion-avatar-sparkle sparkle-b">✧</span><div class="fashion-avatar" aria-label="Búp bê thời trang của Bông"><div class="avatar-shadow"></div><div class="avatar-hair">${itemBySlot.hair?.emoji || "🎀"}</div><div class="avatar-face">😊</div><div class="avatar-body">${itemBySlot.outfit?.emoji || "👚"}</div><div class="avatar-legs">👖</div><div class="avatar-shoes">${itemBySlot.shoes?.emoji || "👟"}</div><div class="avatar-makeup">${itemBySlot.makeup?.emoji || ""}</div><div class="avatar-accessory">${itemBySlot.accessory?.emoji || ""}</div></div><b>Góc phối đồ của Bông</b><small>Tự do thử những món con đã mở khóa.</small></div>`;
+    return `<div class="fashion-avatar-stage"><span class="fashion-avatar-sparkle sparkle-a">✦</span><span class="fashion-avatar-sparkle sparkle-b">✧</span><div class="fashion-avatar" aria-label="Búp bê thời trang của Bông"><div class="avatar-shadow"></div><div class="avatar-hair">${itemBySlot.hair?.emoji || "🎀"}</div><div class="avatar-face">😊</div><div class="avatar-body">${itemBySlot.dress?.emoji || itemBySlot.top?.emoji || "👚"}</div><div class="avatar-legs">${itemBySlot.dress ? "" : itemBySlot.bottom?.emoji || "👖"}</div><div class="avatar-shoes">${itemBySlot.shoes?.emoji || "👟"}</div><div class="avatar-makeup">${itemBySlot.makeup?.emoji || ""}</div><div class="avatar-accessory">${itemBySlot.accessory?.emoji || ""}</div></div><b>Góc phối đồ của Bông</b><small>Tự do thử những món con đã mở khóa.</small></div>`;
   }
 
   function wardrobeHTML() {
     const entry = country();
     const inventory = [...fashionBasics, ...(entry.wardrobeItems || [])];
-    const categories = { outfit: "Áo quần", hair: "Tóc", shoes: "Giày", accessory: "Phụ kiện", makeup: "Trang điểm" };
-    return `<section class="fashion-wardrobe"><div class="fashion-wardrobe-heading"><div><span>👗 MIX & MATCH</span><h2>Phòng thử đồ</h2></div><button class="fashion-save-look" data-action="fashion-save">💖 Lưu bộ đồ</button></div><div class="fashion-studio-grid">${avatarHTML()}<div class="fashion-closet"><div class="fashion-category-tabs">${Object.entries(categories).map(([id, label]) => `<span>${label}</span>`).join("")}</div><div class="fashion-item-grid">${inventory.map((thing) => `<button class="fashion-item ${owned(thing.id) ? "owned" : "locked"} ${Object.values(progress.outfit).includes(thing.id) ? "equipped" : ""}" data-action="fashion-item" data-item="${thing.id}" title="${thing.englishName} · ${thing.ipa}${owned(thing.id) ? "" : " · Hoàn thành nhiệm vụ để mở khóa"}><span>${owned(thing.id) ? thing.emoji : "🔒"}</span><b>${e(thing.englishName)}</b><small>${e(thing.vietnameseName)} · ${e(thing.ipa)}</small><i>${categories[thing.category] || "Đồ đẹp"}</i></button>`).join("")}</div><p class="fashion-item-hint">Chạm món đồ để nghe tên tiếng Anh và thử phối lên búp bê. Bộ đồ của con không bị chấm đúng sai.</p></div></div><div class="fashion-album"><h3>📸 Album thời trang <small>${progress.savedLooks.length}/12</small></h3>${progress.savedLooks.length ? `<div class="fashion-album-row">${progress.savedLooks.map((look, index) => `<button data-action="fashion-look" data-index="${index}" title="Mở bộ đồ đã lưu">${look.flag || "✨"} <span>${(look.items || []).map((id) => fashionItemById[id]?.emoji || "").join(" ")}</span><small>${e(look.name || "Bộ đồ của Bông")}</small></button>`).join("")}</div>` : "<p>Album đang chờ bộ phối đồ đầu tiên của Bông.</p>"}</div></section>`;
+    const categories = { all: "Tất cả", outfit: "Áo quần", hair: "Tóc", shoes: "Giày", accessory: "Phụ kiện", makeup: "Trang điểm" };
+    const visibleItems = inventory.filter((thing) => selectedCategory === "all" || thing.category === selectedCategory);
+    return `<section class="fashion-wardrobe"><div class="fashion-wardrobe-heading"><div><span>👗 MIX & MATCH</span><h2>Phòng thử đồ</h2><p>${e(entry.flag)} Đồ tại ${e(entry.name)} · ${inventory.filter((thing) => owned(thing.id)).length}/${inventory.length} món đã mở</p></div><button class="fashion-save-look" data-action="fashion-save">💖 Lưu bộ đồ</button></div><div class="fashion-studio-grid">${avatarHTML()}<div class="fashion-closet"><div class="fashion-category-tabs">${Object.entries(categories).map(([id, label]) => `<button data-action="fashion-category" data-category="${id}" class="${selectedCategory === id ? "selected" : ""}">${label}</button>`).join("")}</div><div class="fashion-item-grid">${visibleItems.map((thing) => `<button class="fashion-item ${owned(thing.id) ? "owned" : "locked"} ${Object.values(progress.outfit).includes(thing.id) ? "equipped" : ""}" data-action="fashion-item" data-item="${thing.id}" title="${thing.englishName} · ${thing.ipa}${owned(thing.id) ? "" : " · Hoàn thành nhiệm vụ để mở khóa"}"><span>${owned(thing.id) ? thing.emoji : "🔒"}</span><b>${e(thing.englishName)}</b><small>${e(thing.vietnameseName)} · ${e(thing.ipa)}</small><i>${categories[thing.category] || "Đồ đẹp"}</i></button>`).join("")}</div><p class="fashion-item-hint">Chạm món đồ để nghe tên tiếng Anh và thử phối lên búp bê. Bộ đồ của con không bị chấm đúng sai.</p></div></div><div class="fashion-album"><h3>📸 Album thời trang <small>${progress.savedLooks.length}/12</small></h3>${progress.savedLooks.length ? `<div class="fashion-album-row">${progress.savedLooks.map((look, index) => `<button data-action="fashion-look" data-index="${index}" title="Mở bộ đồ đã lưu">${look.flag || "✨"} <span>${(look.items || []).map((id) => fashionItemById[id]?.emoji || "").join(" ")}</span><small>${e(look.name || "Bộ đồ của Bông")}</small></button>`).join("")}</div>` : "<p>Album đang chờ bộ phối đồ đầu tiên của Bông.</p>"}</div></section>`;
   }
 
   function quizHTML() {
@@ -151,7 +161,7 @@ export function createFashionWorld(ctx) {
     if (!thing) return;
     speak(thing.englishName, thing.audio);
     if (!owned(id)) { ctx.toast(`“${thing.englishName}” sẽ mở khi Bông hoàn thành nhiệm vụ nhé.`); return; }
-    progress.outfit[thing.category] = id;
+    progress.outfit[thing.slot || thing.category] = id;
     save(); render();
   }
 
@@ -172,12 +182,13 @@ export function createFashionWorld(ctx) {
     else if (name === "fashion-quiz-next") { notice = ""; noticeType = ""; render(); }
     else if (name === "fashion-task-close") { activeTaskId = null; notice = ""; noticeType = ""; render(); }
     else if (name === "fashion-item") equip(button?.dataset.item);
+    else if (name === "fashion-category") { selectedCategory = button?.dataset.category || "all"; render(); }
     else if (name === "fashion-save") saveLook();
     else if (name === "fashion-speak") speak(button?.dataset.text || "");
     else if (name === "fashion-look") {
       const look = progress.savedLooks[Number(button?.dataset.index)];
       if (!look) return;
-      progress.outfit = Object.fromEntries(look.items.map((id) => [fashionItemById[id]?.category, id]).filter(([slot]) => slot));
+      progress.outfit = Object.fromEntries(look.items.map((id) => [fashionItemById[id]?.slot || fashionItemById[id]?.category, id]).filter(([slot]) => slot));
       if (fashionCountries.some((entry) => entry.id === look.country)) countryId = look.country;
       save(); render();
     }

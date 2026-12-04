@@ -5,7 +5,7 @@ import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
 import {createStoryWorld} from './story-world.js?v=family-guide-20261204-r2';
 import {createFutureWorld} from './future-world.js?v=future-speaking-20261204-r1';
-import {createFashionWorld} from './fashion-world.js?v=fashion-map-20261204-r2';
+import {createFashionWorld} from './fashion-world.js?v=fashion-map-20261204-r3';
 import {sanitizeStoryState} from './story-state.js?v=crew80-20261204-r1';
 import {createStoryRounds,roundsSummary} from './story-rounds.js?v=fairy-island-art-20261203-r1';
 import {characterSVG} from './story-rounds-art.js?v=rounds-20261205-r1';
