@@ -402,6 +402,8 @@ body.ltown-active #main{padding:0;max-width:none}
 .ltown-family-character .ltown-home-portrait:before{border-width:4px;box-shadow:0 0 0 2px #fff,0 5px 12px #44334e30}
 .ltown-sticker-item{width:1.24em;height:1.24em;object-fit:contain;filter:drop-shadow(0 2px 3px #46314c35)}
 .ltown-scene>svg.ltown-bg{display:block}
-.ltown-scene[data-loc="home"] .ltown-prop.k-tv{opacity:0}
+/* Machines already painted in the scene picture: only a tap area and their live screen. */
+.ltown-prop.painted{background:transparent}
+.ltown-prop.painted .ltown-tv-screen{left:2%;right:2%;top:3%;height:94%;border-radius:.4cqw;opacity:.92}
 
 .ltown-prop-hitarea{opacity:0!important;pointer-events:none!important;}

@@ -1,10 +1,10 @@
 // Life Town play layer: living people with wishes, jobs with customers and stars,
 // machines that react, a kitchen lab, a farm that grows, multi-step puzzles,
 // hide and seek, a colour-memory piano, night time and sound effects.
-import { townItemByRef, townCharacterById, townLocationById, townLocations } from "./life-town-data.js?v=life-town-family-art-20261205-r5";
-import { blenderRecipes, ovenRecipes, wishFoods, wishDrinks, wishToys, wishKinds, helperBadges, townJobs, jobLevels, visitorNames, cafeMenu, shopShelf, schoolThings, doctorCases, doctorTools, hairLength, stylistWear, farmRequests, hideSpots, hiders, tvChannels, townPuzzles, gumballPrizes, fountainWishes, pianoKeys } from "./life-town-play-data.js?v=life-town-family-art-20261205-r5";
-import { propParts, skeletonSVG, itemArt } from "./life-town-props.js?v=life-town-family-art-20261205-r5";
-import { charSVG } from "./life-town-art.js?v=life-town-family-art-20261205-r5";
+import { townItemByRef, townCharacterById, townLocationById, townLocations } from "./life-town-data.js?v=life-town-sync-20261205-r1";
+import { blenderRecipes, ovenRecipes, wishFoods, wishDrinks, wishToys, wishKinds, helperBadges, townJobs, jobLevels, visitorNames, cafeMenu, shopShelf, schoolThings, doctorCases, doctorTools, hairLength, stylistWear, farmRequests, hideSpots, hiders, tvChannels, townPuzzles, gumballPrizes, fountainWishes, pianoKeys } from "./life-town-play-data.js?v=life-town-sync-20261205-r1";
+import { propParts, skeletonSVG, itemArt } from "./life-town-props.js?v=life-town-sync-20261205-r1";
+import { charSVG } from "./life-town-art.js?v=life-town-sync-20261205-r1";
 
 const jobById = Object.fromEntries(townJobs.map((j) => [j.id, j]));
 const puzzleById = Object.fromEntries(townPuzzles.map((z) => [z.id, z]));
@@ -19,7 +19,38 @@ const plural = (en) => (/y$/.test(en) ? en.replace(/y$/, "ies") : /(s|sh|ch|x)$/
 const an = (en) => (/^[aeiou]/i.test(en) ? "an" : "a");
 const ADULTS = new Set(["mom", "dad", "grandpa", "lily", "tom", "mai", "sam", "rosa", "kiki"]);
 const WEIGHT = { dog: 15, cat: 4, kitten: 1, rabbit: 2, hamster: 1, turtle: 2, parrot: 1, duck: 2, cow: 600, hen: 2, pig: 90, sheep: 50, chick: 1, mouse: 1, snail: 1, owl: 2, ladybug: 1, frog: 1, butterfly: 1, puppy: 5, unicorn: 400, dinosaur: 2000, teddy: 1 };
-export const PLAY_VERSION = "life-town-family-art-20261205-r5";
+export const PLAY_VERSION = "life-town-sync-20261205-r1";
+
+// Everything Bông can get in a place without leaving it: containers, machines, garden beds,
+// the things placed there at the start, and what the oven or blender can make from those.
+export function placeSupplies(placeId, lying = null) {
+  const place = townLocationById[placeId];
+  if (!place) return new Set();
+  const have = new Set([...place.hotspots.flatMap((h) => h.spawn || []), ...(place.props || []).flatMap((pr) => pr.spawn || []), ...(place.props || []).filter((pr) => pr.kind === "patch").map((pr) => pr.crop), ...(lying || place.seed.filter((s) => s.ref).map((s) => s.ref))]);
+  const blender = (place.props || []).some((pr) => pr.kind === "blender");
+  for (let round = 0; round < 2; round++) {
+    for (const h of place.hotspots) for (const [from, to] of Object.entries(h.cook || {})) if (have.has(from)) have.add(to);
+    if (blender) for (const r of blenderRecipes) if (r.inputs.every((x) => have.has(x))) have.add(r.id);
+  }
+  return have;
+}
+// What a person in this place can ask for. Each need must be solvable right here.
+export function placeNeeds(placeId, lying = null) {
+  const place = townLocationById[placeId];
+  if (!place) return null;
+  const have = [...placeSupplies(placeId, lying)].filter((r) => townItemByRef[r] && !townItemByRef[r].pet);
+  const props = place.props || [];
+  const foods = have.filter((r) => townItemByRef[r].food && !townItemByRef[r].drink && !["seeds", "medicine"].includes(r));
+  const drinks = have.filter((r) => townItemByRef[r].drink);
+  const toys = have.filter((r) => wishToys.includes(r));
+  const can = {
+    hungry: foods.length > 0, thirsty: drinks.length > 0, sad: toys.length > 0,
+    sleepy: !!place.zones.bed, dirty: props.some((pr) => pr.kind === "bath" || pr.kind === "sink"),
+    tv: props.some((pr) => pr.kind === "tv"), bored: place.hotspots.some((h) => h.id === "swing"),
+    sick: have.includes("medicine"), hurt: have.includes("bandage"),
+  };
+  return { foods, drinks, toys, can };
+}
 
 export function sanitizePlay(v = {}) {
   const wishes = {};
@@ -147,43 +178,56 @@ export function createPlay(api) {
       case "sick": return { en: "I feel sick. I need some medicine.", vi: "Mình thấy mệt. Mình cần uống thuốc.", word: "medicine" };
       case "hurt": return { en: "Ouch! I hurt my knee. I need a bandage.", vi: "Ui da! Mình đau đầu gối. Mình cần băng dán.", word: "bandage" };
       case "sad": return { en: `I'm sad. I want my ${ch.en}.`, vi: `Mình buồn. Mình muốn ${ch.vi} của mình.`, word: ch.en };
+      case "want": return { en: `Can I have ${phrase(w.ref)}, please?`, vi: `Cho mình ${ch.vi} nhé?`, word: ch.en };
       case "bored": return { en: "I'm bored. Let's play on the swing!", vi: "Chán quá. Mình đi chơi xích đu đi!", word: "swing" };
       case "tv": { const c = tvChannels.find((x) => x.id === w.ref); const words = { cartoon: "cartoons", music: "music", animals: "the animal show", weather: "the weather", rain: "the weather", cooking: "the cooking show", snow: "the snow show" }[w.ref]; return { en: `Can we watch ${words} on TV?`, vi: `Mình xem ${c.vi.split("!")[0].toLowerCase()} trên ti vi nhé?`, word: words }; }
       default: return { en: "Hello!", vi: "Xin chào!", word: "" };
     }
   }
-  // What people may want in each place: only things Bông can find right there.
+  // What people may want in each place: only needs Bông can solve right there (see placeNeeds).
   const wishPlan = {
-    home: { kinds: ["hungry", "hungry", "thirsty", "sleepy", "dirty", "sad", "tv"], foods: ["apple", "banana", "orange", "grapes", "strawberry", "watermelon", "carrot", "cheese", "egg", "sandwich", "icecream"], drinks: ["milk", "juice", "water"] },
-    bakery: { kinds: ["hungry", "hungry", "thirsty"], foods: ["cake", "cupcake", "cookie", "donut", "bread", "croissant", "banana", "strawberry", "apple", "orange", "grapes", "watermelon", "pizza", "pie", "popcorn", "cheese"], drinks: ["milk", "juice", "water", "tea", "shake_banana", "shake_strawberry", "juice_fruit"] },
-    park: { kinds: ["hungry", "bored", "bored"], foods: ["icecream", "lollipop", "cookie", "apple"], drinks: [] },
-    clinic: { kinds: ["sick", "hurt", "sleepy", "thirsty"], foods: [], drinks: ["water"] },
-    salon: { kinds: ["dirty"], foods: [], drinks: [] },
+    home: ["hungry", "hungry", "thirsty", "sleepy", "dirty", "sad", "tv"],
+    bakery: ["hungry", "hungry", "thirsty"],
+    park: ["hungry", "bored", "bored"],
+    clinic: ["sick", "hurt", "sleepy", "thirsty"],
+    salon: ["dirty"],
   };
+  function needsHere(placeId) {
+    return placeNeeds(placeId, api.thingsAt(placeId)?.filter((t) => t.k === "i").map((t) => t.r));
+  }
   function newWish(charId, kinds = null, placeId = null) {
     const L = level();
-    const plan = wishPlan[placeId] || wishPlan.home;
-    const pool = kinds || plan.kinds;
+    const where = placeId || (job?.id === "babysit" ? "home" : api.charThing(charId)?.where) || "home";
+    const need = needsHere(where) || needsHere("home");
+    const pool = (kinds || wishPlan[where] || wishPlan.home).filter((k) => need.can[k]);
+    if (!pool.length) return null;
     const k = pick(pool);
     let ref = null;
     const easy = (list, hard) => { const all = list.filter((r) => L >= 3 || !hard.includes(r)); return all.length ? all : list; };
-    if (k === "hungry") ref = pick(kinds ? [...wishFoods[1], ...(L >= 3 ? wishFoods[3] : [])] : easy(plan.foods, wishFoods[3]));
-    else if (k === "thirsty") ref = pick(kinds ? [...wishDrinks[1], ...(L >= 2 ? wishDrinks[2] : [])] : easy(plan.drinks.filter((r) => L >= 2 || r !== "tea"), wishDrinks[3]));
-    else if (k === "sad") ref = pick(wishToys);
+    if (k === "hungry") ref = pick(easy(need.foods, wishFoods[3]));
+    else if (k === "thirsty") ref = pick(easy(need.drinks.filter((r) => L >= 2 || r !== "tea"), wishDrinks[3]));
+    else if (k === "sad") ref = pick(need.toys);
     else if (k === "tv") ref = pick(["cartoon", "music", "animals"]);
     p().wishes[charId] = { k, ref };
     return p().wishes[charId];
   }
+  // A story, chapter or chore asks Bông to give this person something: that comes first.
+  function storyWant(charId) {
+    const g = api.pendingGives().find((x) => x.char === charId);
+    return g ? { k: "want", ref: g.ref, story: true } : null;
+  }
+  const wishOf = (charId) => storyWant(charId) || p().wishes[charId];
   function spawnWishes(place, force = false) {
     if (!place || !wishPlan[place.id] || (job && job.loc === place.id)) return false;
     const here = api.thingsAt(place.id).filter((t) => t.k === "c");
     const wishing = here.filter((t) => p().wishes[t.r]);
     if (wishing.length >= 2 || !here.length) return false;
     if (!force && Math.random() < 0.45) return false;
-    const free = here.filter((t) => !p().wishes[t.r] && !moods[t.r] && !(place.zones.bed && api.zoneHas(t, place.zones.bed)));
+    const free = here.filter((t) => !p().wishes[t.r] && !storyWant(t.r) && !moods[t.r] && !(place.zones.bed && api.zoneHas(t, place.zones.bed)));
     if (!free.length) return false;
     const t = pick(free);
     const w = newWish(t.r, null, place.id);
+    if (!w) return false;
     if (force || Math.random() < 0.7) later(() => { const el = elOfUid(t.u); if (el) { const tx = wishText(t.r, w); api.speak(tx.en); } }, 400);
     return true;
   }
@@ -212,6 +256,15 @@ export function createPlay(api) {
     const el = elOfUid(other.u);
     const bounce = () => { t.h = null; t.x = clamp(other.x + 8, 4, 96); t.y = clamp(other.y - 8, 6, 94); };
     if (it.tool || ["scissors", "shampoo", "magicwand"].includes(t.r)) { styleLook(p().chars[other.r], t.r, other.r); bounce(); return true; }
+    const wants = api.pendingGives().filter((g) => g.char === other.r);
+    if (wants.some((g) => g.ref === t.r)) {
+      if (w && w.ref === t.r) { delete p().wishes[other.r]; p().helped++; setMood(other.r, "joy", 3000); sfx.ding(); }
+      return false; // the town engine hands it over and ticks the task
+    }
+    if (wants.length && !w) {
+      bounce(); refuse(other.r, `No, thank you. I want ${phrase(wants[0].ref)}.`, `Không, cảm ơn. Mình muốn ${item(wants[0].ref).vi}.`, el);
+      return true;
+    }
     if (!w) return false;
     if ((w.k === "hungry" || w.k === "thirsty") && it.food) {
       if (t.r === w.ref) { eatNow(other, t, things); fulfil(other.r, it.drink ? "Gulp, gulp! Yummy! Thank you, Bông!" : "Yum yum! Thank you, Bông!"); }
@@ -304,7 +357,7 @@ export function createPlay(api) {
   function propsHTML(place) {
     return propsAt(place.id).map((pr) => {
       const style = `left:${pr.x}%;top:${pr.y}%;width:${pr.w}%;height:${pr.h}%`;
-      if (pr.interactionOnly) return `<button class="ltown-prop ltown-prop-hitarea" style="${style}" data-action="ltown-prop" data-prop="${pr.id}" aria-hidden="true" tabindex="-1"></button>`;
+      if (pr.painted) return `<button class="ltown-prop painted k-${pr.kind}" style="${style}" data-action="ltown-prop" data-prop="${pr.id}" aria-label="${e(pr.en)} · ${e(pr.vi)}">${propInner(place.id, pr)}</button>`;
       const { back, front } = propParts(pr.kind, propState(place.id, pr));
       const ready = (pr.kind === "patch" && (p().farm[pr.id] || 0) >= 4) || (pr.kind === "blender" && p().blender.length >= 2);
       return `<button class="ltown-prop k-${pr.kind} ${ready ? "ready" : ""}" style="${style}" data-action="ltown-prop" data-prop="${pr.id}" aria-label="${e(pr.en)} · ${e(pr.vi)}">${back}${propInner(place.id, pr)}</button>${front ? `<div class="ltown-prop-front" style="${style};z-index:${Math.round((pr.y + pr.h) * 10) + 6}">${front}</div>` : ""}`;
@@ -512,7 +565,7 @@ export function createPlay(api) {
       if (w?.k === "dirty") fulfil(t.r, "My hair is clean! Thank you!");
       else later(() => say("Wash, wash! Bubbles on my head!", "Gội gội! Bong bóng trên đầu!", elOfUid(t.u)), 60);
     } else if (swing && inRect(pt, swing)) {
-      t.x = swing.x + swing.w / 2; t.y = 74; api.event(`swing:${t.r}`);
+      t.x = swing.x + swing.w / 2; t.y = swingSeat(swing); api.event(`swing:${t.r}`);
       if (w?.k === "bored") fulfil(t.r, "Whee! This is fun! Thank you!");
       else later(() => say("Whee! Higher, higher!", "Vèo! Cao nữa, cao nữa!", elOfUid(t.u)), 60);
     } else if (place.zones.bed && api.zoneHas(t, place.zones.bed)) {
@@ -520,7 +573,8 @@ export function createPlay(api) {
     }
     checkParty(place);
   }
-  const swinging = (place, t) => place.id === "park" && t.x > 68 && t.x < 84 && t.y > 68 && t.y < 80;
+  const swingSeat = (swing) => swing.y + swing.h * 0.95;
+  const swinging = (place, t) => { const s = place.hotspots.find((h) => h.id === "swing"); return !!s && t.x >= s.x && t.x <= s.x + s.w && Math.abs(t.y - swingSeat(s)) < 4; };
 
   // ---------- containers: tap a cupboard and choose ----------
   function openPeek(place, id, refs, rect) {
@@ -610,8 +664,7 @@ export function createPlay(api) {
         return { kind: "seek", spot: spot.id, hider: h.ref, en, vi: `${h.vi[0].toUpperCase()}${h.vi.slice(1)} ở đâu? Nó ở ${spot.vi}.` };
       }
       case "babysit": {
-        const w = newWish("bin", ["hungry", "thirsty", "sleepy", "dirty", "sad", "tv"]);
-        if (w.k === "hungry") w.ref = pick(["milk", "banana", "cookie", "apple", "icecream", "cake"]), w.k = w.ref === "milk" ? "thirsty" : "hungry";
+        const w = newWish("bin", ["hungry", "thirsty", "sleepy", "dirty", "sad", "tv"], "home");
         const tx = wishText("bin", w);
         return { kind: "wish", en: tx.en, vi: tx.vi };
       }
@@ -715,7 +768,7 @@ export function createPlay(api) {
         return true;
       }
       back();
-      if (r.steps.includes(t.r)) say(`Not yet! First, use the ${next === "xray" ? "X-ray machine" : next === "chart" ? "eye chart" : next === "scale" ? "scale" : item(next).en}.`, "Chưa đâu! Làm bước trước đã.", el);
+      if (r.steps.includes(t.r)) say(`Not yet! First, use the ${next === "xray" ? "X-ray machine" : next === "chart" ? "health posters" : next === "scale" ? "scale" : item(next).en}.`, "Chưa đâu! Làm bước trước đã.", el);
       else mistake(`Hmm, I don't need the ${it.en}. ${r.en}`, `Hừm, mình không cần ${it.vi}. ${r.vi}`, el);
       return true;
     }
@@ -785,7 +838,7 @@ export function createPlay(api) {
     if (!r) return "";
     if (r.items) return Object.entries(r.items).map(([ref, n]) => `${n > 1 ? `<em>${n}×</em>` : ""}${face(ref)}`).join(" ");
     if (r.kind === "look") return `💇${r.want.dye ? `<i class="dot" style="background:${item(r.want.dye).bottle}"></i>` : ""}${r.want.len ? (r.want.len === "long" ? "↕️" : "✂️") : ""}${r.want.wear ? face(r.want.wear) : ""}`;
-    if (r.kind === "steps") return r.steps.map((s) => (item(s) ? face(s) : { xray: "🩻", chart: "👁️", scale: "⚖️" }[s])).join(" ➜ ");
+    if (r.kind === "steps") return r.steps.map((s) => (item(s) ? face(s) : { xray: "🩻", chart: "🫀", scale: "⚖️" }[s])).join(" ➜ ");
     if (r.kind === "farm" && r.event) return { plant: "🌱", water: "💧", hatch: "🐣" }[r.event] || (r.event.startsWith("feed:") ? `${item(r.event.split(":")[1])?.emoji || ""}${face(r.event.split(":")[2])}` : "🌾");
     if (r.kind === "seek") return item(r.hider)?.emoji || "🙈";
     return "";
@@ -818,7 +871,7 @@ export function createPlay(api) {
 
   // Extras on each person in the scene: feeling face, wish bubble, swinging, dancing…
   function charExtras(t, place) {
-    const w = p().wishes[t.r];
+    const w = wishOf(t.r);
     const cls = [];
     if (swinging(place, t)) cls.push("swinging");
     if (place.id === "home" && tvChannels[p().tv].id === "music" && Math.abs(t.x - 64) < 22) cls.push("dancing");
@@ -826,14 +879,14 @@ export function createPlay(api) {
     let html = "";
     if (w) {
       const L = job?.id === "babysit" && t.r === "bin" ? job.lvl : level(), tx = wishText(t.r, w);
-      const inner = L === 1 ? (w.ref && w.k !== "tv" ? face(w.ref) : { sleepy: "🛏️", dirty: "🛁", bored: "🛝", tv: tvChannels.find((c) => c.id === w.ref)?.show || "📺" }[w.k] || "") : L === 2 ? `<b>${e(tx.word)}</b>` : "🔊";
+      const inner = L === 1 || w.story ? (w.ref && w.k !== "tv" ? face(w.ref) : { sleepy: "🛏️", dirty: "🛁", bored: "🛝", tv: tvChannels.find((c) => c.id === w.ref)?.show || "📺" }[w.k] || "") : L === 2 ? `<b>${e(tx.word)}</b>` : "🔊";
       html = `<button class="ltown-wish k-${w.k}" data-action="ltown-wish" data-char="${t.r}" aria-label="${e(tx.en)}"><span class="k">${wishKinds[w.k].emoji}</span><span class="w">${inner}</span></button>`;
     }
     if (w?.k === "dirty") html += `<span class="ltown-mud" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
     return { mood: charMood(t.r), cls: cls.join(" "), html };
   }
   function tapWish(charId) {
-    const w = p().wishes[charId];
+    const w = wishOf(charId);
     if (!w) return;
     const f = api.charThing(charId), tx = wishText(charId, w);
     const L = level();
@@ -841,7 +894,7 @@ export function createPlay(api) {
     if (L <= 2) api.bubble(f && elOfUid(f.t.u), tx.en, L === 1 ? tx.vi : "");
   }
   function tapChar(t, el) {
-    const w = p().wishes[t.r];
+    const w = wishOf(t.r);
     if (!w) return false;
     const tx = wishText(t.r, w), L = level();
     api.speak(tx.en); api.bubble(el, L <= 2 ? tx.en : "🔊 …", L === 1 ? tx.vi : "");

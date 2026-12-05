@@ -1,0 +1,55 @@
+{
+  "_read_me": "Life Town tap areas (hotspots, machines, zones, secrets, hide spots, job spots, start positions) are mapped by hand onto these exact pictures. If a picture changes, its sha256 changes and verify_life_town_consistency.mjs fails. Then: run python life_town_scene_grid.py <place>, open life_town_grid/<place>.png, move every box in dist/life-town-data.js and dist/life-town-play-data.js onto the painted object it names, rewrite secret texts and hints that describe the old picture, and only then put the new sha256 here. painted = machines that are drawn in the picture itself (the game then shows only a tap area and live overlays).",
+  "scenes": {
+    "home": {
+      "image": "assets/life-town-stickers/home-room.webp",
+      "sha256": "9e7c53d971227de6cf8c57f0b8445fa3197f2a530a92cd034ff620bfd7b1d992",
+      "painted": [
+        "tv"
+      ],
+      "mapped": "2026-12-05"
+    },
+    "bakery": {
+      "image": "assets/life-town-scenes/bakery.webp",
+      "sha256": "fa35d36d99fc378dbd873efedab54e41f72490370d800298b287c54a4dbed9e2",
+      "painted": [],
+      "mapped": "2026-12-05"
+    },
+    "market": {
+      "image": "assets/life-town-scenes/market.webp",
+      "sha256": "44fecc6a3e52d59f15dc6f48e3b50553b29281f7c675b1a488452243f1cb88fc",
+      "painted": [],
+      "mapped": "2026-12-05"
+    },
+    "school": {
+      "image": "assets/life-town-scenes/school.webp",
+      "sha256": "639b24af64895de5721cd6aaf3caf4edbc851888bc48191f778e29992df9e92e",
+      "painted": [],
+      "mapped": "2026-12-05"
+    },
+    "park": {
+      "image": "assets/life-town-scenes/park.webp",
+      "sha256": "37e225317a7f4c34c95e7be4eea6c85eb093f7c4f07617921916bce01dc761de",
+      "painted": [],
+      "mapped": "2026-12-05"
+    },
+    "clinic": {
+      "image": "assets/life-town-scenes/clinic.webp",
+      "sha256": "84b83d7ccd3a3036a279c0fb70fd7985889c9cddcb8cd49ef4fa1bcbd0d6d0f9",
+      "painted": [],
+      "mapped": "2026-12-05"
+    },
+    "salon": {
+      "image": "assets/life-town-scenes/salon.webp",
+      "sha256": "640e220a02ed3478a9303fbeafbfbd388a9658c9c5c9459cec24f319e3401ec2",
+      "painted": [],
+      "mapped": "2026-12-05"
+    },
+    "farm": {
+      "image": "assets/life-town-scenes/farm.webp",
+      "sha256": "967602c35b008e9ddcf0685b527122491a1039c4e41dac3da3f3a6f01c7d5ea2",
+      "painted": [],
+      "mapped": "2026-12-05"
+    }
+  }
+}

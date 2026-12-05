@@ -1,5 +1,5 @@
 // Hand-drawn SVG art for Sunny Hill Town. Everything here is original vector art.
-import { palettes } from "./life-town-data.js?v=life-town-family-art-20261205-r5";
+import { palettes } from "./life-town-data.js?v=life-town-sync-20261205-r1";
 
 const pick = (list, i, fallback = 0) => list[Number.isInteger(i) && list[i] ? i : fallback];
 

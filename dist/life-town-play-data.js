@@ -36,6 +36,7 @@ export const wishKinds = {
   sad: { emoji: "😢", mood: "sad", vi: "buồn" },
   bored: { emoji: "🥱", mood: "sad", vi: "buồn chán" },
   tv: { emoji: "📺", mood: "wow", vi: "muốn xem ti vi" },
+  want: { emoji: "💭", mood: "", vi: "đang chờ Bông mang đồ tới" },
 };
 // Milestones for helping people.
 export const helperBadges = [
@@ -47,13 +48,13 @@ export const helperBadges = [
 
 // ---------- Jobs: five customers, three stars each ----------
 export const townJobs = [
-  { id: "babysit", loc: "home", emoji: "🍼", title: "Babysitter", vi: "Trông bé Bin", how: "Bé Bin muốn nhiều thứ. Nghe em nói rồi giúp em: cho ăn, cho đi ngủ, tắm, đưa đồ chơi.", spot: null },
-  { id: "cafe", loc: "bakery", emoji: "☕", title: "Café helper", vi: "Phục vụ quán bánh", how: "Khách gọi món. Lấy bánh ở tủ, đồ uống ở máy, trái cây ở giỏ, rồi kéo đúng món thả vào khách.", spot: { x: 81, y: 98 } },
-  { id: "shop", loc: "market", emoji: "🧺", title: "Shopkeeper", vi: "Bán hàng ở chợ", how: "Khách cần đúng số lượng. Chạm kệ hàng để lấy đồ, đếm cẩn thận rồi thả vào khách.", spot: { x: 66, y: 99 } },
+  { id: "babysit", loc: "home", emoji: "🍼", title: "Babysitter", vi: "Trông bé Sữa", how: "Bé Sữa muốn nhiều thứ. Nghe em nói rồi giúp em: cho ăn, cho đi ngủ, tắm, đưa đồ chơi.", spot: null },
+  { id: "cafe", loc: "bakery", emoji: "☕", title: "Café helper", vi: "Phục vụ quán bánh", how: "Khách gọi món. Lấy bánh ở tủ bánh, đồ uống ở kệ đồ uống, trái cây ở giỏ, rồi kéo đúng món thả vào khách.", spot: { x: 81, y: 98 } },
+  { id: "shop", loc: "market", emoji: "🧺", title: "Shopkeeper", vi: "Bán hàng ở chợ", how: "Khách cần đúng số lượng. Chạm sạp rau quả hoặc quầy hàng để lấy đồ, đếm cẩn thận rồi thả vào khách.", spot: { x: 66, y: 99 } },
   { id: "teacher", loc: "school", emoji: "✏️", title: "Teacher's helper", vi: "Trợ giảng của cô Lily", how: "Các bạn cần đồ dùng học tập. Lấy ở kệ sách rồi đưa đúng thứ, đúng số lượng.", spot: { x: 44, y: 98 } },
   { id: "seek", loc: "park", emoji: "🙈", title: "Hide and seek", vi: "Trốn tìm", how: "Các con vật trốn khắp công viên. Nghe gợi ý (behind, under, in, on…) rồi chạm đúng chỗ.", spot: null },
-  { id: "doctor", loc: "clinic", emoji: "🩺", title: "Little doctor", vi: "Bác sĩ nhí", how: "Bệnh nhân kể bị gì. Chọn đúng dụng cụ: nhiệt kế, ống nghe, máy X-quang, cân, bảng đo mắt, rồi chữa bằng thuốc, băng dán hay kính.", spot: { x: 24, y: 67 } },
-  { id: "stylist", loc: "salon", emoji: "💇", title: "Hair stylist", vi: "Thợ làm tóc", how: "Khách muốn kiểu tóc mới. Kéo kéo ✂️ để cắt ngắn, thuốc mọc tóc để dài ra, thuốc nhuộm để đổi màu, và đeo phụ kiện.", spot: { x: 31, y: 75 } },
+  { id: "doctor", loc: "clinic", emoji: "🩺", title: "Little doctor", vi: "Bác sĩ nhí", how: "Bệnh nhân kể bị gì. Chọn đúng dụng cụ: nhiệt kế, ống nghe, máy X-quang, cân, tranh sức khỏe, rồi chữa bằng thuốc, băng dán hay kính.", spot: { x: 70, y: 58 } },
+  { id: "stylist", loc: "salon", emoji: "💇", title: "Hair stylist", vi: "Thợ làm tóc", how: "Khách muốn kiểu tóc mới. Kéo kéo ✂️ để cắt ngắn, thuốc mọc tóc để dài ra, thuốc nhuộm để đổi màu, và đeo phụ kiện.", spot: { x: 51, y: 66 } },
   { id: "farmer", loc: "farm", emoji: "🧑‍🌾", title: "Farmer", vi: "Nông dân nhí", how: "Khách và cô Rosa nhờ việc ở nông trại: cho con vật ăn, lấy trứng, sữa, trồng và tưới cây.", spot: { x: 70, y: 99 } },
 ];
 export const jobLevels = [
@@ -72,12 +73,12 @@ export const doctorCases = [
   { id: "fever", lvl: 2, en: "I feel very hot. Do I have a fever?", vi: "Con thấy nóng quá. Con có bị sốt không?", steps: ["thermometer", "medicine"] },
   { id: "cough", lvl: 2, en: "Cough, cough! Please listen to my chest.", vi: "Khụ khụ! Bác sĩ nghe ngực con đi.", steps: ["stethoscope", "medicine"] },
   { id: "arm", lvl: 2, en: "Ouch! My arm hurts. Is it broken?", vi: "Ui! Tay con đau. Có bị gãy không?", steps: ["xray", "bandage"] },
-  { id: "eyes", lvl: 3, en: "I can't read the letters. Please check my eyes.", vi: "Con không đọc được chữ. Kiểm tra mắt cho con nhé.", steps: ["chart", "glasses"] },
-  { id: "heart", lvl: 3, en: "Doctor, please listen to my heart.", vi: "Bác sĩ ơi, nghe tim con nhé.", steps: ["stethoscope"] },
+  { id: "eyes", lvl: 3, en: "I can't see well. I need some glasses.", vi: "Con nhìn không rõ. Con cần một cặp kính.", steps: ["glasses"] },
+  { id: "heart", lvl: 3, en: "Where is my heart? Show me, then listen to it.", vi: "Tim con ở đâu? Chỉ cho con rồi nghe tim nhé.", steps: ["chart", "stethoscope"] },
   { id: "weigh", lvl: 3, en: "How heavy am I? Please weigh me.", vi: "Con nặng bao nhiêu? Cân con với.", steps: ["scale"] },
   { id: "leg", lvl: 3, en: "I fell off my bike. Please check my leg bones.", vi: "Con ngã xe. Kiểm tra xương chân giúp con.", steps: ["xray", "bandage"] },
 ];
-export const doctorTools = { thermometer: "Let's check your temperature. 39 degrees! You have a fever.", stethoscope: "Breathe in… breathe out. Boom-boom, boom-boom!", xray: "Look at the X-ray. I can see the bones!", chart: "Read the letters, please. E… F… P…", scale: "Stand on the scale, please." };
+export const doctorTools = { thermometer: "Let's check your temperature. 39 degrees! You have a fever.", stethoscope: "Breathe in… breathe out. Boom-boom, boom-boom!", xray: "Look at the X-ray. I can see the bones!", chart: "Look at the poster. This is your heart. Boom-boom!", scale: "Stand on the scale, please." };
 export const hairLength = { long: "long", braid: "long", pigtails: "long", pony: "long", bob: "bob", curly: "bob", short: "short", spiky: "short", tuft: "short", bald: "short", bun: "long" };
 export const stylistWear = ["bow", "hairflower", "cap", "sunglasses", "glasses"];
 // Farm requests: deliver things to the customer, or make something happen (events since the request began).
@@ -98,14 +99,14 @@ export const farmRequests = [
 // Hide and seek: where the animals hide (prepositions!).
 export const hideSpots = {
   park: [
-    { id: "tree", en: "behind the tree", vi: "sau cái cây", x: 3, y: 12, w: 20, h: 50 },
-    { id: "bench", en: "under the bench", vi: "dưới ghế đá", x: 27, y: 61, w: 17, h: 10 },
-    { id: "pond", en: "in the pond", vi: "trong cái ao", x: 37, y: 73, w: 26, h: 18 },
-    { id: "swing", en: "on the swing", vi: "trên xích đu", x: 68, y: 33, w: 16, h: 38 },
-    { id: "cart", en: "behind the ice cream cart", vi: "sau xe kem", x: 87, y: 52, w: 12, h: 26 },
-    { id: "cloud", en: "on the cloud", vi: "trên đám mây", x: 18, y: 5, w: 10, h: 10 },
-    { id: "sun", en: "next to the sun", vi: "cạnh ông mặt trời", x: 85, y: 3, w: 12, h: 18 },
-    { id: "fountain", en: "in the fountain", vi: "trong đài phun nước", x: 47, y: 49, w: 13, h: 23 },
+    { id: "tree", en: "behind the tree", vi: "sau cái cây", x: 0, y: 0, w: 27, h: 56 },
+    { id: "bench", en: "under the bench", vi: "dưới ghế đá", x: 9, y: 44, w: 17, h: 10 },
+    { id: "pond", en: "in the pond", vi: "trong cái ao", x: 62, y: 53, w: 36, h: 16 },
+    { id: "swing", en: "on the swing", vi: "trên xích đu", x: 57, y: 23, w: 12, h: 18 },
+    { id: "cart", en: "behind the snack hut", vi: "sau chòi ăn vặt", x: 81, y: 15, w: 14, h: 24 },
+    { id: "cloud", en: "on the cloud", vi: "trên đám mây", x: 45, y: 3, w: 10, h: 9 },
+    { id: "slide", en: "on the slide", vi: "trên cầu trượt", x: 35, y: 28, w: 9, h: 12 },
+    { id: "fountain", en: "in the fountain", vi: "trong đài phun nước", x: 40, y: 54, w: 12, h: 20 },
   ],
 };
 export const hiders = [
