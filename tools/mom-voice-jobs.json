@@ -1,0 +1,3938 @@
+[
+ {
+  "lang": "en",
+  "key": "chicken",
+  "text": "chicken",
+  "file": "en-uczxi5.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "cat",
+  "text": "cat",
+  "file": "en-zx0g7a.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "dog",
+  "text": "dog",
+  "file": "en-14fa1eo.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "bird",
+  "text": "bird",
+  "file": "en-1qzrca5.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "horse",
+  "text": "horse",
+  "file": "en-16jg59r.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "sheep",
+  "text": "sheep",
+  "file": "en-nrjopd.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "duck",
+  "text": "duck",
+  "file": "en-1s6whqz.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "cow",
+  "text": "cow",
+  "file": "en-zo0spl.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "fish",
+  "text": "fish",
+  "file": "en-joqz2c.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "frog",
+  "text": "frog",
+  "file": "en-1u8wybc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "mouse",
+  "text": "mouse",
+  "file": "en-t1afoh.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "goat",
+  "text": "goat",
+  "file": "en-190oc5x.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the frog? here’s the frog. it’s brown.",
+  "text": "Where’s the frog? Here’s the frog. It’s brown.",
+  "file": "en-f91fyj.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the duck? here’s the duck. it’s yellow.",
+  "text": "Where’s the duck? Here’s the duck. It’s yellow.",
+  "file": "en-1lv6t8n.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the frog? here’s the frog. it’s green.",
+  "text": "Where’s the frog? Here’s the frog. It’s green.",
+  "file": "en-1gh6ofy.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the frog? here’s the frog. it’s white.",
+  "text": "Where’s the frog? Here’s the frog. It’s white.",
+  "file": "en-10actjk.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the frog? here’s the frog. it’s black.",
+  "text": "Where’s the frog? Here’s the frog. It’s black.",
+  "file": "en-ik48uu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the frog? here’s the frog. it’s yellow.",
+  "text": "Where’s the frog? Here’s the frog. It’s yellow.",
+  "file": "en-zphcst.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the frog? here’s the frog. it’s grey.",
+  "text": "Where’s the frog? Here’s the frog. It’s grey.",
+  "file": "en-13ldhrk.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the dog? here’s the dog. it’s brown.",
+  "text": "Where’s the dog? Here’s the dog. It’s brown.",
+  "file": "en-ak29ln.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the dog? here’s the dog. it’s green.",
+  "text": "Where’s the dog? Here’s the dog. It’s green.",
+  "file": "en-f2hmum.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the dog? here’s the dog. it’s white.",
+  "text": "Where’s the dog? Here’s the dog. It’s white.",
+  "file": "en-1tin95s.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the dog? here’s the dog. it’s black.",
+  "text": "Where’s the dog? Here’s the dog. It’s black.",
+  "file": "en-lo92hy.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the dog? here’s the dog. it’s yellow.",
+  "text": "Where’s the dog? Here’s the dog. It’s yellow.",
+  "file": "en-1e8gqkd.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the dog? here’s the dog. it’s grey.",
+  "text": "Where’s the dog? Here’s the dog. It’s grey.",
+  "file": "en-1a1wzxc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cat? here’s the cat. it’s brown.",
+  "text": "Where’s the cat? Here’s the cat. It’s brown.",
+  "file": "en-o7s0jr.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cat? here’s the cat. it’s green.",
+  "text": "Where’s the cat? Here’s the cat. It’s green.",
+  "file": "en-enxsc2.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cat? here’s the cat. it’s white.",
+  "text": "Where’s the cat? Here’s the cat. It’s white.",
+  "file": "en-tvrfg.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cat? here’s the cat. it’s black.",
+  "text": "Where’s the cat? Here’s the cat. It’s black.",
+  "file": "en-138m98i.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cat? here’s the cat. it’s yellow.",
+  "text": "Where’s the cat? Here’s the cat. It’s yellow.",
+  "file": "en-7ia335.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cat? here’s the cat. it’s grey.",
+  "text": "Where’s the cat? Here’s the cat. It’s grey.",
+  "file": "en-1yzhnn0.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the duck? here’s the duck. it’s brown.",
+  "text": "Where’s the duck? Here’s the duck. It’s brown.",
+  "file": "en-gdwamd.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the duck? here’s the duck. it’s green.",
+  "text": "Where’s the duck? Here’s the duck. It’s green.",
+  "file": "en-3ghog.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the duck? here’s the duck. it’s white.",
+  "text": "Where’s the duck? Here’s the duck. It’s white.",
+  "file": "en-189akfu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the duck? here’s the duck. it’s black.",
+  "text": "Where’s the duck? Here’s the duck. It’s black.",
+  "file": "en-16qybwg.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the duck? here’s the duck. it’s grey.",
+  "text": "Where’s the duck? Here’s the duck. It’s grey.",
+  "file": "en-1ca8zyi.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the horse? here’s the horse. it’s brown.",
+  "text": "Where’s the horse? Here’s the horse. It’s brown.",
+  "file": "en-4k3thf.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the horse? here’s the horse. it’s green.",
+  "text": "Where’s the horse? Here’s the horse. It’s green.",
+  "file": "en-1evjc6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the horse? here’s the horse. it’s white.",
+  "text": "Where’s the horse? Here’s the horse. It’s white.",
+  "file": "en-6tboso.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the horse? here’s the horse. it’s black.",
+  "text": "Where’s the horse? Here’s the horse. It’s black.",
+  "file": "en-1ct8jzi.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the horse? here’s the horse. it’s yellow.",
+  "text": "Where’s the horse? Here’s the horse. It’s yellow.",
+  "file": "en-ibh60l.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the horse? here’s the horse. it’s grey.",
+  "text": "Where’s the horse? Here’s the horse. It’s grey.",
+  "file": "en-17qvqnc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cow? here’s the cow. it’s brown.",
+  "text": "Where’s the cow? Here’s the cow. It’s brown.",
+  "file": "en-2h30yv.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cow? here’s the cow. it’s green.",
+  "text": "Where’s the cow? Here’s the cow. It’s green.",
+  "file": "en-1v5a70y.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cow? here’s the cow. it’s white.",
+  "text": "Where’s the cow? Here’s the cow. It’s white.",
+  "file": "en-hsn1bw.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cow? here’s the cow. it’s black.",
+  "text": "Where’s the cow? Here’s the cow. It’s black.",
+  "file": "en-ah7o6a.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cow? here’s the cow. it’s yellow.",
+  "text": "Where’s the cow? Here’s the cow. It’s yellow.",
+  "file": "en-g8yzcx.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cow? here’s the cow. it’s grey.",
+  "text": "Where’s the cow? Here’s the cow. It’s grey.",
+  "file": "en-15e91l8.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the sheep? here’s the sheep. it’s brown.",
+  "text": "Where’s the sheep? Here’s the sheep. It’s brown.",
+  "file": "en-jpnrwb.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the sheep? here’s the sheep. it’s green.",
+  "text": "Where’s the sheep? Here’s the sheep. It’s green.",
+  "file": "en-1c5j2ku.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the sheep? here’s the sheep. it’s white.",
+  "text": "Where’s the sheep? Here’s the sheep. It’s white.",
+  "file": "en-juzb7k.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the sheep? here’s the sheep. it’s black.",
+  "text": "Where’s the sheep? Here’s the sheep. It’s black.",
+  "file": "en-auf4jq.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the sheep? here’s the sheep. it’s yellow.",
+  "text": "Where’s the sheep? Here’s the sheep. It’s yellow.",
+  "file": "en-12y4g2l.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the sheep? here’s the sheep. it’s grey.",
+  "text": "Where’s the sheep? Here’s the sheep. It’s grey.",
+  "file": "en-1jgeklc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the goat? here’s the goat. it’s brown.",
+  "text": "Where’s the goat? Here’s the goat. It’s brown.",
+  "file": "en-g082s5.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the goat? here’s the goat. it’s green.",
+  "text": "Where’s the goat? Here’s the goat. It’s green.",
+  "file": "en-1foa7w0.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the goat? here’s the goat. it’s white.",
+  "text": "Where’s the goat? Here’s the goat. It’s white.",
+  "file": "en-185pdze.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the goat? here’s the goat. it’s black.",
+  "text": "Where’s the goat? Here’s the goat. It’s black.",
+  "file": "en-1463fgw.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the goat? here’s the goat. it’s yellow.",
+  "text": "Where’s the goat? Here’s the goat. It’s yellow.",
+  "file": "en-bs28xj.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the goat? here’s the goat. it’s grey.",
+  "text": "Where’s the goat? Here’s the goat. It’s grey.",
+  "file": "en-1rtl4l6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the chicken? here’s the chicken. it’s brown.",
+  "text": "Where’s the chicken? Here’s the chicken. It’s brown.",
+  "file": "en-17tisrz.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the chicken? here’s the chicken. it’s green.",
+  "text": "Where’s the chicken? Here’s the chicken. It’s green.",
+  "file": "en-rw1ytm.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the chicken? here’s the chicken. it’s white.",
+  "text": "Where’s the chicken? Here’s the chicken. It’s white.",
+  "file": "en-bk73s4.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the chicken? here’s the chicken. it’s black.",
+  "text": "Where’s the chicken? Here’s the chicken. It’s black.",
+  "file": "en-ulalze.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the chicken? here’s the chicken. it’s yellow.",
+  "text": "Where’s the chicken? Here’s the chicken. It’s yellow.",
+  "file": "en-ef4jq1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the chicken? here’s the chicken. it’s grey.",
+  "text": "Where’s the chicken? Here’s the chicken. It’s grey.",
+  "file": "en-1qrvrzo.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the bird? here’s the bird. it’s brown.",
+  "text": "Where’s the bird? Here’s the bird. It’s brown.",
+  "file": "en-om8jjd.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the bird? here’s the bird. it’s green.",
+  "text": "Where’s the bird? Here’s the bird. It’s green.",
+  "file": "en-14fhbmk.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the bird? here’s the bird. it’s white.",
+  "text": "Where’s the bird? Here’s the bird. It’s white.",
+  "file": "en-zqz5vy.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the bird? here’s the bird. it’s black.",
+  "text": "Where’s the bird? Here’s the bird. It’s black.",
+  "file": "en-1iod4no.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the bird? here’s the bird. it’s yellow.",
+  "text": "Where’s the bird? Here’s the bird. It’s yellow.",
+  "file": "en-1i7z4b7.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the bird? here’s the bird. it’s grey.",
+  "text": "Where’s the bird? Here’s the bird. It’s grey.",
+  "file": "en-16gqaxq.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the fish? here’s the fish. it’s brown.",
+  "text": "Where’s the fish? Here’s the fish. It’s brown.",
+  "file": "en-a4stsr.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the fish? here’s the fish. it’s green.",
+  "text": "Where’s the fish? Here’s the fish. It’s green.",
+  "file": "en-qapei6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the fish? here’s the fish. it’s white.",
+  "text": "Where’s the fish? Here’s the fish. It’s white.",
+  "file": "en-19sphwg.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the fish? here’s the fish. it’s black.",
+  "text": "Where’s the fish? Here’s the fish. It’s black.",
+  "file": "en-19k6g6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the fish? here’s the fish. it’s yellow.",
+  "text": "Where’s the fish? Here’s the fish. It’s yellow.",
+  "file": "en-1bxzvp9.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the fish? here’s the fish. it’s grey.",
+  "text": "Where’s the fish? Here’s the fish. It’s grey.",
+  "file": "en-5rhjts.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the mouse? here’s the mouse. it’s brown.",
+  "text": "Where’s the mouse? Here’s the mouse. It’s brown.",
+  "file": "en-jbjwor.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the mouse? here’s the mouse. it’s green.",
+  "text": "Where’s the mouse? Here’s the mouse. It’s green.",
+  "file": "en-1brf7da.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the mouse? here’s the mouse. it’s white.",
+  "text": "Where’s the mouse? Here’s the mouse. It’s white.",
+  "file": "en-1joa3eo.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the mouse? here’s the mouse. it’s black.",
+  "text": "Where’s the mouse? Here’s the mouse. It’s black.",
+  "file": "en-mq9zba.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the mouse? here’s the mouse. it’s yellow.",
+  "text": "Where’s the mouse? Here’s the mouse. It’s yellow.",
+  "file": "en-swr1ct.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the mouse? here’s the mouse. it’s grey.",
+  "text": "Where’s the mouse? Here’s the mouse. It’s grey.",
+  "file": "en-1a2ggzk.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the horse? it’s brown.",
+  "text": "What color’s the horse? It’s brown.",
+  "file": "en-1jswxj.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the sheep? it’s white.",
+  "text": "What color’s the sheep? It’s white.",
+  "file": "en-lcsy6q.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the horse? it’s green.",
+  "text": "What color’s the horse? It’s green.",
+  "file": "en-1ndr2wy.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the horse? it’s white.",
+  "text": "What color’s the horse? It’s white.",
+  "file": "en-bs9k7g.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the horse? it’s black.",
+  "text": "What color’s the horse? It’s black.",
+  "file": "en-irtu7m.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the horse? it’s yellow.",
+  "text": "What color’s the horse? It’s yellow.",
+  "file": "en-18f8x9t.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the horse? it’s grey.",
+  "text": "What color’s the horse? It’s grey.",
+  "file": "en-lz40fw.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the sheep? it’s brown.",
+  "text": "What color’s the sheep? It’s brown.",
+  "file": "en-1r9uv31.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the sheep? it’s green.",
+  "text": "What color’s the sheep? It’s green.",
+  "file": "en-qjy4w8.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the sheep? it’s black.",
+  "text": "What color’s the sheep? It’s black.",
+  "file": "en-2ah6hk.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the sheep? it’s yellow.",
+  "text": "What color’s the sheep? It’s yellow.",
+  "file": "en-2qoe5r.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the sheep? it’s grey.",
+  "text": "What color’s the sheep? It’s grey.",
+  "file": "en-uwm3j6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the frog? it’s brown.",
+  "text": "What color’s the frog? It’s brown.",
+  "file": "en-9p0phm.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the frog? it’s green.",
+  "text": "What color’s the frog? It’s green.",
+  "file": "en-1x4ywyr.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the frog? it’s white.",
+  "text": "What color’s the frog? It’s white.",
+  "file": "en-lvt1lp.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the frog? it’s black.",
+  "text": "What color’s the frog? It’s black.",
+  "file": "en-uwrnkb.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the frog? it’s yellow.",
+  "text": "What color’s the frog? It’s yellow.",
+  "file": "en-10rrk6m.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the frog? it’s grey.",
+  "text": "What color’s the frog? It’s grey.",
+  "file": "en-122d7sj.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cow? it’s brown.",
+  "text": "What color’s the cow? It’s brown.",
+  "file": "en-1ydk40t.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cow? it’s green.",
+  "text": "What color’s the cow? It’s green.",
+  "file": "en-xnndu0.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cow? it’s white.",
+  "text": "What color’s the cow? It’s white.",
+  "file": "en-sgi74i.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cow? it’s black.",
+  "text": "What color’s the cow? It’s black.",
+  "file": "en-9e6ffc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cow? it’s yellow.",
+  "text": "What color’s the cow? It’s yellow.",
+  "file": "en-1ngda9b.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cow? it’s grey.",
+  "text": "What color’s the cow? It’s grey.",
+  "file": "en-6v4nvm.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the duck? it’s brown.",
+  "text": "What color’s the duck? It’s brown.",
+  "file": "en-1dqrr7n.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the duck? it’s green.",
+  "text": "What color’s the duck? It’s green.",
+  "file": "en-1aljh2e.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the duck? it’s white.",
+  "text": "What color’s the duck? It’s white.",
+  "file": "en-1fzzmiw.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the duck? it’s black.",
+  "text": "What color’s the duck? It’s black.",
+  "file": "en-mysfqm.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the duck? it’s yellow.",
+  "text": "What color’s the duck? It’s yellow.",
+  "file": "en-8i1nw5.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the duck? it’s grey.",
+  "text": "What color’s the duck? It’s grey.",
+  "file": "en-1ip5b1k.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the mouse? it’s brown.",
+  "text": "What color’s the mouse? It’s brown.",
+  "file": "en-1nhndsx.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the mouse? it’s green.",
+  "text": "What color’s the mouse? It’s green.",
+  "file": "en-uqtldw.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the mouse? it’s white.",
+  "text": "What color’s the mouse? It’s white.",
+  "file": "en-1yfzp8m.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the mouse? it’s black.",
+  "text": "What color’s the mouse? It’s black.",
+  "file": "en-u4w0gc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the mouse? it’s yellow.",
+  "text": "What color’s the mouse? It’s yellow.",
+  "file": "en-dvq997.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the mouse? it’s grey.",
+  "text": "What color’s the mouse? It’s grey.",
+  "file": "en-e6ed1y.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cat? it’s brown.",
+  "text": "What color’s the cat? It’s brown.",
+  "file": "en-63dx98.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cat? it’s green.",
+  "text": "What color’s the cat? It’s green.",
+  "file": "en-r62w4l.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cat? it’s white.",
+  "text": "What color’s the cat? It’s white.",
+  "file": "en-1yxe8vz.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cat? it’s black.",
+  "text": "What color’s the cat? It’s black.",
+  "file": "en-1hwb8kl.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cat? it’s yellow.",
+  "text": "What color’s the cat? It’s yellow.",
+  "file": "en-ty98oo.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the cat? it’s grey.",
+  "text": "What color’s the cat? It’s grey.",
+  "file": "en-g0vr7p.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the dog? it’s brown.",
+  "text": "What color’s the dog? It’s brown.",
+  "file": "en-10759em.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the dog? it’s green.",
+  "text": "What color’s the dog? It’s green.",
+  "file": "en-1ua8dlr.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the dog? it’s white.",
+  "text": "What color’s the dog? It’s white.",
+  "file": "en-ejubs1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the dog? it’s black.",
+  "text": "What color’s the dog? It’s black.",
+  "file": "en-1vucy5r.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the dog? it’s yellow.",
+  "text": "What color’s the dog? It’s yellow.",
+  "file": "en-q8qogq.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the dog? it’s grey.",
+  "text": "What color’s the dog? It’s grey.",
+  "file": "en-kwnc93.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the bird? it’s brown.",
+  "text": "What color’s the bird? It’s brown.",
+  "file": "en-13i8vlt.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the bird? it’s green.",
+  "text": "What color’s the bird? It’s green.",
+  "file": "en-18wdcys.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the bird? it’s white.",
+  "text": "What color’s the bird? It’s white.",
+  "file": "en-xjuv3a.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the bird? it’s black.",
+  "text": "What color’s the bird? It’s black.",
+  "file": "en-19o2n1o.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the bird? it’s yellow.",
+  "text": "What color’s the bird? It’s yellow.",
+  "file": "en-10cpdx7.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the bird? it’s grey.",
+  "text": "What color’s the bird? It’s grey.",
+  "file": "en-1c17ieu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the goat? it’s brown.",
+  "text": "What color’s the goat? It’s brown.",
+  "file": "en-1p16pup.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the goat? it’s green.",
+  "text": "What color’s the goat? It’s green.",
+  "file": "en-7o5v7o.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the goat? it’s white.",
+  "text": "What color’s the goat? It’s white.",
+  "file": "en-1uo0aiu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the goat? it’s black.",
+  "text": "What color’s the goat? It’s black.",
+  "file": "en-17ye2h8.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the goat? it’s yellow.",
+  "text": "What color’s the goat? It’s yellow.",
+  "file": "en-t6gjrv.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the goat? it’s grey.",
+  "text": "What color’s the goat? It’s grey.",
+  "file": "en-q5feja.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the fish? it’s brown.",
+  "text": "What color’s the fish? It’s brown.",
+  "file": "en-1yxzbq6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the fish? it’s green.",
+  "text": "What color’s the fish? It’s green.",
+  "file": "en-16c6q73.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the fish? it’s white.",
+  "text": "What color’s the fish? It’s white.",
+  "file": "en-10byjc1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the fish? it’s black.",
+  "text": "What color’s the fish? It’s black.",
+  "file": "en-ild3qn.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the fish? it’s yellow.",
+  "text": "What color’s the fish? It’s yellow.",
+  "file": "en-iu210a.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the fish? it’s grey.",
+  "text": "What color’s the fish? It’s grey.",
+  "file": "en-1eevuh3.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the chicken? it’s brown.",
+  "text": "What color’s the chicken? It’s brown.",
+  "file": "en-ivo0vp.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the chicken? it’s green.",
+  "text": "What color’s the chicken? It’s green.",
+  "file": "en-6oywk0.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the chicken? it’s white.",
+  "text": "What color’s the chicken? It’s white.",
+  "file": "en-1xiqzu2.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the chicken? it’s black.",
+  "text": "What color’s the chicken? It’s black.",
+  "file": "en-171jdkg.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the chicken? it’s yellow.",
+  "text": "What color’s the chicken? It’s yellow.",
+  "file": "en-5j0snr.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the chicken? it’s grey.",
+  "text": "What color’s the chicken? It’s grey.",
+  "file": "en-1b15knu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the cat?",
+  "text": "Where’s the cat?",
+  "file": "en-1edzw8z.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "here’s the cat.",
+  "text": "Here’s the cat.",
+  "file": "en-fixukr.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the horse?",
+  "text": "Where’s the horse?",
+  "file": "en-jfr7q0.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the frog?",
+  "text": "Where’s the frog?",
+  "file": "en-eheoj1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "here’s the frog.",
+  "text": "Here’s the frog.",
+  "file": "en-jsf9pn.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the frog?",
+  "text": "What color’s the frog?",
+  "file": "en-1x1nv23.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "it’s green.",
+  "text": "It’s green.",
+  "file": "en-idztxu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the sheep?",
+  "text": "What color’s the sheep?",
+  "file": "en-nuvwxk.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "it’s white.",
+  "text": "It’s white.",
+  "file": "en-fg9nzw.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where’s the bird?",
+  "text": "Where’s the bird?",
+  "file": "en-23hbzy.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "here’s the bird.",
+  "text": "Here’s the bird.",
+  "file": "en-gwa978.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what color’s the horse?",
+  "text": "What color’s the horse?",
+  "file": "en-1h5yjd2.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "moo! moo!",
+  "text": "Moo! Moo!",
+  "file": "en-16f8o7a.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "baa! baa!",
+  "text": "Baa! Baa!",
+  "file": "en-yspv8o.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "neigh! neigh!",
+  "text": "Neigh! Neigh!",
+  "file": "en-1pqaa92.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "cock-a-doodle-doo!",
+  "text": "Cock-a-doodle-doo!",
+  "file": "en-tbi1kw.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "quack! quack!",
+  "text": "Quack! Quack!",
+  "file": "en-1oztetq.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "gobble, gobble!",
+  "text": "Gobble, gobble!",
+  "file": "en-1orde51.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "cluck, cluck!",
+  "text": "Cluck, cluck!",
+  "file": "en-wdc0a5.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "cheep, cheep!",
+  "text": "Cheep, cheep!",
+  "file": "en-18ft72n.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "plural. plural means more than one.",
+  "text": "plural. Plural means more than one.",
+  "file": "en-1466cf4.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one rabbit, two rabbits",
+  "text": "one rabbit, two rabbits",
+  "file": "en-1dfn3x.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one dog, two dogs",
+  "text": "one dog, two dogs",
+  "file": "en-1e2xvsd.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one door, two doors",
+  "text": "one door, two doors",
+  "file": "en-1r32xnx.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one pencil, two pencils",
+  "text": "one pencil, two pencils",
+  "file": "en-4tfred.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one lamp, two lamps",
+  "text": "one lamp, two lamps",
+  "file": "en-2980cl.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one pear, two pears",
+  "text": "one pear, two pears",
+  "file": "en-3q23p.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one desk, two desks",
+  "text": "one desk, two desks",
+  "file": "en-o85jl1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one book, two books",
+  "text": "one book, two books",
+  "file": "en-1r0cw95.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one pen, two pens",
+  "text": "one pen, two pens",
+  "file": "en-vsysav.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one month, two months",
+  "text": "one month, two months",
+  "file": "en-1g1sod9.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one train, two trains",
+  "text": "one train, two trains",
+  "file": "en-1soo9al.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one box, two boxes",
+  "text": "one box, two boxes",
+  "file": "en-1ydcxgy.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one glass, two glasses",
+  "text": "one glass, two glasses",
+  "file": "en-1b9p584.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one brush, two brushes",
+  "text": "one brush, two brushes",
+  "file": "en-1192kb8.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one dish, two dishes",
+  "text": "one dish, two dishes",
+  "file": "en-2tmuxc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one church, two churches",
+  "text": "one church, two churches",
+  "file": "en-jmvc04.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one sheep, two sheep",
+  "text": "one sheep, two sheep",
+  "file": "en-udlciu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one fish, two fish",
+  "text": "one fish, two fish",
+  "file": "en-1tzvynw.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one deer, two deer",
+  "text": "one deer, two deer",
+  "file": "en-90a7cc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one aircraft, two aircraft",
+  "text": "one aircraft, two aircraft",
+  "file": "en-1lr2mp8.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one species, two species",
+  "text": "one species, two species",
+  "file": "en-fwcibg.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one mouse, six mice",
+  "text": "one mouse, six mice",
+  "file": "en-1razdyv.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see two rabbits.",
+  "text": "I can see two rabbits.",
+  "file": "en-1139gmf.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see two dogs.",
+  "text": "I can see two dogs.",
+  "file": "en-13ulrh5.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see two books.",
+  "text": "I can see two books.",
+  "file": "en-1su2kze.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see two pencils.",
+  "text": "I can see two pencils.",
+  "file": "en-o8sbbm.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see two rabbit.",
+  "text": "I can see two rabbit.",
+  "file": "en-y39h9w.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are three boxes.",
+  "text": "There are three boxes.",
+  "file": "en-6wdse7.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are three glasses.",
+  "text": "There are three glasses.",
+  "file": "en-1etoelo.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are three brushes.",
+  "text": "There are three brushes.",
+  "file": "en-12flj48.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are three dishes.",
+  "text": "There are three dishes.",
+  "file": "en-1u8romg.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are three churches.",
+  "text": "There are three churches.",
+  "file": "en-1dr1br1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are three boxs.",
+  "text": "There are three boxs.",
+  "file": "en-11yxw82.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see five fish.",
+  "text": "I can see five fish.",
+  "file": "en-1rbas7g.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "two sheep",
+  "text": "two sheep",
+  "file": "en-1m5jxlb.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see five sheep.",
+  "text": "I can see five sheep.",
+  "file": "en-1qrg7b7.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see five deer.",
+  "text": "I can see five deer.",
+  "file": "en-1d43srm.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see five fishes.",
+  "text": "I can see five fishes.",
+  "file": "en-1ujgv7w.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see five sheeps.",
+  "text": "I can see five sheeps.",
+  "file": "en-1hjogou.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one mouse, six mice.",
+  "text": "One mouse, six mice.",
+  "file": "en-10jp9uj.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one mouse, six mouses.",
+  "text": "One mouse, six mouses.",
+  "file": "en-ha9tg9.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "this is an ostrich. this is a panda.",
+  "text": "This is an ostrich. This is a panda.",
+  "file": "en-10aollo.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "this is an ostrich. this is an panda.",
+  "text": "This is an ostrich. This is an panda.",
+  "file": "en-k4027u.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "this is a ostrich. this is a panda.",
+  "text": "This is a ostrich. This is a panda.",
+  "file": "en-1okyr4o.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "this is a ostrich. this is an panda.",
+  "text": "This is a ostrich. This is an panda.",
+  "file": "en-1yfgad2.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "this is a horse.",
+  "text": "This is a horse.",
+  "file": "en-9xuole.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "this is a goat.",
+  "text": "This is a goat.",
+  "file": "en-ddargq.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are two sheep.",
+  "text": "There are two sheep.",
+  "file": "en-xi7x0r.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are two fish.",
+  "text": "There are two fish.",
+  "file": "en-15vurjo.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i can see six mice.",
+  "text": "I can see six mice.",
+  "file": "en-r3lvbo.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the duck is yellow.",
+  "text": "The duck is yellow.",
+  "file": "en-9mk77o.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the frog is green.",
+  "text": "The frog is green.",
+  "file": "en-vwjl8a.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cows are black and white.",
+  "text": "The cows are black and white.",
+  "file": "en-1xx978.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the two horses are brown.",
+  "text": "The two horses are brown.",
+  "file": "en-qx75l.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one mouse",
+  "text": "one mouse",
+  "file": "en-1cdqlo5.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "six mice",
+  "text": "six mice",
+  "file": "en-d54i8c.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one duck",
+  "text": "one duck",
+  "file": "en-1tc2y93.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "four ducks",
+  "text": "four ducks",
+  "file": "en-13bm2no.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "one fish",
+  "text": "one fish",
+  "file": "en-1hnbgw8.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "five fish",
+  "text": "five fish",
+  "file": "en-zf2soo.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a panda, two pandas",
+  "text": "a panda, two pandas",
+  "file": "en-1lh1xrq.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a mosquito, two mosquitoes",
+  "text": "a mosquito, two mosquitoes",
+  "file": "en-1e6qrrp.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a tortoise, two tortoises",
+  "text": "a tortoise, two tortoises",
+  "file": "en-1d33c6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a monkey, two monkeys",
+  "text": "a monkey, two monkeys",
+  "file": "en-rbs5ey.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a hippo, two hippos",
+  "text": "a hippo, two hippos",
+  "file": "en-17douku.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a bear, two bears",
+  "text": "a bear, two bears",
+  "file": "en-1mdz07a.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a donkey, two donkeys",
+  "text": "a donkey, two donkeys",
+  "file": "en-1l2of4m.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a sheep, two sheep",
+  "text": "a sheep, two sheep",
+  "file": "en-1a2bjsj.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a snake, two snakes",
+  "text": "a snake, two snakes",
+  "file": "en-13vw6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a mouse, two mice",
+  "text": "a mouse, two mice",
+  "file": "en-1rszjzu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a zebra, two zebras",
+  "text": "a zebra, two zebras",
+  "file": "en-ee2cse.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a fly, two flies",
+  "text": "a fly, two flies",
+  "file": "en-bbljhv.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "an ostrich, two ostriches",
+  "text": "an ostrich, two ostriches",
+  "file": "en-xwgzy1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a butterfly, two butterflies",
+  "text": "a butterfly, two butterflies",
+  "file": "en-7v61zr.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a flamingo, two flamingos",
+  "text": "a flamingo, two flamingos",
+  "file": "en-88hrfe.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a giraffe, two giraffes",
+  "text": "a giraffe, two giraffes",
+  "file": "en-9nynl2.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a horse, two horses",
+  "text": "a horse, two horses",
+  "file": "en-1uj2mw8.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "a wolf, two wolves",
+  "text": "a wolf, two wolves",
+  "file": "en-19k1p1p.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "in. the racoon is in the box.",
+  "text": "in. The racoon is in the box.",
+  "file": "en-twb2dl.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "on. the racoon is on the box.",
+  "text": "on. The racoon is on the box.",
+  "file": "en-g6yk45.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "under. the racoon is under the bed.",
+  "text": "under. The racoon is under the bed.",
+  "file": "en-19xbll5.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "next to. the racoon is next to the tree.",
+  "text": "next to. The racoon is next to the tree.",
+  "file": "en-1yzsdq0.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "boat",
+  "text": "boat",
+  "file": "en-ks9n40.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "tree",
+  "text": "tree",
+  "file": "en-13kxjni.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is the racoon? it’s in the box.",
+  "text": "Where is the racoon? It’s in the box.",
+  "file": "en-13cocud.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is the racoon? it’s next to the box.",
+  "text": "Where is the racoon? It’s next to the box.",
+  "file": "en-e9bt9e.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is the racoon? it’s on the box.",
+  "text": "Where is the racoon? It’s on the box.",
+  "file": "en-q69r13.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is the racoon? it’s under the box.",
+  "text": "Where is the racoon? It’s under the box.",
+  "file": "en-2k1pbm.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is in the house.",
+  "text": "The cat is in the house.",
+  "file": "en-h0fz7p.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is in the box.",
+  "text": "The cat is in the box.",
+  "file": "en-1efsdl6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is in the bag.",
+  "text": "The cat is in the bag.",
+  "file": "en-1pu4aib.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is in the tree.",
+  "text": "The cat is in the tree.",
+  "file": "en-xqsatz.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is on the chair.",
+  "text": "The cat is on the chair.",
+  "file": "en-1n90eqc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is on the book.",
+  "text": "The cat is on the book.",
+  "file": "en-1c0clmy.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is on the train.",
+  "text": "The cat is on the train.",
+  "file": "en-1tcfral.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is on the computer.",
+  "text": "The cat is on the computer.",
+  "file": "en-y3ob5m.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is under the bed.",
+  "text": "The cat is under the bed.",
+  "file": "en-qxchx1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "the cat is under the dog.",
+  "text": "The cat is under the dog.",
+  "file": "en-1pahynm.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is the racoon?",
+  "text": "Where is the racoon?",
+  "file": "en-vi6qiz.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "it’s in the box.",
+  "text": "It’s in the box.",
+  "file": "en-mjq8bu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "it’s on the box.",
+  "text": "It’s on the box.",
+  "file": "en-1maymnw.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "it’s under the bed.",
+  "text": "It’s under the bed.",
+  "file": "en-gjrkph.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "it’s next to the tree.",
+  "text": "It’s next to the tree.",
+  "file": "en-2gu350.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is the cat?",
+  "text": "Where is the cat?",
+  "file": "en-1u2erp9.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is muffin? muffin is on her bed.",
+  "text": "Where is Muffin? Muffin is on her bed.",
+  "file": "en-u8tj1v.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is muffin? muffin is next to her bed.",
+  "text": "Where is Muffin? Muffin is next to her bed.",
+  "file": "en-80jm3m.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is muffin? muffin is under her bed.",
+  "text": "Where is Muffin? Muffin is under her bed.",
+  "file": "en-1ydan9m.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "muffin is behind harold.",
+  "text": "Muffin is behind Harold.",
+  "file": "en-158va5l.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "muffin is in front of the bowl.",
+  "text": "Muffin is in front of the bowl.",
+  "file": "en-1plwl7h.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "muffin is in front of harold.",
+  "text": "Muffin is in front of Harold.",
+  "file": "en-1lmhb2m.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "muffin is next to harold.",
+  "text": "Muffin is next to Harold.",
+  "file": "en-hltvnh.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "which one is an animal?",
+  "text": "Which one is an animal?",
+  "file": "en-143s83l.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "colour the fish blue.",
+  "text": "Colour the fish blue.",
+  "file": "en-1g29zyz.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "colour the bird red.",
+  "text": "Colour the bird red.",
+  "file": "en-znb957.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "colour the chicken orange.",
+  "text": "Colour the chicken orange.",
+  "file": "en-1qhp3za.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "this is a duck.",
+  "text": "This is a duck.",
+  "file": "en-tg35n0.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are two frogs.",
+  "text": "There are two frogs.",
+  "file": "en-gr8ssj.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "woof! woof!",
+  "text": "Woof! Woof!",
+  "file": "en-6izyay.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "meow! meow!",
+  "text": "Meow! Meow!",
+  "file": "en-i19ht6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "ribbit! ribbit!",
+  "text": "Ribbit! Ribbit!",
+  "file": "en-1wexmwm.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "tweet! tweet!",
+  "text": "Tweet! Tweet!",
+  "file": "en-n8g7by.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "where is muffin?",
+  "text": "Where is Muffin?",
+  "file": "en-iz405l.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "muffin is on her bed.",
+  "text": "Muffin is on her bed.",
+  "file": "en-1vekn90.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "muffin is under the table.",
+  "text": "Muffin is under the table.",
+  "file": "en-16u18uq.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "muffin is in the box.",
+  "text": "Muffin is in the box.",
+  "file": "en-10pqydc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "muffin is behind the laptop.",
+  "text": "Muffin is behind the laptop.",
+  "file": "en-1g8blu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "sunny",
+  "text": "sunny",
+  "file": "en-18ev2kl.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "cloudy",
+  "text": "cloudy",
+  "file": "en-1ubawiy.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "windy",
+  "text": "windy",
+  "file": "en-1ecqmiz.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "rainbow",
+  "text": "rainbow",
+  "file": "en-1p1e3hg.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "it is sunny today.",
+  "text": "It is sunny today.",
+  "file": "en-12zze27.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what is the weather like? it is sunny today.",
+  "text": "What is the weather like? It is sunny today.",
+  "file": "en-1rd2ahc.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what is the weather like? it is cloudy today.",
+  "text": "What is the weather like? It is cloudy today.",
+  "file": "en-1fav1c9.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what is the weather like? it is windy today.",
+  "text": "What is the weather like? It is windy today.",
+  "file": "en-vegw9y.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "there are clouds in the sky.",
+  "text": "There are clouds in the sky.",
+  "file": "en-llmxy9.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "look at that beautiful rainbow.",
+  "text": "Look at that beautiful rainbow.",
+  "file": "en-8c9ong.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what is the weather like?",
+  "text": "What is the weather like?",
+  "file": "en-cn8fcb.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "castle",
+  "text": "castle",
+  "file": "en-nwbdza.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "cave",
+  "text": "cave",
+  "file": "en-alruxr.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "bridge",
+  "text": "bridge",
+  "file": "en-kaptoz.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "adventure",
+  "text": "adventure",
+  "file": "en-jq8m4m.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "we were walking when it started to rain.",
+  "text": "We were walking when it started to rain.",
+  "file": "en-8hasqd.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "we was walking when it started to rain.",
+  "text": "We was walking when it started to rain.",
+  "file": "en-s6qhql.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "we are walking when it started to rain.",
+  "text": "We are walking when it started to rain.",
+  "file": "en-1diw02c.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "we crossed a bridge near the castle.",
+  "text": "We crossed a bridge near the castle.",
+  "file": "en-1jb3pns.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "it was an amazing adventure.",
+  "text": "It was an amazing adventure.",
+  "file": "en-16i1v8k.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "paper",
+  "text": "paper",
+  "file": "en-19f2c50.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "glue",
+  "text": "glue",
+  "file": "en-1w2wgf7.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "scissors",
+  "text": "scissors",
+  "file": "en-4xomjl.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "paint",
+  "text": "paint",
+  "file": "en-twg93i.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "pencil",
+  "text": "pencil",
+  "file": "en-t2vdh3.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "pen",
+  "text": "pen",
+  "file": "en-1ehu3t1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "crayon",
+  "text": "crayon",
+  "file": "en-1o81umg.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "marker",
+  "text": "marker",
+  "file": "en-1qat460.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i have paper.",
+  "text": "I have paper.",
+  "file": "en-1193bun.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i have glue.",
+  "text": "I have glue.",
+  "file": "en-1l6s04s.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i have scissors.",
+  "text": "I have scissors.",
+  "file": "en-qepqe6.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i have paint.",
+  "text": "I have paint.",
+  "file": "en-d7le7d.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what do you have?",
+  "text": "What do you have?",
+  "file": "en-3exgr1.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i have a pencil.",
+  "text": "I have a pencil.",
+  "file": "en-ihoilr.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i have a crayon.",
+  "text": "I have a crayon.",
+  "file": "en-7gxuoe.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "i have a marker.",
+  "text": "I have a marker.",
+  "file": "en-28an7i.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what do you have? i have a pencil.",
+  "text": "What do you have? I have a pencil.",
+  "file": "en-1izcwyq.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what do you have? i have a pen.",
+  "text": "What do you have? I have a pen.",
+  "file": "en-16nxjcu.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what do you have? i have a crayon.",
+  "text": "What do you have? I have a crayon.",
+  "file": "en-o15iyf.mp3"
+ },
+ {
+  "lang": "en",
+  "key": "what do you have? i have a marker.",
+  "text": "What do you have? I have a marker.",
+  "file": "en-1gtilxj.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông ơi, mình học từng chút một thôi con nhé.",
+  "text": "Bông ơi, mình học từng chút một thôi con nhé.",
+  "file": "vi-15wcfzv.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! con đọc to theo mẹ ba lần nhé.",
+  "text": "Giỏi lắm con yêu! Con đọc to theo mẹ ba lần nhé.",
+  "file": "vi-17ta3qw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu!",
+  "text": "Giỏi lắm con yêu!",
+  "file": "vi-13656ph.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông chạm các thẻ theo đúng thứ tự để xếp thành câu nhé!",
+  "text": "Bông chạm các thẻ theo đúng thứ tự để xếp thành câu nhé!",
+  "file": "vi-1twgvor.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông chạm các chữ cái để viết từ nhé!",
+  "text": "Bông chạm các chữ cái để viết từ nhé!",
+  "file": "vi-1o5rtst.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con chọn đáp án đúng nhé!",
+  "text": "Con chọn đáp án đúng nhé!",
+  "file": "vi-1p6ziz1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá!",
+  "text": "Đúng rồi, Bông giỏi quá!",
+  "file": "vi-1v2j1cr.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ!",
+  "text": "Tuyệt vời, con nghe rất kỹ!",
+  "file": "vi-1qzyh4x.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con!",
+  "text": "Mẹ tự hào về con!",
+  "file": "vi-21d6kk.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu!",
+  "text": "Chính xác luôn, con yêu!",
+  "file": "vi-fw1i3s.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông ơi, hôm nay mẹ với con mở bài \"i love animals\" — con yêu các con vật! mình học 12 con vật trong file bài giảng, mỗi lần một con thôi. rồi con tập hỏi \"where’s the frog?\" và \"what color’s the horse?\". cuối bài có bài tập ứng dụng giống hệt trong file: điền chữ cái còn thiếu, hỏi – chỉ – nói, và trò nghe tiếng kêu đoán con vật. mẹ ngồi cạnh con suốt nhé!",
+  "text": "Bông ơi, hôm nay Mẹ với con mở bài “I love animals” — Con yêu các con vật! Mình học 12 con vật trong file bài giảng, mỗi lần một con thôi. Rồi con tập hỏi “Where’s the frog?” và “What color’s the horse?”. Cuối bài có bài tập ứng dụng giống hệt trong file: điền chữ cái còn thiếu, hỏi – chỉ – nói, và trò nghe tiếng kêu đoán con vật. Mẹ ngồi cạnh con suốt nhé!",
+  "file": "vi-mwm9ty.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con quá! bông đã nhớ 12 con vật, biết hỏi \"where’s the …?\", \"what color’s the …?\" và làm hết bài tập trong file. tối nay con chỉ vào thú bông, hỏi mẹ \"where’s the dog?\" nhé!",
+  "text": "Mẹ tự hào về con quá! Bông đã nhớ 12 con vật, biết hỏi “Where’s the …?”, “What color’s the …?” và làm hết bài tập trong file. Tối nay con chỉ vào thú bông, hỏi Mẹ “Where’s the dog?” nhé!",
+  "file": "vi-1xa7v6u.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"chicken\" mở đầu bằng âm \"ch\" như tiếng gà con kêu \"chíp chíp\". con đọc chậm: chick – en.",
+  "text": "“Chicken” mở đầu bằng âm “ch” như tiếng gà con kêu “chíp chíp”. Con đọc chậm: chick – en.",
+  "file": "vi-1mnxifm.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "âm /æ/ mở miệng rộng như khi con cười to. \"cat\" ngắn gọn như cú nhảy của bạn mèo.",
+  "text": "Âm /æ/ mở miệng rộng như khi con cười to. “Cat” ngắn gọn như cú nhảy của bạn mèo.",
+  "file": "vi-vb0s0q.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"dog\" tròn miệng ở âm \"o\", cuối có âm /g/ nhẹ trong cổ họng — như bạn cún sủa \"gâu\"!",
+  "text": "“Dog” tròn miệng ở âm “o”, cuối có âm /g/ nhẹ trong cổ họng — như bạn cún sủa “gâu”!",
+  "file": "vi-b2m3ws.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"bird\" đọc như \"bơ-đ\", môi hơi tròn. con dang tay vẫy như cánh chim rồi nói \"bird\".",
+  "text": "“Bird” đọc như “bơ-đ”, môi hơi tròn. Con dang tay vẫy như cánh chim rồi nói “bird”.",
+  "file": "vi-okpniv.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"horse\" bắt đầu bằng hơi thở \"h\" như bạn ngựa thở phì phì. kéo dài \"o\" rồi kết thúc \"s\" nhẹ.",
+  "text": "“Horse” bắt đầu bằng hơi thở “h” như bạn ngựa thở phì phì. Kéo dài “o” rồi kết thúc “s” nhẹ.",
+  "file": "vi-oo86s3.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"sheep\": \"sh\" như khi mẹ suỵt, rồi kéo dài \"iii\", khép môi \"p\". nhiều con cừu vẫn là \"sheep\" đó con!",
+  "text": "“Sheep”: “sh” như khi Mẹ suỵt, rồi kéo dài “iii”, khép môi “p”. Nhiều con cừu vẫn là “sheep” đó con!",
+  "file": "vi-1ro5ulh.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"duck\" ngắn và nhanh như tiếng vịt kêu \"quạc\". con nói \"dắk\".",
+  "text": "“Duck” ngắn và nhanh như tiếng vịt kêu “quạc”. Con nói “dắk”.",
+  "file": "vi-13l2unq.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"cow\" đọc gần như \"cao\" — bạn bò cao to kêu \"moo\".",
+  "text": "“Cow” đọc gần như “cao” — bạn bò cao to kêu “moo”.",
+  "file": "vi-1a8dtgr.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"fish\" cuối có \"sh\" như tiếng nước chảy. con chu môi như cá bơi rồi nói \"fish\".",
+  "text": "“Fish” cuối có “sh” như tiếng nước chảy. Con chu môi như cá bơi rồi nói “fish”.",
+  "file": "vi-c98k93.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"frog\" giống \"dog\" nhưng đầu là \"fr\". con nhảy nhẹ như ếch rồi đọc f-r-o-g!",
+  "text": "“Frog” giống “dog” nhưng đầu là “fr”. Con nhảy nhẹ như ếch rồi đọc f-r-o-g!",
+  "file": "vi-5pfb2q.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"mouse\" đọc như \"mao-s\". nhiều con chuột thì đổi hẳn thành \"mice\" — mẹ dạy ở bài 2.",
+  "text": "“Mouse” đọc như “mao-s”. Nhiều con chuột thì đổi hẳn thành “mice” — Mẹ dạy ở Bài 2.",
+  "file": "vi-1vhxp1z.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"goat\" vần với \"boat\" (con thuyền), chỉ đổi chữ đầu thành \"g\". bạn dê có chòm râu dài!",
+  "text": "“Goat” vần với “boat” (con thuyền), chỉ đổi chữ đầu thành “g”. Bạn dê có chòm râu dài!",
+  "file": "vi-19ziehj.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muốn tìm một con vật, con hỏi \"where’s the …?\" (… ở đâu?). người kia chỉ vào và nói \"here’s the …\" (… đây nè!), rồi kể màu \"it’s brown.\". con chọn con vật ở dòng hỏi — dòng đáp tự đổi theo — rồi chọn màu nhé.",
+  "text": "Muốn tìm một con vật, con hỏi “Where’s the …?” (… ở đâu?). Người kia chỉ vào và nói “Here’s the …” (… đây nè!), rồi kể màu “It’s brown.”. Con chọn con vật ở dòng hỏi — dòng đáp tự đổi theo — rồi chọn màu nhé.",
+  "file": "vi-y16oll.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muốn hỏi màu của con vật, con nói \"what color’s the …?\" (… màu gì?). trả lời: \"it’s …\" và nói tên màu.",
+  "text": "Muốn hỏi màu của con vật, con nói “What color’s the …?” (… màu gì?). Trả lời: “It’s …” và nói tên màu.",
+  "file": "vi-plrh05.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bird bắt đầu bằng âm /b/ — hai môi mím lại rồi bật ra.",
+  "text": "Bird bắt đầu bằng âm /b/ — hai môi mím lại rồi bật ra.",
+  "file": "vi-l57qd1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn tranh, bấm loa nghe mẹ đọc rồi chọn chữ cái còn thiếu ở đầu từ nhé!",
+  "text": "Con nhìn tranh, bấm loa nghe Mẹ đọc rồi chọn chữ cái còn thiếu ở đầu từ nhé!",
+  "file": "vi-14qfs6y.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "sheep đọc /ʃiːp/ — chữ đầu là \"s\", ghép với \"h\" thành \"sh\".",
+  "text": "Sheep đọc /ʃiːp/ — chữ đầu là “s”, ghép với “h” thành “sh”.",
+  "file": "vi-1lvp3hz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chicken mở đầu bằng âm \"ch\" như tiếng chíp chíp.",
+  "text": "Chicken mở đầu bằng âm “ch” như tiếng chíp chíp.",
+  "file": "vi-4jqymr.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "cow đọc /kaʊ/ — âm /k/ viết bằng chữ \"c\".",
+  "text": "Cow đọc /kaʊ/ — âm /k/ viết bằng chữ “c”.",
+  "file": "vi-18z2g6f.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "horse bắt đầu bằng hơi thở /h/.",
+  "text": "Horse bắt đầu bằng hơi thở /h/.",
+  "file": "vi-1jqjr4a.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mouse bắt đầu bằng âm /m/ — mím môi \"mmm\".",
+  "text": "Mouse bắt đầu bằng âm /m/ — mím môi “mmm”.",
+  "file": "vi-1sv6i7t.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "frog bắt đầu bằng âm /f/ — răng trên chạm môi dưới.",
+  "text": "Frog bắt đầu bằng âm /f/ — răng trên chạm môi dưới.",
+  "file": "vi-1xzunty.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "fish cũng bắt đầu bằng âm /f/ như frog đó con.",
+  "text": "Fish cũng bắt đầu bằng âm /f/ như frog đó con.",
+  "file": "vi-72i2vw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "dog bắt đầu bằng âm /d/ — đầu lưỡi chạm lợi trên.",
+  "text": "Dog bắt đầu bằng âm /d/ — đầu lưỡi chạm lợi trên.",
+  "file": "vi-a7a5bf.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "goat bắt đầu bằng âm /g/; \"boat\" mới là con thuyền nhé.",
+  "text": "Goat bắt đầu bằng âm /g/; “boat” mới là con thuyền nhé.",
+  "file": "vi-12j1q13.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "duck bắt đầu bằng âm /d/ giống dog.",
+  "text": "Duck bắt đầu bằng âm /d/ giống dog.",
+  "file": "vi-43ghaw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ hỏi bạn mèo (cat) ở đâu, nên con trả lời \"here’s the cat.\"",
+  "text": "Mẹ hỏi bạn mèo (cat) ở đâu, nên con trả lời “Here’s the cat.”",
+  "file": "vi-yeh6yz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ hỏi, con chọn câu trả lời và chỉ vào bạn đó nhé!",
+  "text": "Mẹ hỏi, con chọn câu trả lời và chỉ vào bạn đó nhé!",
+  "file": "vi-b3zrmz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "horse /hɔːs/ là bạn ngựa chạy lộc cộc đó con.",
+  "text": "Horse /hɔːs/ là bạn ngựa chạy lộc cộc đó con.",
+  "file": "vi-1jblo7e.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "nghe mẹ hỏi rồi chạm vào đúng con vật nhé!",
+  "text": "Nghe Mẹ hỏi rồi chạm vào đúng con vật nhé!",
+  "file": "vi-1ynfuwj.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"horse\" là con ngựa đó!",
+  "text": "Giỏi lắm con yêu! “horse” là con ngựa đó!",
+  "file": "vi-8ua0hc.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"horse\" là con ngựa đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “horse” là con ngựa đó!",
+  "file": "vi-1oyzgvm.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"horse\" là con ngựa đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “horse” là con ngựa đó!",
+  "file": "vi-z1t6w4.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"horse\" là con ngựa đó!",
+  "text": "Mẹ tự hào về con! “horse” là con ngựa đó!",
+  "file": "vi-18x1m8d.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"horse\" là con ngựa đó!",
+  "text": "Chính xác luôn, con yêu! “horse” là con ngựa đó!",
+  "file": "vi-1hgx1fd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "câu hỏi bắt đầu bằng \"where’s\", rồi \"the\", cuối cùng là con vật.",
+  "text": "Câu hỏi bắt đầu bằng “Where’s”, rồi “the”, cuối cùng là con vật.",
+  "file": "vi-1u4vvmm.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "câu trả lời bắt đầu bằng \"here’s\", rồi \"the frog.\"",
+  "text": "Câu trả lời bắt đầu bằng “Here’s”, rồi “the frog.”",
+  "file": "vi-hdhgay.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "hỏi màu thì trả lời \"it’s\" + tên màu. bạn ếch màu xanh lá — green.",
+  "text": "Hỏi màu thì trả lời “It’s” + tên màu. Bạn ếch màu xanh lá — green.",
+  "file": "vi-1mczbdd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ hỏi màu của bạn ếch, con trả lời nhé!",
+  "text": "Mẹ hỏi màu của bạn ếch, con trả lời nhé!",
+  "file": "vi-fpx3hb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "lông cừu trắng như bông — white.",
+  "text": "Lông cừu trắng như bông — white.",
+  "file": "vi-28aqpi.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bạn cừu màu gì con?",
+  "text": "Bạn cừu màu gì con?",
+  "file": "vi-1ucqmmw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"where’s the bird?\" trả lời \"here’s the bird.\"",
+  "text": "“Where’s the bird?” trả lời “Here’s the bird.”",
+  "file": "vi-e247yd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ hỏi bạn chim ở đâu, con chỉ vào và trả lời nhé!",
+  "text": "Mẹ hỏi bạn chim ở đâu, con chỉ vào và trả lời nhé!",
+  "file": "vi-sosm8p.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bắt đầu bằng \"what color’s\", rồi \"the horse?\"",
+  "text": "Bắt đầu bằng “What color’s”, rồi “the horse?”",
+  "file": "vi-ufukig.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe lại tiếng kêu thật kỹ, nhắm mắt tưởng tượng xem bạn nào kêu như vậy nhé.",
+  "text": "Con nghe lại tiếng kêu thật kỹ, nhắm mắt tưởng tượng xem bạn nào kêu như vậy nhé.",
+  "file": "vi-1g2v63r.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con bấm loa nghe tiếng kêu, rồi đoán xem đó là con vật nào nhé!",
+  "text": "Con bấm loa nghe tiếng kêu, rồi đoán xem đó là con vật nào nhé!",
+  "file": "vi-14ax4ys.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông ơi, bài 2 trong file là \"reading & writing\". hôm nay mẹ kể con nghe một bí mật của tiếng anh! khi có nhiều hơn một thứ — gọi là \"plural\" — mình thường thêm \"s\": one rabbit, two rabbits. từ tận cùng sh, ch, ss, s, x, z thì thêm \"es\". còn vài từ giữ nguyên như sheep, fish. rồi con làm các bài trong file: write yes or no, color and say, look and write và a/an + số nhiều. từng câu một thôi, mẹ giúp con nhé!",
+  "text": "Bông ơi, Bài 2 trong file là “Reading & Writing”. Hôm nay Mẹ kể con nghe một bí mật của tiếng Anh! Khi có nhiều hơn một thứ — gọi là “plural” — mình thường thêm “s”: one rabbit, two rabbits. Từ tận cùng sh, ch, ss, s, x, z thì thêm “es”. Còn vài từ giữ nguyên như sheep, fish. Rồi con làm các bài trong file: Write Yes or No, Color and say, Look and write và a/an + số nhiều. Từng câu một thôi, Mẹ giúp con nhé!",
+  "file": "vi-1luwesm.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con yêu giỏi quá! bông đã biết \"plural\": thêm s, thêm es, những từ giữ nguyên như sheep, fish, và one mouse – six mice. mai đi chợ con đếm cùng mẹ: \"two pears, three boxes\" nhé!",
+  "text": "Con yêu giỏi quá! Bông đã biết “plural”: thêm s, thêm es, những từ giữ nguyên như sheep, fish, và one mouse – six mice. Mai đi chợ con đếm cùng Mẹ: “two pears, three boxes” nhé!",
+  "file": "vi-w8rvux.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "plural nghĩa là \"nhiều hơn một\". một con thỏ là \"rabbit\", hai con thỏ là \"rabbits\" — có thêm chữ \"s\" ở cuối.",
+  "text": "Plural nghĩa là “nhiều hơn một”. Một con thỏ là “rabbit”, hai con thỏ là “rabbits” — có thêm chữ “s” ở cuối.",
+  "file": "vi-1egwnql.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "quy tắc 1: thêm \"s\". rabbit + s = rabbits. con đọc rõ âm \"s\" cuối nhé!",
+  "text": "Quy tắc 1: thêm “s”. Rabbit + s = rabbits. Con đọc rõ âm “s” cuối nhé!",
+  "file": "vi-1hn2a6y.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "dog + s = dogs. chữ \"s\" sau âm \"g\" đọc nhẹ như /z/.",
+  "text": "Dog + s = dogs. Chữ “s” sau âm “g” đọc nhẹ như /z/.",
+  "file": "vi-3rtre4.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "door + s = doors. nhà mình có mấy cái \"doors\" hả con?",
+  "text": "Door + s = doors. Nhà mình có mấy cái “doors” hả con?",
+  "file": "vi-18hiwy.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "pencil + s = pencils. hộp bút của con có nhiều \"pencils\" lắm!",
+  "text": "Pencil + s = pencils. Hộp bút của con có nhiều “pencils” lắm!",
+  "file": "vi-k8z3ac.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "lamp + s = lamps. âm \"ps\" cuối bật nhẹ môi nhé con.",
+  "text": "Lamp + s = lamps. Âm “ps” cuối bật nhẹ môi nhé con.",
+  "file": "vi-1c3ckt5.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "pear + s = pears. quả lê ngọt ngọt — nhiều quả là \"pears\".",
+  "text": "Pear + s = pears. Quả lê ngọt ngọt — nhiều quả là “pears”.",
+  "file": "vi-1xe9x1w.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "desk + s = desks. âm cuối \"sks\" hơi khó, con đọc chậm: des-ks.",
+  "text": "Desk + s = desks. Âm cuối “sks” hơi khó, con đọc chậm: des-ks.",
+  "file": "vi-12jobmf.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "book + s = books. kệ sách của bông có rất nhiều \"books\"!",
+  "text": "Book + s = books. Kệ sách của Bông có rất nhiều “books”!",
+  "file": "vi-zto9lc.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "pen + s = pens. âm \"s\" cuối đọc nhẹ như /z/.",
+  "text": "Pen + s = pens. Âm “s” cuối đọc nhẹ như /z/.",
+  "file": "vi-e0rctq.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "month + s = months. một năm có 12 \"months\". con đặt lưỡi giữa răng ở âm \"th\" nhé.",
+  "text": "Month + s = months. Một năm có 12 “months”. Con đặt lưỡi giữa răng ở âm “th” nhé.",
+  "file": "vi-1tvbr5j.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "train + s = trains. tàu chạy \"xình xịch\" — nhiều tàu là \"trains\".",
+  "text": "Train + s = trains. Tàu chạy “xình xịch” — nhiều tàu là “trains”.",
+  "file": "vi-12pvjbj.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "quy tắc 2: từ tận cùng sh, ch, ss, s, x, z thì thêm \"es\". box + es = boxes, đọc thêm một tiếng \"iz\".",
+  "text": "Quy tắc 2: từ tận cùng sh, ch, ss, s, x, z thì thêm “es”. Box + es = boxes, đọc thêm một tiếng “iz”.",
+  "file": "vi-1lo20lq.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "glass tận cùng \"ss\" nên thêm \"es\": glasses.",
+  "text": "Glass tận cùng “ss” nên thêm “es”: glasses.",
+  "file": "vi-f7smd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "brush tận cùng \"sh\" nên thêm \"es\": brushes.",
+  "text": "Brush tận cùng “sh” nên thêm “es”: brushes.",
+  "file": "vi-cp36ne.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "dish tận cùng \"sh\" nên thêm \"es\": dishes.",
+  "text": "Dish tận cùng “sh” nên thêm “es”: dishes.",
+  "file": "vi-4ocbe2.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "church tận cùng \"ch\" nên thêm \"es\": churches.",
+  "text": "Church tận cùng “ch” nên thêm “es”: churches.",
+  "file": "vi-ykjaei.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "quy tắc 3: vài từ giữ nguyên khi số nhiều. một con hay mười con cừu đều là \"sheep\"!",
+  "text": "Quy tắc 3: vài từ giữ nguyên khi số nhiều. Một con hay mười con cừu đều là “sheep”!",
+  "file": "vi-d2tl68.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "fish cũng giữ nguyên: one fish, five fish.",
+  "text": "Fish cũng giữ nguyên: one fish, five fish.",
+  "file": "vi-jp5lu5.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "deer giữ nguyên: one deer, two deer.",
+  "text": "Deer giữ nguyên: one deer, two deer.",
+  "file": "vi-zk3ys8.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "aircraft giữ nguyên: one aircraft, two aircraft.",
+  "text": "Aircraft giữ nguyên: one aircraft, two aircraft.",
+  "file": "vi-18axnse.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "species nghĩa là \"loài\", một loài hay nhiều loài đều là \"species\".",
+  "text": "Species nghĩa là “loài”, một loài hay nhiều loài đều là “species”.",
+  "file": "vi-102gvfl.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đặc biệt: một con chuột là \"mouse\", nhiều con chuột là \"mice\" (đọc \"mai-s\").",
+  "text": "Đặc biệt: một con chuột là “mouse”, nhiều con chuột là “mice” (đọc “mai-s”).",
+  "file": "vi-1fkapv0.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "hai con trở lên là \"plural\". phần tím giữ nguyên, con chọn từ đã thêm \"s\" cho ô màu cam nhé. thử chọn từ không có \"s\" xem mẹ nói gì!",
+  "text": "Hai con trở lên là “plural”. Phần tím giữ nguyên, con chọn từ đã thêm “s” cho ô màu cam nhé. Thử chọn từ không có “s” xem Mẹ nói gì!",
+  "file": "vi-vsxdla.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "hai con thỏ là nhiều hơn một, nên phải thêm \"s\": rabbits!",
+  "text": "Hai con thỏ là nhiều hơn một, nên phải thêm “s”: rabbits!",
+  "file": "vi-17qulpv.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "từ tận cùng bằng sh, ch, ss, s, x, z thì thêm \"es\" và đọc thêm một tiếng \"iz\": box → boxes.",
+  "text": "Từ tận cùng bằng sh, ch, ss, s, x, z thì thêm “es” và đọc thêm một tiếng “iz”: box → boxes.",
+  "file": "vi-1hh2nwb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "box tận cùng bằng \"x\" nên phải thêm \"es\": boxes!",
+  "text": "Box tận cùng bằng “x” nên phải thêm “es”: boxes!",
+  "file": "vi-xk1jds.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "có vài từ \"lười\" không đổi: sheep, fish, deer, aircraft, species. nhiều con vẫn viết y như một con!",
+  "text": "Có vài từ “lười” không đổi: sheep, fish, deer, aircraft, species. Nhiều con vẫn viết y như một con!",
+  "file": "vi-myg40i.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "fish giữ nguyên khi số nhiều con nhé: five fish!",
+  "text": "Fish giữ nguyên khi số nhiều con nhé: five fish!",
+  "file": "vi-ae71zz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "sheep không thêm \"s\" đâu con: five sheep!",
+  "text": "Sheep không thêm “s” đâu con: five sheep!",
+  "file": "vi-1gqekwd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bạn chuột đặc biệt nhất: một con là \"mouse\", nhiều con đổi hẳn thành \"mice\".",
+  "text": "Bạn chuột đặc biệt nhất: một con là “mouse”, nhiều con đổi hẳn thành “mice”.",
+  "file": "vi-z7fdtw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "không có \"mouses\" đâu con, nhiều con chuột là \"mice\"!",
+  "text": "Không có “mouses” đâu con, nhiều con chuột là “mice”!",
+  "file": "vi-qn08rz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "trước tên một con vật, con dùng \"a\". nếu tên bắt đầu bằng âm a, e, i, o, u (như ostrich) thì dùng \"an\".",
+  "text": "Trước tên một con vật, con dùng “a”. Nếu tên bắt đầu bằng âm a, e, i, o, u (như ostrich) thì dùng “an”.",
+  "file": "vi-1f4b4ry.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"ostrich\" bắt đầu bằng âm \"o\" nên dùng \"an\" nhé!",
+  "text": "“Ostrich” bắt đầu bằng âm “o” nên dùng “an” nhé!",
+  "file": "vi-1t5srbz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"panda\" bắt đầu bằng âm \"p\" nên dùng \"a\" nhé!",
+  "text": "“Panda” bắt đầu bằng âm “p” nên dùng “a” nhé!",
+  "file": "vi-js7xo8.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn tranh: đây là bạn ngựa — horse. câu đúng thì chọn yes.",
+  "text": "Con nhìn tranh: đây là bạn ngựa — horse. Câu đúng thì chọn Yes.",
+  "file": "vi-1ffq6rz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn tranh, đọc câu. câu đúng với tranh thì chọn yes, sai thì chọn no nhé!",
+  "text": "Con nhìn tranh, đọc câu. Câu đúng với tranh thì chọn Yes, sai thì chọn No nhé!",
+  "file": "vi-1hls45s.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tranh là bạn bò (cow), không phải dê (goat), nên chọn no.",
+  "text": "Tranh là bạn bò (cow), không phải dê (goat), nên chọn No.",
+  "file": "vi-11u8eo1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "có hai bạn cừu, và nhiều con cừu vẫn là \"sheep\" — đúng rồi!",
+  "text": "Có hai bạn cừu, và nhiều con cừu vẫn là “sheep” — đúng rồi!",
+  "file": "vi-1j2y0cd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con đếm lại nhé: 1, 2, 3 — có ba con cá, không phải hai.",
+  "text": "Con đếm lại nhé: 1, 2, 3 — có ba con cá, không phải hai.",
+  "file": "vi-n59px7.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con đếm được sáu con chuột — six mice. câu đúng!",
+  "text": "Con đếm được sáu con chuột — six mice. Câu đúng!",
+  "file": "vi-8lzh35.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe từ cuối câu: \"yellow\" — màu vàng.",
+  "text": "Con nghe từ cuối câu: “yellow” — màu vàng.",
+  "file": "vi-4ept0q.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con bấm loa nghe mẹ đọc, rồi chọn màu để tô cho đúng nhé!",
+  "text": "Con bấm loa nghe Mẹ đọc, rồi chọn màu để tô cho đúng nhé!",
+  "file": "vi-1l2at97.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe kỹ: \"green\" — màu xanh lá.",
+  "text": "Con nghe kỹ: “green” — màu xanh lá.",
+  "file": "vi-1trm5y7.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ đọc \"black and white\" — đen và trắng.",
+  "text": "Mẹ đọc “black and white” — đen và trắng.",
+  "file": "vi-1cbspw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe từ cuối: \"brown\" — màu nâu.",
+  "text": "Con nghe từ cuối: “brown” — màu nâu.",
+  "file": "vi-617b3g.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "nhiều con cừu vẫn viết \"sheep\": s-h-e-e-p.",
+  "text": "Nhiều con cừu vẫn viết “sheep”: s-h-e-e-p.",
+  "file": "vi-1azwk1f.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con đếm xem có mấy con, rồi chạm chữ cái để viết tên con vật nhé!",
+  "text": "Con đếm xem có mấy con, rồi chạm chữ cái để viết tên con vật nhé!",
+  "file": "vi-p9rah7.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "một con chuột: m-o-u-s-e.",
+  "text": "Một con chuột: m-o-u-s-e.",
+  "file": "vi-10po5hk.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "nhiều con chuột là \"mice\": m-i-c-e.",
+  "text": "Nhiều con chuột là “mice”: m-i-c-e.",
+  "file": "vi-1o44ph7.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "một con vịt: d-u-c-k.",
+  "text": "Một con vịt: d-u-c-k.",
+  "file": "vi-1tkesx1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bốn con vịt thì thêm \"s\": d-u-c-k-s.",
+  "text": "Bốn con vịt thì thêm “s”: d-u-c-k-s.",
+  "file": "vi-1xrwtc0.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "một con cá: f-i-s-h.",
+  "text": "Một con cá: f-i-s-h.",
+  "file": "vi-3e5vkl.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "nhiều con cá vẫn là \"fish\": f-i-s-h, không thêm gì cả!",
+  "text": "Nhiều con cá vẫn là “fish”: f-i-s-h, không thêm gì cả!",
+  "file": "vi-p0u0sq.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "panda bắt đầu bằng \"p\" nên dùng \"a\"; nhiều con thì thêm \"s\": pandas.",
+  "text": "Panda bắt đầu bằng “p” nên dùng “a”; nhiều con thì thêm “s”: pandas.",
+  "file": "vi-1bckp0u.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con chọn \"a\" hay \"an\", và cách viết khi có nhiều con nhé!",
+  "text": "Con chọn “a” hay “an”, và cách viết khi có nhiều con nhé!",
+  "file": "vi-1nqaoxk.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mosquito tận cùng \"o\" nên thêm \"es\": mosquitoes.",
+  "text": "Mosquito tận cùng “o” nên thêm “es”: mosquitoes.",
+  "file": "vi-3s00gu.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tortoise thêm \"s\": tortoises.",
+  "text": "Tortoise thêm “s”: tortoises.",
+  "file": "vi-1ayrfnb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "monkey có \"e\" trước \"y\" nên chỉ thêm \"s\": monkeys.",
+  "text": "Monkey có “e” trước “y” nên chỉ thêm “s”: monkeys.",
+  "file": "vi-so1gcr.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "hippo chỉ thêm \"s\": hippos.",
+  "text": "Hippo chỉ thêm “s”: hippos.",
+  "file": "vi-ikuhp3.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bear thêm \"s\": bears.",
+  "text": "Bear thêm “s”: bears.",
+  "file": "vi-1x301x9.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "donkey có \"e\" trước \"y\" nên chỉ thêm \"s\": donkeys.",
+  "text": "Donkey có “e” trước “y” nên chỉ thêm “s”: donkeys.",
+  "file": "vi-tu9zk3.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "sheep giữ nguyên: two sheep.",
+  "text": "Sheep giữ nguyên: two sheep.",
+  "file": "vi-507lak.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "snake thêm \"s\": snakes.",
+  "text": "Snake thêm “s”: snakes.",
+  "file": "vi-2qog2p.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mouse đổi thành \"mice\".",
+  "text": "Mouse đổi thành “mice”.",
+  "file": "vi-1aujfuo.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "zebra thêm \"s\": zebras.",
+  "text": "Zebra thêm “s”: zebras.",
+  "file": "vi-4c6zqp.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "fly: đổi \"y\" thành \"ies\" → flies.",
+  "text": "Fly: đổi “y” thành “ies” → flies.",
+  "file": "vi-i0zwvp.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "ostrich bắt đầu bằng âm \"o\" nên dùng \"an\"; tận cùng \"ch\" thì thêm \"es\": ostriches.",
+  "text": "Ostrich bắt đầu bằng âm “o” nên dùng “an”; tận cùng “ch” thì thêm “es”: ostriches.",
+  "file": "vi-1f67qk2.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "butterfly: đổi \"y\" thành \"ies\" → butterflies.",
+  "text": "Butterfly: đổi “y” thành “ies” → butterflies.",
+  "file": "vi-lqw4hl.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "flamingo thêm \"s\": flamingos.",
+  "text": "Flamingo thêm “s”: flamingos.",
+  "file": "vi-gu8wc3.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giraffe thêm \"s\": giraffes.",
+  "text": "Giraffe thêm “s”: giraffes.",
+  "file": "vi-19ixudl.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "horse thêm \"s\": horses (đọc \"hor-siz\").",
+  "text": "Horse thêm “s”: horses (đọc “hor-siz”).",
+  "file": "vi-r4l1op.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "wolf đổi \"f\" thành \"ves\": wolves.",
+  "text": "Wolf đổi “f” thành “ves”: wolves.",
+  "file": "vi-wvxukp.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông ơi, bài 3 trong file là \"story & writing\". bạn gấu mèo (racoon) hay trốn lắm — lúc thì ở trong hộp, lúc ở dưới giường! mình học 4 từ chỉ vị trí: in (trong), on (trên), under (dưới), next to (bên cạnh), và 4 từ nghe – nói: boat, cat, goat, tree. bài tập ứng dụng có \"where is the racoon?\", \"listen and say\" và trò chơi tìm bạn mèo trốn ở đâu. mình cùng đi tìm nhé!",
+  "text": "Bông ơi, Bài 3 trong file là “Story & Writing”. Bạn gấu mèo (racoon) hay trốn lắm — lúc thì ở trong hộp, lúc ở dưới giường! Mình học 4 từ chỉ vị trí: in (trong), on (trên), under (dưới), next to (bên cạnh), và 4 từ nghe – nói: boat, cat, goat, tree. Bài tập ứng dụng có “Where is the racoon?”, “Listen and say” và trò chơi tìm bạn mèo trốn ở đâu. Mình cùng đi tìm nhé!",
+  "file": "vi-1ul3eyb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông giỏi quá! con đã biết in, on, under, next to và tìm được bạn mèo ở khắp nơi. tối nay con giấu thú bông, rồi nói cho mẹ biết \"the cat is under the bed!\" nhé!",
+  "text": "Bông giỏi quá! Con đã biết in, on, under, next to và tìm được bạn mèo ở khắp nơi. Tối nay con giấu thú bông, rồi nói cho Mẹ biết “The cat is under the bed!” nhé!",
+  "file": "vi-1h7srra.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"in\" là ở bên trong. con chụm tay thành cái hộp, cho ngón tay vào giữa và nói \"in\"!",
+  "text": "“In” là ở bên trong. Con chụm tay thành cái hộp, cho ngón tay vào giữa và nói “in”!",
+  "file": "vi-5vohfe.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"on\" là ở trên, chạm vào mặt trên. con đặt bàn tay lên đầu và nói \"on\"!",
+  "text": "“On” là ở trên, chạm vào mặt trên. Con đặt bàn tay lên đầu và nói “on”!",
+  "file": "vi-11b24x9.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"under\" là ở bên dưới. con chui tay xuống dưới gầm bàn và nói \"un-der\"!",
+  "text": "“Under” là ở bên dưới. Con chui tay xuống dưới gầm bàn và nói “un-der”!",
+  "file": "vi-4wzwzy.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"next to\" là đứng sát bên cạnh. con đứng cạnh mẹ và nói \"next to mẹ\"!",
+  "text": "“Next to” là đứng sát bên cạnh. Con đứng cạnh Mẹ và nói “next to Mẹ”!",
+  "file": "vi-16klehl.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"boat\" vần với \"goat\" — cùng âm \"oa\" đọc /əʊ/. con làm động tác chèo thuyền nhé!",
+  "text": "“Boat” vần với “goat” — cùng âm “oa” đọc /əʊ/. Con làm động tác chèo thuyền nhé!",
+  "file": "vi-10mmot1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"cat\" — âm /æ/ mở miệng rộng. con nghe kỹ để không nhầm với \"goat\" nhé.",
+  "text": "“Cat” — âm /æ/ mở miệng rộng. Con nghe kỹ để không nhầm với “goat” nhé.",
+  "file": "vi-xmxel5.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"goat\" vần với \"boat\": g-oat, b-oat!",
+  "text": "“Goat” vần với “boat”: g-oat, b-oat!",
+  "file": "vi-h4er0q.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"tree\" kéo dài âm \"iii\" như khi con cười. con giơ hai tay lên cao như cái cây!",
+  "text": "“Tree” kéo dài âm “iii” như khi con cười. Con giơ hai tay lên cao như cái cây!",
+  "file": "vi-10kiho1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muốn hỏi bạn gấu mèo ở đâu, con hỏi \"where is the racoon?\". trả lời \"it’s …\" rồi từ chỉ vị trí và chỗ bạn ấy trốn.",
+  "text": "Muốn hỏi bạn gấu mèo ở đâu, con hỏi “Where is the racoon?”. Trả lời “It’s …” rồi từ chỉ vị trí và chỗ bạn ấy trốn.",
+  "file": "vi-19y0jqy.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "trong trò chơi của file, bạn mèo trốn khắp nơi. \"in the …\" là ở trong. con chọn chỗ bạn mèo đang ở trong nhé.",
+  "text": "Trong trò chơi của file, bạn mèo trốn khắp nơi. “In the …” là ở trong. Con chọn chỗ bạn mèo đang ở trong nhé.",
+  "file": "vi-8i2zcn.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"on the …\" là ở trên, chạm vào mặt trên của đồ vật.",
+  "text": "“On the …” là ở trên, chạm vào mặt trên của đồ vật.",
+  "file": "vi-1g642dp.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"under the …\" là ở bên dưới. bạn mèo nghịch còn chui xuống dưới bạn chó nữa đó!",
+  "text": "“Under the …” là ở bên dưới. Bạn mèo nghịch còn chui xuống dưới bạn chó nữa đó!",
+  "file": "vi-soqn0b.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bạn gấu mèo ở trong — tiếng anh là \"in\".",
+  "text": "Bạn gấu mèo ở trong — tiếng Anh là “in”.",
+  "file": "vi-h3efvw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn xem bạn gấu mèo đang trốn ở đâu rồi chọn câu đúng nhé!",
+  "text": "Con nhìn xem bạn gấu mèo đang trốn ở đâu rồi chọn câu đúng nhé!",
+  "file": "vi-70nm2n.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bạn gấu mèo ở trên — tiếng anh là \"on\".",
+  "text": "Bạn gấu mèo ở trên — tiếng Anh là “on”.",
+  "file": "vi-1ujtdou.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bạn gấu mèo ở dưới — tiếng anh là \"under\".",
+  "text": "Bạn gấu mèo ở dưới — tiếng Anh là “under”.",
+  "file": "vi-13zzd3h.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bạn gấu mèo ở bên cạnh — tiếng anh là \"next to\".",
+  "text": "Bạn gấu mèo ở bên cạnh — tiếng Anh là “next to”.",
+  "file": "vi-1ow5ubt.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "boat là con thuyền — vần với goat nhưng bắt đầu bằng \"b\".",
+  "text": "Boat là con thuyền — vần với goat nhưng bắt đầu bằng “b”.",
+  "file": "vi-1g2l7m8.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe mẹ đọc, chạm vào tranh đúng, rồi đọc to theo mẹ nhé!",
+  "text": "Con nghe Mẹ đọc, chạm vào tranh đúng, rồi đọc to theo Mẹ nhé!",
+  "file": "vi-a3ym50.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"boat\" là con thuyền đó!",
+  "text": "Giỏi lắm con yêu! “boat” là con thuyền đó!",
+  "file": "vi-rn2fqv.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"boat\" là con thuyền đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “boat” là con thuyền đó!",
+  "file": "vi-1bxp3sd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"boat\" là con thuyền đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “boat” là con thuyền đó!",
+  "file": "vi-13mp0zv.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"boat\" là con thuyền đó!",
+  "text": "Mẹ tự hào về con! “boat” là con thuyền đó!",
+  "file": "vi-1ewj3xw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"boat\" là con thuyền đó!",
+  "text": "Chính xác luôn, con yêu! “boat” là con thuyền đó!",
+  "file": "vi-745nr4.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "cat là bạn mèo — âm /æ/ ngắn.",
+  "text": "Cat là bạn mèo — âm /æ/ ngắn.",
+  "file": "vi-gruxda.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"cat\" là con mèo đó!",
+  "text": "Giỏi lắm con yêu! “cat” là con mèo đó!",
+  "file": "vi-1aljnpm.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"cat\" là con mèo đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “cat” là con mèo đó!",
+  "file": "vi-1qkn290.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"cat\" là con mèo đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “cat” là con mèo đó!",
+  "file": "vi-3wzaby.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"cat\" là con mèo đó!",
+  "text": "Mẹ tự hào về con! “cat” là con mèo đó!",
+  "file": "vi-lj4rl.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"cat\" là con mèo đó!",
+  "text": "Chính xác luôn, con yêu! “cat” là con mèo đó!",
+  "file": "vi-xuzgv1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "goat là bạn dê — bắt đầu bằng \"g\".",
+  "text": "Goat là bạn dê — bắt đầu bằng “g”.",
+  "file": "vi-1q562z1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"goat\" là con dê đó!",
+  "text": "Giỏi lắm con yêu! “goat” là con dê đó!",
+  "file": "vi-savkyz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"goat\" là con dê đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “goat” là con dê đó!",
+  "file": "vi-1oqhn4h.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"goat\" là con dê đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “goat” là con dê đó!",
+  "file": "vi-1gmuuuv.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"goat\" là con dê đó!",
+  "text": "Mẹ tự hào về con! “goat” là con dê đó!",
+  "file": "vi-hivz60.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"goat\" là con dê đó!",
+  "text": "Chính xác luôn, con yêu! “goat” là con dê đó!",
+  "file": "vi-1p1xr8c.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tree là cái cây — kéo dài âm \"iii\".",
+  "text": "Tree là cái cây — kéo dài âm “iii”.",
+  "file": "vi-15cdt55.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"tree\" là cái cây đó!",
+  "text": "Giỏi lắm con yêu! “tree” là cái cây đó!",
+  "file": "vi-imbbup.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"tree\" là cái cây đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “tree” là cái cây đó!",
+  "file": "vi-9o3sar.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"tree\" là cái cây đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “tree” là cái cây đó!",
+  "file": "vi-11jjd7h.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"tree\" là cái cây đó!",
+  "text": "Mẹ tự hào về con! “tree” là cái cây đó!",
+  "file": "vi-11um17w.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"tree\" là cái cây đó!",
+  "text": "Chính xác luôn, con yêu! “tree” là cái cây đó!",
+  "file": "vi-hl2dv4.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn kỹ: bạn mèo ở trong cái house đó — \"in\".",
+  "text": "Con nhìn kỹ: bạn mèo ở trong cái house đó — “in”.",
+  "file": "vi-paktjo.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn xem bạn mèo đang ở đâu rồi chọn câu đúng nhé!",
+  "text": "Con nhìn xem bạn mèo đang ở đâu rồi chọn câu đúng nhé!",
+  "file": "vi-11mdh9.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "câu bắt đầu bằng \"the cat is\", rồi đến từ chỉ vị trí, rồi \"the\" và tên đồ vật.",
+  "text": "Câu bắt đầu bằng “The cat is”, rồi đến từ chỉ vị trí, rồi “the” và tên đồ vật.",
+  "file": "vi-1dl47fa.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn tranh rồi xếp các thẻ thành câu nhé!",
+  "text": "Con nhìn tranh rồi xếp các thẻ thành câu nhé!",
+  "file": "vi-14e7ol0.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn kỹ: bạn mèo ở trong cái box đó — \"in\".",
+  "text": "Con nhìn kỹ: bạn mèo ở trong cái box đó — “in”.",
+  "file": "vi-1l3oyp7.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn kỹ: bạn mèo ở dưới cái bed đó — \"under\".",
+  "text": "Con nhìn kỹ: bạn mèo ở dưới cái bed đó — “under”.",
+  "file": "vi-1nyqyi8.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn kỹ: bạn mèo ở trên cái train đó — \"on\".",
+  "text": "Con nhìn kỹ: bạn mèo ở trên cái train đó — “on”.",
+  "file": "vi-njc7ya.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn kỹ: bạn mèo ở trong cái bag đó — \"in\".",
+  "text": "Con nhìn kỹ: bạn mèo ở trong cái bag đó — “in”.",
+  "file": "vi-rc0quq.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn kỹ: bạn mèo ở trên cái computer đó — \"on\".",
+  "text": "Con nhìn kỹ: bạn mèo ở trên cái computer đó — “on”.",
+  "file": "vi-1swluml.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn kỹ: bạn mèo ở dưới bạn chó đó — \"under\".",
+  "text": "Con nhìn kỹ: bạn mèo ở dưới bạn chó đó — “under”.",
+  "file": "vi-1tov9eh.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông ơi, đây là bài 4 — bài ôn tập \"language practice\" trong file. mình ôn lại 12 con vật đã học nhé! sau đó con làm giống đề thi starters thật: khoanh con vật, nghe và tô màu, tick hay , đoán tiếng kêu. cuối cùng là bạn mèo muffin nghịch ngợm trốn khắp nhà — con giúp mẹ tìm muffin nhé!",
+  "text": "Bông ơi, đây là Bài 4 — bài ôn tập “Language Practice” trong file. Mình ôn lại 12 con vật đã học nhé! Sau đó con làm giống đề thi Starters thật: khoanh con vật, nghe và tô màu, tick ✓ hay ✗, đoán tiếng kêu. Cuối cùng là bạn mèo Muffin nghịch ngợm trốn khắp nhà — con giúp Mẹ tìm Muffin nhé!",
+  "file": "vi-mciomf.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "hoan hô con yêu! bông đã ôn đủ 12 con vật, làm bài giống đề starters và tìm được muffin ở khắp nhà. con đã học xong unit 1 \"i love animals\" rồi đó — mẹ thương con nhiều!",
+  "text": "Hoan hô con yêu! Bông đã ôn đủ 12 con vật, làm bài giống đề Starters và tìm được Muffin ở khắp nhà. Con đã học xong Unit 1 “I love animals” rồi đó — Mẹ thương con nhiều!",
+  "file": "vi-1tfwqnd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muffin là một bạn mèo. con hỏi \"where is muffin?\" và trả lời \"muffin is …\" cùng từ chỉ vị trí.",
+  "text": "Muffin là một bạn mèo. Con hỏi “Where is Muffin?” và trả lời “Muffin is …” cùng từ chỉ vị trí.",
+  "file": "vi-4c0bgl.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "hai từ mới trong bài: \"in front of\" là ở phía trước, \"behind\" là ở phía sau. harold là bạn của muffin.",
+  "text": "Hai từ mới trong bài: “in front of” là ở phía trước, “behind” là ở phía sau. Harold là bạn của Muffin.",
+  "file": "vi-6akce8.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe mẹ đọc rồi chạm vào đúng con vật nhé!",
+  "text": "Con nghe Mẹ đọc rồi chạm vào đúng con vật nhé!",
+  "file": "vi-mttitm.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"chicken\" là con gà đó!",
+  "text": "Giỏi lắm con yêu! “chicken” là con gà đó!",
+  "file": "vi-lxdsi4.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"chicken\" là con gà đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “chicken” là con gà đó!",
+  "file": "vi-16qvmby.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"chicken\" là con gà đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “chicken” là con gà đó!",
+  "file": "vi-17b6ys8.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"chicken\" là con gà đó!",
+  "text": "Mẹ tự hào về con! “chicken” là con gà đó!",
+  "file": "vi-1pkck75.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"chicken\" là con gà đó!",
+  "text": "Chính xác luôn, con yêu! “chicken” là con gà đó!",
+  "file": "vi-dihvjp.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"mouse\" là con chuột đó!",
+  "text": "Giỏi lắm con yêu! “mouse” là con chuột đó!",
+  "file": "vi-1n059kc.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"mouse\" là con chuột đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “mouse” là con chuột đó!",
+  "file": "vi-1dcd7pm.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"mouse\" là con chuột đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “mouse” là con chuột đó!",
+  "file": "vi-1psrz6g.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"mouse\" là con chuột đó!",
+  "text": "Mẹ tự hào về con! “mouse” là con chuột đó!",
+  "file": "vi-18rkcbf.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"mouse\" là con chuột đó!",
+  "text": "Chính xác luôn, con yêu! “mouse” là con chuột đó!",
+  "file": "vi-fl5mfj.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"bird\" là con chim đó!",
+  "text": "Giỏi lắm con yêu! “bird” là con chim đó!",
+  "file": "vi-15foa74.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"bird\" là con chim đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “bird” là con chim đó!",
+  "file": "vi-1hdsedy.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"bird\" là con chim đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “bird” là con chim đó!",
+  "file": "vi-nzbq58.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"bird\" là con chim đó!",
+  "text": "Mẹ tự hào về con! “bird” là con chim đó!",
+  "file": "vi-1x52f7n.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"bird\" là con chim đó!",
+  "text": "Chính xác luôn, con yêu! “bird” là con chim đó!",
+  "file": "vi-apxlpz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "book, chair, pen, train, desk, lamp là đồ vật. con tìm tên con vật đã học nhé.",
+  "text": "Book, chair, pen, train, desk, lamp là đồ vật. Con tìm tên con vật đã học nhé.",
+  "file": "vi-zhigyc.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "trong ba từ này, từ nào là con vật? con khoanh (chọn) nhé!",
+  "text": "Trong ba từ này, từ nào là con vật? Con khoanh (chọn) nhé!",
+  "file": "vi-1af7z5j.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ đọc \"blue\" — màu xanh dương.",
+  "text": "Mẹ đọc “blue” — màu xanh dương.",
+  "file": "vi-543twa.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe từ cuối: \"red\" — màu đỏ.",
+  "text": "Con nghe từ cuối: “red” — màu đỏ.",
+  "file": "vi-ujikha.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ đọc \"orange\" — màu cam.",
+  "text": "Mẹ đọc “orange” — màu cam.",
+  "file": "vi-1hahgq4.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn lại tranh — câu này đúng đó!",
+  "text": "Con nhìn lại tranh — câu này đúng đó!",
+  "file": "vi-1youkpf.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giống đề starters: câu đúng với tranh thì tick , sai thì đánh nhé!",
+  "text": "Giống đề Starters: câu đúng với tranh thì tick ✓, sai thì đánh ✗ nhé!",
+  "file": "vi-ko78p1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nhìn kỹ tranh, câu này có chỗ chưa đúng đâu.",
+  "text": "Con nhìn kỹ tranh, câu này có chỗ chưa đúng đâu.",
+  "file": "vi-1bkskh2.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe lại và tưởng tượng xem bạn nào kêu như vậy nhé.",
+  "text": "Con nghe lại và tưởng tượng xem bạn nào kêu như vậy nhé.",
+  "file": "vi-11rjvmr.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe tiếng kêu — đó là tiếng của bạn nào?",
+  "text": "Con nghe tiếng kêu — đó là tiếng của bạn nào?",
+  "file": "vi-f1oc1o.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"dog\" là con chó đó!",
+  "text": "Giỏi lắm con yêu! “dog” là con chó đó!",
+  "file": "vi-1rzacj6.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"dog\" là con chó đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “dog” là con chó đó!",
+  "file": "vi-1k3bh3o.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"dog\" là con chó đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “dog” là con chó đó!",
+  "file": "vi-vqb746.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"dog\" là con chó đó!",
+  "text": "Mẹ tự hào về con! “dog” là con chó đó!",
+  "file": "vi-1w6w0l1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"dog\" là con chó đó!",
+  "text": "Chính xác luôn, con yêu! “dog” là con chó đó!",
+  "file": "vi-ynqxup.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"frog\" là con ếch đó!",
+  "text": "Giỏi lắm con yêu! “frog” là con ếch đó!",
+  "file": "vi-cv2pte.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"frog\" là con ếch đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “frog” là con ếch đó!",
+  "file": "vi-vur268.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"frog\" là con ếch đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “frog” là con ếch đó!",
+  "file": "vi-gilcli.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"frog\" là con ếch đó!",
+  "text": "Mẹ tự hào về con! “frog” là con ếch đó!",
+  "file": "vi-o6ks0f.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"frog\" là con ếch đó!",
+  "text": "Chính xác luôn, con yêu! “frog” là con ếch đó!",
+  "file": "vi-1spprh7.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muffin nằm phía trên giường — \"on her bed\".",
+  "text": "Muffin nằm phía trên giường — “on her bed”.",
+  "file": "vi-1uovz9w.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muffin là bạn mèo nghịch ngợm. con nhìn tranh và chọn chỗ muffin đang ở nhé!",
+  "text": "Muffin là bạn mèo nghịch ngợm. Con nhìn tranh và chọn chỗ Muffin đang ở nhé!",
+  "file": "vi-se24gs.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muffin nấp sau lưng harold — \"behind\".",
+  "text": "Muffin nấp sau lưng Harold — “behind”.",
+  "file": "vi-stqxi2.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muffin ở bên dưới cái bàn — \"under\".",
+  "text": "Muffin ở bên dưới cái bàn — “under”.",
+  "file": "vi-87g8r3.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muffin ngồi phía trước cái bát — \"in front of\".",
+  "text": "Muffin ngồi phía trước cái bát — “in front of”.",
+  "file": "vi-1evzhyx.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muffin chui vào trong hộp — \"in\".",
+  "text": "Muffin chui vào trong hộp — “in”.",
+  "file": "vi-6fsha9.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muffin nấp phía sau máy tính — \"behind\".",
+  "text": "Muffin nấp phía sau máy tính — “behind”.",
+  "file": "vi-g5p5jh.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông ơi, con nhìn ra cửa sổ xem — hôm nay trời nắng hay nhiều mây nhỉ? bài hôm nay mẹ con mình học cách nói về thời tiết: nắng, mây, gió và cả cầu vồng nữa! con nhớ nghe mẹ đọc mẫu trước, rồi đọc to theo mẹ nhé. mình bắt đầu thôi con yêu!",
+  "text": "Bông ơi, con nhìn ra cửa sổ xem — hôm nay trời nắng hay nhiều mây nhỉ? Bài hôm nay Mẹ con mình học cách nói về thời tiết: nắng, mây, gió và cả cầu vồng nữa! Con nhớ nghe Mẹ đọc mẫu trước, rồi đọc to theo Mẹ nhé. Mình bắt đầu thôi con yêu!",
+  "file": "vi-1lg5wlw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! bông đã biết hỏi \"what is the weather like?\" và trả lời \"it is sunny/cloudy/windy\". sáng mai con nhìn trời rồi kể cho mẹ bằng tiếng anh nhé!",
+  "text": "Giỏi lắm con yêu! Bông đã biết hỏi “What is the weather like?” và trả lời “It is sunny/cloudy/windy”. Sáng mai con nhìn trời rồi kể cho Mẹ bằng tiếng Anh nhé!",
+  "file": "vi-ykgsyx.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"sun\" là mặt trời, thêm \"-ny\" thành \"sunny\" = có nắng. con giơ hai tay thành ông mặt trời rồi đọc \"sun-ny\", nhấn vào chữ đầu nhé.",
+  "text": "“Sun” là mặt trời, thêm “-ny” thành “sunny” = có nắng. Con giơ hai tay thành ông mặt trời rồi đọc “SUN-ny”, nhấn vào chữ đầu nhé.",
+  "file": "vi-65fkdw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"cloud\" là đám mây, thêm \"-y\" thành \"cloudy\" = nhiều mây. âm \"ou\" đọc như \"ao\" — con há miệng tròn như đám mây bông.",
+  "text": "“Cloud” là đám mây, thêm “-y” thành “cloudy” = nhiều mây. Âm “ou” đọc như “ao” — con há miệng tròn như đám mây bông.",
+  "file": "vi-9lvvy6.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"wind\" là gió. con thổi \"phù\" một cái rồi đọc \"win-dy\" nhé — gió thổi mạnh là \"windy\".",
+  "text": "“Wind” là gió. Con thổi “phù” một cái rồi đọc “WIN-dy” nhé — gió thổi mạnh là “windy”.",
+  "file": "vi-lwv6gl.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"rain\" (mưa) + \"bow\" (cái nơ cong) = \"rainbow\": chiếc nơ cong xuất hiện sau cơn mưa. đẹp không con?",
+  "text": "“Rain” (mưa) + “bow” (cái nơ cong) = “rainbow”: chiếc nơ cong xuất hiện sau cơn mưa. Đẹp không con?",
+  "file": "vi-1kotayd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "muốn hỏi trời thế nào, con nói \"what is the weather like?\". trả lời thì dùng \"it is …\" và một từ thời tiết. phần tím giữ nguyên, phần cam con đổi theo trời hôm nay.",
+  "text": "Muốn hỏi trời thế nào, con nói “What is the weather like?”. Trả lời thì dùng “It is …” và một từ thời tiết. Phần tím giữ nguyên, phần cam con đổi theo trời hôm nay.",
+  "file": "vi-1wwzwqu.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "khi có nhiều đám mây, con nói \"there are clouds in the sky.\" còn khi thấy cầu vồng, con rủ mọi người: \"look at that beautiful rainbow.\" con bấm nghe mẹ đọc rồi đọc theo nhé.",
+  "text": "Khi có nhiều đám mây, con nói “There are clouds in the sky.” Còn khi thấy cầu vồng, con rủ mọi người: “Look at that beautiful rainbow.” Con bấm nghe Mẹ đọc rồi đọc theo nhé.",
+  "file": "vi-1y4fcb9.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"windy\" là trời có gió đó con — gió thổi phù phù.",
+  "text": "“Windy” là trời có gió đó con — gió thổi phù phù.",
+  "file": "vi-10mwa8j.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ đọc một từ thời tiết. bông chạm vào tranh đúng nhé!",
+  "text": "Mẹ đọc một từ thời tiết. Bông chạm vào tranh đúng nhé!",
+  "file": "vi-fev4zq.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"windy\" là có gió đó!",
+  "text": "Giỏi lắm con yêu! “windy” là có gió đó!",
+  "file": "vi-88q8j2.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"windy\" là có gió đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “windy” là có gió đó!",
+  "file": "vi-1dgqzuw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"windy\" là có gió đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “windy” là có gió đó!",
+  "file": "vi-1q9q16a.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"windy\" là có gió đó!",
+  "text": "Mẹ tự hào về con! “windy” là có gió đó!",
+  "file": "vi-13dlr6j.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"windy\" là có gió đó!",
+  "text": "Chính xác luôn, con yêu! “windy” là có gió đó!",
+  "file": "vi-ib8wvb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"rain\" + \"bow\" — chiếc nơ nhiều màu sau cơn mưa.",
+  "text": "“Rain” + “bow” — chiếc nơ nhiều màu sau cơn mưa.",
+  "file": "vi-2hlph0.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "còn từ này là tranh nào?",
+  "text": "Còn từ này là tranh nào?",
+  "file": "vi-uggdsq.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"rainbow\" là cầu vồng đó!",
+  "text": "Giỏi lắm con yêu! “rainbow” là cầu vồng đó!",
+  "file": "vi-1kgcmev.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"rainbow\" là cầu vồng đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “rainbow” là cầu vồng đó!",
+  "file": "vi-l20eid.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"rainbow\" là cầu vồng đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “rainbow” là cầu vồng đó!",
+  "file": "vi-jjkwh7.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"rainbow\" là cầu vồng đó!",
+  "text": "Mẹ tự hào về con! “rainbow” là cầu vồng đó!",
+  "file": "vi-14juymm.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"rainbow\" là cầu vồng đó!",
+  "text": "Chính xác luôn, con yêu! “rainbow” là cầu vồng đó!",
+  "file": "vi-12ywk3e.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẫu của mình là \"it is …\" con nhé: it + is + từ thời tiết.",
+  "text": "Mẫu của mình là “It is …” con nhé: It + is + từ thời tiết.",
+  "file": "vi-1ra5157.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chọn cách nói đúng về thời tiết.",
+  "text": "Chọn cách nói đúng về thời tiết.",
+  "file": "vi-fwgyg0.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe thấy từ \"clouds\" — đám mây — đó!",
+  "text": "Con nghe thấy từ “clouds” — đám mây — đó!",
+  "file": "vi-15dm4cb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "nghe mẹ đọc rồi chọn câu đúng.",
+  "text": "Nghe Mẹ đọc rồi chọn câu đúng.",
+  "file": "vi-wq81ir.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "câu hỏi bắt đầu bằng \"what\", cuối câu là \"like?\".",
+  "text": "Câu hỏi bắt đầu bằng “What”, cuối câu là “like?”.",
+  "file": "vi-1g82fva.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông ơi, hôm nay mẹ con mình làm nhà thám hiểm! mình sẽ đi qua cây cầu, vào hang động và tới một lâu đài. mình học 4 từ mới và cách kể một việc đang diễn ra trong quá khứ: \"we were walking when it started to rain.\" bài này hơi khó hơn một chút, nên con nghe mẹ giải thích thật chậm nhé. mẹ tin con làm được!",
+  "text": "Bông ơi, hôm nay Mẹ con mình làm nhà thám hiểm! Mình sẽ đi qua cây cầu, vào hang động và tới một lâu đài. Mình học 4 từ mới và cách kể một việc ĐANG diễn ra trong quá khứ: “We were walking when it started to rain.” Bài này hơi khó hơn một chút, nên con nghe Mẹ giải thích thật chậm nhé. Mẹ tin con làm được!",
+  "file": "vi-1wuzu0c.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời con yêu! bài khó mà bông vẫn kiên nhẫn đến cuối. con đã biết dùng \"were + -ing\" để kể chuyện. mẹ thưởng con một cái ôm thật chặt nhé!",
+  "text": "Tuyệt vời con yêu! Bài khó mà Bông vẫn kiên nhẫn đến cuối. Con đã biết dùng “were + -ing” để kể chuyện. Mẹ thưởng con một cái ôm thật chặt nhé!",
+  "file": "vi-c5pxsd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chữ \"t\" trong \"castle\" là chữ câm — con không đọc nó: \"cah-sl\". như lâu đài giữ bí mật, giấu luôn chữ \"t\"!",
+  "text": "Chữ “t” trong “castle” là chữ câm — con không đọc nó: “CAH-sl”. Như lâu đài giữ bí mật, giấu luôn chữ “t”!",
+  "file": "vi-tkvy2z.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"cave\" đọc \"kêiv\". chữ \"e\" cuối im lặng như trong hang tối — suỵt!",
+  "text": "“Cave” đọc “kêiv”. Chữ “e” cuối im lặng như trong hang tối — suỵt!",
+  "file": "vi-1qoscwb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "cuối \"bridge\" là âm /dʒ/ giống \"ch\" nhẹ. con dùng hai tay làm cây cầu rồi đọc \"brịt-ch\".",
+  "text": "Cuối “bridge” là âm /dʒ/ giống “ch” nhẹ. Con dùng hai tay làm cây cầu rồi đọc “brịt-ch”.",
+  "file": "vi-p0ch2c.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "từ dài thì mình tách nhỏ: ad – ven – ture, nhấn vào \"ven\". vỗ tay 3 nhịp cho 3 phần nhé!",
+  "text": "Từ dài thì mình tách nhỏ: ad – VEN – ture, nhấn vào “VEN”. Vỗ tay 3 nhịp cho 3 phần nhé!",
+  "file": "vi-1dl5h1q.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "khi kể một việc đang làm trong quá khứ, con dùng \"was/were + động từ -ing\". \"i, he, she\" đi với \"was\"; \"we, you, they\" đi với \"were\". câu này có \"we\", vậy con chọn từ nào cho ô cam?",
+  "text": "Khi kể một việc đang làm trong quá khứ, con dùng “was/were + động từ -ing”. “I, he, she” đi với “was”; “we, you, they” đi với “were”. Câu này có “We”, vậy con chọn từ nào cho ô cam?",
+  "file": "vi-gx0kg4.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"we\" là nhiều người nên đi với \"were\" con nhé.",
+  "text": "“We” là nhiều người nên đi với “were” con nhé.",
+  "file": "vi-1aqfr66.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"are\" là hiện tại. chuyện đã qua thì mình dùng \"were\".",
+  "text": "“Are” là hiện tại. Chuyện đã qua thì mình dùng “were”.",
+  "file": "vi-1pfqb47.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "kể việc đã xong rồi thì dùng quá khứ đơn: \"crossed\" (đã đi qua), \"was\" (đã là). con nghe mẹ đọc hai câu kể chuyện này rồi đọc theo thật diễn cảm nhé.",
+  "text": "Kể việc đã xong rồi thì dùng quá khứ đơn: “crossed” (đã đi qua), “was” (đã là). Con nghe Mẹ đọc hai câu kể chuyện này rồi đọc theo thật diễn cảm nhé.",
+  "file": "vi-t8oy5v.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"cave\" là hang động — chữ \"e\" cuối im lặng đó con.",
+  "text": "“Cave” là hang động — chữ “e” cuối im lặng đó con.",
+  "file": "vi-6zrd67.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ đọc một từ. bông chạm vào tranh đúng nhé!",
+  "text": "Mẹ đọc một từ. Bông chạm vào tranh đúng nhé!",
+  "file": "vi-zrek04.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"cave\" là hang động đó!",
+  "text": "Giỏi lắm con yêu! “cave” là hang động đó!",
+  "file": "vi-1n77emq.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"cave\" là hang động đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “cave” là hang động đó!",
+  "file": "vi-352nfg.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"cave\" là hang động đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “cave” là hang động đó!",
+  "file": "vi-1i3frq.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"cave\" là hang động đó!",
+  "text": "Mẹ tự hào về con! “cave” là hang động đó!",
+  "file": "vi-2x0nzb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"cave\" là hang động đó!",
+  "text": "Chính xác luôn, con yêu! “cave” là hang động đó!",
+  "file": "vi-12ecvub.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"we\" là nhiều người, và chuyện đã qua — con nhớ lại quy tắc của mẹ nhé.",
+  "text": "“We” là nhiều người, và chuyện đã qua — con nhớ lại quy tắc của Mẹ nhé.",
+  "file": "vi-gj3xz3.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "điền từ đúng: we ___ walking when it started to rain.",
+  "text": "Điền từ đúng: We ___ walking when it started to rain.",
+  "file": "vi-1k7kcft.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con nghe thấy từ \"adventure\" ở cuối câu đó!",
+  "text": "Con nghe thấy từ “adventure” ở cuối câu đó!",
+  "file": "vi-1nk3i7.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bắt đầu bằng \"we crossed…\" (chúng con đã đi qua), rồi tới \"a bridge\", cuối cùng là \"near the castle.\"",
+  "text": "Bắt đầu bằng “We crossed…” (chúng con đã đi qua), rồi tới “a bridge”, cuối cùng là “near the castle.”",
+  "file": "vi-gtq9v1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bông ơi, mình vào lớp mỹ thuật thôi! trên bàn có giấy, keo, kéo, màu vẽ và rất nhiều loại bút. hôm nay con học tên 8 đồ dùng và cách nói \"i have …\" — \"con có …\", cùng câu hỏi \"what do you have?\". mình học từng món một thôi con nhé. nghe mẹ đọc, rồi con đọc theo thật to và rõ.",
+  "text": "Bông ơi, mình vào lớp mỹ thuật thôi! Trên bàn có giấy, keo, kéo, màu vẽ và rất nhiều loại bút. Hôm nay con học tên 8 đồ dùng và cách nói “I have …” — “Con có …”, cùng câu hỏi “What do you have?”. Mình học từng món một thôi con nhé. Nghe Mẹ đọc, rồi con đọc theo thật to và rõ.",
+  "file": "vi-1tqqwil.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con yêu giỏi quá! bông đã nhớ 8 đồ dùng học tập và biết hỏi – đáp \"what do you have? — i have a …\". lát nữa con mở hộp bút và kể cho mẹ nghe con có gì nhé!",
+  "text": "Con yêu giỏi quá! Bông đã nhớ 8 đồ dùng học tập và biết hỏi – đáp “What do you have? — I have a …”. Lát nữa con mở hộp bút và kể cho Mẹ nghe con có gì nhé!",
+  "file": "vi-okqpk0.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"pay-pə\" — nhấn chữ đầu. con cầm tờ giấy phe phẩy và đọc \"paper\". giấy không đếm từng cái nên mình nói \"i have paper\", không có \"a\".",
+  "text": "“PAY-pə” — nhấn chữ đầu. Con cầm tờ giấy phe phẩy và đọc “paper”. Giấy không đếm từng cái nên mình nói “I have paper”, không có “a”.",
+  "file": "vi-oav6yz.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"glue\" đọc kéo dài \"glùuu\" như keo dính dài ra. con chụm hai ngón tay vào như bị dính keo nhé!",
+  "text": "“Glue” đọc kéo dài “glùuu” như keo dính dài ra. Con chụm hai ngón tay vào như bị dính keo nhé!",
+  "file": "vi-z5l4pr.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "cái kéo có 2 lưỡi nên từ \"scissors\" luôn có \"s\" ở cuối. con làm động tác cắt \"xít-xơ\" bằng hai ngón tay.",
+  "text": "Cái kéo có 2 lưỡi nên từ “scissors” luôn có “s” ở cuối. Con làm động tác cắt “xít-xơ” bằng hai ngón tay.",
+  "file": "vi-6fyi7e.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"paint\" giống \"paper\" ở chữ đầu \"pay\". con vờ cầm cọ quẹt màu lên giấy và đọc \"paint\".",
+  "text": "“Paint” giống “paper” ở chữ đầu “pay”. Con vờ cầm cọ quẹt màu lên giấy và đọc “paint”.",
+  "file": "vi-1va2by.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"pen-sl\" — có chữ \"pen\" ở đầu đó con! bút chì là \"pencil\", viết xong còn tẩy được.",
+  "text": "“PEN-sl” — có chữ “pen” ở đầu đó con! Bút chì là “pencil”, viết xong còn tẩy được.",
+  "file": "vi-1lxfdqb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "từ ngắn nhất bài: \"pen\". con nhớ: \"pen\" + \"cil\" = \"pencil\".",
+  "text": "Từ ngắn nhất bài: “pen”. Con nhớ: “pen” + “cil” = “pencil”.",
+  "file": "vi-qvaecd.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"kray-on\" — hai nhịp. bút sáp màu con hay dùng tô tranh đó!",
+  "text": "“KRAY-on” — hai nhịp. Bút sáp màu con hay dùng tô tranh đó!",
+  "file": "vi-ur5lhw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"mark\" là đánh dấu, \"marker\" là cây bút để đánh dấu thật đậm. con đọc \"mah-kə\" nhé.",
+  "text": "“Mark” là đánh dấu, “marker” là cây bút để đánh dấu thật đậm. Con đọc “MAH-kə” nhé.",
+  "file": "vi-1tjspk6.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "con dùng \"i have …\" để nói con có đồ dùng gì. paper, glue, paint không đi với \"a\"; còn \"scissors\" luôn có \"s\" ở cuối. con chạm vào từng đồ dùng để ghép vào ô cam nhé.",
+  "text": "Con dùng “I have …” để nói con có đồ dùng gì. Paper, glue, paint không đi với “a”; còn “scissors” luôn có “s” ở cuối. Con chạm vào từng đồ dùng để ghép vào ô cam nhé.",
+  "file": "vi-nfsmid.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ hỏi \"what do you have?\" — \"con có gì?\". con trả lời \"i have a …\" và tên cây bút. bút đếm được từng cây nên có \"a\" đứng trước nhé.",
+  "text": "Mẹ hỏi “What do you have?” — “Con có gì?”. Con trả lời “I have a …” và tên cây bút. Bút đếm được từng cây nên có “a” đứng trước nhé.",
+  "file": "vi-1b7w3pv.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"scissors\" là đồ dùng để cắt — có 2 lưỡi đó con.",
+  "text": "“Scissors” là đồ dùng để cắt — có 2 lưỡi đó con.",
+  "file": "vi-1a4cue3.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ đọc một đồ dùng. bông chạm vào tranh đúng nhé!",
+  "text": "Mẹ đọc một đồ dùng. Bông chạm vào tranh đúng nhé!",
+  "file": "vi-bus9p1.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"scissors\" là cái kéo đó!",
+  "text": "Giỏi lắm con yêu! “scissors” là cái kéo đó!",
+  "file": "vi-8djxdb.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"scissors\" là cái kéo đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “scissors” là cái kéo đó!",
+  "file": "vi-1bf6nm9.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"scissors\" là cái kéo đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “scissors” là cái kéo đó!",
+  "file": "vi-ljvo5v.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"scissors\" là cái kéo đó!",
+  "text": "Mẹ tự hào về con! “scissors” là cái kéo đó!",
+  "file": "vi-et0p3i.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"scissors\" là cái kéo đó!",
+  "text": "Chính xác luôn, con yêu! “scissors” là cái kéo đó!",
+  "file": "vi-fv825m.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "\"crayon\" là bút sáp màu con hay tô tranh.",
+  "text": "“Crayon” là bút sáp màu con hay tô tranh.",
+  "file": "vi-u5ualv.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "còn cây bút này là cây nào?",
+  "text": "Còn cây bút này là cây nào?",
+  "file": "vi-1crewdo.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "giỏi lắm con yêu! \"crayon\" là bút sáp màu đó!",
+  "text": "Giỏi lắm con yêu! “crayon” là bút sáp màu đó!",
+  "file": "vi-sjdbc4.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "đúng rồi, bông giỏi quá! \"crayon\" là bút sáp màu đó!",
+  "text": "Đúng rồi, Bông giỏi quá! “crayon” là bút sáp màu đó!",
+  "file": "vi-pwnspm.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "tuyệt vời, con nghe rất kỹ! \"crayon\" là bút sáp màu đó!",
+  "text": "Tuyệt vời, con nghe rất kỹ! “crayon” là bút sáp màu đó!",
+  "file": "vi-8y9a28.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ tự hào về con! \"crayon\" là bút sáp màu đó!",
+  "text": "Mẹ tự hào về con! “crayon” là bút sáp màu đó!",
+  "file": "vi-1kg7ckp.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chính xác luôn, con yêu! \"crayon\" là bút sáp màu đó!",
+  "text": "Chính xác luôn, con yêu! “crayon” là bút sáp màu đó!",
+  "file": "vi-4dq6tp.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ dặn rồi: paper không đi với \"a\", và mình nói \"i have\".",
+  "text": "Mẹ dặn rồi: paper không đi với “a”, và mình nói “I have”.",
+  "file": "vi-176xilw.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "chọn câu đúng nói \"con có giấy\".",
+  "text": "Chọn câu đúng nói “Con có giấy”.",
+  "file": "vi-bzd63w.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ hỏi \"con có gì?\", vậy con trả lời bằng \"i have a …\".",
+  "text": "Mẹ hỏi “Con có gì?”, vậy con trả lời bằng “I have a …”.",
+  "file": "vi-4j0eat.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "mẹ hỏi con. con nghe rồi chọn câu trả lời hợp nhất nhé.",
+  "text": "Mẹ hỏi con. Con nghe rồi chọn câu trả lời hợp nhất nhé.",
+  "file": "vi-177daf0.mp3"
+ },
+ {
+  "lang": "vi",
+  "key": "bắt đầu bằng \"i have\", rồi \"a\", cuối cùng là tên cây bút.",
+  "text": "Bắt đầu bằng “I have”, rồi “a”, cuối cùng là tên cây bút.",
+  "file": "vi-1y3juyn.mp3"
+ }
+]

@@ -5,6 +5,15 @@ import { MOM_PROGRAMS, MOM_STEPS } from './mom-lessons-data.js?v=mom-20261207-r1
 import { characterSVG } from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 import { speakAs, stopVoice } from './family-voice.js?v=family-voice-20261205-r1';
 
+// Mom's lines are pre-recorded with a woman's voice (tools/make_mom_voice.py). momKey() must match
+// tools/mom_voice_collect.mjs. A line without a file falls back to the device voice (family-voice.js).
+const MOM_VOICE = 'assets/mom-voice/';
+const momKey = text => String(text || '')
+  .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '')
+  .replace(/[“”"]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+let momClips = null;
+const loadMomClips = () => (momClips ||= fetch(`${MOM_VOICE}manifest.json?v=mom-voice-20261205-r1`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+
 const MOM_ART = { kind: 'woman', hair: '#3b2a20', hairStyle: 'long', outfit: '#f28cb1', acc: 'flower' };
 const PRAISE = ['Giỏi lắm con yêu!', 'Đúng rồi, Bông giỏi quá!', 'Tuyệt vời, con nghe rất kỹ!', 'Mẹ tự hào về con!', 'Chính xác luôn, con yêu!'];
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
@@ -34,7 +43,8 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
   const rec = id => store()[id] || {};
 
   // ------------------------------------------------------------ sound
-  function stop() { try { audio?.pause(); } catch {} audio = null; stopVoice(); }
+  let playSeq = 0;
+  function stop() { playSeq++; try { audio?.pause(); } catch {} audio = null; stopVoice(); }
   // Mom always speaks with a woman's voice: English with an English voice (never a Vietnamese
   // one), Vietnamese only with a woman's Vietnamese voice (see family-voice.js).
   function tts(text, lang = 'en-US') {
@@ -45,14 +55,26 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
     });
     return true;
   }
-  function sayEn(text, src) {
+  // Mom's recorded clip first, then the lesson's own file, then the device voice.
+  async function say(text, lang, src) {
     stop();
-    if (!src) { if (!tts(text)) toast('Máy chưa đọc được tiếng Anh. Mẹ đọc mẫu giúp con nhé!'); return; }
-    const a = new Audio(src); audio = a;
-    a.onerror = () => { if (audio === a) tts(text); };
-    a.play().catch(() => { if (audio === a) tts(text); });
+    const seq = playSeq;
+    const clips = await loadMomClips();
+    if (seq !== playSeq) return;
+    const clip = clips[lang]?.[momKey(text)];
+    const files = [clip && MOM_VOICE + clip, src].filter(Boolean);
+    const next = () => {
+      if (seq !== playSeq) return;
+      const url = files.shift();
+      if (!url) { if (!tts(text, lang === 'vi' ? 'vi-VN' : 'en-US')) toast('Máy chưa đọc được tiếng Anh. Mẹ đọc mẫu giúp con nhé!'); return; }
+      const a = new Audio(url); audio = a;
+      a.onerror = () => { if (audio === a) next(); };
+      a.play().catch(() => { if (audio === a) next(); });
+    };
+    next();
   }
-  function hasViVoice() { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); }
+  function sayEn(text, src) { say(text, 'en', src); }
+  function hasViVoice() { return typeof Audio !== 'undefined' || !!(window.speechSynthesis && window.SpeechSynthesisUtterance); }
   function chime(ok) {
     try {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return; chime.ctx ||= new C(); const ctx = chime.ctx;
@@ -305,7 +327,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
 
   // ------------------------------------------------------------ actions
   function action(a, b) {
-    if (a === 'mom-voice') { stop(); tts(b.dataset.text || '', 'vi-VN'); return; }
+    if (a === 'mom-voice') { say(b.dataset.text || '', 'vi'); return; }
     if (!L) return;
     const u = L.unit;
     switch (a) {

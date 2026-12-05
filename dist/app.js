@@ -29,7 +29,7 @@ import { createPresentations } from './presentations.js?v=kids-levels-20261207-m
 import { createShadowing } from './shadowing.js';
 import { createExamController } from './exam.js?v=kids-levels-20261130-r1';
 import { createKidProfile } from './kid-profile.js?v=three-pigs-stickers-20261205-r1';
-import { createMomLessons } from './mom-lessons.js?v=family-voice-20261205-r1';
+import { createMomLessons } from './mom-lessons.js?v=mom-voice-20261205-r1';
 import { createFamilyPhotos } from './family-photos.js?v=family-stickers-20261205-r4';
 import { createFamilyTalk } from './family-talk.js?v=family-voice-20261205-r1';
 
