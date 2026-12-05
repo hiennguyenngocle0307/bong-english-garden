@@ -1,4 +1,5 @@
-import { FAMILY_TALK_LEVELS, FAMILY_TALK_SCENARIOS } from './mom-family-talk-data.js?v=family-talk-20261204-r1';
+import { FAMILY_TALK_LEVELS, FAMILY_TALK_SCENARIOS } from './mom-family-talk-data.js?v=family-talk-funny-dad-20261205-r1';
+import { speakAs, stopVoice } from './family-voice.js?v=family-voice-20261205-r1';
 
 const PEOPLE = { dad: 'Ba Thắng', mom: 'Mẹ Hiền', bong: 'Bông', sua: 'Sữa', thinh: 'Thịnh' };
 const PERSON_EMOJI = { dad: '👨🏻', mom: '👩🏻', bong: '🌸', sua: '🧸', thinh: '🧒' };
@@ -19,24 +20,20 @@ export function createFamilyTalk({ state, save, toast, escapeHTML, familyPhotos 
   function stop() {
     recognition?.abort?.();
     recognition = null;
-    window.speechSynthesis?.cancel();
+    stopVoice();
   }
 
-  function voice(text) {
+  // Each person speaks with their own voice: Ba = man, Mẹ = woman, Bông/Sữa = child.
+  // When it is Bông's turn, Ba reads the model sentence.
+  const ROLE = { dad: 'dad', mom: 'mom', bong: 'bong', sua: 'sua', thinh: 'sua' };
+  function voice(text, speaker = 'dad') {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
       toast('Thiết bị chưa bật giọng đọc. Bông có thể đọc theo câu trên màn hình nhé.');
       return;
     }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.rate = 0.88;
-    utterance.pitch = 1.04;
-    const voices = window.speechSynthesis.getVoices?.() || [];
-    const preferred = voices.find((v) => /google us english|microsoft aria|jenny natural|samantha|karen/i.test(v.name) && /^en/i.test(v.lang))
-      || voices.find((v) => /^en[-_]US/i.test(v.lang) && !/espeak|robot/i.test(v.name));
-    if (preferred) utterance.voice = preferred;
-    window.speechSynthesis.speak(utterance);
+    speakAs(text, { role: ROLE[speaker] || 'mom', lang: 'en' }).then((ok) => {
+      if (!ok) toast('Máy chưa phát được giọng đọc. Mẹ kiểm tra âm lượng hoặc bật giọng đọc tiếng Anh trong cài đặt nhé.');
+    });
   }
 
   function avatar(person) {
@@ -55,6 +52,12 @@ export function createFamilyTalk({ state, save, toast, escapeHTML, familyPhotos 
     feedback = '';
     dead = false;
     render();
+    sayLine();
+  }
+  // The new line is read aloud straight away (the tap that got here allows sound).
+  function sayLine() {
+    const ln = scene?.lines[lineIndex];
+    if (ln && !dead) voice(ln.en, ln.speaker === 'bong' ? 'dad' : ln.speaker);
   }
 
   function complete() {
@@ -76,6 +79,7 @@ export function createFamilyTalk({ state, save, toast, escapeHTML, familyPhotos 
     lineIndex += 1;
     feedback = '';
     render();
+    sayLine();
   }
 
   function normalized(text) {
@@ -163,6 +167,7 @@ export function createFamilyTalk({ state, save, toast, escapeHTML, familyPhotos 
     host.innerHTML = `<main class="family-talk-page">
       <header class="ft-header"><a class="ft-back" href="#mom/starters">← Học cùng Mẹ</a><div class="ft-title"><span>🎙️ LUYỆN NÓI CÙNG GIA ĐÌNH</span><h1>Ba Thắng dạy Bông nói tiếng Anh</h1><p>Bông và Sữa cùng trò chuyện mỗi ngày · Starters đến Flyers</p></div><div class="ft-family">${avatar('dad')}${avatar('bong')}${avatar('sua')}</div></header>
       <nav class="ft-levels" aria-label="Cấp độ hội thoại">${levelButtons}</nav>
+      <nav class="ft-scene-list" aria-label="Chọn tình huống">${options.map((item) => `<button class="ft-scene-chip ${item.id === scene.id ? 'active' : ''} ${p.completed.includes(item.id) ? 'done' : ''}" data-action="family-talk-pick" data-id="${e(item.id)}"><span>${item.icon}</span>${e(item.title)}${p.completed.includes(item.id) ? ' ⭐' : ''}</button>`).join('')}</nav>
       <section class="ft-scene-card"><div class="ft-scene-banner"><span class="ft-scene-icon">${scene.icon}</span><div><small>${e(scene.topic)} · ${e(FAMILY_TALK_LEVELS[levelIndex(scene.level)].label)} · ${e(scene.place)}</small><h2>${e(scene.title)}</h2></div><button class="ft-random" data-action="family-talk-random" title="Chọn tình huống ngẫu nhiên khác">🎲 Tình huống khác</button></div>
         <div class="ft-coach-tip"><div>${avatar('dad')}</div><p><b>Ba Thắng gợi ý:</b> ${e(scene.tip)}<br><small>${e(FAMILY_TALK_LEVELS[levelIndex(level)].hint)}</small></p></div>
         <div class="ft-talk-progress"><span>Câu ${Math.min(lineIndex + 1, scene.lines.length)}/${scene.lines.length} · ${Math.ceil(scene.lines.length / 2)} lượt qua lại</span><div>${stepbar}</div></div>
@@ -174,9 +179,14 @@ export function createFamilyTalk({ state, save, toast, escapeHTML, familyPhotos 
     </main>`;
   }
 
-  function action(name) {
+  function action(name, button) {
     if (name === 'family-talk-random') { selectRandom(); return; }
-    if (name === 'family-talk-hear') { const line = scene?.lines[lineIndex]; if (line) voice(line.en); return; }
+    if (name === 'family-talk-pick') {
+      const next = scenarios().find((item) => item.id === button?.dataset?.id);
+      if (!next) return;
+      stop(); scene = next; lineIndex = 0; feedback = ''; dead = false; render(); sayLine(); return;
+    }
+    if (name === 'family-talk-hear') { const line = scene?.lines[lineIndex]; if (line) voice(line.en, line.speaker === 'bong' ? 'dad' : line.speaker); return; }
     if (name === 'family-talk-mic') { record(); return; }
     if (name === 'family-talk-spoken' || name === 'family-talk-next') { advance(); return; }
   }

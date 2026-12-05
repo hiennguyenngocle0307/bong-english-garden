@@ -29,9 +29,9 @@ import { createPresentations } from './presentations.js?v=kids-levels-20261207-m
 import { createShadowing } from './shadowing.js';
 import { createExamController } from './exam.js?v=kids-levels-20261130-r1';
 import { createKidProfile } from './kid-profile.js?v=three-pigs-stickers-20261205-r1';
-import { createMomLessons } from './mom-lessons.js?v=family-voice-stickers-20261205-r7';
+import { createMomLessons } from './mom-lessons.js?v=family-voice-20261205-r1';
 import { createFamilyPhotos } from './family-photos.js?v=family-stickers-20261205-r4';
-import { createFamilyTalk } from './family-talk.js?v=family-talk-20261204-r1';
+import { createFamilyTalk } from './family-talk.js?v=family-voice-20261205-r1';
 
 const $=s=>document.querySelector(s);
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -137,7 +137,7 @@ if(a.startsWith('future-')){future.action(a,b);return}if(a.startsWith('fashion-'
 if(a.startsWith('kid-')&&kid.action(a,b))return;
 if(a.startsWith('phone-')){await phoneApp.action(a);return}if(a.startsWith('parent-report-')){await parentReports.action(a,b);return}
 if(a.startsWith('trail-')){trail.action(a,b);return}
-if(a.startsWith('family-')){await trail.familyAction(a);return}
+if(a.startsWith('family-')&&!a.startsWith('family-talk-')){await trail.familyAction(a);return}
 if(a==='quick-help'){modal('<h2>Hỏi đáp nhanh</h2><p><a class="primary" href="#guide" data-action="close">❓ Hướng dẫn cho Bông</a> <a class="secondary" href="city/">🏙️ Vào Thành phố 3D</a></p><details open><summary>Con chơi đường đua thế nào?</summary><p>Vào Trò chơi, chọn Đường đua vườn hoa. Mỗi câu đúng đưa con sang trạm kế tiếp. Đi đủ tám trạm để nhận huy hiệu.</p></details><details><summary>Con chọn sai thì sao?</summary><p>Trong đường đua, bấm Hướng dẫn để xem nghĩa hoặc mẫu câu rồi thử lại.</p></details><h3>Con muốn hỏi nghĩa từ nào?</h3><label>Từ tiếng Anh <input id="quick-word" placeholder="Ví dụ: butterfly"></label> <button class="secondary" data-action="quick-find">Tra nghĩa</button><p id="quick-result" role="status"></p><button class="secondary" data-action="coach-tutor">Hỏi thêm Goldilocks</button>');return}
 if(a==='quick-find'){const w=$('#quick-word').value.trim().toLowerCase(),word=content.units.flatMap(u=>u.words).find(x=>x.en.toLowerCase()===w);$('#quick-result').textContent=word?word.en+' · '+word.vi:'Con thử từ khác trong bài hoặc hỏi Goldilocks nhé.';return}
 if(a==='quiz-hint'&&quiz){const q=quiz.questions[quiz.index];modal('<h2>Hướng dẫn cho Bông</h2><p>'+e(q.explain)+'</p><p>Con đọc lại đáp án đúng: <b>'+e(q.options[q.correct])+'</b>.</p>');return}

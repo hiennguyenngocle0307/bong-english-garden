@@ -3,6 +3,7 @@
 // Routes: #mom[/programId]  ·  #mom-lesson/<unitId>
 import { MOM_PROGRAMS, MOM_STEPS } from './mom-lessons-data.js?v=mom-20261207-r1';
 import { characterSVG } from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
+import { speakAs, stopVoice } from './family-voice.js?v=family-voice-20261205-r1';
 
 const MOM_ART = { kind: 'woman', hair: '#3b2a20', hairStyle: 'long', outfit: '#f28cb1', acc: 'flower' };
 const PRAISE = ['Giỏi lắm con yêu!', 'Đúng rồi, Bông giỏi quá!', 'Tuyệt vời, con nghe rất kỹ!', 'Mẹ tự hào về con!', 'Chính xác luôn, con yêu!'];
@@ -33,21 +34,16 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
   const rec = id => store()[id] || {};
 
   // ------------------------------------------------------------ sound
-  function stop() { try { audio?.pause(); } catch {} audio = null; try { speechSynthesis.cancel(); } catch {} }
-  function tts(text, lang = 'en-US', rate = 0.85) {
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate;
-      const voices = speechSynthesis.getVoices();
-      const isVietnamese = /^vi/i.test(lang);
-      const voice = isVietnamese ? voices.filter(v => /^vi(?:-|$)/i.test(v.lang || '')).sort((a, b) => {
-        const score = v => (/female|woman|linh|mai|hoai.?my|thuy|google/i.test(v.name) ? 5 : 0) - (/male|man|nam/i.test(v.name) ? 8 : 0) + (/vi[-_]VN/i.test(v.lang) ? 2 : 0);
-        return score(b) - score(a);
-      })[0] : voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()) && (lang !== 'en-US' || /en[-_](US|GB)/i.test(v.lang)));
-      if (voice) u.voice = voice;
-      if (isVietnamese) { u.lang = 'vi-VN'; u.rate = 0.9; u.pitch = 1.04; u.volume = 1; }
-      speechSynthesis.speak(u); return true;
-    } catch { return false; }
+  function stop() { try { audio?.pause(); } catch {} audio = null; stopVoice(); }
+  // Mom always speaks with a woman's voice: English with an English voice (never a Vietnamese
+  // one), Vietnamese only with a woman's Vietnamese voice (see family-voice.js).
+  function tts(text, lang = 'en-US') {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
+    const vi = /^vi/i.test(lang);
+    speakAs(text, { role: 'mom', lang: vi ? 'vi' : 'en' }).then((ok) => {
+      if (!ok) toast(vi ? 'Máy này chưa có giọng nữ tiếng Việt. Mẹ mở trang bằng Microsoft Edge (có giọng Hoài My) hoặc đọc lời nhắn cho con nhé!' : 'Máy chưa đọc được tiếng Anh. Mẹ đọc mẫu giúp con nhé!');
+    });
+    return true;
   }
   function sayEn(text, src) {
     stop();
@@ -56,10 +52,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
     a.onerror = () => { if (audio === a) tts(text); };
     a.play().catch(() => { if (audio === a) tts(text); });
   }
-  function hasViVoice() {
-    if (viVoice === undefined) { try { const vs = speechSynthesis.getVoices(); viVoice = vs.some(v => /^vi/i.test(v.lang)) || !!window.SpeechSynthesisUtterance; } catch { viVoice = false; } }
-    return !!viVoice;
-  }
+  function hasViVoice() { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); }
   function chime(ok) {
     try {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return; chime.ctx ||= new C(); const ctx = chime.ctx;
@@ -312,7 +305,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
 
   // ------------------------------------------------------------ actions
   function action(a, b) {
-    if (a === 'mom-voice') { tts(b.dataset.text || '', 'vi-VN', 0.95); return; }
+    if (a === 'mom-voice') { stop(); tts(b.dataset.text || '', 'vi-VN'); return; }
     if (!L) return;
     const u = L.unit;
     switch (a) {
