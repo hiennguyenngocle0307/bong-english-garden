@@ -1,0 +1,914 @@
+[
+ {
+  "role": "dad",
+  "key": "good morning, bong! what would you like for breakfast?",
+  "text": "Good morning, Bong! What would you like for breakfast?",
+  "file": "dad-1j2mvtk.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "can i open the fridge, dad?",
+  "text": "Can I open the fridge, Dad?",
+  "file": "dad-wn90fh.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes, please. what can you see?",
+  "text": "Yes, please. What can you see?",
+  "file": "dad-1y9dglq.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i can see milk and eggs.",
+  "text": "I can see milk and eggs.",
+  "file": "dad-iukghu.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "i want a banana, please!",
+  "text": "I want a banana, please!",
+  "file": "sua-1xxurlq.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "here you are, sua. one banana for you.",
+  "text": "Here you are, Sua. One banana for you.",
+  "file": "dad-1xm3lkb.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "great! please close the fridge.",
+  "text": "Great! Please close the fridge.",
+  "file": "dad-1kdjxam.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "okay, dad. let’s make breakfast together!",
+  "text": "Okay, Dad. Let’s make breakfast together!",
+  "file": "dad-udn0z0.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "bong, would you like to play a game with sua?",
+  "text": "Bong, would you like to play a game with Sua?",
+  "file": "dad-1v9mn8d.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes, dad. can sua have the first turn?",
+  "text": "Yes, Dad. Can Sua have the first turn?",
+  "file": "dad-1tm1vxc.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "thank you, bong! i like this game.",
+  "text": "Thank you, Bong! I like this game.",
+  "file": "sua-1ta52dw.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "you’re welcome. i’ll wait for my turn.",
+  "text": "You’re welcome. I’ll wait for my turn.",
+  "file": "dad-1lsxs86.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "it is time for a little screen break.",
+  "text": "It is time for a little screen break.",
+  "file": "dad-lqpgtl.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "okay. let’s stretch and drink some water.",
+  "text": "Okay. Let’s stretch and drink some water.",
+  "file": "dad-1gtde40.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "that was kind sharing, children.",
+  "text": "That was kind sharing, children.",
+  "file": "mom-chz3ax.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "we can play again after our break!",
+  "text": "We can play again after our break!",
+  "file": "dad-1pi61x8.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "bong, it is study time. what do you need to do first?",
+  "text": "Bong, it is study time. What do you need to do first?",
+  "file": "dad-rizlzw.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i need to finish my homework.",
+  "text": "I need to finish my homework.",
+  "file": "dad-fmbddf.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "can i sit with you, bong?",
+  "text": "Can I sit with you, Bong?",
+  "file": "sua-1pmv66h.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes, sua. please let me read quietly.",
+  "text": "Yes, Sua. Please let me read quietly.",
+  "file": "dad-17mg7ym.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "let’s do one page at a time.",
+  "text": "Let’s do one page at a time.",
+  "file": "dad-1dpdv1e.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i can do it. i’ll start with this page.",
+  "text": "I can do it. I’ll start with this page.",
+  "file": "dad-1x36dky.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "when you finish, we can have a snack.",
+  "text": "When you finish, we can have a snack.",
+  "file": "mom-1f0d30n.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "great! i’ll try my best. thank you!",
+  "text": "Great! I’ll try my best. Thank you!",
+  "file": "dad-1g6uo7l.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "my tummy hurts. i need to use the bathroom.",
+  "text": "My tummy hurts. I need to use the bathroom.",
+  "file": "dad-1xaca6a.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "are you okay, dad? do you need mum?",
+  "text": "Are you okay, Dad? Do you need Mum?",
+  "file": "dad-1ptf2ld.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "thank you, bong. i will tell mum and get some rest.",
+  "text": "Thank you, Bong. I will tell Mum and get some rest.",
+  "file": "dad-1tisam7.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i can tell mum for you.",
+  "text": "I can tell Mum for you.",
+  "file": "dad-1fash1z.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "can i bring dad some water?",
+  "text": "Can I bring Dad some water?",
+  "file": "sua-vniweo.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes, please. let’s ask mum first.",
+  "text": "Yes, please. Let’s ask Mum first.",
+  "file": "dad-x4im9u.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "thank you, children. dad is resting now.",
+  "text": "Thank you, children. Dad is resting now.",
+  "file": "mom-1jq8wij.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i hope you feel better soon, dad.",
+  "text": "I hope you feel better soon, Dad.",
+  "file": "dad-142wxqu.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "i want that toy, bong!",
+  "text": "I want that toy, Bong!",
+  "file": "sua-1i44xp3.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "please stop. i don’t like pushing.",
+  "text": "Please stop. I don’t like pushing.",
+  "file": "dad-5ajfa6.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "let’s use kind words and gentle hands.",
+  "text": "Let’s use kind words and gentle hands.",
+  "file": "dad-1evso4p.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "please ask me before you take my toy.",
+  "text": "Please ask me before you take my toy.",
+  "file": "dad-6h0i3u.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "i’m sorry, bong. can i have a turn?",
+  "text": "I’m sorry, Bong. Can I have a turn?",
+  "file": "sua-11u7kqo.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes. you can have a turn after me.",
+  "text": "Yes. You can have a turn after me.",
+  "file": "dad-11i410m.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "i can help build the blocks again!",
+  "text": "I can help build the blocks again!",
+  "file": "sua-javxr6.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "thank you. let’s build it together.",
+  "text": "Thank you. Let’s build it together.",
+  "file": "dad-hv7kb5.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "bong and sua, it is bedtime. let’s brush our teeth.",
+  "text": "Bong and Sua, it is bedtime. Let’s brush our teeth.",
+  "file": "dad-rjz9jm.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "can we cuddle next to mum for a story?",
+  "text": "Can we cuddle next to Mum for a story?",
+  "file": "dad-100hjp2.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "of course. come and sit beside me, my loves.",
+  "text": "Of course. Come and sit beside me, my loves.",
+  "file": "mom-1dnf5iw.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "i want to hold mum’s hand.",
+  "text": "I want to hold Mum’s hand.",
+  "file": "sua-10ea7ux.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "you can hold my hand too, sua.",
+  "text": "You can hold my hand too, Sua.",
+  "file": "dad-qjxyoq.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "one little story, then lights out.",
+  "text": "One little story, then lights out.",
+  "file": "dad-a0sowd.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "that sounds lovely. good night, dad!",
+  "text": "That sounds lovely. Good night, Dad!",
+  "file": "dad-1qu8gxd.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "good night, my little stars. sleep well!",
+  "text": "Good night, my little stars. Sleep well!",
+  "file": "mom-1susceg.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "would you like to help me make a salad?",
+  "text": "Would you like to help me make a salad?",
+  "file": "dad-1k8ivcy.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes, i would. what can i do?",
+  "text": "Yes, I would. What can I do?",
+  "file": "dad-7xdmge.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "please wash these tomatoes with mum.",
+  "text": "Please wash these tomatoes with Mum.",
+  "file": "dad-x7nbsf.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i can wash them carefully.",
+  "text": "I can wash them carefully.",
+  "file": "dad-1kw8s33.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "can i put the lettuce in the bowl?",
+  "text": "Can I put the lettuce in the bowl?",
+  "file": "sua-psrbvy.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes. let’s do it together.",
+  "text": "Yes. Let’s do it together.",
+  "file": "dad-1tqf6re.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "thank you for helping our family.",
+  "text": "Thank you for helping our family.",
+  "file": "mom-1nh7lot.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "we make a great team!",
+  "text": "We make a great team!",
+  "file": "dad-9mtfy.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "bong, would you like to call grandma with me?",
+  "text": "Bong, would you like to call Grandma with me?",
+  "file": "mom-9wvlpx.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes, i would. i miss grandma.",
+  "text": "Yes, I would. I miss Grandma.",
+  "file": "dad-79ls88.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "tell her what you learned today.",
+  "text": "Tell her what you learned today.",
+  "file": "mom-1184r17.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i learned new english words at school.",
+  "text": "I learned new English words at school.",
+  "file": "dad-i6h9g8.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "grandma wants to know about your favourite word.",
+  "text": "Grandma wants to know about your favourite word.",
+  "file": "mom-yvsf5k.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "my favourite word is ‘rainbow’ because it has many colours.",
+  "text": "My favourite word is ‘rainbow’ because it has many colours.",
+  "file": "dad-xfuudf.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "say hello to grandma for me!",
+  "text": "Say hello to Grandma for me!",
+  "file": "sua-1hilptq.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "grandma, sua says hello. we love you!",
+  "text": "Grandma, Sua says hello. We love you!",
+  "file": "dad-pe53rz.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "we need apples and bread. can you help me find them?",
+  "text": "We need apples and bread. Can you help me find them?",
+  "file": "dad-15uafdc.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes. the apples are next to the oranges.",
+  "text": "Yes. The apples are next to the oranges.",
+  "file": "dad-7a3uvj.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "how many apples should we buy?",
+  "text": "How many apples should we buy?",
+  "file": "dad-ooe2yq.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "let’s buy four apples for our family.",
+  "text": "Let’s buy four apples for our family.",
+  "file": "dad-1y8jxbh.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "can we buy a sweet, too?",
+  "text": "Can we buy a sweet, too?",
+  "file": "sua-1jn20aq.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "let’s check our list first, sua.",
+  "text": "Let’s check our list first, Sua.",
+  "file": "dad-3c857a.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "good thinking. we can choose one small treat.",
+  "text": "Good thinking. We can choose one small treat.",
+  "file": "dad-vmludp.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "thank you, dad. i’ll help carry the light bag.",
+  "text": "Thank you, Dad. I’ll help carry the light bag.",
+  "file": "dad-z73sxb.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "bong, it's time to brush your teeth!",
+  "text": "Bong, it's time to brush your teeth!",
+  "file": "dad-14o4pjn.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "okay, dad. where is my toothbrush?",
+  "text": "Okay, Dad. Where is my toothbrush?",
+  "file": "dad-rk8rm9.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "here it is. look at me! up and down, up and down.",
+  "text": "Here it is. Look at me! Up and down, up and down.",
+  "file": "dad-s6f7jo.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "dad, you have a white beard! too much toothpaste!",
+  "text": "Dad, you have a white beard! Too much toothpaste!",
+  "file": "dad-10tsu76.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "ho ho ho! i'm santa claus!",
+  "text": "Ho ho ho! I'm Santa Claus!",
+  "file": "dad-kxn197.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "just a little toothpaste, dad. like this.",
+  "text": "Just a little toothpaste, Dad. Like this.",
+  "file": "dad-1p88kv8.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "good job! now rinse your mouth.",
+  "text": "Good job! Now rinse your mouth.",
+  "file": "dad-g8f3rk.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "look, dad! my teeth are clean and shiny!",
+  "text": "Look, Dad! My teeth are clean and shiny!",
+  "file": "dad-tko141.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "oh no! my tummy hurts! bong, are you in the bathroom?",
+  "text": "Oh no! My tummy hurts! Bong, are you in the bathroom?",
+  "file": "dad-nbp9s0.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes, dad! wait a minute, please.",
+  "text": "Yes, Dad! Wait a minute, please.",
+  "file": "dad-39har1.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i can't wait! i need the toilet now!",
+  "text": "I can't wait! I need the toilet now!",
+  "file": "dad-1d5w026.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "okay, okay! i'm coming out. hurry, dad!",
+  "text": "Okay, okay! I'm coming out. Hurry, Dad!",
+  "file": "dad-1y4h4zj.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "dad is running like a rocket!",
+  "text": "Dad is running like a rocket!",
+  "file": "sua-ghsqqn.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "dad ate too many sweets last night!",
+  "text": "Dad ate too many sweets last night!",
+  "file": "dad-ojchew.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "phew! i feel better now. thank you, bong.",
+  "text": "Phew! I feel better now. Thank you, Bong.",
+  "file": "dad-1uxauy1.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "you're welcome, dad. please wash your hands!",
+  "text": "You're welcome, Dad. Please wash your hands!",
+  "file": "dad-evzytr.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i'm mopping the floor. look, it's so clean!",
+  "text": "I'm mopping the floor. Look, it's so clean!",
+  "file": "dad-1o6wd6w.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "be careful, dad. the floor is wet.",
+  "text": "Be careful, Dad. The floor is wet.",
+  "file": "dad-gk4amd.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "don't worry, i'm a super mopper! whoa… oops!",
+  "text": "Don't worry, I'm a super mopper! Whoa… oops!",
+  "file": "dad-14nm1w7.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "dad fell down! are you okay, dad?",
+  "text": "Dad fell down! Are you okay, Dad?",
+  "file": "dad-4oygm4.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i'm okay. but my bottom is wet now!",
+  "text": "I'm okay. But my bottom is wet now!",
+  "file": "dad-1t6flom.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "ha ha! let me help you up, dad.",
+  "text": "Ha ha! Let me help you up, Dad.",
+  "file": "dad-1hidf2c.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "everyone, please walk slowly on the wet floor.",
+  "text": "Everyone, please walk slowly on the wet floor.",
+  "file": "mom-45s58c.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i will walk slowly, like a little turtle.",
+  "text": "I will walk slowly, like a little turtle.",
+  "file": "dad-xpox9a.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "bong, what's that noise? is it a lion?",
+  "text": "Bong, what's that noise? Is it a lion?",
+  "file": "sua-xxtusd.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "no, sua. it's dad. he is snoring!",
+  "text": "No, Sua. It's Dad. He is snoring!",
+  "file": "dad-1u8lhvu.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "zzz… honk-shoo… zzz…",
+  "text": "Zzz… honk-shoo… zzz…",
+  "file": "dad-16bp30o.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "dad, wake up, please. you are so loud!",
+  "text": "Dad, wake up, please. You are so loud!",
+  "file": "dad-50p6wq.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "huh? what? i wasn't sleeping!",
+  "text": "Huh? What? I wasn't sleeping!",
+  "file": "dad-tc4j2e.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes, you were! please turn on your side.",
+  "text": "Yes, you were! Please turn on your side.",
+  "file": "dad-rv9j9e.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "good night, dad. no more lion sounds!",
+  "text": "Good night, Dad. No more lion sounds!",
+  "file": "sua-a5v7h3.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "good night, everyone. sweet dreams!",
+  "text": "Good night, everyone. Sweet dreams!",
+  "file": "dad-zrph6h.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "hmph! i'm tired. don't talk to me!",
+  "text": "Hmph! I'm tired. Don't talk to me!",
+  "file": "dad-kg2at.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "dad, why are you angry?",
+  "text": "Dad, why are you angry?",
+  "file": "dad-1nomlhg.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i had a long day. my head hurts.",
+  "text": "I had a long day. My head hurts.",
+  "file": "dad-5s02wf.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "your face is like a grumpy monkey!",
+  "text": "Your face is like a grumpy monkey!",
+  "file": "dad-i0qmv2.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "a grumpy monkey? ook ook!",
+  "text": "A grumpy monkey? Ook ook!",
+  "file": "dad-bzdu70.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "look at my funny face, dad. can you smile?",
+  "text": "Look at my funny face, Dad. Can you smile?",
+  "file": "dad-1my1a4i.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "ha ha! okay, i'm smiling now. thank you, bong.",
+  "text": "Ha ha! Okay, I'm smiling now. Thank you, Bong.",
+  "file": "dad-bfleii.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "let's have a hug. then you can rest, dad.",
+  "text": "Let's have a hug. Then you can rest, Dad.",
+  "file": "dad-16wqg6p.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "where are my glasses? i can't see anything!",
+  "text": "Where are my glasses? I can't see anything!",
+  "file": "dad-e2b3mo.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i don't know, dad. maybe a cat took them!",
+  "text": "I don't know, Dad. Maybe a cat took them!",
+  "file": "dad-11dj9l2.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "a cat? is that you, little cat bong?",
+  "text": "A cat? Is that you, little cat Bong?",
+  "file": "dad-1y0vmp9.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "meow! look under the sofa, dad. you're getting warmer!",
+  "text": "Meow! Look under the sofa, Dad. You're getting warmer!",
+  "file": "dad-dt68nn.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "not under the sofa… i'm going to tickle the little cat!",
+  "text": "Not under the sofa… I'm going to tickle the little cat!",
+  "file": "dad-1vna84t.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "ha ha ha! stop, dad! your glasses are on your head!",
+  "text": "Ha ha ha! Stop, Dad! Your glasses are on your head!",
+  "file": "dad-xmersm.mp3"
+ },
+ {
+  "role": "mom",
+  "key": "silly dad! they were on your head all the time.",
+  "text": "Silly Dad! They were on your head all the time.",
+  "file": "mom-gzhd9p.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i was only joking, dad, because i love you.",
+  "text": "I was only joking, Dad, because I love you.",
+  "file": "dad-cyq4c1.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "i'm super sua! i'm strong and fast!",
+  "text": "I'm Super Sua! I'm strong and fast!",
+  "file": "sua-kandcw.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "and dad is the pillow monster!",
+  "text": "And Dad is the pillow monster!",
+  "file": "dad-m5ami7.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "roar! i'm the pillow monster! i want your cookies!",
+  "text": "Roar! I'm the pillow monster! I want your cookies!",
+  "file": "dad-1wh1v35.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "super sua, use your pillow power! gentle hands!",
+  "text": "Super Sua, use your pillow power! Gentle hands!",
+  "file": "dad-1hatq35.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "pow! pow! take that, monster!",
+  "text": "Pow! Pow! Take that, monster!",
+  "file": "sua-xzi5mb.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "oh no, the monster fell down. is he okay?",
+  "text": "Oh no, the monster fell down. Is he okay?",
+  "file": "dad-12ema0m.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i'm okay! the monster is tired. super sua wins!",
+  "text": "I'm okay! The monster is tired. Super Sua wins!",
+  "file": "dad-k63565.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "hooray! now let's share the cookies with the monster.",
+  "text": "Hooray! Now let's share the cookies with the monster.",
+  "file": "dad-1pqp762.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "let's play hide and seek! i will count to ten.",
+  "text": "Let's play hide and seek! I will count to ten.",
+  "file": "dad-1pb7ki5.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "one, two, three… hide, sua, hide!",
+  "text": "One, two, three… Hide, Sua, hide!",
+  "file": "dad-1df7tc.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "i'm behind the curtain. shh!",
+  "text": "I'm behind the curtain. Shh!",
+  "file": "sua-vfgvoa.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "ten! ready or not, here comes dad!",
+  "text": "Ten! Ready or not, here comes Dad!",
+  "file": "dad-1nfhify.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "is sua under the table? no. is sua in the box? no.",
+  "text": "Is Sua under the table? No. Is Sua in the box? No.",
+  "file": "dad-kwnqcc.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "dad, look! i can see two little feet!",
+  "text": "Dad, look! I can see two little feet!",
+  "file": "dad-3sail6.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "found you! you are behind the curtain!",
+  "text": "Found you! You are behind the curtain!",
+  "file": "dad-1go5tal.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "now it's my turn to hide, dad!",
+  "text": "Now it's my turn to hide, Dad!",
+  "file": "dad-27pu4f.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "dad, can you give me a piggyback ride, please?",
+  "text": "Dad, can you give me a piggyback ride, please?",
+  "file": "sua-1x3ittm.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "yes! dad is a horse now. hold on tight, sua!",
+  "text": "Yes! Dad is a horse now. Hold on tight, Sua!",
+  "file": "dad-mlwy5t.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "neigh! where do you want to go, little rider?",
+  "text": "Neigh! Where do you want to go, little rider?",
+  "file": "dad-h6ubpb.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "i'm the traffic police. turn left to the kitchen!",
+  "text": "I'm the traffic police. Turn left to the kitchen!",
+  "file": "dad-1pungn2.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "clip-clop, clip-clop. oh, this horse is getting tired.",
+  "text": "Clip-clop, clip-clop. Oh, this horse is getting tired.",
+  "file": "dad-wdiqsc.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "stop, please! the horse needs a drink of water.",
+  "text": "Stop, please! The horse needs a drink of water.",
+  "file": "dad-v2wa9t.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "thank you, horse dad. you're the best horse!",
+  "text": "Thank you, horse Dad. You're the best horse!",
+  "file": "sua-xtglan.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "next time, the horse can carry me too, because i'm careful!",
+  "text": "Next time, the horse can carry me too, because I'm careful!",
+  "file": "dad-ea4byn.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "let's build a house. first, we put the big bricks at the bottom.",
+  "text": "Let's build a house. First, we put the big bricks at the bottom.",
+  "file": "dad-hknxqx.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "sua, give dad the big red bricks, and i'll find the windows.",
+  "text": "Sua, give Dad the big red bricks, and I'll find the windows.",
+  "file": "dad-1o1a62p.mp3"
+ },
+ {
+  "role": "sua",
+  "key": "look! i made a tall tower. it's taller than me!",
+  "text": "Look! I made a tall tower. It's taller than me!",
+  "file": "sua-1ohjdqe.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "be careful, sua, because a tall tower can fall.",
+  "text": "Be careful, Sua, because a tall tower can fall.",
+  "file": "dad-1wj1baq.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "oh no! crash! the tower fell on my foot. ouch!",
+  "text": "Oh no! Crash! The tower fell on my foot. Ouch!",
+  "file": "dad-1m7bg7z.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "poor dad! let's build it again, and this time we go slowly.",
+  "text": "Poor Dad! Let's build it again, and this time we go slowly.",
+  "file": "dad-fno1lo.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "good idea. big bricks first, then small bricks, then the roof.",
+  "text": "Good idea. Big bricks first, then small bricks, then the roof.",
+  "file": "dad-1vhck8s.mp3"
+ },
+ {
+  "role": "dad",
+  "key": "we finished our house! dad, sua and i can live in it!",
+  "text": "We finished our house! Dad, Sua and I can live in it!",
+  "file": "dad-10vo7vq.mp3"
+ }
+]

@@ -31,7 +31,7 @@ import { createExamController } from './exam.js?v=kids-levels-20261130-r1';
 import { createKidProfile } from './kid-profile.js?v=three-pigs-stickers-20261205-r1';
 import { createMomLessons } from './mom-lessons.js?v=mom-voice-20261205-r1';
 import { createFamilyPhotos } from './family-photos.js?v=family-stickers-20261205-r4';
-import { createFamilyTalk } from './family-talk.js?v=family-voice-20261205-r1';
+import { createFamilyTalk } from './family-talk.js?v=family-clips-20261205-r1';
 
 const $=s=>document.querySelector(s);
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

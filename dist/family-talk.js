@@ -1,6 +1,15 @@
 import { FAMILY_TALK_LEVELS, FAMILY_TALK_SCENARIOS } from './mom-family-talk-data.js?v=family-talk-funny-dad-20261205-r1';
 import { speakAs, stopVoice } from './family-voice.js?v=family-voice-20261205-r1';
 
+// Each line is pre-recorded in the speaker's own voice (tools/make_family_voice.py); familyKey()
+// must match tools/family_voice_collect.mjs. A line without a file uses the device voice.
+const CLIP_DIR = 'assets/family-voice/';
+const familyKey = text => String(text || '')
+  .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '')
+  .replace(/[“”"]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+let familyClips = null;
+const loadFamilyClips = () => (familyClips ||= fetch(`${CLIP_DIR}manifest.json?v=family-clips-20261205-r1`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+
 const PEOPLE = { dad: 'Ba Thắng', mom: 'Mẹ Hiền', bong: 'Bông', sua: 'Sữa', thinh: 'Thịnh' };
 const PERSON_EMOJI = { dad: '👨🏻', mom: '👩🏻', bong: '🌸', sua: '🧸', thinh: '🧒' };
 
@@ -17,23 +26,42 @@ export function createFamilyTalk({ state, save, toast, escapeHTML, familyPhotos 
   const scenarios = () => FAMILY_TALK_SCENARIOS.filter((item) => levelIndex(item.level) <= levelIndex(level));
   const personName = (id) => PEOPLE[id] || 'Bạn trong gia đình';
 
+  let clip = null, playSeq = 0;
   function stop() {
     recognition?.abort?.();
     recognition = null;
+    playSeq++;
+    try { clip?.pause(); } catch {}
+    clip = null;
     stopVoice();
   }
 
   // Each person speaks with their own voice: Ba = man, Mẹ = woman, Bông/Sữa = child.
   // When it is Bông's turn, Ba reads the model sentence.
   const ROLE = { dad: 'dad', mom: 'mom', bong: 'bong', sua: 'sua', thinh: 'sua' };
-  function voice(text, speaker = 'dad') {
+  function deviceVoice(text, role) {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
       toast('Thiết bị chưa bật giọng đọc. Bông có thể đọc theo câu trên màn hình nhé.');
       return;
     }
-    speakAs(text, { role: ROLE[speaker] || 'mom', lang: 'en' }).then((ok) => {
+    speakAs(text, { role, lang: 'en' }).then((ok) => {
       if (!ok) toast('Máy chưa phát được giọng đọc. Mẹ kiểm tra âm lượng hoặc bật giọng đọc tiếng Anh trong cài đặt nhé.');
     });
+  }
+  async function voice(text, speaker = 'dad') {
+    const role = ROLE[speaker] || 'mom';
+    try { clip?.pause(); } catch {}
+    clip = null;
+    stopVoice();
+    const seq = ++playSeq;
+    const clips = await loadFamilyClips();
+    if (seq !== playSeq) return;
+    const file = clips[role]?.[familyKey(text)];
+    if (!file) { deviceVoice(text, role); return; }
+    const a = new Audio(CLIP_DIR + file); clip = a;
+    const fallback = () => { if (clip === a && seq === playSeq) { clip = null; deviceVoice(text, role); } };
+    a.onerror = fallback;
+    a.play().catch(fallback);
   }
 
   function avatar(person) {
