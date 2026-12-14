@@ -1,12 +1,13 @@
-import {race} from './race.js?v=race2';
-import {openCloset} from './closet.js?v=islands1';
+import {decorateCity} from "./city-icons.js";
+import {race} from './race.js?v=arcade1';
+import {openCloset} from './closet.js?v=arcade1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
-import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=islands1';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=islands1';
+import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=arcade1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=arcade1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=islands1';
+import {startHop} from './skyhop.js?v=arcade1';
 function playHop(family=true){
   if(world.hop || lessons.busy) return;
   fairy().hide();
@@ -199,11 +200,13 @@ function cityFairy() {
   const hint = (voice) => { if (open()) return; const nu = nextUnit(); f.show('br').avoidBottom().say(nu ? `${callKid()}! Chạm “🚀 Đến ngay” để bay tới ngôi nhà có ngôi sao vàng nhé!` : `${callKid()}! Con giỏi quá! Chạm cửa phép ở quảng trường để sang Vương quốc hoặc Đảo truyện nhé!`, { target: nu ? $('#btn-go') : null, voice, hold: 9000 }); };
   const sync = () => { if (open()) f.hide(); else { f.show('br').avoidBottom(); f.idle(30000, () => hint(false)); } };
   if (panel) new MutationObserver(sync).observe(panel, { attributes: true, childList: true });
+  new MutationObserver(sync).observe($('#sky'), {attributeFilter:['hidden']});
   sync(); setTimeout(() => hint(true), 1200);
   addEventListener('resize', () => f.avoidBottom());
 }
 function interact(t) {
   if (!t || world.hop) return;
+  if(t.kind==='crew')return openCloset(world,look(),draft=>{Object.assign(state.look,draft);save();applyLook()},t.id);
   if(t.href==='wallhop') return playHop();
   if (t.kind === 'portal') { portalGo(t.href, { label: t.href.includes('princess') ? '✨ Vương quốc công chúa' : '✨ Đảo truyện tranh' }); return; }
   if (t.kind === 'house') { lessons.openHouse(t.house.unit); }
@@ -272,6 +275,7 @@ document.addEventListener('change', e => {
   const lv = level(); document.documentElement.style.setProperty('--accent', lv.accent);
   world.build(lv, data.byLevel[lv.id], state, look());
   if (localStorage.getItem('bong-city-quality') === 'low') world.setQuality('low');
+  decorateCity();
   bindControls(canvas);
   const onResize = () => world.resize(); window.addEventListener('resize', onResize); onResize();
   hud();

@@ -1,3 +1,4 @@
+import {followers,outfit} from './crew.js';
 // Thành phố Tiếng Anh — 3D world (Three.js r128, global THREE).
 /* global THREE */
 
@@ -242,7 +243,34 @@ export function makeAvatar(look, opt = {}) {
   const white=std(0xfff9ea), ink=std(0x272546), accent=std(SHIRTS[look.trim??3]);
   const part=(parent,shape,mat,...v)=>{const m=mesh(G[shape],mat,...v);parent.add(m);return m};
   const top=look.top??0;
-  if(top===1){ // zip hoodie
+  if(top===5||top===6){
+    for(const side of [-1,1]){
+      part(body,'wall',white,.39*side,1.95,0,.126,1.04,.68);
+      part(body,'wall',accent,.48*side,2.38,0,.27,.12,.69);
+    }
+    // Raised jersey numerals on both sides, visible from the chase camera.
+    for(const side of [-1,1]){
+      const digit=(x,y,a,b)=>part(body,'wall',top===5?ink:white,x*side,y,side*.35,a,b,.046);
+      if(top===5){
+        digit(-.19,1.98,.085,.54);
+        for(const d of [-1,1]){digit(.1+d*.112,1.98,.073,.54);digit(.1,1.98+d*.23,.24,.08)}
+      }else{digit(0,2.2,.4,.09);digit(.045,1.97,.09,.54).rotation.z=-side*.38}
+    }
+  }else if(top===7||top===8){
+    part(body,'wall',white,0,2.21,.317,.43,.56,.03);
+    for(const d of [-1,1]){
+      part(body,'wall',shirt,d*.25,2.12,.36,.22,.78,.08).rotation.z=-d*.37;
+      part(body,'wall',accent,d*.378,1.76,.36,.24,.05,.05);
+    }
+    if(top===7){
+      part(body,'wall',accent,0,2.13,.4,.14,.51,.08);
+      part(body,'wall',accent,0,2.39,.4,.18,.18,.07).rotation.z=.785;
+    }else{
+      for(let i=-3;i<=3;i++)part(body,'sphere',white,i*.085,2.2+i*i*.017,.43,.05,.05,.05);
+      part(body,'wall',accent,0,1.62,0,1.16,.13,.68);
+      part(body,'wall',std(0xffb849),0,1.62,.36,.19,.18,.06);
+    }
+  }else if(top===1){ // zip hoodie
     part(body,'sphere',shirt,0,2.42,-.31,.74,.39,.46);
     part(body,'wall',white,0,1.8,.32,.045,.91,.04);
     for(const s of [-1,1]){
@@ -535,7 +563,7 @@ export function createWorld(canvas) {
     if (W.group) { scene.remove(W.group); W.group.traverse(o => { if (o.geometry && !Object.values(GEO).includes(o.geometry)) o.geometry.dispose(); }); }
     W.level = lv; W.houses = []; W.citizens = []; W.familyFollowers = []; W.pickables = []; W.fx = []; W.targetId = null;
     const grp = new THREE.Group(); W.group = grp; scene.add(grp);
-    scene.background = null; grp.add(sky(lv.sky)); scene.fog = new THREE.Fog(lin(lv.fog), 90, 260);
+    scene.background = null; W.sky = sky(lv.sky); grp.add(W.sky); scene.fog = new THREE.Fog(lin(lv.fog), 90, 260);
     scene.environment = null; void env;
     const night = lv.id === 'flyers';
     hemi.intensity = night ? 0.55 : 0.6; sun.intensity = night ? 1.1 : 1.7; sun.color.set(night ? 0xffc9a8 : 0xfff1d8); renderer.toneMappingExposure = night ? 1.05 : 1.0;
@@ -585,10 +613,24 @@ export function createWorld(canvas) {
     // player
     W.setPlayer(profileLook);
     W.ply = { x: 0, z: 19, ry: 0, vy: 0, y: 0 }; W.cam.yaw = 0;
-    [['mom','Mẹ Hiền'],['dad','Ba Thắng'],['sua','Sữa']].forEach(([person, name], i) => {
-      const sprite = familyStickerSprite(person, name, i); sprite.position.set((i - 1) * 2.3, 2.5, 25 + Math.abs(i - 1) * 1.2); grp.add(sprite); W.familyFollowers.push(sprite);
-    });
+    W.refreshCrew();
     W.refreshStars(state, false);
+  };
+  W.refreshCrew = function(){
+    for(const av of W.familyFollowers){
+      W.group.remove(av); W.pickables=W.pickables.filter(item=>item!==av);
+      av.userData.nameplate.material.map.dispose();releaseAvatar(av);
+    }
+    W.familyFollowers=followers().map(([id,name],i)=>{
+      const av=makeAvatar(outfit(id),{shadow:false});
+      av.scale.setScalar(id==='sua'?.73:i>=3?.86:1);
+      const tag=labelSprite([name],{size:.78,border:'#e2baff'});tag.position.y=4.65;
+      av.add(tag);av.userData.nameplate=tag;
+      av.traverse(o=>o.userData.npc={kind:'crew',id});
+      av.position.set(W.ply.x+(i%3-1)*3,0,W.ply.z-4);
+      av.visible=!W.hop;
+      W.group.add(av);W.pickables.push(av);return av;
+    });
   };
   W.setPlayer = function (look) {
     if (W.player) { W.group.remove(W.player); releaseAvatar(W.player); }
@@ -619,7 +661,7 @@ export function createWorld(canvas) {
   W.pick = function (cx, cy) {
     const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(W.pickables, true)[0]; if (!hit) return null;
-    const u = hit.object.userData; if (u.portal) return { kind: 'portal', href: u.portal }; if (u.house) return { kind: 'house', house: u.house }; if (u.npc?.kind === 'owl') return { kind: 'owl' }; if (u.npc?.kind === 'citizen') return { kind: 'citizen', c: u.npc.c }; return null;
+    const u = hit.object.userData; if(u.npc?.kind==='crew')return u.npc; if (u.portal) return { kind: 'portal', href: u.portal }; if (u.house) return { kind: 'house', house: u.house }; if (u.npc?.kind === 'owl') return { kind: 'owl' }; if (u.npc?.kind === 'citizen') return { kind: 'citizen', c: u.npc.c }; return null;
   };
   W.cheer = function () { burst(W.ply.x, 3.5, W.ply.z); W.player.userData.cheer = 1.2; };
   W.setQuality = function (q) { W.quality = q; renderer.setPixelRatio(q === 'low' ? 1 : Math.min(window.devicePixelRatio, 1.75)); renderer.shadowMap.enabled = q !== 'low'; sun.castShadow = q !== 'low'; scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); };
@@ -656,16 +698,20 @@ export function createWorld(canvas) {
     W.player.position.set(W.ply.x, W.ply.y, W.ply.z); W.player.rotation.y = W.ply.ry;
     animateAvatar(W.player, t, moving);
     W.familyFollowers.forEach((sticker, i) => {
-      const side = i - 1, back = 8 + (i === 1 ? 1.2 : 0), yaw = W.ply.ry;
+      const side = [0.55,1,-1,-.55,1.12,-1.12][i], back = [5.2,2,2,5.2,6,6][i], yaw = W.ply.ry;
       const tx = W.ply.x - Math.sin(yaw) * back + Math.cos(yaw) * side * 2.7;
       const tz = W.ply.z - Math.cos(yaw) * back - Math.sin(yaw) * side * 2.7;
       sticker.position.x += (tx - sticker.position.x) * Math.min(1, dt * 4.2);
       sticker.position.z += (tz - sticker.position.z) * Math.min(1, dt * 4.2);
-      sticker.position.y += ((moving ? 2.55 : 2.35) + Math.sin(t * (moving ? 8 : 3) + i * 2.1) * 0.12 - sticker.position.y) * Math.min(1, dt * 8);
+      sticker.rotation.y=Math.atan2(tx-sticker.position.x,tz-sticker.position.z);
+      const walking=Math.hypot(tx-sticker.position.x,tz-sticker.position.z)>.12;
+      if(!walking)sticker.rotation.y=yaw;
+      animateAvatar(sticker,t,walking);
     });
     if (W.player.userData.cheer > 0) { W.player.userData.cheer -= dt; W.player.userData.armL.rotation.x = W.player.userData.armR.rotation.x = Math.PI * 0.9; W.player.userData.armL.rotation.z = -0.3; W.player.userData.armR.rotation.z = 0.3; }
     // camera
-    const c = W.cam, cx = W.ply.x - Math.sin(c.yaw) * c.dist * Math.cos(c.pitch), cz = W.ply.z - Math.cos(c.yaw) * c.dist * Math.cos(c.pitch), cy = W.ply.y + 2.5 + c.dist * Math.sin(c.pitch);
+    const c = W.cam, viewDist = c.dist * Math.max(1, Math.min(2, .9 / camera.aspect));
+    const cx = W.ply.x - Math.sin(c.yaw) * viewDist * Math.cos(c.pitch), cz = W.ply.z - Math.cos(c.yaw) * viewDist * Math.cos(c.pitch), cy = W.ply.y + 2.5 + viewDist * Math.sin(c.pitch);
     camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 8)); camera.lookAt(W.ply.x, W.ply.y + 2.6, W.ply.z);
     sun.position.set(W.ply.x + 30, 60, W.ply.z + 22); sun.target.position.set(W.ply.x, 0, W.ply.z);
     // fountain drops

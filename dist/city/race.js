@@ -1,4 +1,7 @@
-import {makeAvatar,animateAvatar,releaseAvatar,labelSprite,familyStickerSprite} from './city-world.js?v=race2';
+import {checkpoint} from './checkpoint.js';
+import {outfit,followers} from './crew.js';
+import {islandStage,driveControls} from './race-islands.js';
+import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=arcade1';
 
 // J hurdle, D duck, W wall, L/R/C lane, K spelling, P colour.
 const courses=[
@@ -13,7 +16,7 @@ const store='bong-family-race-v1';
 const lane=i=>(1-i)*4;
 export function race(w,{sayEn,stopSound,chime,toast}){
  const root=document.querySelector('#sky'),saved={...w.ply},track=new THREE.Group();
- const hidden=[w.arrow,w.beacon,...w.familyFollowers].filter(o=>o.visible);
+ const hidden=w.group.children.filter(o=>o.visible&&o!==w.player&&o!==w.sky);
  hidden.forEach(o=>o.visible=false);
  track.position.set(0,24,-75);w.group.add(track);
  const shapes=[new THREE.BoxGeometry(),new THREE.SphereGeometry(1,12,8),new THREE.CylinderGeometry(1,1,1,12)];
@@ -27,31 +30,47 @@ export function race(w,{sayEn,stopSound,chime,toast}){
    if(!signs.has(text))signs.set(text,labelSprite([text],{size:1.65}));
    const obj=signs.get(text).clone();obj.position.set(x,y,z);track.add(obj);
  }
- const team=[['Sữa','sua',8,1],['Ba','dad',-8,5],['Mẹ','mom',-11,0]].map(([name,id,x,shirt],i)=>{
-   const av=makeAvatar({gender:i===2?'girl':'boy',shirt,style:i===2?4:2,top:i===1?2:1,extra:i===2?1:0,hat:i===0?'hat_cap':'none'});
-   av.scale.setScalar(i===0 ? .78 : 1);
-   const sticker=familyStickerSprite(id,name,[2,1,0][i]);sticker.position.y=5.8;av.add(sticker);
-   return {name,id,x,av,sticker};
- });
+ let rescued=0,team=[],stages=[],queued='',arc=null,assist=true;
+ function clearTeam(){
+   for(const r of team){track.remove(r.av);r.tag.material.map.dispose();releaseAvatar(r.av)}
+ }
+ function refreshCrew(){
+   clearTeam();
+   team=followers().map(([id,name],i)=>{
+     const av=makeAvatar(outfit(id),{shadow:false});
+     av.scale.setScalar(id==='sua' ? .78 : i>=3 ? .87 : 1);
+     const tag=labelSprite([name],{size:.91});tag.position.y=4.65;av.add(tag);
+     return {id,name,av,tag,x:[8,-8,-11,8,-8,-11][i]};
+   });
+   load(level??Math.min(records.length,courses.length-1));
+ }
  let records=[];
  try{const a=JSON.parse(localStorage.getItem(store));if(Array.isArray(a))records=a.slice(0,courses.length).filter(r=>r&&r.time>0&&[1,2,3].includes(r.stars))}catch{}
  let coins,earned,level,phase,obstacles,finish,speed,time,passed,errors,combo,boost,position,target,height,vy,duck,second,hold,lastRank,rank,help,notice;
  const $=s=>root.querySelector(s);
  document.body.classList.add('hopping','racing');root.hidden=false;
  function load(i){
-   stopSound();track.clear();level=i;phase='ready';
-   const [title,layout,word]=courses[i],zone=Math.floor(i/3);
-   speed=7+i*.32;finish=layout.length*20+18;
+   stopSound();track.clear();level=i;phase='ready';queued='';arc=null;stages=[];rescued=0;
+   const [title,path,word]=courses[i],zone=Math.floor(i/3);
+   const layout=path+(i===0?'JJW':i<3?'JLWJ':'JWDCW');
+   speed=6.7+i*.28;finish=layout.length*20+18;
    time=passed=errors=combo=boost=position=height=vy=duck=hold=0;second=false;target=1;rank=1;lastRank='';
    Object.assign(w.ply,{x:0,z:-75,y:24,vy:0});
    team.forEach((r,n)=>{
-     Object.assign(r,{z:0,time:null,pace:speed*(.77+((n+i)%3)*.075+Math.random()*.07),wait:0,step:0});
+     Object.assign(r,{z:n>=3?-5:0,time:null,pace:speed*(.77+((n+i)%3)*.075+Math.random()*.07),wait:0,step:0});
      track.add(r.av);
    });
    const base=[0x146d78,0x433188,0x305aa9,0x733896][zone];
+   for(let z=14,n=0;z<finish+60;z+=21,n++){
+     const x=(n%2?1:-1)*(23+n%4*5),y=-6+(n%5)*3;
+     block(x,y,z,7,2,4,0xfff8fe,1);
+     block(x+1,y+1,z,3.5,3,3,0xfff8fe,1);
+   }
    block(-1.5,-.85,finish/2,24,1.5,finish+20,base);
    for(const x of [-13,-9.5,-6,-2,2,6,10])block(x,0,finish/2,.13,.08,finish+20,0xfff6da);
+   for(let z=30,n=0;z<finish;z+=60,n++)stages.push(islandStage(track,block,sign,z,n+i));
    for(let z=-4;z<=finish;z+=10){
+     if(stages.some(s=>Math.abs(s.z-z)<9))continue;
      for(const s of [-1,1]){
        const x=s>0?13:-16,c=colors[(z+4)/10%3];
        if(zone===0){
@@ -85,10 +104,16 @@ export function race(w,{sayEn,stopSound,chime,toast}){
        sign('★',lane(dest),2.6,z);
      }else{
        const high=kind==='W',low=kind==='D';
-       [en,vi]=high?['Double jump','Nhảy hai lần']:low?['Duck','Cúi xuống']:['Jump','Nhảy qua rào'];
+       [en,vi]=high?['Wall jump','Bấm nhảy một lần để leo tường']:low?['Duck','Cúi xuống']:['Jump','Nhảy qua rào'];
        block(-1.5,low?3.4:high?1.85:.75,z,23,low?2.6:high?3.7:1.5,1,low?0xb58aff:high?0x3997ff:0xff703a);
        block(-1.5,low?2.13:high?3.72:1.53,z,23,.14,1.08,0xffed84);
-       if(high)block(-1.5,1.9,z,23,.14,1.08,0x77fcfb);
+       if(high){
+         block(-1.5,1.9,z,23,.14,1.08,0x77fcfb);
+         for(let x=-12;x<10;x+=2){
+           block(x,3.93,z,.4,.45,.4,0x3997ff,2);
+           block(x,1.8,z-.55,.08,3.6,.1,0x1463ce);
+         }
+       }
        block(0,.04,z-4.5,12,.07,3,0xffdc55);
      }
      return {kind,dest,z,en,vi};
@@ -96,33 +121,39 @@ export function race(w,{sayEn,stopSound,chime,toast}){
    earned=0;
    coins=obstacles.map((o,j)=>{
      const x=lane((j+i)%3),z=o.z-10;
+     const pet=stages.find(s=>s.z===z);
+     if(pet)sign('♥ '+pet.name,x,3.3,z);
      const gem=block(x,1.75,z,.91,.24,.91,0xffbf10,2);
      gem.rotation.x=Math.PI/2;
-     return {gem,x,z};
+     return {gem,x,z,pet};
    });
    for(let n=0;n<12;n++)for(let j=0;j<2;j++)block(9-n*2,.05,finish+j*2,2,.1,2,(n+j)%2?0xffffff:0x241d48);
    sign('FINISH',0,5,finish);
    root.innerHTML=`<div class="racetop"><button id="back">‹ Thành phố</button><b>${i+1}/12 · ${title}</b><button id="pause">Tạm dừng</button></div>
      <div id="raceinfo" hidden><div id="places"></div><progress max="${finish}" value="0"></progress><div id="cue"></div></div>
-     <div id="drive" hidden><button data-move="arrowleft">◀</button><button data-move="arrowright">▶</button><button data-move="arrowdown">↓ Cúi</button><button data-move=" ">↑ Nhảy</button></div>
+     <div id="drive" hidden><button id="race-stick" aria-label="Kéo trái, giữa, phải để chọn làn, lên để nhảy, xuống để cúi"><i></i><span>◀　　▶</span></button><button data-move="arrowdown">↓<small>Cúi</small></button><button data-move=" ">↑<small>Nhảy</small></button></div>
      <section class="racecard"><b>ĐẢO CỦA BÔNG · ★ ${records.reduce((s,r)=>s+r.stars,0)}/36</b>
      <h2>${worlds[zone]} · ${title}</h2>
      <div class="routemap">${courses.map(([label],n)=>`<button data-level="${n}" title="${label}" ${n>records.length?'disabled':''} aria-pressed="${n===i}">${n+1}${records[n]?'★'.repeat(records[n].stars):n>records.length?' 🔒':''}</button>`).join('')}</div>
-     <div class="familyline">${team.map(r=>`<span><img src="../assets/family-stickers/${r.id}.webp" alt="">${r.name}</span>`).join('')}</div>
-     <p>Đua với Sữa, Ba và Mẹ qua ${layout.length} cửa. ${layout.includes('K')?'Ghép từ '+word+'. ':''}Về đích để mở vòng mới.</p>
-     <p>Nhặt đồng vàng để tăng tốc. Cứ 3 cửa liên tiếp không lỗi, Bông được tăng tốc thêm!</p>
-     <p>← → đổi làn · ↓ cúi · Space nhảy khi tới vạch vàng</p>
-     <button id="start">Đua ngay</button> <button data-act="closet">Phối đồ</button> <a href="?wallhop&island=slime">Chơi tự do</a></section>`;
+     <div class="familyline">${team.map(r=>`<span>${r.name}</span>`).join('')}</div>
+     <p class="route-intro">Cùng cả nhà qua ${layout.length} cửa. ${layout.includes('K')?'Ghép từ '+word+'. ':''}Về đích để mở vòng mới.</p>
+     <p class="route-how">Nhớ hình, tìm hình thiếu và đánh vần để mở đường đua. Kéo nút tròn để chọn làn.</p>
+     <label><input id="assist" type="checkbox" ${assist?'checked':''}> Chờ con trước chướng ngại vật</label>
+     <div class="race-actions"><button id="start">Thử trí nhớ →</button><button data-act="closet">Bạn &amp; tủ đồ</button></div>
+     <div class="practice-links">Tập nhảy <a href="?wallhop&island=slime">Slime</a> <a href="?wallhop&island=keys">Phím chữ</a> <a href="?wallhop&island=bricks">Gạch màu</a></div></section>`;
    $('#back').onclick=exit;$('#pause').hidden=true;
    root.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>load(+b.dataset.level));
-   $('#start').onclick=begin;
-   root.querySelectorAll('[data-move]').forEach(b=>{
-     b.onpointerdown=e=>{e.preventDefault();key(b.dataset.move)};
-     b.onclick=e=>{if(!e.detail)key(b.dataset.move)};
-   });
+   $('#assist').onchange=e=>assist=e.target.checked;
+   $('#start').onclick=()=>{
+     phase='test';
+     const card=$('.racecard');card.scrollTop=0;
+     checkpoint(card,level,word,sayEn,chime,()=>{stopSound();begin()},()=>load(level));
+   };
+   driveControls(root,key);
    $('#pause').onclick=pause;
  }
  function begin(){
+   if(phase!=='test')return;
    $('.racecard').remove();$('#raceinfo').hidden=false;$('#drive').hidden=false;$('#pause').hidden=false;
    phase='count';time=-3;help=$('#cue');notice='';
  }
@@ -131,13 +162,17 @@ export function race(w,{sayEn,stopSound,chime,toast}){
    else if(phase==='paused'){phase='play';notice='';$('#pause').textContent='Tạm dừng'}
  }
  function key(k){
-   if(phase!=='play'||hold)return false;
-   if(['arrowleft','a'].includes(k))target=Math.max(0,target-1);
+   if(phase!=='play')return false;
+   const o=obstacles[passed];
+   if(['leftLane','middleLane','rightLane'].includes(k))target=['leftLane','middleLane','rightLane'].indexOf(k);
+   else if(['arrowleft','a'].includes(k))target=Math.max(0,target-1);
    else if(['arrowright','d'].includes(k))target=Math.min(2,target+1);
-   else if(['arrowdown','s'].includes(k)&&height===0)duck=1.1;
-   else if([' ','arrowup','w'].includes(k)){
-     if(height===0){vy=14;duck=0;second=false}
-     else if(!second&&height>1){vy=12;second=true}
+   else if(['arrowdown','s'].includes(k)){
+     if(o?.kind==='D')queued='duck';
+     else if(!height)duck=.8;
+   }else if([' ','arrowup','w'].includes(k)){
+     if(o&&['J','W'].includes(o.kind))queued='jump';
+     else if(!arc&&!height){vy=13;duck=0}
    }else return false;
    return true;
  }
@@ -148,12 +183,12 @@ export function race(w,{sayEn,stopSound,chime,toast}){
    let warning='';
    try{localStorage.setItem(store,JSON.stringify(records))}catch{warning='Máy chưa lưu được thành tích.'}
    $('#raceinfo').hidden=$('#drive').hidden=$('#pause').hidden=true;
-   root.insertAdjacentHTML('beforeend',`<section class="racecard"><b>HẠNG ${rank}/4 · ${time.toFixed(1)} giây · 🪙 ${earned}/${coins.length}</b><h2>${'⭐'.repeat(stars)} · ${courses[level][0]}</h2>
+   root.insertAdjacentHTML('beforeend',`<section class="racecard"><b>HẠNG ${rank}/${team.length+1} · ${time.toFixed(1)} giây · 🪙 ${earned}/${coins.length} · ♥ ${rescued}/${stages.length}</b><h2>${'⭐'.repeat(stars)} · ${courses[level][0]}</h2>
      <p>${passed} cửa · ${errors} lần thử lại · Kỷ lục ${records[level].time.toFixed(1)} giây</p>
      <p>★ Về đích · ★ Về nhất · ★ Không mắc lỗi</p>
      <p>${level===11?'Bông đã chinh phục cả 12 vòng!':'Đã mở '+courses[level+1][0]} ${warning}</p>
      <button id="again">Đua lại</button> <button id="next">${level===11?'Bản đồ':'Vòng tiếp theo'} →</button></section>`);
-   $('#again').onclick=()=>{load(level);begin()};
+   $('#again').onclick=()=>load(level);
    $('#next').onclick=()=>load((level+1)%courses.length);
    sayEn(rank===1?'You won! Great race!':'You did it! High five!');
  }
@@ -163,9 +198,26 @@ export function race(w,{sayEn,stopSound,chime,toast}){
      if(time>=0){phase='play';time=0}
    }
    const run=phase==='play';
-   if(run)time+=dt;
+   const obstacle=obstacles[passed];
+   const waiting=assist&&run&&obstacle&&!hold&&obstacle.z-position<=5 &&
+     (obstacle.dest>=0 ? target!==obstacle.dest :
+      obstacle.kind==='D' ? !duck&&queued!=='duck' : !arc&&queued!=='jump');
+   if(run&&!waiting)time+=dt;
+   stages.forEach(s=>{
+     const delta=position-s.z;
+     s.animal.visible=Math.abs(delta)<55;
+     if(!s.animal.visible)return;
+     s.update(t);
+     if(s.joined&&delta<32){
+       const a=s.animal;
+       a.scale.setScalar(.52);
+       a.position.set(w.ply.x+1.8,height+a.position.y,position-1.3);
+       a.rotation.y=Math.PI;
+     }
+   });
+
    for(const r of team){
-     if(run&&!r.time){
+     if(run&&!waiting&&!r.time){
        if(r.wait>0)r.wait-=dt;
        else r.z+=dt*r.pace*(1+.065*Math.sin(time+r.x));
        if(r.z>=finish){r.time=time;r.z=finish}
@@ -176,7 +228,7 @@ export function race(w,{sayEn,stopSound,chime,toast}){
      const lift=near?.kind==='W'?arch*4.6:near?.kind==='J'?arch*2.7:0;
      r.av.position.set(r.x,lift,r.z);
      r.av.scale.y=r.av.scale.x*(near?.kind==='D' ? .43 : 1);
-     animateAvatar(r.av,t,run&&!r.time&&r.wait<=0);
+     animateAvatar(r.av,t,run&&!waiting&&!r.time&&r.wait<=0);
    }
    if(run){
      const next=obstacles[passed];
@@ -185,7 +237,12 @@ export function race(w,{sayEn,stopSound,chime,toast}){
        coin.gem.rotation.y=t*3;
        coin.gem.position.y=1.75+.28*Math.sin(t*4);
        if(!hold&&Math.abs(position-coin.z)<.8&&Math.abs(w.ply.x-coin.x)<1.7&&height<2){
-         coin.gem.visible=false;earned++;boost=Math.max(boost,.95);
+         coin.gem.visible=false;earned++;
+         if(coin.pet){
+           rescued++;coin.pet.joined=true;chime();
+           toast('♥ '+coin.pet.name+' chạy cùng Bông!');
+         }
+         boost=Math.max(boost,.95);
        }
      }
      if(hold>0){hold=Math.max(0,hold-dt);if(!hold)notice=''}
@@ -193,16 +250,30 @@ export function race(w,{sayEn,stopSound,chime,toast}){
        duck=Math.max(0,duck-dt);boost=Math.max(0,boost-dt);
        w.ply.x+=Math.max(-dt*19,Math.min(dt*19,lane(target)-w.ply.x));
        vy-=28*dt;height=Math.max(0,height+vy*dt);if(!height)vy=0;
-       position=Math.min(finish,position+speed*dt*(boost?1.18:1));
+       const velocity=speed*(boost?1.18:1);
+       if(!waiting)position=Math.min(finish,position+velocity*dt);
+       if(next&&next.z-position<=5.8){
+         if(queued==='jump'&&!arc){arc={z:next.z,rise:Math.max(.1,next.z-position+velocity*dt),high:next.kind==='W'};duck=0}
+         if(queued==='duck')duck=1.4;
+       }
+       if(arc){
+         const distance=position-arc.z;
+         const u=Math.max(0,1-(distance/(distance<0?arc.rise:6.4))**2);
+         height=arc.high ? 4.95*u*(1-.21*Math.exp(-((distance+3)**2))) : 3*u;
+         vy=0;
+         if(distance>6.4)arc=null;
+       }
        if(next){
          const d=next.z-position;
          if(notice!==next.en){notice=next.en;sayEn(next.en)}
-         help.textContent=next.en+' · '+next.vi+' · '+Math.max(0,Math.ceil(d))+' m';
+         help.textContent=(waiting?'Đến lượt con! ':queued?'✓ Đã nhận · ':'')+next.vi+(waiting&&['P','K'].includes(next.kind)?' · '+['trái','giữa','phải'][next.dest]:'')+' · '+Math.max(0,Math.ceil(d))+' m';
+         $('#drive').dataset.action=next.dest>=0?'steer':next.kind==='D'?'duck':'jump';
          help.classList.toggle('now',d<=5.5);
          if(d<=0){
+           queued='';
            const ok=next.dest>=0?Math.abs(w.ply.x-lane(next.dest))<1.95:next.kind==='D'?duck>0:height>=(next.kind==='W'?3.7:1.5);
            if(!ok){
-             hold=1.05;errors++;position=next.z-13;combo=boost=height=vy=duck=0;
+             hold=.6;arc=null;errors++;position=next.z-13;combo=boost=height=vy=duck=0;
              help.textContent='Thử lại · '+next.vi;help.classList.remove('now');
            }else{
              passed++;combo++;notice='';chime();
@@ -222,11 +293,11 @@ export function race(w,{sayEn,stopSound,chime,toast}){
    p.z=position-75;p.y=24+height;
    av.position.set(p.x,p.y,p.z);av.rotation.y=phase==='done'?Math.PI:0;
    av.scale.y=duck ? .42 : 1;
-   animateAvatar(av,t,run&&!hold&&!height);
+   animateAvatar(av,t,run&&!waiting&&!hold&&!height);
    if(height)for(const arm of [av.userData.armL,av.userData.armR])arm.rotation.set(-1.65,0,0);
-   const dist=Math.max(13,11/camera.aspect);
-   camera.position.set(p.x*.42,24+dist*.61,p.z-dist);
-   camera.lookAt(p.x*.3,25,p.z+6);
+   const portrait=camera.aspect<1,dist=Math.max(13,19.5/camera.aspect);
+   camera.position.set(portrait?-1.5:p.x*.42,24+dist*.61,p.z-dist);
+   camera.lookAt(portrait?-1.5:p.x*.3,25,p.z+6);
  }
  function blur(){if(phase==='play')pause()}
  function exit(){
@@ -234,11 +305,11 @@ export function race(w,{sayEn,stopSound,chime,toast}){
    Object.assign(w.ply,saved);hidden.forEach(o=>o.visible=true);
    w.group.remove(track);shapes.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());
    signs.forEach(s=>{s.material.map.dispose();s.material.dispose()});
-   team.forEach(r=>{r.sticker.material.map.dispose();releaseAvatar(r.av)});
+   clearTeam();w.refreshCrew();
    root.replaceChildren();root.hidden=true;document.body.classList.remove('hopping','racing');
    history.replaceState(null,'',location.pathname);
  }
  window.addEventListener('blur',blur);
- load(Math.min(records.length,courses.length-1));
- return {update,key,jump:()=>key(' '),exit};
+ refreshCrew();
+ return {refreshCrew,update,key,jump:()=>key(' '),exit};
 }

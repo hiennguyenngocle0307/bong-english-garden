@@ -1,7 +1,8 @@
-import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=islands1';
+import {crew,friend,outfit,dress} from './crew.js';
+import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=arcade1';
 
 const groups={
- top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám'],
+ top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai'],
  shirt:['Màu áo',...SHIRTS],
  trim:['Viền áo và váy',...SHIRTS],
  bottom:['Quần và váy','Theo hồ sơ','Váy xòe','Jeans rộng','Quần đen','Váy xếp ly'],
@@ -15,6 +16,12 @@ const groups={
  pose:['Khi đứng yên','Thả lỏng','Vẫy tay','Ăn mừng','Nhảy múa']
 };
 const sets=[
+ ['Đội trưởng 10',{top:5,shirt:1,trim:11,bottom:3,kicks:5,style:2,extra:0,pose:2}],
+ ['Tiền đạo 7',{top:6,shirt:7,trim:3,bottom:2,kicks:4,style:2,extra:0,pose:2}],
+ ['Đại sứ',{top:7,shirt:12,trim:7,bottom:3,kicks:2,extra:1,pose:1}],
+ ['Kiến trúc sư',{top:7,shirt:13,trim:3,bottom:2,kicks:3,extra:0,pose:0}],
+ ['Giám đốc',{top:8,shirt:12,trim:9,bottom:4,kicks:2,extra:1,style:3,pose:1}],
+ ['Dạ hội',{top:8,shirt:0,trim:8,bottom:4,kicks:1,extra:0,style:1,pose:3}],
  ['Nơ anh đào',{top:3,shirt:8,trim:0,bottom:4,kicks:5,extra:0,headwear:1,bag:2,style:3,hair:8,face:1,pose:1}],
  ['Trường sao',{top:4,shirt:12,trim:9,bottom:4,kicks:5,extra:1,headwear:3,bag:1,style:4,hair:11,face:0,pose:0}],
  ['Mèo bạc hà',{top:1,shirt:10,trim:9,bottom:2,kicks:3,extra:2,headwear:2,bag:0,style:4,hair:10,face:2,pose:3}],
@@ -23,14 +30,15 @@ const sets=[
  ['Dã ngoại',{top:2,shirt:6,trim:3,bottom:2,kicks:4,extra:0,bag:1,style:0,hair:0,face:0,pose:2}]
 ];
 
-export function openCloset(world,look,commit){
- const draft={...look}, dialog=document.createElement('dialog');
+export function openCloset(world,look,commit,person="bong"){
+ let draft=person==="bong"?{...look}:outfit(person); const dialog=document.createElement('dialog');
  if(draft.extra===3){draft.extra=0;draft.bag=1}
  dialog.className='closet';
  dialog.setAttribute('aria-label','Phòng thử đồ 3D');
  dialog.innerHTML=`<header><strong>Phối đồ 3D</strong><button id="discard">Hủy</button><button id="dress">Mặc bộ này ✓</button></header>
+ <nav class="choose-crew">${[['bong','Bông'],...crew].map(([id,name])=>`<button data-person="${id}">${name}</button>`).join('')}</nav>
  <main><aside><canvas width="560" height="560" aria-label="Nhân vật đang mặc thử"></canvas>
- <input type="range" min="-180" max="180" value="0" aria-label="Xoay nhân vật"><small>Kéo để xoay nhân vật</small></aside>
+ <input type="range" min="-180" max="180" value="0" aria-label="Xoay nhân vật"><small>Kéo để xoay · Bạn trong trò chơi</small></aside>
  <section><button id="mix">✦ Phối ngẫu nhiên</button> <b>Thử một bộ</b><div>${sets.map(([name],i)=>`<button data-set="${i}">${name}</button>`).join('')}</div>
  ${Object.entries(groups).map(([key,[title,...choices]])=>`<b>${title}</b><div>${choices.map((name,i)=>`<button data-slot="${key}" data-index="${i}" ${typeof name==='number'?`class="pigment" style="background:#${name.toString(16).padStart(6,'0')}" aria-label="${title} ${i+1}"`:' '}>${typeof name==='number'?'':name}</button>`).join('')}</div>`).join('')}</section></main>`;
  const storage='bong-city-favourites-v1';
@@ -58,6 +66,9 @@ export function openCloset(world,look,commit){
  let model;
  function refresh(){
    if(model){scene.remove(model);releaseAvatar(model)}
+   dialog.querySelectorAll('[data-person]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.person===person));
+   const joining=crew.slice(3).some(([id])=>id===person)&&!friend(person);
+   dialog.querySelector('#dress').textContent=joining?'Kết bạn + mặc đồ':'Mặc bộ này ✓';
    model=makeAvatar(draft);scene.add(model);
    for(const btn of dialog.querySelectorAll('[data-slot]')){
      btn.setAttribute('aria-pressed',draft[btn.dataset.slot]===Number(btn.dataset.index));
@@ -65,7 +76,19 @@ export function openCloset(world,look,commit){
  }
  dialog.onclick=e=>{
    const btn=e.target.closest('button');if(!btn)return;
-   if(btn.id==='dress'){commit(draft);dialog.close();return}
+   if(btn.dataset.person){
+     person=btn.dataset.person;draft=person==='bong'?{...look}:outfit(person);
+     slider.value=0;refresh();return;
+   }
+   if(btn.id==='dress'){
+     if(person==='bong')commit(draft);
+     else{
+       const ok=dress(person,draft);
+       if(world.hop)world.hop.refreshCrew?.();else world.refreshCrew();
+       if(!ok){btn.textContent='Chỉ lưu tạm';return}
+     }
+     dialog.close();return;
+   }
    if(btn.id==='discard'){dialog.close();return}
    const {slot,index,set}=btn.dataset;
    if(btn.id==='keep'||btn.dataset.remove!==undefined){

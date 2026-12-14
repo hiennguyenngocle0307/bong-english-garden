@@ -1,6 +1,6 @@
-import {islands} from './islands.js?v=islands1';
-import {school} from './seam-school.js?v=islands1';
-import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=islands1';
+import {islands} from './islands.js?v=arcade1';
+import {school} from './seam-school.js?v=arcade1';
+import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=arcade1';
 
 // Each stop has a second encounter for another trip around town.
 const stops = [
@@ -29,6 +29,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
  try{cleared=garden().world?.adventure?.wallHop?.cleared||0}catch{}
  if(!Number.isInteger(cleared)||cleared<0||cleared>5)cleared=0;
  let level=cleared>=5?0:cleared, alternate=cleared===5, running=true, talking=false;
+ let buffered=false;
  let pads, checkpoint, grounded, cling, boosting, goal, friend, question, hint, cameraY;
  const group=new THREE.Group();
  w.group.add(group);
@@ -57,7 +58,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
  function reset(){
    const pad=pads[checkpoint];
    Object.assign(p,{x:pad.x,y:pad.y,z:pad.z,vy:0,ry:0});
-   cameraY=p.y; grounded=true;cling=false;boosting=false;
+   buffered=false;cameraY=p.y; grounded=true;cling=false;boosting=false;
  }
  function build(){
    stopSound();talking=false;checkpoint=0;
@@ -99,7 +100,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    root.querySelector('#sky-back').onclick=exit;
    const auto=root.querySelector('#sky-auto');
    function mode(){auto.textContent=running?'Tự chạy ✓':'Tự chạy';auto.setAttribute('aria-pressed',running)}
-   auto.onclick=()=>{running=!running;mode();auto.blur()};mode();
+   auto.onclick=()=>{buffered=false;running=!running;mode();auto.blur()};mode();
    const btn=root.querySelector('#sky-jump');
    btn.onpointerdown=e=>{e.preventDefault();jump()};
    btn.onclick=e=>{if(!e.detail)jump()};
@@ -108,7 +109,9 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    if(training)return training.jump();
    if(talking||worlds.waiting)return;
    if(cling){p.vy=worlds.slime?20:17;cling=false;boosting=true}
-   else if(grounded){p.vy=11;grounded=false;boosting=false}
+   else if(grounded){
+     if(running&&p.z<pads[checkpoint].z+2.8){buffered=true;return}
+     buffered=false;p.vy=11;grounded=false;boosting=false}
  }
  function update(dt,t,camera){
    if(training)return training.update(dt,t,camera);
@@ -119,6 +122,8 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    const speed=running?1:Math.max(-1,Math.min(1,forward));
    const next=pads[checkpoint+1],here=pads[checkpoint];
    if(!talking && next){
+     if(running&&buffered&&grounded&&p.z>=here.z+2.8)jump();
+     if(running&&cling&&!worlds.waiting)jump();
      const edge=next.z-4.15;
      if(!worlds.waiting)p.x+=Math.max(-1,Math.min(1,side))*dt*7;
      if(running && !side && !grounded) p.x+=(next.x-p.x)*Math.min(1,dt*6);
@@ -148,7 +153,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
        }
        if(p.y<here.y-3){reset();toast('Thử lại từ bệ này nhé!')}
      }
-     const message=worlds.hint||(grounded&&running?'Bệ '+(checkpoint+1)+'/'+pads.length+' · Nhấn Nhảy hoặc Space':!aligned?'Lái sang '+(p.x>next.x?'phải →':'trái ←')+' để tới tường':cling?'Bám được rồi! Nhảy lần nữa ↑':!running?'Dùng cần hoặc WASD để chạy · Space để nhảy':grounded?'Nhảy sát mép bệ · Space hoặc ↑ Nhảy':'Hướng tới bệ tiếp theo');
+     const message=worlds.hint||(buffered&&running?'✓ Đã nhận · Sắp nhảy!':grounded&&running?'Bệ '+(checkpoint+1)+'/'+pads.length+' · Nhấn Nhảy hoặc Space':!aligned?'Lái sang '+(p.x>next.x?'phải →':'trái ←')+' để tới tường':cling?'Bám được rồi! Nhảy lần nữa ↑':!running?'Dùng cần hoặc WASD để chạy · Space để nhảy':grounded?'Nhảy sát mép bệ · Space hoặc ↑ Nhảy':'Hướng tới bệ tiếp theo');
      if(hint.textContent!==message)hint.textContent=message;
    }
    w.player.position.set(p.x,p.y,p.z);w.player.rotation.y=0;
@@ -221,7 +226,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
  }
  function exit(){
    stopSound();w.hop=null;w.keys={};Object.assign(p,before);
-   hidden.forEach(o=>o.visible=true);
+   hidden.forEach(o=>o.visible=true);w.refreshCrew();
    worlds.dispose();w.group.remove(group);cube.dispose();materials.forEach(m=>m.dispose());
    actors.forEach(actor=>actor.traverse(o=>{
      o.material?.map?.dispose();o.material?.dispose();
