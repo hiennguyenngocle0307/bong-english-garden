@@ -92,7 +92,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    friend=actors.get(level);friend.position.set(0,y,z+1);group.add(friend);
    reset();
    root.innerHTML=`<div class="sky-head"><button id="sky-back">‹ Thành phố</button><b>Wall Hop 3D · ${level+1}/5<br>${place}</b><button id="sky-auto">Tự chạy</button></div>
-    <button id="practice">⚡ Sân tập</button><button class="sky-style" data-act="closet">Phối đồ 3D</button><div id="sky-tip" role="status"></div><button id="sky-jump">↑ Nhảy</button>`;
+    <a class="to-race" href="?wallhop">🏁 Đua gia đình</a><button id="practice">⚡ Sân tập</button><button class="sky-style" data-act="closet">Phối đồ 3D</button><div id="sky-tip" role="status"></div><button id="sky-jump">↑ Nhảy</button>`;
    worlds.mount(build);
    root.querySelector('#practice').onclick=practice;
    hint=root.querySelector('#sky-tip');

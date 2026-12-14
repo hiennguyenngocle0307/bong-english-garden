@@ -1,3 +1,4 @@
+import {race} from './race.js?v=race2';
 import {openCloset} from './closet.js?v=islands1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
 import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=islands1';
@@ -6,10 +7,10 @@ import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
 import {startHop} from './skyhop.js?v=islands1';
-function playHop(){
+function playHop(family=true){
   if(world.hop || lessons.busy) return;
   fairy().hide();
-  world.hop=startHop(world,{sayEn,stopSound,toast,chime:()=>chime(true,state.sound)});
+  world.hop=(family?race:startHop)(world,{sayEn,stopSound,toast,chime:()=>chime(true,state.sound)});
 }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -279,7 +280,7 @@ document.addEventListener('change', e => {
   $('#loading').remove();
   const params = new URLSearchParams(location.search);
   if(params.has('wallhop')) {
-    playHop();
+    playHop(!['island','practice','closet'].some(key=>params.has(key)));
     if(params.has('closet'))document.querySelector('#sky .sky-style')?.click();
   }
   else if (params.get('guide') === '1') guide(0);

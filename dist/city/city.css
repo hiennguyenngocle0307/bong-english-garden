@@ -238,3 +238,40 @@ body:has(#hop-choice:not([hidden])) :is(.joy,#sky-jump,#sky-tip){display:none}
  #hop-choice{bottom:10px}
 }
 .closet #mix{background:#5846ac;color:white;margin-bottom:10px}
+
+.racing .joy{display:none}
+.to-race,.racetop,#raceinfo,#drive,.racecard{position:fixed;left:50%;transform:translateX(-50%);text-align:center}
+.to-race{top:12px;left:22%;background:#fff4cf;padding:8px 12px;border-radius:20px;text-decoration:none;font-weight:900}
+.racetop{top:8px;width:min(96%,920px);display:flex;align-items:center;justify-content:space-between;gap:5px;color:#251e52;font-weight:900}
+.racetop b,#raceinfo,.racecard{border-radius:22px;background:#fffcf6f7;padding:10px 16px;box-shadow:0 6px 16px #17234f33}
+#raceinfo{top:70px;max-width:96%;width:fit-content;font-weight:900;color:#272051}
+#raceinfo progress{display:block;height:10px;width:100%;margin:4px auto;accent-color:#18ab87}
+#cue{padding:4px;border-radius:10px;background:#d5f4ff}
+#cue.now{background:#ffdb52}
+#drive{bottom:max(14px,env(safe-area-inset-bottom));width:min(98%,700px)}
+#sky #drive button{touch-action:none;user-select:none;min-height:62px;font-size:1.2rem;width:22%;margin:1%;padding:6px}
+#sky #drive button:last-child,#sky #start,#sky #next{background:#ffcf49;color:#392142}
+.racecard{top:50%;transform:translate(-50%,-50%);width:min(94%,540px);padding:20px;max-height:76dvh;overflow:auto;color:#352651}
+.racecard h2{margin:6px 0}
+.racecard p{margin:10px 0;line-height:1.45}
+.routemap{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+#sky .routemap button{padding:9px 1px;font-size:.95rem}
+#sky .routemap button[aria-pressed=true]{background:#087965;outline:3px solid #ffc043}
+.racecard a{display:inline-block;padding:10px;font-weight:900}
+@media(max-width:680px){
+ .to-race{left:50%;top:auto;bottom:calc(7% + 108px);font-size:12px;padding:7px 4px}
+ #sky .racetop button,#sky #drive button{font-size:14px;padding:5px}
+ .racetop b,#raceinfo{font-size:13px;padding:7px}
+ .racecard{padding:14px;font-size:14px}
+}
+@media(max-height:510px){
+ .racecard{top:56%;max-height:78dvh}
+ #raceinfo{top:55px;font-size:12px;padding:4px}
+ #sky #drive button{min-height:42px}
+ .to-race{top:132px;left:10%;bottom:auto}
+}
+.familyline{display:flex;justify-content:center;gap:16px}
+.familyline span{display:flex;align-items:center;gap:4px;font-weight:900}
+.familyline img{height:52px;width:40px;object-fit:contain}
+#sky .racecard #start{font-size:1.15rem;font-weight:1000}
+@media(max-height:650px){.familyline{display:none}.racecard p{margin:5px 0}.routemap{margin:6px 0}}

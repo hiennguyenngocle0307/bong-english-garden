@@ -77,7 +77,7 @@ function emojiSprite(emoji, size = 2) {
   const tex = canvasTex(128, 128, (g) => { g.font = '96px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(emoji, 64, 72); });
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })); s.scale.set(size, size, 1); return s;
 }
-function familyStickerSprite(person, name, side) {
+export function familyStickerSprite(person, name, side) {
   const canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = 320;
   const ctx = canvas.getContext('2d');
   const drawBase = () => {
@@ -544,7 +544,7 @@ export function createWorld(canvas) {
     const road = mesh(new THREE.RingGeometry(ROAD - 3.2, ROAD + 3.2, 96), std(lv.path, { roughness: 0.9 }), 0, 0.03, 0, 1, 1, 1, false); road.rotation.x = -Math.PI / 2; grp.add(road);
     const plaza = mesh(new THREE.CircleGeometry(15, 64), std(0xe6d6bc, { roughness: 0.85 }), 0, 0.04, 0, 1, 1, 1, false); plaza.rotation.x = -Math.PI / 2; grp.add(plaza);
     W.portals = [];
-    const gate = portalArch('Wall Hop 3D','Nhảy trên phố','⚡',0x32c6cc);
+    const gate = portalArch('Wall Hop 3D','Đua cùng gia đình','⚡',0x32c6cc);
     gate.position.set(0,0,32);
     gate.rotation.y=Math.PI;
     gate.traverse(o=>{o.userData.portal='wallhop'});
