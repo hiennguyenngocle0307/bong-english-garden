@@ -61,7 +61,8 @@ export function sanitizeAdventure(raw={}){
   raw=raw&&typeof raw==='object'?raw:{};
   const missions={};
   for(const id of ids){const r=raw.missions?.[id];if(r&&Number.isSafeInteger(r.round)&&r.round>=0&&r.round<=100000&&Number.isSafeInteger(r.count)&&r.count>0)missions[id]={round:r.round,count:Math.min(r.count,r.round+1)}}
-  const a={missions,purchases:[],equipped:{...defaults},buddy:teamMembers.some(t=>t.id===raw.buddy)?raw.buddy:'luna',teamProfiles:{}};
+  const wallHop=raw.wallHop&&typeof raw.wallHop==='object'?raw.wallHop:{};
+  const a={missions,purchases:[],equipped:{...defaults},buddy:teamMembers.some(t=>t.id===raw.buddy)?raw.buddy:'luna',teamProfiles:{},wallHop:{cleared:Number.isInteger(wallHop.cleared)?Math.max(0,Math.min(5,wallHop.cleared)):0,stickers:Number.isInteger(wallHop.stickers)?Math.max(0,Math.min(5,wallHop.stickers)):0}};
   for(const id of Array.isArray(raw.purchases)?raw.purchases:[]){const g=worldGoods.find(g=>g.id===id),t=adventureTotals(a);if(g?.cost&&!a.purchases.includes(id)&&g.level<=t.level&&g.cost<=t.coins)a.purchases.push(id)}
   for(const slot of Object.keys(defaults)){const g=worldGoods.find(g=>g.id===raw.equipped?.[slot]&&g.slot===slot);if(g&&[...free,...a.purchases].includes(g.id))a.equipped[slot]=g.id}
   for(const member of teamMembers){
