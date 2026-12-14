@@ -1,9 +1,15 @@
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
 import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=family-followers-20261205-r2';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=skyhop-1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
+import {startHop} from './skyhop.js?v=skyhop-1';
+function playHop(){
+  if(world.hop || lessons.busy) return;
+  fairy().hide();
+  world.hop=startHop(world,{sayEn,stopSound,toast,chime:()=>chime(true,state.sound)});
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hex = n => '#' + n.toString(16).padStart(6, '0');
@@ -156,7 +162,8 @@ function bindControls(canvas) {
   window.addEventListener('keydown', e => {
     if (lessons.busy || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) { if (e.key === 'Escape' && lessons.busy) lessons.close(); return; }
     const k = e.key.toLowerCase(); world.keys[k] = true;
-    if (k === ' ') { e.preventDefault(); world.jump(); }
+    if (world.hop && k==="escape") return world.hop.exit();
+    if (k === " " && !e.repeat) { e.preventDefault(); world.jump(); }
     if (k === 'e' || k === 'enter') interact(world.nearest());
   });
   window.addEventListener('keyup', e => { world.keys[e.key.toLowerCase()] = false; });
@@ -177,7 +184,7 @@ function bindControls(canvas) {
 }
 // Bà Tiên: shows the next step whenever no lesson panel is open
 function cityFairy() {
-  const f = fairy(), panel = $('#panel'), open = () => panel && !panel.hidden && panel.childElementCount > 0;
+  const f = fairy(), panel = $('#panel'), open = () => world.hop || panel && !panel.hidden && panel.childElementCount > 0;
   const hint = (voice) => { if (open()) return; const nu = nextUnit(); f.show('br').avoidBottom().say(nu ? `${callKid()}! Chạm “🚀 Đến ngay” để bay tới ngôi nhà có ngôi sao vàng nhé!` : `${callKid()}! Con giỏi quá! Chạm cửa phép ở quảng trường để sang Vương quốc hoặc Đảo truyện nhé!`, { target: nu ? $('#btn-go') : null, voice, hold: 9000 }); };
   const sync = () => { if (open()) f.hide(); else { f.show('br').avoidBottom(); f.idle(30000, () => hint(false)); } };
   if (panel) new MutationObserver(sync).observe(panel, { attributes: true, childList: true });
@@ -185,7 +192,8 @@ function cityFairy() {
   addEventListener('resize', () => f.avoidBottom());
 }
 function interact(t) {
-  if (!t) return;
+  if (!t || world.hop) return;
+  if(t.href==='wallhop') return playHop();
   if (t.kind === 'portal') { portalGo(t.href, { label: t.href.includes('princess') ? '✨ Vương quốc công chúa' : '✨ Đảo truyện tranh' }); return; }
   if (t.kind === 'house') { lessons.openHouse(t.house.unit); }
   else lessons.openReview(t);
@@ -195,6 +203,7 @@ function interact(t) {
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const a = el.dataset.act;
+  if(a==='sky') return playHop();
   if (await lessons.action(a, el)) return;
   switch (a) {
     case 'go-target': { const n = nextUnit(); lessons.close(); if (n) { world.teleportTo(n.id); setTimeout(() => lessons.openHouse(n), 400); } break; }
@@ -251,7 +260,8 @@ document.addEventListener('change', e => {
   (function loop() { requestAnimationFrame(loop); const dt = Math.min(clock.getDelta(), 0.05); last += dt; world.update(dt, last); })();
   $('#loading').remove();
   const params = new URLSearchParams(location.search);
-  if (params.get('guide') === '1') guide(0);
+  if(params.has('wallhop')) playHop();
+  else if (params.get('guide') === '1') guide(0);
   else if (!state.tutorial) wardrobe(true);
   else if (!state.seen['intro:' + lv.id]) { state.seen['intro:' + lv.id] = 1; save(); storyIntro(lv); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopSound(); });

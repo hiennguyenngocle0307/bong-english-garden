@@ -401,6 +401,11 @@ export function createWorld(canvas) {
     const road = mesh(new THREE.RingGeometry(ROAD - 3.2, ROAD + 3.2, 96), std(lv.path, { roughness: 0.9 }), 0, 0.03, 0, 1, 1, 1, false); road.rotation.x = -Math.PI / 2; grp.add(road);
     const plaza = mesh(new THREE.CircleGeometry(15, 64), std(0xe6d6bc, { roughness: 0.85 }), 0, 0.04, 0, 1, 1, 1, false); plaza.rotation.x = -Math.PI / 2; grp.add(plaza);
     W.portals = [];
+    const gate = portalArch('Wall Hop 3D','Nhảy trên phố','⚡',0x32c6cc);
+    gate.position.set(0,0,32);
+    gate.rotation.y=Math.PI;
+    gate.traverse(o=>{o.userData.portal='wallhop'});
+    grp.add(gate); W.pickables.push(gate); W.portals.push(gate);
     [[-9, 25.5, '#princess-world', 'castle', '👑 Vương quốc công chúa', 'Chạm cửa phép để đi'], [9, 25.5, '#rounds', 'storybook', '📚 Đảo truyện tranh', 'Chạm cửa phép để đọc']].forEach(([x, z, href, kind, t, sub]) => {
       const pa = landmark(kind, t, sub); pa.position.set(x, 0, z); pa.rotation.y = Math.PI + (x < 0 ? -0.5 : 0.5); pa.scale.setScalar(kind === 'castle' ? 0.62 : 0.8); grp.add(pa);
       pa.traverse(o => { o.userData.portal = '../' + href; }); W.pickables.push(pa); W.portals.push(pa);
@@ -460,6 +465,7 @@ export function createWorld(canvas) {
   };
   W.toPlaza = function () { W.ply.x = 0; W.ply.z = 19; W.ply.ry = 0; W.cam.yaw = 0; };
   W.nearest = function () {
+    if(Math.hypot(W.ply.x,W.ply.z-32)<5)return {kind:'portal',href:'wallhop'};
     let best = null, bd = 9;
     for (const h of W.houses) { const k = (RING - h.d / 2 - 2.5) / RING, d = Math.hypot(W.ply.x - h.x * k, W.ply.z - h.z * k); if (d < bd) { bd = d; best = { kind: 'house', house: h }; } }
     const od = Math.hypot(W.ply.x, W.ply.z - OWL_Z); if (od < 6.5 && od < bd) { bd = od; best = { kind: 'owl' }; }
@@ -486,6 +492,13 @@ export function createWorld(canvas) {
   W.update = function (dt, t) {
     (W.portals || []).forEach(p => { p.userData.swirl.rotation.z -= dt * 1.2; if (p.userData.spin) p.userData.spin.rotation.z += dt; });
     if (!W.player) return;
+    if (W.hop) {
+      W.hop.update(dt,t,camera);
+      sun.position.set(W.ply.x+30,60,W.ply.z+22);
+      sun.target.position.set(W.ply.x,W.ply.y,W.ply.z);
+      renderer.render(scene,camera);
+      return;
+    }
     const k = W.keys; let f = 0, s = 0;
     if (k.w || k.arrowup) f += 1; if (k.s || k.arrowdown) f -= 1; if (k.d || k.arrowright) s += 1; if (k.a || k.arrowleft) s -= 1;
     f += -W.joy.y; s += W.joy.x;
@@ -532,7 +545,7 @@ export function createWorld(canvas) {
     W.fx = W.fx.filter(fx => fx.update(dt, t) !== false);
     renderer.render(scene, camera);
   };
-  W.jump = function () { if (W.ply.y === 0) W.ply.vy = 12; };
+  W.jump = function () { if(W.hop) return W.hop.jump(); if (W.ply.y === 0) W.ply.vy = 12; };
   W.resize = function () { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   return W;
 }

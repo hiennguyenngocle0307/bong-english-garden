@@ -135,3 +135,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb4
 @media print{
   body *{visibility:hidden}#panel,#panel *{visibility:visible}#panel{position:absolute;inset:0;box-shadow:none;max-height:none;overflow:visible}.no-print,.panel-close{display:none!important}
 }
+
+#sky-entry,#sky button{background:#342b68;color:white;font-weight:900;border:2px solid white;border-radius:18px;padding:10px 14px;box-shadow:0 4px 0 #23164452;touch-action:manipulation}
+#sky-entry{background:linear-gradient(130deg,#5944c6,#a03698);align-self:center;font-size:.85rem}
+body.hopping .hud-top,body.hopping .act-btns,body.hopping:has(.sky-talk) .joy{display:none}
+.sky-head{position:fixed;top:max(12px,env(safe-area-inset-top));left:2%;right:2%;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:none}
+.sky-head button{pointer-events:auto}
+.sky-head b,#sky-tip{color:#312959;background:#fffcf5f2;text-align:center;padding:9px 16px;border-radius:20px;box-shadow:0 6px 16px #31295926;font-size:clamp(13px,2vw,18px)}
+#sky-tip{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:45%;font-weight:850;pointer-events:none}
+#sky #sky-jump{position:fixed;right:5%;bottom:7%;background:#ffd54f;color:#422942;border-radius:50%;width:108px;height:108px;font-size:1.15rem;box-shadow:0 7px 0 #e98638;touch-action:none;user-select:none}
+#sky button:active{translate:0 3px}
+#sky .sky-talk{text-align:center;max-width:580px}
+#sky .sky-talk button{margin:4px;background:#6742b6}
+#sky #responses button,#sky #continue{display:block;width:100%;margin:10px 0;background:#147568;font-size:1.08rem}
+#sky .sky-talk img{width:21%;max-height:116px;object-fit:contain;margin-top:10px}
+#sky .sky-talk h2{font-size:1.32rem;margin:12px auto 6px}
+@media(max-width:680px){
+ #sky-tip{bottom:auto;top:105px;width:max-content;max-width:94%;font-size:14px}
+ #sky .sky-head button{font-size:12px;padding:10px 7px}
+ .sky-head b{padding:7px}
+ #sky #sky-jump{width:90px;height:90px}
+}
+@media(max-height:480px){#sky-tip{top:auto;bottom:8px;max-width:42%;font-size:12px}}
