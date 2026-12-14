@@ -1,5 +1,5 @@
 // Build companion activities from the exact words, translations and recordings of each lesson.
-function companion(item, number, eu) {
+export function companion(item, number, eu) {
   const title = eu ? item.title_vi : item.title;
   const words = item.words.map((w,i) => ({
     ...w, ipa: w.ipa || '',

@@ -1,5 +1,6 @@
-import { createReview } from './mom-review.js?v=units-1';
-import { populate, suggest } from './mom-path.js';
+import { addCurriculum } from './mom-curriculum.js?v=1';
+import { createReview, reviewGroups } from './mom-review.js?v=full-units-1';
+import { populate, suggest, companion } from './mom-path.js?v=full-units-1';
 // "Học cùng Mẹ" — bài học từng bước (5 chặng) cho Bông.
 // Chỉ chứa giao diện + logic chạy bài. Nội dung bài nằm ở mom-lessons-data.js.
 // Routes: #mom[/programId]  ·  #mom-lesson/<unitId>
@@ -108,7 +109,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
   // ------------------------------------------------------------ pieces
   const familyDuo = (className = '') => familyPhotos ? `<div class="mom-family-duo ${className}" aria-label="Bông và Sữa cổ vũ">${familyPhotos.sticker('bong', 'mom-child-sticker', 'Bông')}<span>💞</span>${familyPhotos.sticker('sua', 'mom-child-sticker', 'Sữa')}</div>` : '';
   let allMomUnits;
-  function configure(topics, lessons) {
+  function configure(topics, lessons, book=[], decks=[]) {
     if (allMomUnits) return;
     // Keep previously earned sticker sets even as the catalogue grows.
     const earned=MOM_PROGRAMS.filter(p=>p.units.every(u=>rec(u.id).done));
@@ -117,6 +118,16 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
       save();
     }
     populate(MOM_PROGRAMS, topics, lessons);
+    const complete=MOM_PROGRAMS.filter(p=>p.units.every(u=>rec(u.id).done));
+    for(const p of complete)if(!state.momLevelAwards?.includes(p.id)){
+      (state.momLevelAwards ||= []).push(p.id);
+      save();
+    }
+    addCurriculum(MOM_PROGRAMS,topics,book,companion);
+    for(const p of MOM_PROGRAMS)for(const u of p.units){
+      const deck=decks.find(d=>(u.deckId && d.id===u.deckId) || (u.ppt && d.level===p.id && d.unit===u.unit && String(d.lesson).split(/\s*[+&]\s*/).includes(String(u.lesson))));
+      if(deck)u.deckId=deck.id;
+    }
     allMomUnits = MOM_PROGRAMS.flatMap(program => program.units.map(unit => ({ program, unit })));
   }
   function companionLink(id) {
@@ -216,18 +227,28 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
   function suggestedLevel() {
     return findMomUnit(suggest(allMomUnits.map(x=>x.unit),rec).id).program.id;
   }
+  function lessonDirectory(p){
+    const next=suggest(p.units,rec);
+    return `<div class="mom-units">${reviewGroups(p).map(g=>{
+      const done=g.lessons.filter(u=>rec(u.id).done).length;
+      const first=g.lessons[0];
+      const book=first.ppt?'Bài giảng cùng Mẹ':first.series||'Tự luyện';
+      return `<details class="mom-folder" ${g.lessons.includes(next)?'open':''}><summary><span>${first.emoji} ${e(book)} · ${e(g.label)} · ${e(g.title)}</span><small>${done}/${g.lessons.length} bài</small></summary>
+        <a class="mr-link" href="#mom-review/${g.id}">Dò trọn ${e(g.label)} →</a>
+        ${g.lessons.map(u=>`<article class="mom-unit" style="--pc:${p.colour}"><div class="mom-unit-emoji">${u.emoji}</div><div class="mom-unit-body"><div class="mom-unit-kicker">${e(p.name)} · ${unitLabel(u)}</div><h2>${e(u.title_en)}</h2><p>${e(u.title_vi)} · ${u.words.length} từ · ${u.patterns.length} mẫu câu · ${u.practice.length} bài tập</p>${u.deckId?`<a class="mr-link" href="#ppt-view/${u.deckId}">Mở PowerPoint</a>`:''}${unitStatus(u)} ${review.link(u)}${rec(u.id).done ? `<div class="mom-unit-sticker">Đã sưu tập: ${e(personNames[stickerMember(u)])} ${personEmojis[stickerMember(u)]}</div>` : ''}</div><a class="mom-start" href="#mom-lesson/${u.id}">${rec(u.id).done ? 'Học lại cùng Mẹ 🔁' : rec(u.id).reached ? 'Học tiếp cùng Mẹ 👉' : 'Bắt đầu cùng Mẹ 👉'}</a></article>`).join('')}</details>`;
+    }).join('')}</div>`;
+  }
   function hub(arg=suggestedLevel()) {
     const p = MOM_PROGRAMS.find(x => x.id === arg) || MOM_PROGRAMS[0];
     return `<section class="mom-hub">
       <div class="mom-hub-head"><div><span class="eyebrow">HỌC TỪNG BƯỚC · 5 CHẶNG MỖI BÀI</span><h1>Mẹ dạy Bông và Sữa học</h1></div><button class="mom-photo-setup hub-photo-setup" data-action="family-photo-open" aria-label="Thêm hoặc đổi ảnh gia đình">📷 Ảnh gia đình</button></div>
       ${bubble(`Bông ơi, mình học từng chút một thôi con nhé: <b>Mẹ mở bài → học từng từ → mẫu câu → bài tập ứng dụng → tổng kết</b>. Con làm xong bước nào thì nút phát sáng mới mở cho bước sau.`, { voice: 'Bông ơi, mình học từng chút một thôi con nhé.' })}
       ${recommendation(p.id)}
+      ${programCards(p.id)}${lessonDirectory(p)}
       ${familyTalkEntry(p.id)}
       <section class="mom-level-path"><header><div><span>🌱 TỪNG BƯỚC LÊN CẤP</span><h2>Hành trình học và nhận quà</h2><p>Con tự chọn cấp độ. Hoàn thành bài để sưu tập sticker; xong tất cả bài trong một cấp sẽ nhận huy hiệu của cấp đó.</p></div>${stickerArt('bong', 'mom-path-sticker')}</header><div class="mom-level-grid">${MOM_PROGRAMS.map(levelCard).join('')}</div></section>
       ${stickerAlbum()}
-      ${programCards(p.id)}
-      <div class="mom-units">${p.units.map(u => `<article class="mom-unit" style="--pc:${p.colour}"><div class="mom-unit-emoji">${u.emoji}</div><div class="mom-unit-body"><div class="mom-unit-kicker">${e(p.name)} · ${unitLabel(u)}</div><h2>${e(u.title_en)}</h2><p>${e(u.title_vi)} · ${u.words.length} từ · ${u.patterns.length} mẫu câu · ${u.practice.length} bài tập</p>${unitStatus(u)} ${review.link(u)}${rec(u.id).done ? `<div class="mom-unit-sticker">Đã sưu tập: ${e(personNames[stickerMember(u)])} ${personEmojis[stickerMember(u)]}</div>` : ''}</div><a class="mom-start" href="#mom-lesson/${u.id}">${rec(u.id).done ? 'Học lại cùng Mẹ 🔁' : rec(u.id).reached ? 'Học tiếp cùng Mẹ 👉' : 'Bắt đầu cùng Mẹ 👉'}</a></article>`).join('')}
-      </div></section>`;
+      </section>`;
   }
   function cardHTML(compact = false, level = '') {
     const nextLevel = level || suggestedLevel();
@@ -261,7 +282,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
       store()[arg]={...r, reached:Math.max(r.reached||0,L.step),cursor:L.step,wi:L.wi,pi:L.pi,qi:L.qi,at:Date.now()};
       save();
     }
-    host.innerHTML = `<section class="mom-lesson" data-size="${state.momReading||'auto'}" style="--pc:${L.program.colour}"><div class="mom-lesson-top"><a class="mom-back" href="#mom/${L.program.id}">← Học cùng Mẹ</a><div class="mom-lesson-title"><span>${L.unit.emoji}</span><div><small>${e(L.program.name)} · ${unitLabel(L.unit)}</small><b>${e(L.unit.title_en)}</b></div></div></div>${tools()}<div class="mr-recent">${review.directoryLink(L.program)}${review.link(L.unit)}<span>Con thử nhớ trước khi xem đáp án nhé!</span></div>${progressBar()}${parentGuide()}<div class="mom-stage">${[warmup, words, patterns, practice, summary][L.step]()}</div></section>`;
+    host.innerHTML = `<section class="mom-lesson" data-size="${state.momReading||'auto'}" style="--pc:${L.program.colour}"><div class="mom-lesson-top"><a class="mom-back" href="#mom/${L.program.id}">← Học cùng Mẹ</a><div class="mom-lesson-title"><span>${L.unit.emoji}</span><div><small>${e(L.program.name)} · ${unitLabel(L.unit)}</small><b>${e(L.unit.title_en)}</b></div></div></div>${tools()}<div class="mr-recent">${review.directoryLink(L.program)}${review.link(L.unit)}<span>Con thử nhớ trước khi xem đáp án nhé!</span></div>${L.unit.deckId?`<a class="mr-link" href="#ppt-view/${L.unit.deckId}">Mở PowerPoint của bài</a>`:''}${progressBar()}${parentGuide()}<div class="mom-stage">${[warmup, words, patterns, practice, summary][L.step]()}</div></section>`;
     const coach=host.querySelector('.mom-coach'), active=L;
     coach?.addEventListener('toggle',()=>{active.guide=coach.open;});
     host.querySelector('.mom-stage')?.classList.add('mom-enter');
@@ -408,7 +429,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
         else if (L.step === 3) { if (!L.solved) return; if (L.qi < u.practice.length - 1) { L.qi++; resetQ(); render(u.id); window.scrollTo({ top: 0, behavior: 'smooth' }); autoPlay(); } else goStep(4); }
         break;
       case 'mom-say-word': { const w = u.words[L.wi]; sayEn(w.say || w.en, w.audio); if (!L.heard.has(L.wi)) { L.heard.add(L.wi); render(u.id); stars(document.querySelector('.mom-speaker'), 8); } break; }
-      case 'mom-say-model': { const pt = u.patterns[L.pi], x = pt.examples[0]; sayEn(x.en, x.audio); const ps = patState(); if (!ps.heard) { ps.heard = true; render(u.id); } break; }
+      case 'mom-say-model': { const pt = u.patterns[L.pi], x = pt.examples[0]; sayEn(pt.dialogue?pt.examples.map(line=>line.en).join(' '):x.en, x.audio); const ps = patState(); if (!ps.heard) { ps.heard = true; render(u.id); } break; }
       case 'mom-say-example': { const x = u.patterns[L.pi].examples[Number(b.dataset.k)]; sayEn(x.en, x.audio); const ps = patState(); if (!ps.heard) { ps.heard = true; render(u.id); } break; }
       case 'mom-say-mine': { const pt = u.patterns[L.pi], ps = patState(); const text = pt.rows.map((r, ri) => patternSentence(r, ps, ri)).join(' '); const ex = pt.examples.find(x => x.en === text); sayEn(text, ex?.audio); break; }
       case 'mom-fill': {

@@ -360,3 +360,8 @@
 .mr-unit{display:grid;gap:4px;padding:14px;border-bottom:1px solid #e8ddf8;color:#503969;text-decoration:none}
 .mr-unit small{color:#396756}
 .mr-unit:hover,.mr-unit:focus-visible{background:#fff1e3;border-radius:16px}
+.mom-folder{padding:12px;background:white;border:2px solid #e9dcf5;border-radius:18px}
+.mom-folder summary{cursor:pointer;color:#523c75;padding:8px;font-weight:900;font-size:1.07rem;overflow-wrap:anywhere}
+.mom-folder summary small{color:#376b63;margin-inline-start:10px;white-space:nowrap}
+.mom-folder[open]{background:#fff8f2}
+.mom-folder .mom-unit{margin-top:10px}

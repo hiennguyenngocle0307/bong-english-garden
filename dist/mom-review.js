@@ -18,7 +18,7 @@ export function reviewGroups(program) {
   for(const u of program.units){
     const topic=program.id==='starters' && !!u.origin;
     const series=u.series?.toLowerCase().replaceAll(' ','-') || (topic?'topic':'');
-    const id=['unit',program.id,series,u.unit].filter(Boolean).join('-');
+    const id=['unit',program.id,series,String(u.unit)].filter(Boolean).join('-');
     if(!groups.has(id)) groups.set(id,{
       id, series:u.series||'', label:(topic?'Chủ đề ':'Unit ')+u.unit,
       title:u.title_en.split(' – ')[0], lessons:[]
