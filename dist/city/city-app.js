@@ -1,11 +1,11 @@
-import {openCloset} from './closet.js?v=closet1';
+import {openCloset} from './closet.js?v=islands1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
-import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=closet1';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=closet1';
+import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=islands1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=islands1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=drill1';
+import {startHop} from './skyhop.js?v=islands1';
 function playHop(){
   if(world.hop || lessons.busy) return;
   fairy().hide();
@@ -164,8 +164,10 @@ function bindControls(canvas) {
   window.addEventListener('keydown', e => {
     if(world.preview)return;
     if (lessons.busy || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) { if (e.key === 'Escape' && lessons.busy) lessons.close(); return; }
-    const k = e.key.toLowerCase(); world.keys[k] = true;
-    if(!e.repeat)world.hop?.key(k);
+    const k = e.key.toLowerCase();
+    if(e.target.tagName==='SELECT' && ['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))return;
+    if(!e.repeat && world.hop?.key(k)){e.preventDefault();return}
+    world.keys[k]=true;
     if (world.hop && k==="escape") return world.hop.exit();
     if (k === " " && !e.repeat) { e.preventDefault(); world.jump(); }
     if (k === 'e' || k === 'enter') interact(world.nearest());

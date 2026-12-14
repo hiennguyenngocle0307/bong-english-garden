@@ -219,3 +219,22 @@ body:has(.drill) .joy{display:none}
  #sky .drill button{font-size:13px;padding:5px}
  #sky .drill footer div+div button{min-height:38px;font-size:14px}
 }
+
+.island-select,#hop-choice{position:fixed;left:50%;transform:translateX(-50%);border:2px solid white;border-radius:16px;box-shadow:0 5px 15px #29224b33;text-align:center;font:inherit;font-weight:900}
+.island-select{top:88px;padding:10px;background:#244577;color:white}
+#hop-choice{bottom:90px;background:#fffaf5;padding:12px;color:#3f2762;max-width:95vw}
+#hop-choice div{display:flex;gap:5px;justify-content:center;margin-top:6px}
+#sky #hop-choice button{min-width:54px}
+body:has(#hop-choice:not([hidden])) :is(.joy,#sky-jump,#sky-tip){display:none}
+@media(max-width:680px){
+ .island-select{top:79px;font-size:14px;padding:6px}
+ body:has(.island-select) #sky-tip{top:122px}
+ #hop-choice{bottom:38px;width:max-content}
+ #sky #hop-choice button{padding:9px 5px;font-size:14px}
+}
+@media(max-height:500px){
+ .island-select{top:75px;font-size:13px;padding:6px}
+ body:has(.island-select) #sky-tip{top:auto;bottom:6px}
+ #hop-choice{bottom:10px}
+}
+.closet #mix{background:#5846ac;color:white;margin-bottom:10px}

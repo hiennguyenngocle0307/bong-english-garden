@@ -1,5 +1,6 @@
-import {school} from './seam-school.js?v=drill1';
-import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=closet1';
+import {islands} from './islands.js?v=islands1';
+import {school} from './seam-school.js?v=islands1';
+import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=islands1';
 
 // Each stop has a second encounter for another trip around town.
 const stops = [
@@ -43,6 +44,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    obj.castShadow=obj.receiveShadow=true;group.add(obj);
    return obj;
  }
+ const worlds=islands({box,group,root,sayEn,toast});
  const actors=new Map();
  let training=null,roadLevel=level;
  function practice(){
@@ -61,11 +63,12 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    stopSound();talking=false;checkpoint=0;
    group.clear();
    const [place,name,color]=stops[level];
-   pads=[];
+   pads=[];worlds.begin(level);
    for(let i=0;i<4+level;i++){
      const last=i===3+level, x=i===0||last?0:(i%2?1:-1)*level*.55;
      const y=15+i*3.6,z=-31+i*9,width=last?12:9-level*.6;
      pads.push({x,y,z,width});
+     if(worlds.pad(pads[i],i))continue;
      box(x,y-2,z,width,3.8,7,color);
      box(x,y-.12,z,width+.1,.24,7.1,last?0xffc431:0xf8fcff);
      for(const side of [-1,1]){
@@ -90,6 +93,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    reset();
    root.innerHTML=`<div class="sky-head"><button id="sky-back">‹ Thành phố</button><b>Wall Hop 3D · ${level+1}/5<br>${place}</b><button id="sky-auto">Tự chạy</button></div>
     <button id="practice">⚡ Sân tập</button><button class="sky-style" data-act="closet">Phối đồ 3D</button><div id="sky-tip" role="status"></div><button id="sky-jump">↑ Nhảy</button>`;
+   worlds.mount(build);
    root.querySelector('#practice').onclick=practice;
    hint=root.querySelector('#sky-tip');
    root.querySelector('#sky-back').onclick=exit;
@@ -102,20 +106,21 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
  }
  function jump(){
    if(training)return training.jump();
-   if(talking)return;
-   if(cling){p.vy=17;cling=false;boosting=true}
+   if(talking||worlds.waiting)return;
+   if(cling){p.vy=worlds.slime?20:17;cling=false;boosting=true}
    else if(grounded){p.vy=11;grounded=false;boosting=false}
  }
  function update(dt,t,camera){
    if(training)return training.update(dt,t,camera);
-   const k=w.keys;
+   if(!talking)worlds.tick(dt,cling);
+   const k=worlds.waiting?{}:w.keys;
    const side=Number(!!(k.a||k.arrowleft))-Number(!!(k.d||k.arrowright))-w.joy.x;
    const forward=Number(!!(k.w||k.arrowup))-Number(!!(k.s||k.arrowdown))-w.joy.y;
    const speed=running?1:Math.max(-1,Math.min(1,forward));
    const next=pads[checkpoint+1],here=pads[checkpoint];
    if(!talking && next){
      const edge=next.z-4.15;
-     p.x+=Math.max(-1,Math.min(1,side))*dt*7;
+     if(!worlds.waiting)p.x+=Math.max(-1,Math.min(1,side))*dt*7;
      if(running && !side && !grounded) p.x+=(next.x-p.x)*Math.min(1,dt*6);
      const aligned=Math.abs(p.x-next.x)<next.width/2;
      if(!aligned)cling=false;
@@ -127,7 +132,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
        if(p.z>=edge && oldY<next.y && aligned){
          p.z=edge;
          if(!boosting && p.y>here.y+.1 && p.vy>-11){
-           cling=true;p.vy=0;
+           cling=true;p.vy=0;worlds.contact(checkpoint,jump);
          }
        }
        grounded=false;
@@ -143,7 +148,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
        }
        if(p.y<here.y-3){reset();toast('Thử lại từ bệ này nhé!')}
      }
-     const message=grounded&&running?'Bệ '+(checkpoint+1)+'/'+pads.length+' · Nhấn Nhảy hoặc Space':!aligned?'Lái sang '+(p.x>next.x?'phải →':'trái ←')+' để tới tường':cling?'Bám được rồi! Nhảy lần nữa ↑':!running?'Dùng cần hoặc WASD để chạy · Space để nhảy':grounded?'Nhảy sát mép bệ · Space hoặc ↑ Nhảy':'Hướng về mũi tên vàng';
+     const message=worlds.hint||(grounded&&running?'Bệ '+(checkpoint+1)+'/'+pads.length+' · Nhấn Nhảy hoặc Space':!aligned?'Lái sang '+(p.x>next.x?'phải →':'trái ←')+' để tới tường':cling?'Bám được rồi! Nhảy lần nữa ↑':!running?'Dùng cần hoặc WASD để chạy · Space để nhảy':grounded?'Nhảy sát mép bệ · Space hoặc ↑ Nhảy':'Hướng tới bệ tiếp theo');
      if(hint.textContent!==message)hint.textContent=message;
    }
    w.player.position.set(p.x,p.y,p.z);w.player.rotation.y=0;
@@ -217,7 +222,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
  function exit(){
    stopSound();w.hop=null;w.keys={};Object.assign(p,before);
    hidden.forEach(o=>o.visible=true);
-   w.group.remove(group);cube.dispose();materials.forEach(m=>m.dispose());
+   worlds.dispose();w.group.remove(group);cube.dispose();materials.forEach(m=>m.dispose());
    actors.forEach(actor=>actor.traverse(o=>{
      o.material?.map?.dispose();o.material?.dispose();
    }));
@@ -226,5 +231,5 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
  }
  build();
  if(new URLSearchParams(location.search).has('practice'))practice();
- return {jump,update,exit,key:k=>training?.key(k),swipe:side=>training?.flick(side),get training(){return !!training}};
+ return {jump,update,exit,key:k=>training?training.key(k):!talking&&worlds.key(k),swipe:side=>training?.flick(side),get training(){return !!training}};
 }

@@ -1,32 +1,50 @@
-import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=closet1';
+import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=islands1';
 
 const groups={
- top:['Áo','Áo tim','Hoodie','Áo khoác'],
+ top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám'],
  shirt:['Màu áo',...SHIRTS],
  trim:['Viền áo và váy',...SHIRTS],
- bottom:['Quần và váy','Theo hồ sơ','Váy xòe','Jeans rộng','Quần đen'],
- kicks:['Giày','Cơ bản','Hồng đào','Chàm','Bạc hà','Cam'],
- extra:['Phụ kiện','Bỏ ra','Kính tròn','Tai nghe','Ba lô'],
- style:['Kiểu tóc','Theo hồ sơ','Hai búi','Tóc ngắn'],
+ bottom:['Quần và váy','Theo hồ sơ','Váy xòe','Jeans rộng','Quần đen','Váy xếp ly'],
+ kicks:['Giày','Cơ bản','Hồng đào','Chàm','Bạc hà','Cam','Bốt sọc'],
+ extra:['Phụ kiện','Bỏ ra','Kính tròn','Tai nghe'],
+ headwear:['Cài tóc','Bỏ ra','Nơ lớn','Tai mèo','Cúc trắng'],
+ bag:['Ba lô','Bỏ ra','Nơ xinh','Thỏ bông'],
+ style:['Kiểu tóc','Theo hồ sơ','Hai búi','Tóc ngắn','Sóng dài','Đuôi đôi'],
  hair:['Màu tóc',...HAIRS],
  face:['Biểu cảm','Mỉm cười','Nháy mắt','Cười tít mắt','Ngạc nhiên'],
  pose:['Khi đứng yên','Thả lỏng','Vẫy tay','Ăn mừng','Nhảy múa']
 };
 const sets=[
+ ['Nơ anh đào',{top:3,shirt:8,trim:0,bottom:4,kicks:5,extra:0,headwear:1,bag:2,style:3,hair:8,face:1,pose:1}],
+ ['Trường sao',{top:4,shirt:12,trim:9,bottom:4,kicks:5,extra:1,headwear:3,bag:1,style:4,hair:11,face:0,pose:0}],
+ ['Mèo bạc hà',{top:1,shirt:10,trim:9,bottom:2,kicks:3,extra:2,headwear:2,bag:0,style:4,hair:10,face:2,pose:3}],
  ['Dâu sữa',{top:0,shirt:0,trim:4,bottom:1,kicks:1,extra:1,style:1,hair:2,face:1,pose:1}],
  ['Phố đêm',{top:1,shirt:4,trim:6,bottom:3,kicks:2,extra:2,style:2,hair:1,face:2,pose:3}],
- ['Dã ngoại',{top:2,shirt:6,trim:3,bottom:2,kicks:4,extra:3,style:0,hair:0,face:0,pose:2}]
+ ['Dã ngoại',{top:2,shirt:6,trim:3,bottom:2,kicks:4,extra:0,bag:1,style:0,hair:0,face:0,pose:2}]
 ];
 
 export function openCloset(world,look,commit){
  const draft={...look}, dialog=document.createElement('dialog');
+ if(draft.extra===3){draft.extra=0;draft.bag=1}
  dialog.className='closet';
  dialog.setAttribute('aria-label','Phòng thử đồ 3D');
  dialog.innerHTML=`<header><strong>Phối đồ 3D</strong><button id="discard">Hủy</button><button id="dress">Mặc bộ này ✓</button></header>
  <main><aside><canvas width="560" height="560" aria-label="Nhân vật đang mặc thử"></canvas>
  <input type="range" min="-180" max="180" value="0" aria-label="Xoay nhân vật"><small>Kéo để xoay nhân vật</small></aside>
- <section><b>Thử một bộ</b><div>${sets.map(([name],i)=>`<button data-set="${i}">${name}</button>`).join('')}</div>
+ <section><button id="mix">✦ Phối ngẫu nhiên</button> <b>Thử một bộ</b><div>${sets.map(([name],i)=>`<button data-set="${i}">${name}</button>`).join('')}</div>
  ${Object.entries(groups).map(([key,[title,...choices]])=>`<b>${title}</b><div>${choices.map((name,i)=>`<button data-slot="${key}" data-index="${i}" ${typeof name==='number'?`class="pigment" style="background:#${name.toString(16).padStart(6,'0')}" aria-label="${title} ${i+1}"`:' '}>${typeof name==='number'?'':name}</button>`).join('')}</div>`).join('')}</section></main>`;
+ const storage='bong-city-favourites-v1';
+ let saved=[];
+ try{
+   const items=JSON.parse(localStorage.getItem(storage)||'[]');
+   if(Array.isArray(items))saved=items.filter(item=>Object.entries(groups).every(([k,g])=>Number.isInteger(item?.[k])&&item[k]>=0&&item[k]<g.length-1)).slice(0,6);
+ }catch{}
+ const shelf=document.createElement('div');
+ function display(){
+   shelf.innerHTML='<button id="keep">♡ Lưu mẫu</button>'+saved.map((_,i)=>`<button data-fav="${i}">♥ ${i+1}</button><button aria-label="Xóa mẫu ${i+1}" data-remove="${i}">×</button>`).join('')+'<small role="status">Mẫu của con · '+saved.length+'/6</small>';
+ }
+ display();
+ dialog.querySelector('section').prepend(shelf);
  document.body.append(dialog);
  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-2.8,2.8,2.8,-2.8,.1,30);
  const light=new THREE.DirectionalLight(0xfff3ea,1.6);
@@ -50,9 +68,22 @@ export function openCloset(world,look,commit){
    if(btn.id==='dress'){commit(draft);dialog.close();return}
    if(btn.id==='discard'){dialog.close();return}
    const {slot,index,set}=btn.dataset;
-   if(set!==undefined)Object.assign(draft,sets[set][1]);
+   if(btn.id==='keep'||btn.dataset.remove!==undefined){
+     if(btn.id==='keep'&&saved.length===6){shelf.querySelector('small').textContent='Con xóa một mẫu để thêm bộ mới nhé.';return}
+     const next=saved.slice();
+     if(btn.id==='keep')next.push(Object.fromEntries(Object.keys(groups).map(k=>[k,draft[k]])));
+     else next.splice(Number(btn.dataset.remove),1);
+     try{localStorage.setItem(storage,JSON.stringify(next));saved=next;display()}
+     catch{shelf.querySelector('small').textContent='Chưa lưu được trên máy này.'}
+     return;
+   }
+   if(btn.dataset.fav!==undefined){
+     for(const key of Object.keys(groups))draft[key]=saved[btn.dataset.fav][key];
+   }else if(btn.id==='mix'){
+     for(const [key,options] of Object.entries(groups))draft[key]=Math.floor(Math.random()*(options.length-1));
+   }else if(set!==undefined)Object.assign(draft,{headwear:0,bag:0},sets[set][1]);
    else draft[slot]=Number(index);
-   slider.value=slot==='extra'&&draft.extra===3?150:0;
+   slider.value=slot==='bag'&&draft.bag?150:0;
    refresh();
  };
  world.keys={};world.joy.x=world.joy.y=0;

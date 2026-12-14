@@ -2,8 +2,8 @@
 /* global THREE */
 
 export const SKINS = [0xf6d3b3, 0xefc29c, 0xd9a57b, 0xb47a52, 0x8d5a3b, 0xffe0c7];
-export const HAIRS = [0x3b2a20, 0x14110f, 0x7a4a2a, 0xc9893f, 0xe9c46a, 0xb5523b, 0x6d4bb5, 0xe06c9f];
-export const SHIRTS = [0xff7aa8, 0x5aa9ff, 0x56c278, 0xffc23d, 0xa07bff, 0xff8a4c, 0x34c3c9, 0xf25c5c];
+export const HAIRS = [0x3b2a20, 0x14110f, 0x7a4a2a, 0xc9893f, 0xe9c46a, 0xb5523b, 0x6d4bb5, 0xe06c9f, 0xffe1a8, 0xffaccd, 0xe7d6ff, 0x874b38];
+export const SHIRTS = [0xff7aa8, 0x5aa9ff, 0x56c278, 0xffc23d, 0xa07bff, 0xff8a4c, 0x34c3c9, 0xf25c5c, 0xffc4de, 0xe4ceff, 0x95ebdc, 0xfff8ed, 0x293665, 0x784732];
 
 const RING = 44;            // houses stand on this circle around the plaza
 const OWL_Z = -9;           // Ollie stands behind the fountain
@@ -213,8 +213,8 @@ export function makeAvatar(look, opt = {}) {
   const G = geos(), root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const skin = std(SKINS[look.skin ?? 0], { roughness: 0.55 }), hair = std(opt.hairHex ?? HAIRS[look.hair ?? 0], { roughness: 0.48 });
   const shirt = std(opt.shirtHex ?? SHIRTS[look.shirt ?? 0], { roughness: 0.7 }), boy = look.gender === 'boy';
-  const skirtOn=look.bottom===1||(!look.bottom&&!boy);
-  const pants = std(look.bottom===2?0x475985:look.bottom===3?0x29243c:boy ? 0x35507e : 0xffffff, { roughness: 0.75 }), shoe = std([null,0xff708f,0x4a46a2,0x32b59b,0xffb336][look.kicks]??(boy ? 0x2f2f3a : 0xff6f91), { roughness: 0.5 });
+  const skirtOn=look.bottom===4||look.bottom===1||(!look.bottom&&!boy);
+  const pants = std(look.bottom===2?0x475985:look.bottom===3?0x29243c:boy ? 0x35507e : 0xffffff, { roughness: 0.75 }), shoe = std([null,0xff708f,0x4a46a2,0x32b59b,0xffb336,0xfffaf3][look.kicks]??(boy ? 0x2f2f3a : 0xff6f91), { roughness: 0.5 });
   const sh = opt.shadow !== false;
   const torso = mesh(G.torso, shirt, 0, 1.95, 0, 1, 1, 1, sh); body.add(torso);
   const arm = (side) => { const p = new THREE.Group(); p.position.set(0.8 * side, 2.42, 0); const a = mesh(G.limb, shirt, 0, -0.42, 0, 1, 1, 1, sh); const h = mesh(G.sphere, skin, 0, -1.0, 0, 0.21, 0.21, 0.21, sh); p.add(a, h); body.add(p); return p; };
@@ -237,7 +237,7 @@ export function makeAvatar(look, opt = {}) {
     [-1, 1].forEach(s => headG.add(mesh(G.wall, hair, 0.54 * s, -0.22, 0.02, 0.16, 1.0, 0.7, sh)));
     const bow = new THREE.Group(); bow.position.set(0.36, 0.55, 0.2); bow.rotation.z = -0.3;
     bow.add(mesh(G.sphere, std(0xff5c8a), -0.13, 0, 0, 0.14, 0.1, 0.06, false), mesh(G.sphere, std(0xff5c8a), 0.13, 0, 0, 0.14, 0.1, 0.06, false), mesh(G.sphere, std(0xff8fb1), 0, 0, 0.02, 0.06, 0.06, 0.06, false));
-    if(!look.hat || look.hat==="none") headG.add(bow);
+    if(!look.headwear && look.style<3 && (!look.hat || look.hat==="none")) headG.add(bow);
   }
   const white=std(0xfff9ea), ink=std(0x272546), accent=std(SHIRTS[look.trim??3]);
   const part=(parent,shape,mat,...v)=>{const m=mesh(G[shape],mat,...v);parent.add(m);return m};
@@ -249,6 +249,13 @@ export function makeAvatar(look, opt = {}) {
       part(body,'wall',accent,.28*s,1.7,.31,.41,.25,.09);
       part(body,'wall',white,.19*s,2.26,.34,.045,.37,.05);
     }
+  }else if(top===3||top===4){
+    for(const s of [-1,1]){
+      part(body,'wall',white,s*.145,2.315,.327,.18,.4,.055).rotation.z=-s*.65;
+      if(top===4)for(const y of [1.72,2.02])part(body,'wall',accent,s*.235,y,.32,.206,.206,.044).rotation.z=.785;
+    }
+    if(top===3)ribbon(body,0,2.16,.39,.72);
+    part(body,'wall',accent,0,1.54,0,1.14,.125,.67);
   }else if(top===2){
     part(body,'wall',white,0,1.98,.32,.44,.94,.06);
     for(const s of [-1,1])part(body,'wall',ink,s*.26,1.98,.33,.06,.96,.07);
@@ -258,7 +265,7 @@ export function makeAvatar(look, opt = {}) {
     part(body,'wall',white,0,2,.32,.27,.27,.08).rotation.z=Math.PI/4;
   }
   for(const arm of [armL,armR]){
-    part(arm,'limb',top===2?white:shirt,0,-.39,0,1.13,.91,1.12);
+    part(arm,'limb',top===2||top===4?white:shirt,0,-.39,0,1.13,.91,1.12);
     part(arm,'wall',accent,0,-.8,0,.46,.12,.48);
   }
   for(const leg of [legL,legR]){
@@ -287,6 +294,61 @@ export function makeAvatar(look, opt = {}) {
     part(body,'wall',accent,0,1.99,-.49,.92,.98,.44);
     part(body,'wall',white,0,1.81,-.74,.72,.4,.14);
     for(const s of [-1,1])part(body,'wall',ink,s*.39,2.12,.306,.105,.77,.092);
+  }
+  // Layered hair, ribbons and pleats move with their parent joints.
+  function ribbon(parent,x,y,z,size){
+    const knot=new THREE.Group();parent.add(knot);knot.position.set(x,y,z);knot.scale.setScalar(size);
+    for(const s of [-1,1]){
+      part(knot,'sphere',accent,s*.17,0,0,.18,.13,.082).rotation.z=s*.35;
+      part(knot,'wall',accent,s*.11,-.15,0,.108,.3,.042).rotation.z=s*.38;
+    }
+    part(knot,'sphere',white,0,0,.06,.08,.08,.07);
+  }
+  if(look.style>=3){
+    for(const s of [-1,1]){
+      const pony=look.style===4;
+      for(let n=0;n<5;n++){
+        const x=pony ? .73+.09*Math.sin(n):.46+.085*Math.sin(n*2);
+        part(headG,'sphere',hair,s*x,(pony ? .32:.1)-n*.285,pony?-.23:-.42,.235-n*.014,.36,.21);
+      }
+      part(headG,'sphere',hair,s*.24,.36,.41,.335,.165,.175).rotation.z=-s*.37;
+      if(pony)ribbon(headG,s*.67,.39,.02,.62);
+    }
+  }
+  if(look.headwear===1)ribbon(headG,0,.67,.22,1.23);
+  if(look.headwear===2){
+    for(const s of [-1,1]){
+      part(headG,'cone',white,s*.36,.66,0,.225,.43,.23).rotation.z=-s*.24;
+      part(headG,'cone',accent,s*.36,.63,.105,.14,.29,.18).rotation.z=-s*.24;
+    }
+  }
+  if(look.headwear===3){
+    for(let n=0;n<7;n++){
+      const a=n*Math.PI*2/7;
+      part(headG,'sphere',white,.42+.136*Math.sin(a),.31+.136*Math.cos(a),.48,.08,.08,.05);
+    }
+    part(headG,'sphere',std(0xffbf24),.42,.31,.51,.097,.097,.06);
+  }
+  if(look.bottom===4){
+    for(let n=0;n<16;n++){
+      const a=n*Math.PI/8;
+      const fold=part(body,'wall',n%2?accent:shirt,Math.sin(a)*.72,1.36,Math.cos(a)*.72,.312,.685,.09);
+      fold.rotation.order='YXZ';fold.rotation.y=a;fold.rotation.x=-.41;
+    }
+  }
+  if(look.kicks===5)for(const leg of [legL,legR]){
+    part(leg,'wall',white,0,-.69,0,.56,.55,.6);
+    for(const y of [-.46,-.57])part(leg,'wall',accent,0,y,0,.58,.06,.62);
+  }
+  if(look.bag){
+    const bag=look.bag===1?accent:white;
+    part(body,'wall',bag,0,1.95,-.58,1,1,.41);
+    part(body,'wall',shirt,0,1.78,-.83,.84,.43,.16);
+    ribbon(body,0,2.13,-.87,.88);
+    for(const s of [-1,1]){
+      part(body,'wall',bag,s*.45,2.12,.31,.106,.76,.1);
+      if(look.bag===2)part(body,'sphere',white,s*.26,2.6,-.58,.13,.375,.12).rotation.z=-s*.23;
+    }
   }
   headG.scale.setScalar(1.22);
   headG.position.y=3.16;
