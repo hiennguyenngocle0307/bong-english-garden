@@ -157,3 +157,32 @@ body.hopping .hud-top,body.hopping .act-btns,body.hopping:has(.sky-talk) .joy{di
  #sky #sky-jump{width:90px;height:90px}
 }
 @media(max-height:480px){#sky-tip{top:auto;bottom:8px;max-width:42%;font-size:12px}}
+
+#sky .sky-style{position:fixed;right:12px;top:88px;background:#7545bc;font-size:14px}
+.closet{padding:0;border:0;border-radius:28px;width:min(920px,96vw);height:min(650px,95dvh);max-height:96dvh;max-width:96vw;background:#fffdfa;color:#302550;box-shadow:0 18px 80px #29154c66}
+.closet::backdrop{background:#292348}
+.closet[open]{display:flex;flex-direction:column}
+.closet header{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #eee4ff}
+.closet strong{margin-right:auto;font-size:clamp(16px,3vw,24px)}
+.closet main{display:grid;grid-template-columns:43% 1fr;min-height:0;flex:1}
+.closet aside{background:linear-gradient(#f8efff,#e1ddff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0}
+.closet canvas{width:95%;max-height:80%;object-fit:contain;border-radius:28px}
+.closet input{width:65%;accent-color:#7545bc}
+.closet section{overflow:auto;padding:18px;overscroll-behavior:contain}
+.closet section div{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
+.closet button{background:#f3effc;border-radius:16px;font-weight:800;padding:10px 13px;min-height:42px}
+.closet #dress,.closet button[aria-pressed=true]{background:#6843c3;color:white}
+.closet [data-set]{background:#ffdfeb}
+.closet [data-set="1"]{background:#e2dcff}
+.closet [data-set="2"]{background:#cbf4e9}
+.closet .pigment{width:40px;border:3px solid white;box-shadow:0 0 0 1px #ddd}
+.closet .pigment[aria-pressed=true]{outline:3px solid #402761}
+@media(max-width:640px) and (orientation:portrait){
+ .closet main{grid-template-columns:100%;grid-template-rows:38% 1fr}
+ .closet aside{gap:0}
+ .closet canvas{height:75%;width:auto}
+ .closet button{padding:8px;font-size:14px}
+ .closet section{padding:12px}
+ #sky .sky-style{top:auto;bottom:calc(7% + 104px);right:4%}
+}
+@media(max-height:470px){.closet aside small{display:none}.closet header{padding:4px}}

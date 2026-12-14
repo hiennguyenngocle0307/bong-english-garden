@@ -1,10 +1,11 @@
+import {openCloset} from './closet.js?v=closet1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
-import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=skyhop-1';
+import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=closet1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=closet1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=skyhop-1';
+import {startHop} from './skyhop.js?v=closet1';
 function playHop(){
   if(world.hop || lessons.busy) return;
   fairy().hide();
@@ -105,6 +106,7 @@ function wardrobe(first = false) {
   const L = look(), sw = (arr, key) => arr.map((c, k) => `<button class="swatch ${L[key] === k ? 'on' : ''}" style="background:${hex(c)}" data-act="look" data-key="${key}" data-v="${k}" aria-label="Màu ${k + 1}"></button>`).join('');
   const owned = SHOP.filter(s => state.owned[s.id]);
   lessons.open(`<h2 class="panel-title">${first ? '👋 Chào mừng đến Thành phố Tiếng Anh!' : '👕 Tủ đồ của con'}</h2>
+    <button class="big-btn" data-act="closet">Phối đồ 3D · Biểu cảm và cử chỉ</button>
     <label class="field">Tên của con <input id="pf-name" maxlength="16" value="${esc(profile.name)}" autocomplete="off"></label>
     <div class="field">Con là <div class="seg"><button class="seg-btn ${profile.gender === 'girl' ? 'on' : ''}" data-act="gender" data-v="girl">👧 Bé gái</button><button class="seg-btn ${profile.gender === 'boy' ? 'on' : ''}" data-act="gender" data-v="boy">👦 Bé trai</button></div></div>
     <div class="field">Màu da <div class="swatches">${sw(SKINS, 'skin')}</div></div>
@@ -160,6 +162,7 @@ function parentCorner() {
 // ---------- controls ----------
 function bindControls(canvas) {
   window.addEventListener('keydown', e => {
+    if(world.preview)return;
     if (lessons.busy || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) { if (e.key === 'Escape' && lessons.busy) lessons.close(); return; }
     const k = e.key.toLowerCase(); world.keys[k] = true;
     if (world.hop && k==="escape") return world.hop.exit();
@@ -203,6 +206,14 @@ function interact(t) {
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const a = el.dataset.act;
+  if(a==='closet'){
+    if(world.preview)return;
+    return openCloset(world,look(),draft=>{
+      for(const key of Object.keys(state.look)) state.look[key]=draft[key];
+      save();applyLook();
+      document.querySelectorAll('#panel .swatch').forEach(btn=>btn.classList.toggle('on',draft[btn.dataset.key]===Number(btn.dataset.v)));
+    });
+  }
   if(a==='sky') return playHop();
   if (await lessons.action(a, el)) return;
   switch (a) {
@@ -257,10 +268,13 @@ document.addEventListener('change', e => {
   const onResize = () => world.resize(); window.addEventListener('resize', onResize); onResize();
   hud();
   const clock = new THREE.Clock(); let last = 0;
-  (function loop() { requestAnimationFrame(loop); const dt = Math.min(clock.getDelta(), 0.05); last += dt; world.update(dt, last); })();
+  (function loop() { requestAnimationFrame(loop); const dt = Math.min(clock.getDelta(), 0.05); last += dt; if(world.preview)world.preview(last);else world.update(dt, last); })();
   $('#loading').remove();
   const params = new URLSearchParams(location.search);
-  if(params.has('wallhop')) playHop();
+  if(params.has('wallhop')) {
+    playHop();
+    if(params.has('closet'))document.querySelector('#sky .sky-style')?.click();
+  }
   else if (params.get('guide') === '1') guide(0);
   else if (!state.tutorial) wardrobe(true);
   else if (!state.seen['intro:' + lv.id]) { state.seen['intro:' + lv.id] = 1; save(); storyIntro(lv); }

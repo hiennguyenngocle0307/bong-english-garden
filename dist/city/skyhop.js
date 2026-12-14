@@ -1,4 +1,4 @@
-import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=skyhop-1';
+import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=closet1';
 
 // Each stop has a second encounter for another trip around town.
 const stops = [
@@ -80,7 +80,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    friend=actors.get(level);friend.position.set(0,y,z+1);group.add(friend);
    reset();
    root.innerHTML=`<div class="sky-head"><button id="sky-back">‹ Thành phố</button><b>Wall Hop 3D · ${level+1}/5<br>${place}</b><button id="sky-auto">Tự chạy</button></div>
-    <div id="sky-tip" role="status"></div><button id="sky-jump">↑ Nhảy</button>`;
+    <button class="sky-style" data-act="closet">Phối đồ 3D</button><div id="sky-tip" role="status"></div><button id="sky-jump">↑ Nhảy</button>`;
    hint=root.querySelector('#sky-tip');
    root.querySelector('#sky-back').onclick=exit;
    const auto=root.querySelector('#sky-auto');
@@ -135,8 +135,16 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
      if(hint.textContent!==message)hint.textContent=message;
    }
    w.player.position.set(p.x,p.y,p.z);w.player.rotation.y=0;
-   animateAvatar(w.player,t,grounded&&!talking&&(speed!==0||!!side));
-   if(!grounded)for(const arm of ['armL','armR'])w.player.userData[arm].rotation.x=cling?2.7:1.65;
+   const waiting=grounded && running && p.z>=here.z+3.24;
+   animateAvatar(w.player,t,grounded&&!waiting&&!talking&&(speed!==0||!!side));
+   if(!grounded){
+     const body=w.player.userData;
+     body.body.rotation.z=0;
+     for(const arm of [body.armL,body.armR]){
+       arm.rotation.z=0;
+       arm.rotation.x=cling?-2.7:-1.65;
+     }
+   }
    animateAvatar(friend,t,false);
    cameraY+=(p.y-cameraY)*Math.min(1,dt*6);
    const distance=camera.aspect<.85?15:10;
