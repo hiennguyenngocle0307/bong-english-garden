@@ -291,3 +291,26 @@
 .mom-child-sticker{--sticker-size:54px}
 @media(max-width:700px){.mom-level-card{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;min-height:0;padding:10px;border-radius:19px}.mom-level-emblem{width:42px;height:42px;font-size:1.4rem}.mom-level-card>a{min-height:35px;padding:0 9px}.mom-bubble-family{--sticker-size:39px}}
 @media(max-width:390px){.mom-level-card{grid-template-columns:38px minmax(0,1fr)}.mom-level-card>a{grid-column:2}.mom-level-emblem{width:36px;height:36px}}
+
+/* The whole recommendation is a tap target, including the lesson title. */
+.mom-entry-copy{min-width:0}
+.mom-suggest,.mom-coach,.mom-companion{--ink:#89345d;--edge:#f5c7dc;color:var(--ink);background:linear-gradient(115deg,#fff6ea,#fff5fa);border:2px solid var(--edge);border-radius:20px;margin:12px 0 16px;padding:14px 18px;text-decoration:none;line-height:1.45}
+.mom-suggest{display:flex;align-items:center;gap:14px;text-align:left;box-shadow:0 4px 0 var(--edge)}
+.mom-suggest.solo{--ink:#225577;--edge:#b9e3ed;background:linear-gradient(115deg,#f3fffc,#e9f6ff)}
+.mom-suggest>span{font-size:2.15rem}
+.mom-suggest>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.mom-suggest small,.mom-suggest strong{display:block;font-weight:900}
+.mom-suggest strong{font-size:1.28rem;color:#393451}
+.mom-suggest div span{font-size:.95rem;color:#534f6e}
+.mom-suggest b{background:var(--ink);color:white;padding:11px 16px;border-radius:16px}
+.mom-coach summary,.mom-companion{font-weight:850;cursor:pointer}
+.mom-coach p{margin:8px 0 0}
+.mom-companion{display:inline-block}
+.mom-suggest:hover,.mom-companion:hover{border-color:var(--ink)}
+@media(max-width:640px){
+ .mom-entry{display:block}
+ .mom-entry-art{display:flex;justify-content:center}
+ .mom-suggest{flex-wrap:wrap;gap:8px;padding:12px}
+ .mom-suggest b{width:100%;text-align:center}
+ .mom-suggest strong{font-size:1.09rem}
+}
