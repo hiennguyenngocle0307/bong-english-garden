@@ -1,4 +1,4 @@
-import { createReview } from './mom-review.js';
+import { createReview } from './mom-review.js?v=units-1';
 import { populate, suggest } from './mom-path.js';
 // "Học cùng Mẹ" — bài học từng bước (5 chặng) cho Bông.
 // Chỉ chứa giao diện + logic chạy bài. Nội dung bài nằm ở mom-lessons-data.js.
@@ -136,7 +136,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
     const label = r.done ? 'Ôn lại cùng Mẹ' : r.at || r.reached ? 'Học tiếp cùng Mẹ' : 'Bài tiếp theo cùng Mẹ';
     const recent=units.filter(x=>rec(x.id).at || rec(x.id).done || review.pending(x))
       .sort((a,b)=>Number(!!review.pending(b))-Number(!!review.pending(a)) || (rec(b.id).at||0)-(rec(a.id).at||0))[0] || u;
-    return `<a class="mom-suggest" href="#mom-lesson/${u.id}"><span>${u.emoji}</span><div><small>${label} · ${e(findMomUnit(u.id).program.name)} · ${unitLabel(u)}</small><strong>${e(u.title_vi)}</strong><span>${e(u.title_en)} · Bước ${step+1}/5 · ${detail}</span></div><b>Vào bài →</b></a><div class="mr-recent">${review.link(recent)} <b>${e(recent.title_vi)}</b></div>`;
+    return `<a class="mom-suggest" href="#mom-lesson/${u.id}"><span>${u.emoji}</span><div><small>${label} · ${e(findMomUnit(u.id).program.name)} · ${unitLabel(u)}</small><strong>${e(u.title_vi)}</strong><span>${e(u.title_en)} · Bước ${step+1}/5 · ${detail}</span></div><b>Vào bài →</b></a><div class="mr-recent">${review.directoryLink(findMomUnit(u.id).program)} ${review.link(recent)} <b>${e(recent.title_vi)}</b></div>`;
   }
   function parentGuide() {
     const u=L.unit, example=u.patterns[L.pi].examples[0];
@@ -261,7 +261,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
       store()[arg]={...r, reached:Math.max(r.reached||0,L.step),cursor:L.step,wi:L.wi,pi:L.pi,qi:L.qi,at:Date.now()};
       save();
     }
-    host.innerHTML = `<section class="mom-lesson" data-size="${state.momReading||'auto'}" style="--pc:${L.program.colour}"><div class="mom-lesson-top"><a class="mom-back" href="#mom/${L.program.id}">← Học cùng Mẹ</a><div class="mom-lesson-title"><span>${L.unit.emoji}</span><div><small>${e(L.program.name)} · ${unitLabel(L.unit)}</small><b>${e(L.unit.title_en)}</b></div></div></div>${tools()}<div class="mr-recent">${review.link(L.unit)}<span>Con thử nhớ trước khi xem đáp án nhé!</span></div>${progressBar()}${parentGuide()}<div class="mom-stage">${[warmup, words, patterns, practice, summary][L.step]()}</div></section>`;
+    host.innerHTML = `<section class="mom-lesson" data-size="${state.momReading||'auto'}" style="--pc:${L.program.colour}"><div class="mom-lesson-top"><a class="mom-back" href="#mom/${L.program.id}">← Học cùng Mẹ</a><div class="mom-lesson-title"><span>${L.unit.emoji}</span><div><small>${e(L.program.name)} · ${unitLabel(L.unit)}</small><b>${e(L.unit.title_en)}</b></div></div></div>${tools()}<div class="mr-recent">${review.directoryLink(L.program)}${review.link(L.unit)}<span>Con thử nhớ trước khi xem đáp án nhé!</span></div>${progressBar()}${parentGuide()}<div class="mom-stage">${[warmup, words, patterns, practice, summary][L.step]()}</div></section>`;
     const coach=host.querySelector('.mom-coach'), active=L;
     coach?.addEventListener('toggle',()=>{active.guide=coach.open;});
     host.querySelector('.mom-stage')?.classList.add('mom-enter');
@@ -460,5 +460,5 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
   function autoPlay() { const q = L?.unit.practice[L.qi]; if (q && q.say && (q.type === 'pick' || q.type === 'listen' || q.auto)) setTimeout(() => { if(L?.step===3 && L.unit.practice[L.qi]===q && !L.solved) sayEn(q.say, q.audio); }, 350); }
 
   function leave() { L=null; stop(); document.body.classList.remove('mom-active'); }
-  return { configure, openReview:id=>review.open(findMomUnit(id)), suggestedLevel, companionLink, recommendation, hub, render, action, leave, cardHTML, homeCardHTML: () => cardHTML(true) };
+  return { configure, openReview:id=>review.openRoute(id,MOM_PROGRAMS,findMomUnit), suggestedLevel, companionLink, recommendation, hub, render, action, leave, cardHTML, homeCardHTML: () => cardHTML(true) };
 }

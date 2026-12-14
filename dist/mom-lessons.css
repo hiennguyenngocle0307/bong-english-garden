@@ -354,3 +354,9 @@
  .mom-lesson[data-size] .mom-figure{align-self:center}
  .mom-lesson[data-size] .mom-bubble{border-radius:20px}
 }
+.mr-directory,.mr-link[aria-current=page]{background:#694193;color:white;border-color:#694193}
+.mr-book{margin:12px 0;text-align:left}
+.mr-book summary{background:#eee6ff;border-radius:15px;padding:14px;cursor:pointer;font-weight:900}
+.mr-unit{display:grid;gap:4px;padding:14px;border-bottom:1px solid #e8ddf8;color:#503969;text-decoration:none}
+.mr-unit small{color:#396756}
+.mr-unit:hover,.mr-unit:focus-visible{background:#fff1e3;border-radius:16px}

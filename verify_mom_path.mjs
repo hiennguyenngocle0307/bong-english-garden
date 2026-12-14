@@ -92,3 +92,31 @@ mom.render(a.id);
 assert.equal(document.querySelector('.mom-lesson').dataset.size,'xl');
 assert.ok(document.querySelector('.mr-link'));
 console.log('Recall, retry, size preference and independent progress OK');
+
+mom.leave();
+for(const [program,count] of Object.entries({starters:21,movers:20,flyers:20,everybody:48})){
+  mom.openReview('units-'+program);
+  const links=[...document.querySelectorAll('.mr-unit')];
+  assert.equal(links.length,count);
+  for(const link of links){
+    mom.openReview(link.getAttribute('href').split('/')[1]);
+    assert.ok(document.querySelector('[data-action="mom-recall-all"]'));
+    if(program==='everybody')assert.equal(document.querySelectorAll('a[href^="#mom-review/mom-"]').length,2);
+  }
+}
+mom.openReview('unit-starters-1');
+assert.equal(document.querySelectorAll('a[href^="#mom-review/mom-"]').length,4);
+recall('all');
+recall('show');
+recall('again');
+mom.leave();
+mom.openReview('unit-starters-1');
+assert.ok(document.querySelector('[data-action="mom-recall-fresh"]'));
+recall('retry');
+recall('show');
+recall('known');
+assert.match(document.querySelector('.mr-card').textContent,/1\/1/);
+mom.openReview('unit-everybody-level-1-1');
+assert.ok(!document.querySelector('[data-action="mom-recall-retry"]'));
+assert.equal(JSON.stringify(state.momLessons),oldProgress);
+console.log('109 unit/topic routes, grouped lessons, continuing and retry OK');

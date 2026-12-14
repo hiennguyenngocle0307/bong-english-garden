@@ -12,44 +12,109 @@ export function reviewCards(unit) {
   return [...cards.values()];
 }
 
+// Keep the Starters slide lessons separate from the numbered garden topics.
+export function reviewGroups(program) {
+  const groups=new Map();
+  for(const u of program.units){
+    const topic=program.id==='starters' && !!u.origin;
+    const series=u.series?.toLowerCase().replaceAll(' ','-') || (topic?'topic':'');
+    const id=['unit',program.id,series,u.unit].filter(Boolean).join('-');
+    if(!groups.has(id)) groups.set(id,{
+      id, series:u.series||'', label:(topic?'Chủ đề ':'Unit ')+u.unit,
+      title:u.title_en.split(' – ')[0], lessons:[]
+    });
+    groups.get(id).lessons.push(u);
+  }
+  return [...groups.values()];
+}
+
+export function groupCards(group){
+  const unique=new Map();
+  group.lessons.forEach((lesson,index)=>{
+    for(const card of reviewCards(lesson)){
+      const id=card.key+'|'+normalize(card.vi);
+      if(!unique.has(id)) unique.set(id,{...card,owners:[],lessonNo:lesson.lesson||index+1});
+      unique.get(id).owners.push(lesson.id);
+    }
+  });
+  return [...unique.values()];
+}
+
 export function createReview({state, save, e, root, stop, sayEn, chime, tools, sticker}) {
-  let unit, program, cards, progress, round;
+  let unit, program, cards, round, group;
+  const records=c=>c.owners.map(id=>state.momRecall?.[id]?.[c.key]).filter(Boolean);
+  const missedCard=c=>records(c).some(r=>r.missed);
+  const remaining=()=>cards.filter(missedCard).length;
+  const directoryLink=p=>`<a class="mr-link mr-directory" href="#mom-review/units-${p.id}">📚 Dò theo Unit</a>`;
+  function directory(p,programs){
+    stop();
+    document.body.classList.add('mom-active');
+    const groups=reviewGroups(p);
+    const series=[...new Set(groups.map(g=>g.series))];
+    root().innerHTML=`<section class="mom-lesson mr-page" data-size="${state.momReading||'auto'}">
+      <a class="mom-back" href="#mom/${p.id}">← Học cùng Mẹ</a>${tools()}
+      <div class="mom-card mr-card"><header>${sticker()}<h1>Mẹ dò từng Unit</h1></header>
+      <nav class="mr-actions">${programs.map(x=>`<a class="mr-link" aria-current="${p===x?'page':'false'}" href="#mom-review/units-${x.id}">${e(x.name)}</a>`).join('')}</nav>
+      <p>Chọn một Unit để dò cả bài, hoặc chọn riêng từng Lesson.</p>
+      ${series.map((level,i)=>`<details class="mr-book" ${i===0?'open':''}><summary>${e(p.name)} ${e(level)}</summary>
+        ${groups.filter(g=>g.series===level).map(g=>{
+          const deck=groupCards(g), n=deck.filter(missedCard).length, done=deck.filter(c=>records(c).length&&!missedCard(c)).length;
+          return `<a class="mr-unit" href="#mom-review/${g.id}"><b>${g.label} · ${e(g.title)} →</b>
+            <small>${g.lessons.length>1?g.lessons.length+' Lesson · ':''}Đã nhớ ${done}/${deck.length} thẻ${n?' · Cần ôn '+n:''}</small></a>`;
+        }).join('')}</details>`).join('')}</div></section>`;
+  }
+  function openRoute(id,programs,find){
+    for(const p of programs){
+      if(id==='units-'+p.id)return directory(p,programs);
+      const match=reviewGroups(p).find(g=>g.id===id);
+      if(match)return open({unit:match.lessons[0],program:p},match);
+    }
+    open(find(id));
+  }
   const button=(action,label,style='')=>`<button type="button" data-action="mom-recall-${action}" class="${style}">${label}</button>`;
   const pending=u=>Object.values(state.momRecall?.[u.id]||{}).filter(x=>x.missed).length;
   function link(u) {
     const n=pending(u);
     return `<a class="mr-link" href="#mom-review/${u.id}">Mẹ dò bài${n?' · Ôn lại '+n+' mục':''} →</a>`;
   }
-  function open(found) {
+  function open(found,selected) {
     stop();
     if(!found){location.hash='mom';return;}
     ({unit,program}=found);
-    cards=reviewCards(unit);
-    progress=state.momRecall?.[unit.id]||{};
+    group=selected;
+    cards=groupCards(group||{lessons:[unit]});
     round=null;
     document.body.classList.add('mom-active');
     draw();
   }
   function begin(mode) {
-    const list=cards.filter(c=>mode==='retry'?progress[c.key]?.missed:
+    const list=cards.filter(c=>mode==='retry'?missedCard(c):mode==='fresh'?!records(c).length:
       mode==='words'?c.kind==='word':mode==='sentences'?c.kind==='sentence':true);
     // Least recently practised first within each group, random order for unseen cards.
     for(let i=list.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
       [list[i],list[j]]=[list[j],list[i]];
     }
-    const priority=c=>progress[c.key]?.missed?-1:progress[c.key]?.at||0;
-    list.sort((a,b)=>priority(a)-priority(b));
+    const priority=c=>missedCard(c)?-1:Math.max(0,...records(c).map(r=>r.at||0));
+    const ordered=group && (mode==='all'||mode==='fresh');
+    list.sort((a,b)=>(ordered?a.lessonNo-b.lessonNo:0)||priority(a)-priority(b));
     if(mode==='quick'||mode==='listen') list.splice(6);
     if(!list.length)return;
     round={list,mode,index:0,missed:[],turn:{}};
   }
   function menu(){
-    const n=pending(unit);
-    return `<p>Mẹ hỏi, Bông trả lời thành tiếng hoặc gõ tiếng Anh. Mẹ chờ con nghĩ rồi mới mở đáp án nhé!</p>
+    const n=remaining();
+    const lessons=group?.lessons||[];
+    const fresh=cards.filter(c=>!records(c).length).length;
+    const parent=group ? null : reviewGroups(program).find(g=>g.lessons.includes(unit));
+    return `${parent?.lessons.length>1?`<a class="mr-link" href="#mom-review/${parent.id}">Dò trọn ${parent.label} · ${parent.lessons.length} Lesson →</a>`:''}
+      ${group?`<div class="mr-actions">${button('all',`Dò trọn ${group.label} · ${cards.length} thẻ`,'mr-main')}</div>`:''}
+      ${lessons.length>1?`<div class="mr-actions">${lessons.map((u,i)=>`<a class="mr-link" href="#mom-review/${u.id}">Lesson ${u.lesson||i+1} · ${e(u.title_vi)}</a>`).join('')}</div>`:''}
+      ${group&&fresh>0&&fresh<cards.length?button('fresh',`Dò tiếp ${fresh} thẻ chưa hỏi`,'mr-main'):''}
+      <p>Mẹ hỏi, Bông trả lời thành tiếng hoặc gõ tiếng Anh. Mẹ chờ con nghĩ rồi mới mở đáp án nhé!</p>
       <div class="mr-actions">${n?button('retry',`Ôn ${n} mục chưa nhớ`,'mr-main'):''}
       ${button('quick',`Dò nhanh · ${Math.min(6,cards.length)} thẻ`,n?'':'mr-main')}
-      ${button('words','Từ vựng') }${button('sentences','Mẫu câu') }${button('listen','Nghe và viết') }${button('all',`Dò cả bài · ${cards.length} thẻ`)}</div>
+      ${button('words','Từ vựng') }${button('sentences','Mẫu câu') }${button('listen','Nghe và viết') }${group?'':button('all',`Dò cả bài · ${cards.length} thẻ`)}</div>
       <small>Ưu tiên những thẻ con chưa nhớ, sau đó đến thẻ lâu chưa ôn.</small>`;
   }
   function question(c){
@@ -57,7 +122,7 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
     const listening=mode==='listen';
     const sample=c.en.trim().split(/\s+/);
     const hint=sample.length>1?sample[0]+' …':sample[0][0]+' …';
-    return `<div class="mr-count">Thẻ ${index+1}/${list.length} · ${c.kind==='word'?'Từ vựng':'Mẫu câu'}</div>
+    return `<div class="mr-count">${group?.lessons.length>1?'Lesson '+c.lessonNo+' · ':''}Thẻ ${index+1}/${list.length} · ${c.kind==='word'?'Từ vựng':'Mẫu câu'}</div>
       <progress value="${index+1}" max="${list.length}"></progress>
       <p>${listening?'Con nghe rồi viết lại bằng tiếng Anh nhé!':c.kind==='word'?'Bông nói từ này bằng tiếng Anh thế nào?':'Con thử nói cả câu bằng tiếng Anh nhé!'}</p>
       ${listening?button('play','🔊 Nghe tiếng Anh','mr-main'):`<strong class="mr-prompt">${c.emoji?`<span>${c.emoji}</span>`:''}${e(c.vi)}</strong>`}
@@ -76,15 +141,15 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
     const n=round.missed.length;
     return `<h2>Con đã nhớ ${round.list.length-n}/${round.list.length} thẻ</h2>
       ${n?`<p>Mình cùng đọc lại những thẻ này nhé.</p>${round.missed.map(c=>`<p><b>${e(c.en)}</b> · ${e(c.vi)}</p>`).join('')}`:'<p>Giỏi lắm Bông! Con chọn một câu dạy lại cho Sữa nhé.</p>'}
-      <div class="mr-actions">${pending(unit)?button('retry','Dò lại phần chưa nhớ','mr-main'):''}${button('menu','Chọn lượt khác')}</div>`;
+      <div class="mr-actions">${remaining()?button('retry','Dò lại phần chưa nhớ','mr-main'):''}${button('menu','Chọn lượt khác')}</div>`;
   }
   function draw(){
     const c=round?.list[round.index];
     root().innerHTML=`<section class="mom-lesson mr-page" data-size="${state.momReading||'auto'}">
       <a class="mom-back" href="#mom/${program.id}">← Học cùng Mẹ</a>${tools()}
-      <section class="mom-card mr-card"><header>${sticker()}<div><h1>Mẹ dò bài</h1><b>${e(unit.title_vi)}</b></div></header>
+      <section class="mom-card mr-card"><header>${sticker()}<div><h1>Mẹ dò bài</h1><b>${group?e([program.name,group.series,group.label,group.title].filter(Boolean).join(' · ')):e(unit.title_vi)}</b></div></header>
       ${!round?menu():c?question(c):result()}
-      </section><div class="mr-actions">${c?button('menu','Đổi lượt'):''}<a class="mr-link" href="#mom-lesson/${unit.id}">Về bài học →</a></div></section>`;
+      </section><div class="mr-actions">${c?button('menu','Đổi lượt'):''}${directoryLink(program)}${group?.lessons.length>1?'':`<a class="mr-link" href="#mom-lesson/${unit.id}">Về bài học →</a>`}</div></section>`;
     root().querySelector('.mr-form')?.addEventListener('submit',event=>{event.preventDefault();act('check');});
   }
   function act(action){
@@ -92,7 +157,7 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
     if(action==='play' && c){sayEn(c.say||c.en,c.audio);return;}
     stop();
     if(action==='menu')round=null;
-    else if(['retry','quick','words','sentences','listen','all'].includes(action))begin(action);
+    else if(['retry','quick','words','sentences','listen','all','fresh'].includes(action))begin(action);
     else if(c){
       if(!t.revealed)t.value=root().querySelector('.mr-form input')?.value.trim()||'';
       if(action==='hint')t.help=true;
@@ -109,8 +174,8 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
         const missed=action==='again';
         if(missed)round.missed.push(c);
         else chime(true);
-        progress[c.key]={missed,at:Date.now()};
-        (state.momRecall ||= {})[unit.id]=progress;
+        const store=state.momRecall ||= {};
+        for(const id of c.owners) (store[id] ||= {})[c.key]={missed,at:Date.now()};
         save();
         round.index++;
         round.turn={};
@@ -120,5 +185,5 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
     if(action==='check'&&!t?.revealed)root().querySelector('.mr-form input')?.focus();
     else if(!['show','hint','check'].includes(action))window.scrollTo(0,0);
   }
-  return {link,open,act,pending};
+  return {link,openRoute,directoryLink,act,pending};
 }
