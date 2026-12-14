@@ -1,3 +1,4 @@
+import {school} from './seam-school.js?v=drill1';
 import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=closet1';
 
 // Each stop has a second encounter for another trip around town.
@@ -43,6 +44,14 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    return obj;
  }
  const actors=new Map();
+ let training=null,roadLevel=level;
+ function practice(){
+   roadLevel=level;stopSound();w.keys={};
+   training=school({w,root,box,group,exit,chime,sayEn,toast,
+     leave(){training=null;level=roadLevel;root.classList.remove('on-seam');build()},
+     meet(i){level=i;meet()}
+   });
+ }
  function reset(){
    const pad=pads[checkpoint];
    Object.assign(p,{x:pad.x,y:pad.y,z:pad.z,vy:0,ry:0});
@@ -80,7 +89,8 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    friend=actors.get(level);friend.position.set(0,y,z+1);group.add(friend);
    reset();
    root.innerHTML=`<div class="sky-head"><button id="sky-back">‹ Thành phố</button><b>Wall Hop 3D · ${level+1}/5<br>${place}</b><button id="sky-auto">Tự chạy</button></div>
-    <button class="sky-style" data-act="closet">Phối đồ 3D</button><div id="sky-tip" role="status"></div><button id="sky-jump">↑ Nhảy</button>`;
+    <button id="practice">⚡ Sân tập</button><button class="sky-style" data-act="closet">Phối đồ 3D</button><div id="sky-tip" role="status"></div><button id="sky-jump">↑ Nhảy</button>`;
+   root.querySelector('#practice').onclick=practice;
    hint=root.querySelector('#sky-tip');
    root.querySelector('#sky-back').onclick=exit;
    const auto=root.querySelector('#sky-auto');
@@ -91,11 +101,13 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    btn.onclick=e=>{if(!e.detail)jump()};
  }
  function jump(){
+   if(training)return training.jump();
    if(talking)return;
    if(cling){p.vy=17;cling=false;boosting=true}
    else if(grounded){p.vy=11;grounded=false;boosting=false}
  }
  function update(dt,t,camera){
+   if(training)return training.update(dt,t,camera);
    const k=w.keys;
    const side=Number(!!(k.a||k.arrowleft))-Number(!!(k.d||k.arrowright))-w.joy.x;
    const forward=Number(!!(k.w||k.arrowup))-Number(!!(k.s||k.arrowdown))-w.joy.y;
@@ -172,7 +184,8 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
  }
  function reward(){
    const [,,reply,meaning,,,response]=question;
-   if(level>=cleared){
+   const medals=training?.award();
+   if(!training && level>=cleared){
      cleared=level+1;
      try{
        const data=garden();
@@ -186,7 +199,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    const family=person==='all'?['mom','dad','bong','sua']:[person];
    const final=level===stops.length-1;
    root.innerHTML=`<section class="panel sky-talk">
-    <b>★ ${cleared}/5 sticker · ${final?'Bông đã về đích!':'Bông nói rất khéo!'}</b>
+    <b>★ ${training?medals+'/5 huy hiệu sân tập':cleared+'/5 sticker'} · ${final?'Bông đã về đích!':'Bông nói rất khéo!'}</b>
     <div>${family.map(id=>`<img src="../assets/family-stickers/${id}.webp" alt="${id}">`).join('')}</div>
     <h2 lang="en">${reply}</h2><p>${meaning}</p><button id="repeat">🔊 Nghe và nói theo</button>
     <p>${stops[level][1]} · <b lang="en">${response}</b></p>
@@ -197,7 +210,8 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    root.querySelector('#leave-hop').onclick=exit;
    root.querySelector('#continue').onclick=()=>{
      if(final)alternate=!alternate;
-     level=final?0:level+1;build();
+     level=final?0:level+1;
+     if(training){stopSound();talking=false;training.start(level)}else build();
    };
  }
  function exit(){
@@ -207,9 +221,10 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    actors.forEach(actor=>actor.traverse(o=>{
      o.material?.map?.dispose();o.material?.dispose();
    }));
-   root.replaceChildren();root.hidden=true;document.body.classList.remove('hopping');
+   root.classList.remove('on-seam');root.replaceChildren();root.hidden=true;document.body.classList.remove('hopping');
    if(location.search.includes('wallhop'))history.replaceState(null,'',location.pathname);
  }
  build();
- return {jump,update,exit};
+ if(new URLSearchParams(location.search).has('practice'))practice();
+ return {jump,update,exit,key:k=>training?.key(k),swipe:side=>training?.flick(side),get training(){return !!training}};
 }

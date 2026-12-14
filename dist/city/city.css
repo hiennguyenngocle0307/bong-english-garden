@@ -186,3 +186,36 @@ body.hopping .hud-top,body.hopping .act-btns,body.hopping:has(.sky-talk) .joy{di
  #sky .sky-style{top:auto;bottom:calc(7% + 104px);right:4%}
 }
 @media(max-height:470px){.closet aside small{display:none}.closet header{padding:4px}}
+
+#sky #practice{position:fixed;left:12px;top:88px;background:#096765}
+body:has(.drill) .joy{display:none}
+.drill{position:fixed;inset:0;pointer-events:none;text-align:center;color:white;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 5px max(10px,env(safe-area-inset-bottom))}
+.drill header,.drill footer>div{display:flex;align-items:center;justify-content:center;gap:6px}
+.drill :is(button,select){pointer-events:auto}
+.drill select{font:inherit;font-weight:900;background:white;color:#31264d;border:0;border-radius:16px;padding:10px;max-width:40vw}
+.drill .coach,.drill footer{background:#1c194be8;box-shadow:0 5px 15px #15134940;padding:8px 14px;border-radius:20px;max-width:96vw;font-weight:800}
+.drill #tip{margin:5px 0;line-height:1.3}
+#sky .drill #hear{background:transparent;color:#ffdf72;border:0;box-shadow:none;padding:3px 10px}
+.drill footer{margin-top:auto;display:grid;gap:7px}
+#sky .drill footer button{min-width:84px;padding:8px;touch-action:none;user-select:none}
+#sky .drill footer div+div button{min-height:54px;background:#6c4ed8;font-size:1.1rem}
+#sky .drill #launch{background:#ffda56;color:#302444;min-width:118px}
+#sky .drill [aria-pressed=true],#sky.on-seam .drill footer div+div button:not(#launch){background:#00d6a0;color:#142c44}
+.drill .timing{height:7px;border-radius:10px;overflow:hidden;background:linear-gradient(to right,#686599 var(--start),#28e7aa var(--start) calc(100% - var(--start)),#686599 0)}
+.drill .timing i{display:block;height:100%;border-right:4px solid white}
+#sky.on-seam .coach{outline:3px solid #35ffbd}
+@media(max-width:650px){
+ #sky #practice{top:auto;bottom:calc(7% + 104px);left:4%;font-size:14px}
+ #sky .drill button,.drill select{padding:7px;font-size:13px}
+ #sky .drill footer button{min-width:72px}
+ .drill footer small{display:none}
+ .drill .coach,.drill footer{padding:7px;font-size:14px}
+}
+@media(max-height:500px){
+ .drill{align-items:flex-start;gap:5px}
+ .drill .coach{max-width:32vw;font-size:13px}
+ .drill footer{position:absolute;right:6px;bottom:6px}
+ .drill footer small{display:none}
+ #sky .drill button{font-size:13px;padding:5px}
+ #sky .drill footer div+div button{min-height:38px;font-size:14px}
+}

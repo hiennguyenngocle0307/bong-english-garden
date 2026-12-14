@@ -5,7 +5,7 @@ import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=closet1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=closet1';
+import {startHop} from './skyhop.js?v=drill1';
 function playHop(){
   if(world.hop || lessons.busy) return;
   fairy().hide();
@@ -165,6 +165,7 @@ function bindControls(canvas) {
     if(world.preview)return;
     if (lessons.busy || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) { if (e.key === 'Escape' && lessons.busy) lessons.close(); return; }
     const k = e.key.toLowerCase(); world.keys[k] = true;
+    if(!e.repeat)world.hop?.key(k);
     if (world.hop && k==="escape") return world.hop.exit();
     if (k === " " && !e.repeat) { e.preventDefault(); world.jump(); }
     if (k === 'e' || k === 'enter') interact(world.nearest());
@@ -174,7 +175,11 @@ function bindControls(canvas) {
   // drag to look, tap to pick
   let drag = null;
   canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, id: e.pointerId }; });
-  window.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId) return; world.cam.yaw -= (e.clientX - drag.x) * 0.006; world.cam.pitch = Math.max(0.12, Math.min(1.2, world.cam.pitch + (e.clientY - drag.y) * 0.004)); drag.x = e.clientX; drag.y = e.clientY; });
+  window.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId) return; if(world.hop?.training){
+    if(!drag.fired && Math.abs(e.clientX-drag.sx)>32){drag.fired=true;world.hop.swipe(Math.sign(e.clientX-drag.sx))}
+    return;
+  }
+  world.cam.yaw -= (e.clientX - drag.x) * 0.006; world.cam.pitch = Math.max(0.12, Math.min(1.2, world.cam.pitch + (e.clientY - drag.y) * 0.004)); drag.x = e.clientX; drag.y = e.clientY; });
   window.addEventListener('pointerup', e => { if (!drag || drag.id !== e.pointerId) return; if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 8 && !lessons.busy) interact(world.pick(e.clientX, e.clientY)); drag = null; });
   canvas.addEventListener('wheel', e => { world.cam.dist = Math.max(7, Math.min(32, world.cam.dist + Math.sign(e.deltaY) * 2)); }, { passive: true });
   // joystick
