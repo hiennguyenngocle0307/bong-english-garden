@@ -60,3 +60,35 @@ for(const u of [a,units.at(-1)]){
   assert.equal(state.momLessons[u.id].done,true);
 }
 console.log('156 companion links, recommendations, word and practice resume, summary and rewards OK');
+
+const {reviewCards}=await import('./dist/mom-review.js');
+for(const unit of units){
+ const cards=reviewCards(unit);
+ assert.ok(cards.some(c=>c.kind==='word') && cards.some(c=>c.kind==='sentence'),unit.id);
+}
+const oldProgress=JSON.stringify(state.momLessons);
+mom.openReview(a.id);
+const recall=name=>act('recall-'+name);
+recall('words');
+assert.ok(!document.querySelector('.mr-answer'));
+recall('hint');
+recall('show');
+const answer=document.querySelector('.mr-answer strong').textContent;
+recall('again');
+mom.leave();
+mom.openReview(a.id);
+recall('retry');
+const field=document.querySelector('.mr-form input');
+field.value=answer.toUpperCase()+'!';
+mom.action('mom-size',document.querySelector('[data-mode="xl"]'));
+assert.equal(document.querySelector('.mr-form input').value,field.value);
+field.closest('form').dispatchEvent(new window.Event('submit',{cancelable:true}));
+assert.match(document.querySelector('.mr-answer').textContent,/Đúng rồi/);
+recall('known');
+assert.match(document.querySelector('.mr-card').textContent,/1\/1/);
+assert.equal(JSON.stringify(state.momLessons),oldProgress);
+mom.leave();
+mom.render(a.id);
+assert.equal(document.querySelector('.mom-lesson').dataset.size,'xl');
+assert.ok(document.querySelector('.mr-link'));
+console.log('Recall, retry, size preference and independent progress OK');
