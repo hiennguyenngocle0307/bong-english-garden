@@ -1,3 +1,4 @@
+import { observe, equivalent } from './mastery.js';
 const normalize = s => s.normalize('NFC').toLowerCase().replace(/[’‘]/g,"'")
   .replace(/[.,!?;:“”"]/g,' ').trim().replace(/\s+/g,' ');
 
@@ -60,7 +61,7 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
         ${groups.filter(g=>g.series===level).map(g=>{
           const deck=groupCards(g), n=deck.filter(missedCard).length, done=deck.filter(c=>records(c).length&&!missedCard(c)).length;
           return `<a class="mr-unit" href="#mom-review/${g.id}"><b>${g.label} · ${e(g.title)} →</b>
-            <small>${g.lessons.length>1?g.lessons.length+' Lesson · ':''}Đã nhớ ${done}/${deck.length} thẻ${n?' · Cần ôn '+n:''}</small></a>`;
+            <small>${g.lessons.length>1?g.lessons.length+' Lesson · ':''}Đã dò đạt ${done}/${deck.length} thẻ${n?' · Cần ôn '+n:''}</small></a>`;
         }).join('')}</details>`).join('')}</div></section>`;
   }
   function openRoute(id,programs,find){
@@ -100,14 +101,14 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
     list.sort((a,b)=>(ordered?a.lessonNo-b.lessonNo:0)||priority(a)-priority(b));
     if(mode==='quick'||mode==='listen') list.splice(6);
     if(!list.length)return;
-    round={list,mode,index:0,missed:[],turn:{}};
+    round={list,mode,index:0,missed:[],skipped:0,turn:{}};
   }
   function menu(){
     const n=remaining();
     const lessons=group?.lessons||[];
     const fresh=cards.filter(c=>!records(c).length).length;
     const parent=group ? null : reviewGroups(program).find(g=>g.lessons.includes(unit));
-    return `${parent?.lessons.length>1?`<a class="mr-link" href="#mom-review/${parent.id}">Dò trọn ${parent.label} · ${parent.lessons.length} Lesson →</a>`:''}
+    return `<div class="cp-links"><a href="#together/plan~${group?.id||unit.id}">🪄 Học theo sức con</a><a href="#together/mix~${group?.id||unit.id}">🔀 Dò nhiều Unit</a><a href="#together/report">Sổ thành thạo</a></div>${parent?.lessons.length>1?`<a class="mr-link" href="#mom-review/${parent.id}">Dò trọn ${parent.label} · ${parent.lessons.length} Lesson →</a>`:''}
       ${group?`<div class="mr-actions">${button('all',`Dò trọn ${group.label} · ${cards.length} thẻ`,'mr-main')}</div>`:''}
       ${lessons.length>1?`<div class="mr-actions">${lessons.map((u,i)=>`<a class="mr-link" href="#mom-review/${u.id}">Lesson ${u.lesson||i+1} · ${e(u.title_vi)}</a>`).join('')}</div>`:''}
       ${group&&fresh>0&&fresh<cards.length?button('fresh',`Dò tiếp ${fresh} thẻ chưa hỏi`,'mr-main'):''}
@@ -131,15 +132,16 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
         ${t.value && !t.correct?`<p>Con đã viết “${e(t.value)}”</p>`:''}
         ${button('play','🔊 Nghe mẫu')}</div>
         <p>Mẹ chọn theo câu con vừa nói hoặc viết. Câu khác mẫu mà đúng nghĩa vẫn được nhé.</p>
-        <div class="mr-actions">${button('again','Cần ôn thêm')}${button('known','Con nhớ rồi ✓','mr-main')}</div>`:
+        <div class="mr-actions">${button('again','Cùng mẹ làm mẫu')}${button('helped','Có gợi ý')}${t.help?'':button('known','Tự làm được ✓','mr-main')}${button('skip','Để hôm khác')}</div>`:
         `<form class="mr-form"><input aria-label="Câu trả lời tiếng Anh" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250" placeholder="Gõ nếu con muốn…" value="${e(t.value||'')}">
           <button type="submit" class="mr-main">Kiểm tra</button></form>
         <div role="status">${t.message?e(t.message):''}${t.help?`<p>Gợi ý · ${e(hint)}</p>`:''}</div>
-        <div class="mr-actions">${button('hint','Gợi ý')}${button('show','Con đã nói · Xem đáp án')}</div>`}`;
+        <div class="mr-actions">${button('hint','Gợi ý')}${button('show','Con đã nói · Xem đáp án')}${button('skip','Để hôm khác')}</div>`}`;
   }
   function result(){
-    const n=round.missed.length;
-    return `<h2>Con đã nhớ ${round.list.length-n}/${round.list.length} thẻ</h2>
+    const n=round.missed.length, attempted=round.list.length-round.skipped;
+    if(!attempted)return '<h2>Hẹn con lần sau nhé!</h2><p>Chưa ghi điểm cho lượt này.</p>'+button('menu','Chọn lượt khác');
+    return `<h2>Con tự làm được ${attempted-n}/${attempted} thẻ</h2>${round.skipped?`<p>Để hôm khác · ${round.skipped} thẻ</p>`:""}
       ${n?`<p>Mình cùng đọc lại những thẻ này nhé.</p>${round.missed.map(c=>`<p><b>${e(c.en)}</b> · ${e(c.vi)}</p>`).join('')}`:'<p>Giỏi lắm Bông! Con chọn một câu dạy lại cho Sữa nhé.</p>'}
       <div class="mr-actions">${remaining()?button('retry','Dò lại phần chưa nhớ','mr-main'):''}${button('menu','Chọn lượt khác')}</div>`;
   }
@@ -163,15 +165,18 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
       if(action==='hint')t.help=true;
       if(action==='show')t.revealed=true;
       if(action==='check'){
-        t.correct=!!t.value && normalize(t.value)===normalize(c.en);
+        t.correct=!!t.value && equivalent(t.value,c.en);
         if(t.correct)t.revealed=true;
         else {
           t.message=t.value?'Chưa trùng câu mẫu. Con thử lại hoặc nhờ Mẹ xem giúp nhé!':'Con gõ câu trả lời hoặc chọn “Xem đáp án” sau khi nói nhé.';
-          if(t.value)t.help=true;
         }
       }
-      if(t.revealed && (action==='known'||action==='again')){
-        const missed=action==='again';
+      if(action==='skip'){
+        round.skipped++;round.index++;round.turn={};
+      }else if(t.revealed && ['known','again','helped'].includes(action)){
+        const missed=action!=='known'||!!t.help;
+        const skill=round.mode==='listen'?'write':t.value?'spell':c.kind==='word'?'recall':'say';
+        observe(state,c.owners[0],c,skill,action==='again'?0:missed?1:2,'review');
         if(missed)round.missed.push(c);
         else chime(true);
         const store=state.momRecall ||= {};

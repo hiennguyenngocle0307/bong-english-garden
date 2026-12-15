@@ -1,0 +1,78 @@
+.cp,.cp-banner,.cp-links{--ink:#273856;--leaf:#13695f;--shell:#fffbf3;--pale:#e4f6ee;color:var(--ink);overflow-wrap:anywhere}
+.cp.mom-lesson{max-width:1060px;margin:0 auto 110px;line-height:1.54;font-size:clamp(17px,1.3vw,21px)}
+.cp.mom-lesson[data-size=large]{font-size:23px}.cp.mom-lesson[data-size=xl]{font-size:28px}
+.cp-banner,.cp-sheet{padding:clamp(18px,3vw,34px);border-radius:30px;background:#fffdf8;box-shadow:0 6px #e6dbca,0 16px 42px #55361c0e;border:1px solid #ecdfcc;margin:12px 0 24px}
+.cp-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(95deg,#fffaf0 32%,#fffaf0e8 52%,#fff7df1a 85%),url(assets/life-town-scenes/park.webp) center/cover;isolation:isolate}
+.cp-banner h2,.cp h1,.cp h2{font-family:inherit;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.21;margin:8px 0 14px}
+.cp-banner h2,.cp h1{font-size:clamp(1.55em,3vw,2.05em)}.cp-banner p{margin:5px 0 14px;font-weight:650}
+.cp-banner b,.cp-over{color:#9b4853;font-weight:900;font-size:.82em;letter-spacing:.07em;text-transform:uppercase}
+.cp-portraits{display:flex;gap:6px;flex:none;padding-right:6%}
+.cp .cp-sticker,.cp-portraits .cp-sticker{display:inline-grid;width:4.2em;height:5.8em;flex:none}
+.cp-portraits .cp-sticker{transform:rotate(-7deg);width:clamp(60px,7vw,95px);height:clamp(86px,10vw,135px);filter:drop-shadow(0 5px 9px #56352440)}
+.cp-portraits .cp-sticker+span{transform:rotate(6deg) translateY(12%)}
+.cp nav,.cp-row,.cp-links,.cp-pick,.cp-form{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0}
+.cp-links{margin:9px 0 12px}.cp nav{justify-content:center}
+.cp :is(button,a),.cp-links a,#cp-back{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.28em;min-height:44px;max-width:100%;font:inherit;font-size:.94em;line-height:1.3;font-weight:800;padding:.7em 1em;color:#294970;background:#eaf1fc;border:1px solid #d5e3f5;box-shadow:0 3px #c5d6ed;border-radius:17px;text-decoration:none;cursor:pointer;white-space:normal}
+.cp nav a,.cp button.mini{font-size:.85em;background:white;border-color:#ebe5df;box-shadow:0 2px #e3ddd8}
+.cp .main,.cp .selected,.cp-links a:first-child{background:var(--leaf);color:white;border-color:#196056;box-shadow:0 4px #0b4945}
+.cp .accent,.cp-links a:last-child{background:#ffdfaf;border-color:#f2cb8d;color:#733711;box-shadow:0 3px #e8bb74}
+.cp :is(a,button):is(:hover,:focus-visible),.cp-links a:is(:hover,:focus-visible){outline:3px solid #de9838;outline-offset:1px}
+.cp button:disabled{opacity:.6;cursor:default}.cp [hidden]{display:none!important}
+.cp strong[lang]{font-size:1.25em;color:#184d5c}
+.cp progress{width:100%;accent-color:#378877}
+.cp-talk,.cp-confirm,.cp-box,.cp-clue{background:#fff2db;border-radius:22px;padding:1em;margin:16px 0}
+.cp-talk{display:flex;gap:16px;align-items:center;font-weight:700}.cp-box,.cp-confirm{background:#e8f6ee}
+.cp-clue{font-size:1.4em;text-align:center;background:#f4f0fc;font-weight:850}
+.cp details{padding:12px 0;border-bottom:1px solid #d9e7e4}.cp summary{font-weight:800;cursor:pointer;color:var(--leaf);padding:.5em 0}
+.cp-grid,.cp-totals,.cp-moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0}
+.cp-moods{grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr))}
+.cp-grid a,.cp-totals div{display:flex;align-items:stretch;flex-direction:column;padding:0 0 14px;gap:4px;text-align:left;justify-content:start;background:white;border:1px solid #e6dacd;overflow:hidden;box-shadow:0 4px #eadfcf}
+.cp-grid a img{width:100%;aspect-ratio:1.48;object-fit:cover;object-position:50% 43%;margin-bottom:8px}
+.cp-grid :is(strong,small){padding:0 12px}.cp small{color:#51677e;font-weight:600}
+.cp-feature{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:center;margin:18px 0}
+.cp-feature>img{width:100%;height:100%;object-fit:cover;border-radius:22px;max-height:300px}
+.cp-totals div{padding:12px;border-radius:18px}.cp-totals strong{font-size:1.4em;color:var(--leaf)}
+.cp-log{font-size:.9em;padding-bottom:8px;border-bottom:1px dashed #cbded9}
+.cp :is(textarea,select,input:not([type=checkbox])){border:2px solid #dfdae9;border-radius:15px;color:var(--ink);font:inherit;background:white;min-width:0;max-width:100%;padding:10px}
+.cp input:not([type]),.cp input[type=search],.cp textarea{width:100%}
+.cp textarea{min-height:120px;margin:15px 0}
+.cp .cp-unit{margin:12px 0;padding:14px;border-radius:15px;background:#f1f9f4}
+.cp-unit label{display:flex;gap:12px;cursor:pointer;padding:8px}.cp-unit input{width:24px;height:24px;flex:none;accent-color:#197465}
+.cp-pick{position:sticky;top:6px;background:#fffdf8;padding:10px;border-radius:17px;z-index:4;box-shadow:0 6px 16px #3d355926}
+.cp canvas{display:block;max-width:100%;touch-action:none;border-radius:12px;border:2px solid #e9d6c6}
+.cp audio,.cp-box img{display:block;max-width:100%;border-radius:14px}
+.cp input[type=color]{height:50px;width:75px}
+.cp-stage{display:flex;justify-content:center;background:linear-gradient(#fff7eb36,#fffffb70),url(assets/life-town-stickers/home-room.webp) center 60%/cover;border-radius:22px;min-height:220px;gap:10px;padding:10px}
+.cp button.cp-cat{display:block;background:#fffaf0f5;position:relative;width:min(47%,250px);padding:0;height:216px;box-shadow:none;border-radius:22px}
+.cp button.cp-cat:disabled{opacity:1}
+.cp-cat img{position:absolute;left:50%;transform:translateX(-50%);width:min(65%,80px);aspect-ratio:1;object-fit:contain;bottom:122px;border-radius:50%;border:2px solid #f2d7b8}
+.cp-cat.under img{top:124px;bottom:auto}
+.cp-table{position:absolute;left:5%;top:94px;height:18px;width:90%;background:#dc9043;border-radius:10px;border-bottom:4px solid #b66931}
+.cp-table:before,.cp-table:after{position:absolute;content:"";top:17px;left:4%;width:9%;height:92px;background:#a65733;border-radius:0 0 7px 7px}.cp-table:after{left:auto;right:4%}
+#cp-back{position:fixed;left:12px;bottom:12px;z-index:40;background:#155d52;color:white;font-size:14px}
+@media(max-width:1000px){.cp-grid,.cp-totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+.cp-feature{grid-template-columns:1fr;gap:4px}.cp-feature>img{height:160px}
+.cp-banner{position:relative;display:block;background:linear-gradient(180deg,#fffafa0a 0,#fffaf0 132px),url(assets/life-town-scenes/park.webp) center top/100% auto no-repeat,#fffaf0;padding:127px 16px 15px}
+.cp-portraits{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:0}
+.cp-links,.cp nav,.cp-row{gap:8px}.cp .cp-sticker{width:54px;height:74px}
+.cp .cp-talk{padding:12px;gap:10px}.cp-grid,.cp-totals,.cp-moods{gap:10px}
+.cp nav a,.cp-links a,.cp :is(button,a){padding:10px;font-size:.9em}
+.cp .cp-grid a{padding:0 0 12px}.cp-grid :is(strong,small){padding:0 8px}
+.cp-sheet{padding:15px}.cp .cp-moods{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cp.mom-lesson[data-size=xl] .cp-grid,.cp.mom-lesson[data-size=xl] .cp-moods{grid-template-columns:1fr}
+#cp-back{font-size:12px;left:6px;bottom:82px;min-height:36px}
+}
+
+.cp-style{position:relative;display:grid;place-items:center;border:10px solid;border-radius:38px;width:180px;height:205px;background:#fff0d8;margin:auto}
+.cp-style img{max-width:100%;max-height:180px}
+.cp-style span{font-size:48px;position:absolute;right:3px;top:0;transform:rotate(12deg)}
+.cp-sticker.source-sticker img.family-photo{opacity:1}
+@media(max-width:680px){body:has(.cp-banner) #app-music-launcher{font-size:0;padding:8px;min-width:42px}body:has(.cp-banner) #app-music-launcher span{font-size:22px;margin:0}}
+
+
+.cp-style span{font-family:Arial,sans-serif;line-height:1;top:6px;right:15px;font-size:56px;filter:drop-shadow(0 2px 1px white)}
+.cp-style .pin-0{width:58px;height:38px;background:currentColor;clip-path:polygon(0 0,43% 34%,57% 34%,100% 0,100% 100%,57% 66%,43% 66%,0 100%);border-radius:10px;top:12px}
+.cp-style .pin-0:after{content:"";display:block;position:absolute;left:23px;top:12px;width:12px;height:14px;border-radius:4px;background:#ffda83}
+.cp select{display:block;white-space:normal;text-overflow:ellipsis}
+.cp .cp-row label{min-width:0;max-width:100%}
