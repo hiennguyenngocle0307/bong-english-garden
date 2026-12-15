@@ -1,6 +1,6 @@
 import {tiltControl} from './tilt.js';
 import {pastScenery,eras} from './past.js?v=chronos1';
-import {checkpoint,quizGate} from './checkpoint.js?v=chronos1';
+import {checkpoint,quizGate} from './checkpoint.js?v=chronos2';
 import {outfit,followers} from './crew.js?v=chronos1';
 import {islandStage,driveControls,makePet} from './race-islands.js?v=tower';
 import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=chronos1';
@@ -216,7 +216,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab}){
    $('#start').onclick=()=>{
      phase='test';
      const card=$('.racecard');card.scrollTop=0;
-     checkpoint(card,memoryLevel,word,sayEn,chime,()=>{stopSound();begin()},()=>load(level),mission?.theme);
+     checkpoint(card,memoryLevel,word,sayEn,chime,()=>{stopSound();begin()},()=>load(level),mission?.theme,level,w.playerName);
    };
    driveControls(root,key);
    $('#pause').onclick=pause;
@@ -261,7 +261,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab}){
    root.insertAdjacentHTML('beforeend',`<section class="racecard"><b>HẠNG ${rank}/${team.length+1} · ${time.toFixed(1)} giây · 🪙 ${earned}/${coins.length} · ♥ ${rescued}/${stages.length}</b><h2>${'⭐'.repeat(stars)} · ${courses[level][0]}</h2>
      <p>${passed} cửa · ${errors} lần thử lại · Kỷ lục ${records[level].time.toFixed(1)} giây</p>
      <p>★ Về đích · ★ Về nhất · ★ Không mắc lỗi</p>
-     <p>${level===courses.length-1?'Bông đã chinh phục cả 22 vòng!':'Đã mở '+courses[level+1][0]} ${warning}</p>
+     <p>${level===courses.length-1?'Con đã chinh phục cả 22 vòng!':'Đã mở '+courses[level+1][0]} ${warning}</p>
      <button id="again">Đua lại</button> <button id="next">${level===courses.length-1?'Bản đồ':'Vòng tiếp theo'} →</button></section>`);
    $('#again').onclick=()=>load(level);
    $('#next').onclick=()=>load((level+1)%courses.length);
@@ -338,7 +338,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab}){
          coin.gem.visible=false;earned++;
          if(coin.pet){
            rescued++;coin.pet.joined=true;chime();
-           toast('♥ '+coin.pet.name+' chạy cùng Bông!');
+           toast('♥ '+coin.pet.name+' chạy cùng con!');
          }
          boost=Math.max(boost,.95);
        }

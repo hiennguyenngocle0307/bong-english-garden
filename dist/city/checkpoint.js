@@ -27,7 +27,7 @@ function shuffle(items){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a;
 }
-export function checkpoint(host,level,word,say,chime,pass,back,theme){
+export function checkpoint(host,level,word,say,chime,pass,back,theme,courseIndex=level,playerName='Bông'){
  const deck=(theme||themes[level]).split(' ').map(item=>item.match(/^(.+?)([a-z]+)$/u).slice(1));
  let missingIndex,stage=0,goal,pool,chosen=[],showing=true,feedback='';
  function prepare(){
@@ -43,7 +43,7 @@ export function checkpoint(host,level,word,say,chime,pass,back,theme){
    const missing=stage===1?goal[missingIndex]:null;
    const symbol=([pic,name])=>`<strong>`+pic+`</strong><small lang="en">`+name+`</small>`;
    const view=showing?goal:stage===1?goal.filter(v=>v!==missing):chosen.map(i=>pool[i]);
-   host.innerHTML=`<div class="memory"><b>VÒNG `+(level+1)+` · THỬ THÁCH `+(stage+1)+`/3</b><h2>`+title+`</h2>
+   host.innerHTML=`<div class="memory"><b>VÒNG `+(courseIndex+1)+` · THỬ THÁCH `+(stage+1)+`/3</b><h2>`+title+`</h2>
      <p>`+(showing?['Nhớ các bạn từ trái sang phải. Chạm hình để nghe.','Nhớ đủ các hình trước khi một hình trốn đi.','Nhớ các chữ cái rồi ghép lại từ này.'][stage]:['Chạm lại theo đúng thứ tự vừa xem.','Chọn hình còn thiếu ở hàng dưới.','Chạm từng chữ theo thứ tự.'][stage])+`</p>
      <div class="mem-row sample">`+view.map((v,i)=>`<button data-hear="`+i+`">`+symbol(v)+`</button>`).join('')+(showing?'':stage===1?' <b>?</b>':' · '.repeat(goal.length-chosen.length))+`</div>
      <div role="status">`+feedback+`</div>`+
@@ -62,7 +62,8 @@ export function checkpoint(host,level,word,say,chime,pass,back,theme){
      chosen.push(i);chime();
      if(stage!==1&&chosen.length<goal.length){render();return}
      if(++stage<3){prepare();return}
-     host.innerHTML=`<h2>Giỏi quá, Bông ơi!</h2><p>Đã vượt cả 3 thử thách. Khi thấy lời nhắc, con có thể bấm Nhảy sớm một lần. ${theme||level>=12?'Tường nhiều bậc cần một lần nhảy mỗi bậc.':'Bông sẽ tự bật tiếp trên tường cao.'}</p><p>📱 Giữ máy thẳng trước mặt rồi bật Nghiêng để đổi làn. 🪽 Hai lượt trợ lực giúp con vượt vật cản. Mỗi cổng cần trả lời đúng để đi tiếp.</p><button id="go-race">Bắt đầu đua →</button>`;
+     host.innerHTML=`<h2>Giỏi quá!</h2><p>Đã vượt cả 3 thử thách. Khi thấy lời nhắc, con có thể bấm Nhảy sớm một lần. ${theme||level>=12?'Tường nhiều bậc cần một lần nhảy mỗi bậc.':'Con sẽ tự bật tiếp trên tường cao.'}</p><p>📱 Giữ máy thẳng trước mặt rồi bật Nghiêng để đổi làn. 🪽 Hai lượt trợ lực giúp con vượt vật cản. Mỗi cổng cần trả lời đúng để đi tiếp.</p><button id="go-race">Bắt đầu đua →</button>`;
+     host.querySelector('h2').textContent='Giỏi quá, '+playerName+' ơi!';
      btn('go-race').onclick=pass;
    });
  }

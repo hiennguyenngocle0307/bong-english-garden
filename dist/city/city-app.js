@@ -1,7 +1,7 @@
 import {academy} from './academy.js?v=chronos1';
 import {explorer} from './explore.js?v=chronos1';
 import {decorateCity} from "./city-icons.js";
-import {race} from './race.js?v=chronos1';
+import {race} from './race.js?v=chronos2';
 import {openCloset} from './closet.js?v=chronos1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
 import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=chronos1';

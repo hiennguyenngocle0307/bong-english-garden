@@ -16,8 +16,9 @@ const $=s=>document.querySelector(s), items=s=>[...document.querySelectorAll(s)]
 let run=race(w,{sayEn(){},chime(){},stopSound(){},toast(){}});
 let t=0;
 const tick=()=>run.update(.05,t+=.05,camera);
-function pass(){
+function pass(course){
  $('#start').click();
+ if(course!==undefined)assert.ok($('.memory b').textContent.startsWith('VÒNG '+(course+1)+' ·'));
  for(let i=0;i<3;i++){
   const read=()=>items('.sample strong').map(n=>n.textContent);
   let target=read();
@@ -36,7 +37,7 @@ const {stories}=await import('./dist/city/lanterns.js');
 for(let i=0;i<22;i++){
  assert.equal(items('[data-level]:not([disabled])').length,i+1);
  assert.equal(run.key(' '),false);
- pass();
+ pass(i);
  let gates=0;
  for(let frame=0;frame<2400&&!$('#next');frame++){
   tick();
@@ -95,7 +96,7 @@ for(const [i,[,title,word,theme]] of (past?eras.map(([d,t,,,,w,th])=>[d,t,w,th])
  let won=false,returned=false;
  run=race(w,{sayEn(){},stopSound(){},chime(){},toast(){},mission:{past,index:i,title,word,theme,win(){won=true},back(){returned=true}}});
  assert.equal(items('[data-level]').length,0);
- pass();
+ pass(i);
  let gates=0;
  for(let frame=0;frame<2400&&!$('#next');frame++){
   tick();
