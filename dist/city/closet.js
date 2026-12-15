@@ -1,5 +1,5 @@
-import {crew,friend,outfit,dress} from './crew.js';
-import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=garden3';
+import {crew,friend,outfit,dress} from './crew.js?v=festival1';
+import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=festival1';
 
 const groups={
  top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai','Hán phục','Áo hiệp khách','Áo phi hành gia'],
@@ -42,9 +42,9 @@ export function openCloset(world,look,commit,person="bong"){
  dialog.className='closet';
  dialog.setAttribute('aria-label','Phòng thử đồ 3D');
  dialog.innerHTML=`<header><strong>Phối đồ 3D</strong><button id="discard">Hủy</button><button id="dress">Mặc bộ này ✓</button></header>
- <nav class="choose-crew">${[['bong','Bông'],...crew].map(([id,name])=>`<button data-person="${id}">${name}</button>`).join('')}</nav>
+ <nav class="choose-crew">${[['bong','Bông'],...crew].map(([id,name])=>`<button data-person="${id}" ${['kai','mai','lin'].includes(id)&&!friend(id)?'disabled':''}>${name}${['kai','mai','lin'].includes(id)&&!friend(id)?' 🔒':''}</button>`).join('')}</nav>
  <main><aside><canvas width="560" height="560" aria-label="Nhân vật đang mặc thử"></canvas>
- <input type="range" min="-180" max="180" value="0" aria-label="Xoay nhân vật"><small>Kéo để xoay · Bạn trong trò chơi</small></aside>
+ <input type="range" min="-180" max="180" value="0" aria-label="Xoay nhân vật"><small>Kéo để xoay</small><small>Gặp Kai ở Công viên diều, Linh ở Rừng măng non, Mai ở Làng đèn lồng.</small></aside>
  <section><button id="mix">✦ Phối ngẫu nhiên</button> <b>Thử một bộ</b><div>${sets.map(([name],i)=>`<button data-set="${i}">${name}</button>`).join('')}</div>
  ${Object.entries(groups).map(([key,[title,...choices]])=>`<b>${title}</b><div>${choices.map((name,i)=>`<button data-slot="${key}" data-index="${i}" ${typeof name==='number'?`class="pigment" style="background:#${name.toString(16).padStart(6,'0')}" aria-label="${title} ${i+1}"`:' '}>${typeof name==='number'?'':name}</button>`).join('')}</div>`).join('')}</section></main>`;
  const storage='bong-city-favourites-v1';

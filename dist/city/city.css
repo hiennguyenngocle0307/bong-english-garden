@@ -406,7 +406,7 @@ body .mg-fairy-box .mg-fairy svg{opacity:0}
 .outing footer{display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap}
 .outing footer button:not(.panel-close),.outing button[data-trip=pay]{background:#452f79;color:white;border:0}
 @media(max-width:620px){.outing .places,.outing .shelves{grid-template-columns:repeat(2,1fr)}.outing button:not(.panel-close){padding:9px}.outing .places{gap:9px}.outing h2{margin:0 35px}.outing span{font-size:1.8rem}}
-body.outside .quest,body.outside .top-btns>:not(#outings,[data-act=closet],[data-act=plaza]),body.outside .me-card{display:none}
+body.outside .quest,body.outside .top-btns>:not(#lantern,#outings,[data-act=closet],[data-act=plaza]),body.outside .me-card{display:none}
 body.outside .top-btns{flex:none;max-width:100%;flex-wrap:nowrap;gap:8px;justify-content:center}
 body.outside .top-btns small{display:none}
 body.outside .hud-top{justify-content:center}
@@ -414,3 +414,19 @@ body.outside #outings{font-size:15px}
 body.outside .top-btns [data-act=plaza]{font-size:14px;align-items:center;min-width:max-content}
 body:not(.outside) .top-btns [data-act=plaza]{display:none}
 @media(max-height:500px){.outing .places button{padding:5px}.outing .places span{font-size:1.65rem}.outing .places{gap:7px;margin:8px auto}.outing p{margin:5px 0}.outing h2{margin-bottom:5px}}
+#lantern{display:block;align-self:center;min-width:max-content;border:2px solid white;color:white;background:linear-gradient(135deg,#902752,#6042a6);font-weight:900;padding:10px 12px;white-space:nowrap}
+.nightpass{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 20px;margin:10px auto;border:2px solid #efb765;border-radius:21px;background:radial-gradient(circle at 85% 0,#cc5a7b,transparent 42%),linear-gradient(130deg,#292759,#674294);text-align:left;color:white}
+.nightpass b{font-size:1.15rem}.nightpass small{display:block;color:#ffecaf;font-size:15px;margin-top:5px}
+.outing [data-trip=story]:not(.panel-close),.outing [data-trip=friend]:not(.panel-close),.outing [data-trip=hop]:not(.panel-close){background:#ffce65;color:#48234a;border-color:#ffdf9e;box-shadow:0 4px #d78341}
+.outing .chapter{background:#f0e5ff;padding:7px 13px;display:inline-block;border-radius:15px;color:#703798;font-weight:800}
+.outing .album,.paints{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px auto}
+.outing .paints [data-trip=rose]{background:#ffdfed}.outing .paints [data-trip=aqua]{background:#c3f7f5}.outing .paints [data-trip=sun]{background:#ffefac}
+@media(max-width:620px){
+ body.outside .top-btns{gap:4px;flex-wrap:wrap}
+ body.outside .top-btns #lantern,body.outside #outings,body.outside .top-btns [data-act=plaza]{font-size:12px;padding:9px 6px}
+ .nightpass{padding:10px}.nightpass b{font-size:15px}.nightpass small{font-size:13px}
+}
+
+#sky #start-festival{background:linear-gradient(120deg,#84276a,#493692);border-color:#ffdb79}
+#sky .race-actions{flex-wrap:wrap}
+.choose-crew button:disabled{opacity:.68}

@@ -1,5 +1,5 @@
-import {buildDistricts} from './districts.js';
-import {followers,outfit} from './crew.js';
+import {buildDistricts} from './districts.js?v=festival1';
+import {followers,outfit} from './crew.js?v=festival1';
 // Thành phố Tiếng Anh — 3D world (Three.js r128, global THREE).
 /* global THREE */
 
@@ -701,7 +701,10 @@ export function createWorld(canvas) {
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
   W.pick = function (cx, cy) {
     const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
-    ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(W.pickables, true)[0]; if (!hit) return null;
+    ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(W.pickables, true).find(hit=>{
+      for(let m=hit.object;m;m=m.parent)if(!m.visible)return false;
+      return true;
+    }); if (!hit) return null;
     const u = hit.object.userData; if(u.district)return u.district; if(u.npc?.kind==='crew')return u.npc; if (u.portal) return { kind: 'portal', href: u.portal }; if (u.house) return { kind: 'house', house: u.house }; if (u.npc?.kind === 'owl') return { kind: 'owl' }; if (u.npc?.kind === 'citizen') return { kind: 'citizen', c: u.npc.c }; return null;
   };
   W.cheer = function () { burst(W.ply.x, 3.5, W.ply.z); W.player.userData.cheer = 1.2; };
@@ -711,7 +714,7 @@ export function createWorld(canvas) {
     for (const h of W.houses) { const dx = nx - h.x, dz = nz - h.z, d = Math.hypot(dx, dz), r = h.hit.r + 0.8; if (d < r) { nx = h.x + dx / d * r; nz = h.z + dz / d * r; } }
     const fd = Math.hypot(nx, nz); if (fd < 5.2) { nx = nx / fd * 5.2; nz = nz / fd * 5.2; }
     const od = Math.hypot(nx, nz - OWL_Z); if (od < 2.4) { nx = nx / od * 2.4; nz = OWL_Z + (nz - OWL_Z) / od * 2.4; }
-    const R = Math.hypot(nx, nz); if (R > 149) { nx *= 149 / R; nz *= 149 / R; }
+    const R = Math.hypot(nx, nz); if (R > 209) { nx *= 209 / R; nz *= 209 / R; }
     return W.districts.collide(nx,nz);
   }
 
@@ -756,7 +759,7 @@ export function createWorld(canvas) {
     if(outer!==W.outer){W.outer=outer;document.body.classList.toggle('outside',outer)}
     const c = W.cam, viewDist = c.dist * (outer ? Math.max(1.25,Math.min(3.1,1.45/camera.aspect)) : Math.max(1, Math.min(2, .9 / camera.aspect)));
     const cx = W.ply.x - Math.sin(c.yaw) * viewDist * Math.cos(c.pitch), cz = W.ply.z - Math.cos(c.yaw) * viewDist * Math.cos(c.pitch), cy = W.ply.y + 2.5 + viewDist * Math.sin(c.pitch);
-    camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 8)); camera.lookAt(W.ply.x, W.ply.y + (W.districts.riding?8.4:outer?6.6:2.6), W.ply.z);
+    camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 8)); camera.lookAt(W.ply.x, W.ply.y + (Math.hypot(W.ply.x,W.ply.z)>151?8.8:W.districts.riding?8.4:outer?6.6:2.6), W.ply.z);
     sun.position.set(W.ply.x + 30, 60, W.ply.z + 22); sun.target.position.set(W.ply.x, 0, W.ply.z);
     // fountain drops
     W.drops.children.forEach((d, i) => { const p = (t * 0.9 + i / 16) % 1, a = i / 16 * Math.PI * 2, r = 0.4 + p * 2.6; d.position.set(Math.cos(a) * r, 3.4 + Math.sin(p * Math.PI) * 1.4 - p * 2.4, Math.sin(a) * r); });

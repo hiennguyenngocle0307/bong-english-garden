@@ -1,4 +1,6 @@
-import {districts} from './districts.js';
+import {crew,outfit,friend,dress,classmates} from './crew.js?v=festival1';
+import {journal,stories,waypoints} from './lanterns.js';
+import {districts} from './districts.js?v=festival1';
 
 // Prompt, safe choice, alternative, reason, spoken phrase.
 const cases=[
@@ -45,28 +47,132 @@ const mix=items=>{
  for(let n=a.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[a[n],a[k]]=[a[k],a[n]]}
  return a;
 };
-export function explorer(world,lessons,say,chime,toast){
+export function explorer(world,lessons,say,chime,toast,startRace){
  const panel=document.querySelector('#panel'),key='bong-outer-city-v1';
  let stamps=new Set();
  try{stamps=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
  let index=0;
  const button=(cmd,text)=>`<button data-trip="${cmd}">${text}</button>`;
+ const book=journal(toast),log=book.data;
+ function sync(){
+   world.festival=log;
+   const hud=document.querySelector('#lantern');
+   if(hud)hud.textContent='🏮 Đêm hội '+log.builds.length+'/8';
+ }
+ sync();
+ function banner(){
+   const n=log.builds.length;
+   return `<div class="nightpass"><div><b>Đêm hội tám ngọn đèn · ${n}/8</b><small>${n===8?'Cả thành phố đã sáng đèn!':districts[n][1]+' · '+waypoints[log.step]}</small></div>${button('story',n===8?'Xem hội →':n||log.step?'Tiếp tục →':'Bắt đầu →')}</div>`;
+ }
+ function arrived(i){
+   const here=world.districts.nearest?.();
+   return here?.index===i&&here.mode!=='site';
+ }
+ function travel(i){
+   index=i;lessons.close();world.districts.visit(i);
+   toast(stories[i][0]+' đang đợi con. Chạm người thân hoặc bấm 🏮 Đêm hội.');
+ }
+ function resume(){
+   const i=log.builds.length;
+   if(i===8)return finale();
+   const here=world.districts.nearest?.();
+   if(here?.mode==='site'&&here.index===i-1)return storyAtSite(here.index);
+   if(!arrived(i)){
+     const prev=i?stories[i-1][9]:'Một cơn gió cuốn mất bản đồ đêm hội. Bông cùng cả nhà đi tìm tám mảnh để xây lại thành phố ánh sáng nhé!';
+     display('🏮 Đêm hội tám ngọn đèn',`<div class="chapter">Chương ${i+1} · ${districts[i][1]}</div><h3>${prev}</h3><p>${stories[i][0]} đang đợi con. Tới nơi, chạm vào người thân để nghe chuyện.</p>${button('go'+i,'Đến '+districts[i][1]+' →')} ${button('map','Xem bản đồ')}`);
+     return;
+   }
+   index=i;story(i);
+ }
+ function story(i){
+   if(!arrived(i))return travel(i);
+   index=i;
+   const [person,title,word,theme,intro,line,meaning,clue,other1,other2,ending]=stories[i];
+   const host=districts[i][2],now=log.builds.length,step=log.step;
+   const titleBar='🏮 '+person+' · '+districts[i][1];
+   if(!log.friends[i]||i===now&&step===0){
+     const current=i===now;
+     const phrase=current?line:'Hello! My name is Bông.';
+     page(titleBar,`<div class="chapter">${current?'Chương '+(i+1)+' · Gặp '+host:'Gặp '+host}</div><h3>${current?intro:'Chào con! Mình làm quen với '+host+' nhé.'}</h3><p>Con nghe, nói lại rồi chạm để kết bạn.</p>${button('speak','🔊 '+phrase)}<p>${current?meaning:'Xin chào! Mình là Bông.'}</p>${button('friend',log.friends[i]?'Cùng giúp bạn →':'♡ Kết bạn với '+host)}`);
+     panel.querySelector('[data-trip=speak]').onclick=()=>say(phrase);
+     panel.querySelector('[data-trip=friend]').onclick=()=>{
+       if(!arrived(i))return resume();
+       book.meet(i);book.advance(i,0);sync();chime();
+       if(current)story(i);else spot();
+     };
+     return;
+   }
+   if(i<now){
+     page(titleBar,`<h3>${ending}</h3>${button('see'+i,'Ngắm '+title)} ${button('story','Tiếp tục hành trình')}`);
+     return;
+   }
+   if(i!==now)return spot();
+   const tasks=['','Cùng '+host+' hoàn thành '+(games[i]?.[0]||'danh sách mua hàng')+'.','Hãy chọn cách an toàn và luyện nói một câu để giúp cả nhóm.',clue,'Con vừa tìm ra từ '+word+'. Hãy vượt tường và chọn đúng từng chữ để mang đèn về.','Đèn đã về! Con chọn màu để xây '+title+' nhé.'];
+   const hdr=`<div class="chapter">Chương ${i+1} · ${waypoints[step]} · ${step+1}/6</div><h3>${tasks[step]}</h3>`;
+   if(step===1||step===2){
+     page(titleBar,hdr+button(step===1?'play':i%2?'second':'safety',step===1?'Cùng chơi →':'Thử xử lý →'));return;
+   }
+   if(step===3){
+     page(titleBar,hdr+`<div class="choices">${mix([word,other1.toUpperCase(),other2.toUpperCase()]).map(v=>button('guess',v)).join('')}</div><p role="status">Chọn một từ để nghe.</p>`);
+     panel.querySelectorAll('[data-trip=guess]').forEach(b=>b.onclick=()=>{
+       say(b.textContent.toLowerCase());
+       if(b.textContent!==word){b.disabled=true;panel.querySelector('[role=status]').textContent='Từ này có '+word.length+' chữ cái và bắt đầu bằng '+word[0]+'.';return}
+       book.advance(i,3);story(i);
+     });return;
+   }
+   if(step===4){
+     page(titleBar,hdr+button('hop','🏁 Wallhop · '+word));
+     panel.querySelector('[data-trip=hop]').onclick=()=>{
+       lessons.close();
+       startRace({index:i,title,word,theme,win(){book.advance(i,4)},back(){story(i)}});
+     };return;
+   }
+   page(titleBar,hdr+`<div class="paints">${button('rose','🌸 Hồng đào')+button('aqua','💎 Ngọc lam')+button('sun','☀️ Vàng mật')}</div>`);
+   panel.querySelectorAll('.paints button').forEach(b=>b.onclick=()=>{
+     if(!book.build(i,b.dataset.trip))return;
+     sync();lessons.close();world.districts.showSite(i,true);chime();
+     toast('✨ '+title+' đã sáng! Chạm công trình để nhận manh mối.');
+   });
+ }
+ function finale(){
+   display('✨ Đêm hội của Bông',`<h3>${stories[7][9]}</h3><p>Con đã kết bạn với tám cư dân và thắp sáng tám công trình. Con kể lại cho mẹ nghe con đã giúp ai nhé.</p><div class="places">${stories.map((v,i)=>button('see'+i,districts[i][0]+' '+v[1])).join('')}</div>${button('map','Xem hộ chiếu')}`);
+ }
  function display(title,html){
    lessons.open(`<h2>${title}</h2>${html}`,'outing');
  }
  function page(title,html){
-   display(title,html+`<footer>${button('spot','📍 '+districts[index][1])}${button('map','🗺️ Đổi khu')}</footer>`);
+   const onward=arrived(index)&&index===log.builds.length&&!html.includes('class="chapter"');
+   display(title,html+`<footer>${onward?button('story','🏮 '+waypoints[log.step]+' →'):''}${button('spot','📍 '+districts[index][1])}${button('map','🗺️ Đổi khu')}</footer>`);
  }
  function mark(type){
+   if(arrived(index)){
+     if(type==='play')book.advance(index,1);
+     if(type==='safe'+index%2)book.advance(index,2);
+   }
    stamps.add(index+type);chime();world.cheer();
    try{localStorage.setItem(key,JSON.stringify([...stamps]))}catch{toast('Dấu khám phá chỉ lưu trong lượt chơi này.')}
  }
  function map(){
-   display('Chuyến đi của Bông',`<p>Chọn một khu để gặp bạn. Mỗi khu có một trò chơi và hai thử thách an toàn.</p><b>🎟️ Hộ chiếu của con · ${stamps.size}/24 dấu</b><div class="places">${districts.map(([icon,name,host,venue,stop,c],i)=>`<button style="--theme:#${c.toString(16).padStart(6,'0')}" data-trip="go${i}"><span>${icon}</span><strong>${name}</strong><small>${host} · ${['play','safe0','safe1'].filter(k=>stamps.has(i+k)).length}/3</small></button>`).join('')}</div>${button('home','⛲ Về quảng trường')}`);
+   display('Chuyến đi của Bông',`${banner()}<b>🎟️ Hộ chiếu của con · ${stamps.size}/24 dấu</b><div class="places">${districts.map(([icon,name,host,venue,stop,c],i)=>`<button style="--theme:#${c.toString(16).padStart(6,'0')}" data-trip="go${i}"><span>${icon}</span><strong>${name}</strong><small>${log.friends[i]?'♥ '+host:'Chưa kết bạn'} · ${['play','safe0','safe1'].filter(k=>stamps.has(i+k)).length}/3</small></button>`).join('')}</div>${button('home','⛲ Về quảng trường')}<p>Gia đình đồng hành</p><div class="album">${stories.slice(0,7).map(([v],n)=>button('go'+n,v)).join('')}</div><div class="album">${log.builds.map((v,i)=>button('see'+i,'✨ '+stories[i][1])).join('')}</div>`);
+ }
+ function invite(i){
+   const id=classmates[i];
+   if(!arrived(i))return travel(i);
+   if(!id||friend(id))return spot();
+   const name=crew.find(([key])=>key===id)[1];
+   const phrase='Would you like to join my team?';
+   page('Gặp '+name,`<h3>Chào Bông! Mình là ${name}. Mình cũng thích leo tường. Con mời bạn cùng đua nhé!</h3>${button('invite-say','🔊 '+phrase)}<p>Bạn có muốn vào đội của mình không?</p>${button('invite-ok','♡ Kết bạn với '+name)}`);
+   panel.querySelector('[data-trip=invite-say]').onclick=()=>say(phrase);
+   panel.querySelector('[data-trip=invite-ok]').onclick=()=>{
+     if(!arrived(i))return;
+     const saved=dress(id,outfit(id));
+     world.refreshCrew();chime();say('Yes, please!');
+     page('♡ '+name+' đã vào đội',`<p>${name} sẽ chạy cùng con trong thành phố và Wallhop. Con có thể chọn trang phục cho bạn.</p>${saved?'':'Máy chỉ lưu trong lượt chơi này.'}${button('boutique','Phối đồ')}${button('walk','Đi cùng nhau')}`);
+   };
  }
  function spot(){
    const [icon,name,host,venue,stop]=districts[index];
-   page(icon+' '+name,`<p>${host} đang chờ con ở ${venue}. Con muốn chơi hay tập xử lý tình huống?</p><div class="choices">${button('play','🎪 '+venue+' · '+(games[index]?.[0]||'Mua hàng và tính tiền'))}${button('safety','🛟 '+stop+' · Kỹ năng an toàn')}${index===0?button('boutique','👗 Cửa hàng trang phục · Thử đồ 3D')+button('shop','🎁 Mua phụ kiện bằng xu học tập'):''}${button('walk','👣 Đi dạo trong khu')}</div>`);
+   page(icon+' '+name,`${classmates[index]&&!friend(classmates[index])?button('invite','♡ Mời '+crew.find(([id])=>id===classmates[index])[1]+' vào đội'):''} ${button('meet',log.friends[index]?'♥ '+host+' · '+stories[index][0]:'Chào '+host+' cùng '+stories[index][0])}<p>${host} đang chờ con ở ${venue}. Con muốn chơi hay tập xử lý tình huống?</p><div class="choices">${button('play','🎪 '+venue+' · '+(games[index]?.[0]||'Mua hàng và tính tiền'))}${button('safety','🛟 '+stop+' · Kỹ năng an toàn')}${index===0?button('boutique','👗 Cửa hàng trang phục · Thử đồ 3D')+button('shop','🎁 Mua phụ kiện bằng xu học tập'):''}${button('walk','👣 Đi dạo trong khu')}</div>`);
  }
  function safety(n){
    const [prompt,correct,wrong,reason,line]=cases[index][n];
@@ -123,16 +229,23 @@ export function explorer(world,lessons,say,chime,toast){
    }
    turn();
  }
+ function storyAtSite(i){
+   display('✨ '+stories[i][1],`<h3>${stories[i][9]}</h3>${i===7?button('story','Đêm hội'):button('go'+(i+1),'Đến '+districts[i+1][1]+' →')} ${button('map','Hộ chiếu')}`);
+ }
  function enter(i,mode){
    index=i;
+   if(mode==='invite')return invite(i);
+   if(mode==='story')return story(i);
+   if(mode==='site')return i<log.builds.length?storyAtSite(i):resume();
    if(mode==='play')play();else if(mode==='safety')safety(0);else spot();
  }
  panel.addEventListener('click',e=>{
    const cmd=e.target.closest('[data-trip]')?.dataset.trip;if(!cmd)return;
-   if(cmd.startsWith('go')){
-     index=Number(cmd.slice(2));lessons.close();world.districts.visit(index);
-     toast(districts[index][1]+' · Chạm vào nhà hoặc bấm Nói chuyện');return;
-   }
+   if(cmd==='story')return resume();
+   if(cmd==='invite')return invite(index);
+   if(cmd==='meet')return story(index);
+   if(cmd.startsWith('go'))return travel(Number(cmd.slice(2)));
+   if(cmd.startsWith('see')){lessons.close();world.districts.showSite(Number(cmd.slice(3)));return}
    if(cmd==='ride'){lessons.close();world.districts.ride();toast('Đi một vòng cùng Mít! Di chuyển để xuống sớm.');return}
    if(cmd==='home'){lessons.close();world.toPlaza();return}
    if(cmd==='boutique'||cmd==='shop'){
@@ -145,5 +258,5 @@ export function explorer(world,lessons,say,chime,toast){
    if(cmd==='play')play();
    if(cmd==='safety'||cmd==='second')safety(cmd==='second'?1:0);
  });
- return {map,enter};
+ return {map,enter,resume};
 }

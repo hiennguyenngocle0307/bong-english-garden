@@ -1,8 +1,8 @@
 import {tiltControl} from './tilt.js';
-import {checkpoint,quizGate} from './checkpoint.js?v=tower';
-import {outfit,followers} from './crew.js';
+import {checkpoint,quizGate} from './checkpoint.js?v=festival1';
+import {outfit,followers} from './crew.js?v=festival1';
 import {islandStage,driveControls,makePet} from './race-islands.js?v=tower';
-import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=garden3';
+import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=festival1';
 
 // J hurdle, D duck, W wall, L/R/C lane, K spelling, P colour.
 const courses=[
@@ -20,7 +20,7 @@ const colors=[0xff496a,0x338bff,0xffbb22], names=['Red','Blue','Yellow'];
 const worlds=['Thung lũng Slime','Phố Phím Đàn','Xứ Gạch Màu','Đảo Cầu Vồng','Thung lũng Ngọc','Miền Mây','Thiên Cung','Tháp Sao'];
 const store='bong-family-race-v1';
 const lane=i=>(1-i)*4;
-export function race(w,{sayEn,stopSound,chime,toast}){
+export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
  const root=document.querySelector('#sky'),saved={...w.ply},track=new THREE.Group();
  const hidden=w.group.children.filter(o=>o.visible&&o!==w.player&&o!==w.sky);
  hidden.forEach(o=>o.visible=false);
@@ -57,7 +57,7 @@ export function race(w,{sayEn,stopSound,chime,toast}){
      const tag=labelSprite([name],{size:.91});tag.position.y=4.65;av.add(tag);
      return {id,name,av,tag,x:[8,-8,-11,8,-8,-11][i]};
    });
-   load(level??Math.min(records.length,courses.length-1));
+   load(mission?.index??level??Math.min(records.length,courses.length-1));
  }
  let records=[];
  try{const a=JSON.parse(localStorage.getItem(store));if(Array.isArray(a))records=a.slice(0,courses.length).filter(r=>r&&r.time>0&&[1,2,3].includes(r.stars))}catch{}
@@ -66,10 +66,11 @@ export function race(w,{sayEn,stopSound,chime,toast}){
  document.body.classList.add('hopping','racing');root.hidden=false;
  function load(i){
    tilt.stop();climb=null;charges=2;auto=false;doors=0;stopSound();track.clear();choosePet(petIndex);level=i;phase='ready';queued='';arc=null;stages=[];rescued=0;
-   const [title,path,word]=courses[i],zone=Math.floor(i/3);
-   const route=path+(i===0?'JJW':i<3?'JLWJ':'JWDCW');
+   const [title,path,word]=mission?[mission.title,'',mission.word]:courses[i],zone=mission?i%4:Math.floor(i/3);
+   const memoryLevel=mission?Math.min(21,i*3):level;
+   const route=mission?('JW'+[...word].map((_,k)=>'K'+(k<i?['J','W','D','P'][k%4]:'')).join('')+'W'):path+(i===0?'JJW':i<3?'JLWJ':'JWDCW');
    const routeParts=[...route];
-   const gates=i<12?1:i<18?2:3;
+   const gates=mission?(i<4?1:2):i<12?1:i<18?2:3;
    for(let n=gates;n>0;n--)routeParts.splice(Math.floor(route.length*n/(gates+1)),0,'Q');
    const layout=routeParts.join('');
    speed=6.7+i*.28;finish=layout.length*20+18;
@@ -132,8 +133,8 @@ export function race(w,{sayEn,stopSound,chime,toast}){
        sign('★',lane(dest),2.6,z);
      }else{
        const high=kind==='W',low=kind==='D';
-       if(high&&i>=12){
-         const steps=2+Math.floor((i-12)/3);
+       if(high&&(mission||i>=12)){
+         const steps=mission?2+Math.floor(i/3):2+Math.floor((i-12)/3);
          for(let h=1;h<=steps;h++){
            const depth=6/steps,front=z-6+h*depth,paint=[0x794be4,0xff5585,0x00afbb][h%3];
            block(-1.5,h,front,23,h*2,depth,paint);
@@ -167,7 +168,7 @@ export function race(w,{sayEn,stopSound,chime,toast}){
    });
    for(let n=0;n<12;n++)for(let j=0;j<2;j++)block(9-n*2,.05,finish+j*2,2,.1,2,(n+j)%2?0xffffff:0x241d48);
    sign('FINISH',0,5,finish);
-   root.innerHTML=`<div class="racetop"><button id="back">‹ Thành phố</button><b>${i+1}/${courses.length} · ${title}</b><button id="pause">Tạm dừng</button></div>
+   root.innerHTML=`<div class="racetop"><button id="back">‹ Thành phố</button><b>${i+1}/${mission?8:courses.length} · ${title}</b><button id="pause">Tạm dừng</button></div>
      <div id="raceinfo" hidden><div id="places"></div><progress max="${finish}" value="0"></progress><div id="cue"></div></div>
      <div id="powers" hidden><button id="tilt" aria-pressed="false">📱 Nghiêng</button> <button id="lift">🪽 Trợ lực ×2</button></div>
      <div id="drive" hidden><button id="race-stick" aria-label="Kéo trái, giữa, phải để chọn làn, lên để nhảy, xuống để cúi"><i></i><span>◀　　▶</span></button><button data-move="arrowdown">↓<small>Cúi</small></button><button data-move=" ">↑<small>Nhảy</small></button></div>
@@ -178,7 +179,7 @@ export function race(w,{sayEn,stopSound,chime,toast}){
      <p class="route-intro">Cùng cả nhà qua ${layout.length} cửa. ${layout.includes('K')?'Ghép từ '+word+'. ':''}Về đích để mở vòng mới.</p>
      <p class="route-how">Nhớ hình, tìm hình thiếu và đánh vần để mở đường đua. Kéo nút tròn để chọn làn.</p>
      <label><input id="assist" type="checkbox" ${assist?'checked':''}> Chờ con trước chướng ngại vật</label>
-     <div class="race-actions"><button id="start">Thử trí nhớ →</button><button data-act="closet">Bạn &amp; tủ đồ</button></div>
+     <div class="race-actions"><button id="start">Thử trí nhớ →</button><button data-act="closet">Bạn &amp; tủ đồ</button>${!mission&&festival?`<button id="start-festival">🏮 Đêm hội ${w.festival?.builds.length||0}/8</button>`:''}</div>
      <div class="pet-list">Đi cùng con ${['🐰 Thỏ','🦊 Cáo','🐼 Gấu','🐱 Mèo','Tắt'].map((name,n)=>`<button data-pet="${n}" aria-pressed="${n===petIndex}">${name}</button>`).join('')}</div>
      <div class="practice-links">Tập nhảy <a href="?wallhop&island=slime">Slime</a> <a href="?wallhop&island=keys">Phím chữ</a> <a href="?wallhop&island=bricks">Gạch màu</a></div></section>`;
    root.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>{
@@ -186,8 +187,17 @@ export function race(w,{sayEn,stopSound,chime,toast}){
      try{localStorage.setItem('wall-pet',String(petIndex))}catch{}
      root.querySelectorAll('[data-pet]').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));
    });
-   const map=$('.routemap'),active=map.querySelector('[aria-pressed=true]');
-   map.scrollTop=Math.max(0,active.offsetTop-map.offsetTop-40);
+   const map=$('.routemap');
+   if(mission){
+     const card=$('.racecard');
+     card.querySelector('b').textContent='🏮 ĐÊM HỘI · CHẶNG '+(i+1)+'/8';
+     card.querySelector('h2').textContent='Ghép '+word+' · Nhận đèn xây '+title;
+     map.outerHTML='<p>Chọn chữ theo thứ tự. Bấm Nhảy mỗi bậc. Chỉ cần về đích, con không cần về nhất.</p>';
+     card.querySelector('.practice-links').remove();card.querySelector('.route-intro').remove();
+   }else{
+     const active=map.querySelector('[aria-pressed=true]');
+     map.scrollTop=Math.max(0,active.offsetTop-map.offsetTop-40);
+   }
    $('#tilt').onclick=()=>tilt.enable($('#tilt'));
    $('#lift').onclick=()=>{
      const o=obstacles[passed];
@@ -196,13 +206,14 @@ export function race(w,{sayEn,stopSound,chime,toast}){
      auto=true;charges--;$('#lift').textContent='🪽 Trợ lực ×'+charges;
      $('#lift').disabled=true;
    };
+   if($('#start-festival'))$('#start-festival').onclick=()=>{exit();festival()};
    $('#back').onclick=exit;$('#pause').hidden=true;
    root.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>load(+b.dataset.level));
    $('#assist').onchange=e=>assist=e.target.checked;
    $('#start').onclick=()=>{
      phase='test';
      const card=$('.racecard');card.scrollTop=0;
-     checkpoint(card,level,word,sayEn,chime,()=>{stopSound();begin()},()=>load(level));
+     checkpoint(card,memoryLevel,word,sayEn,chime,()=>{stopSound();begin()},()=>load(level),mission?.theme);
    };
    driveControls(root,key);
    $('#pause').onclick=pause;
@@ -233,6 +244,12 @@ export function race(w,{sayEn,stopSound,chime,toast}){
  }
  function results(){
    tilt.stop();$('#powers').hidden=true;phase='done';stopSound();chime();
+   if(mission){
+     mission.win();
+     for(const id of ['raceinfo','drive','pause'])$('#'+id).hidden=true;
+     root.insertAdjacentHTML('beforeend',`<section class="racecard"><h2>🏮 Con mang được đèn về rồi!</h2><p>${passed} cửa · ${mission.word} · ${doors} cổng trí nhớ</p><button id="next">Xây ${mission.title} →</button></section>`);
+     $('#next').onclick=exit;return;
+   }
    const stars=1+Number(rank===1)+Number(!errors),prev=records[level];
    records[level]={stars:Math.max(prev?.stars||0,stars),time:Math.min(prev?.time||Infinity,time)};
    let warning='';
@@ -251,11 +268,11 @@ export function race(w,{sayEn,stopSound,chime,toast}){
    phase='quiz';stopSound();
    for(const id of ['powers','raceinfo','drive','pause'])$('#'+id).hidden=true;
    root.insertAdjacentHTML('beforeend','<section class="racecard gate"></section>');
-   quizGate($('.gate'),level,++doors,sayEn,()=>{
+   quizGate($('.gate'),mission?level*3:level,++doors,sayEn,()=>{
      o.door.visible=false;$('.gate').remove();chime();
      for(const id of ['powers','raceinfo','drive','pause'])$('#'+id).hidden=false;
      phase='play';notice='';
-   });
+   },mission?.theme);
  }
  function update(dt,t,camera){
    if(phase==='count'){
@@ -406,7 +423,7 @@ export function race(w,{sayEn,stopSound,chime,toast}){
    signs.forEach(s=>{s.material.map.dispose();s.material.dispose()});
    clearTeam();w.refreshCrew();
    root.replaceChildren();root.hidden=true;document.body.classList.remove('hopping','racing');
-   history.replaceState(null,'',location.pathname);
+   history.replaceState(null,'',location.pathname);mission?.back();
  }
  window.addEventListener('blur',blur);
  refreshCrew();

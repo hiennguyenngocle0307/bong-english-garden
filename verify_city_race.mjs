@@ -9,11 +9,11 @@ const ctx=new Proxy({measureText:t=>({width:t.length*16})},{get:(obj,k)=>obj[k]|
 window.HTMLCanvasElement.prototype.getContext=()=>ctx;
 vm.runInThisContext(readFileSync('dist/city/three.min.js','utf8'));
 const {race}=await import('./dist/city/race.js');
-const {makeAvatar}=await import('./dist/city/city-world.js?v=garden3');
+const {makeAvatar}=await import('./dist/city/city-world.js?v=festival1');
 const group=new THREE.Group(),camera=new THREE.PerspectiveCamera(50,1.6,.1,600);
 const w={group,ply:{},player:makeAvatar({gender:'girl'}),refreshCrew(){}};
 const $=s=>document.querySelector(s), items=s=>[...document.querySelectorAll(s)];
-const run=race(w,{sayEn(){},chime(){},stopSound(){},toast(){}});
+let run=race(w,{sayEn(){},chime(){},stopSound(){},toast(){}});
 let t=0;
 const tick=()=>run.update(.05,t+=.05,camera);
 function pass(){
@@ -32,6 +32,7 @@ function pass(){
  }
  $('#go-race').click();
 }
+const {stories}=await import('./dist/city/lanterns.js');
 for(let i=0;i<22;i++){
  assert.equal(items('[data-level]:not([disabled])').length,i+1);
  assert.equal(run.key(' '),false);
@@ -86,3 +87,40 @@ window.orientation=90;motion(0,2);motion(0,16);
 sensor.stop();motion(0,-15);
 assert.deepEqual(moves,['rightLane','middleLane','leftLane','rightLane']);
 console.log('Tilt permission, calibration, rotation, hysteresis and cleanup passed');
+
+const records=data['bong-family-race-v1'];
+for(const [i,[,title,word,theme]] of stories.entries()){
+ let won=false,returned=false;
+ run=race(w,{sayEn(){},stopSound(){},chime(){},toast(){},mission:{index:i,title,word,theme,win(){won=true},back(){returned=true}}});
+ assert.equal(items('[data-level]').length,0);
+ pass();
+ let gates=0;
+ for(let frame=0;frame<2400&&!$('#next');frame++){
+  tick();
+  if($('#recall')){
+    gates++;
+    const words=items('[data-listen]').map(b=>b.dataset.listen);
+    $('#recall').click();
+    items('[data-answer]').find(b=>b.dataset.answer!==words[0]).click();
+    $('#hint').click();assert.ok($('.gate'));
+    for(const word of words)items('[data-answer]').find(b=>b.dataset.answer===word).click();
+    assert.ok(!$('.gate'));continue;
+  }
+  const cue=$('#cue')?.textContent||'';
+  if(!cue.includes('Đến lượt'))continue;
+  const type=$('#drive').dataset.action;
+  if(i===12&&cue.includes('bậc')&&!$('#lift').disabled&&$('#lift').textContent.includes('×2'))$('#lift').click();
+  else if(type==='jump')run.key(' ');
+  else if(type==='duck')run.key('arrowdown');
+  else{
+   const n=Number($('#places').textContent.split('|')[1].split('/')[0]);
+   const lane=cue.includes('trái')?0:cue.includes('giữa')?1:cue.includes('phải')?2:(n*2+i)%3;
+   run.key(['leftLane','middleLane','rightLane'][lane]);
+  }
+ }
+ assert.ok($('#next'),'Finish '+i+' '+$('#cue').textContent);
+ assert.equal(gates,i<4?1:2);
+
+ assert.ok(won);$('#next').click();assert.ok(returned);assert.equal(data['bong-family-race-v1'],records);
+}
+console.log('8 story routes, return to city and preservation of race records passed');

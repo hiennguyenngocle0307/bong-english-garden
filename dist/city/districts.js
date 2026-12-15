@@ -1,3 +1,6 @@
+import {crew,outfit,friend,classmates} from './crew.js?v=festival1';
+import {stories,looks} from './lanterns.js';
+import {boulevard} from './boulevard.js';
 // Each neighbourhood has a play venue and a second, independent safety stop.
 export const districts=[
  ['🛍️','Phố mua sắm','Hello Kitty','Siêu thị','Quầy hỗ trợ',0xf75a8d],
@@ -10,6 +13,7 @@ export const districts=[
  ['🚀','Thung lũng sao','Robot Bo','Đài thiên văn','Nhà sáng tạo',0x704dd6]
 ];
 export function buildDistricts(W,{G,mesh,std,tree,makeAvatar,animateAvatar,labelSprite}){
+ const avenue=boulevard(W,{G,std,mesh,labelSprite,makeAvatar,animateAvatar});
  const mats=new Map(),areas=[];
  let ride=null;
  const paint=c=>{if(!mats.has(c))mats.set(c,std(c));return mats.get(c)};
@@ -159,15 +163,47 @@ export function buildDistricts(W,{G,mesh,std,tree,makeAvatar,animateAvatar,label
        for(let k=-1;k<=1;k++)part(head,'cone',gold,k*.31,.93,.22,.2,.54,.2);
      }
    }
-   label(g,person,0,i===1?3.4:5,6);target(host,i,'play');
+   label(g,person,0,i===1?3.4:5,6);target(host,i,'story');
+   const mateId=classmates[i];
+   let mate;
+   if(mateId){
+     mate=group(g,3.1,.11,4.7);
+     const child=makeAvatar(outfit(mateId),{shadow:false});child.scale.setScalar(.83);mate.add(child);
+     label(mate,crew.find(([id])=>id===mateId)[1]+' +',0,4,0);
+     target(mate,i,'invite');
+   }
+   const relative=i===7?1:i,senior=relative>=3;
+   const family=makeAvatar(looks[relative],{shadow:false,hairHex:senior?[0x878796,0xffffff,0x574244,0xb2b1ac][relative-3]:undefined});
+   family.position.set(-3.6,.12,5.4);g.add(family);
+   if(relative===1){
+     family.scale.setScalar(.56);
+     family.userData.headG.scale.setScalar(1.38);
+   }
+   if(relative===5)family.userData.body.scale.set(1.32,1,1.25);
+   if(relative===6)family.userData.body.scale.set(.83,1.06,.85);
+   label(g,stories[i][0],-3.9,relative===1?3.5:5,5.4);
+   target(family,i,'story');
+   const heart=labelSprite(['♥ Bạn của Bông'],{size:.74,bg:'#ffecf0',color:'#aa2363'});
+   heart.position.set(0,i===1?4.5:6.1,6);g.add(heart);
+   const lanterns=[];
+   for(let k=-6;k<=6;k++){
+     const light=part(g,'sphere',k%2?gold:0xff6688,k*2,11+k*k*.1,-6,.32,.51,.32);
+     lanterns.push(light);
+   }
+   const balloon=group(g,-15,10,-6);
+   part(balloon,'sphere',c,0,2,0,2.5,3,2.5);
+   part(balloon,'cyl',gold,0,1.9,0,2.54,.65,2.54);
+   part(balloon,'wall',0x9e5536,0,-2,0,1.5,1,1.5);
+   for(const d of [-1,1])part(balloon,'box',dark,.7*d,-1,0,.07,1.8,.07);
    const pets=[];
    if(i===3||i===1)for(const d of [-1,1]){
      const pet=animal(g,d*3.2,7,d===1?3:4);pet.scale.setScalar(.46);pets.push(pet);target(pet,i,'play');
    }
    g.updateMatrixWorld(true);
-   areas.push({g,a,x,z,host,wheel,pets});
+   areas.push({g,a,x,z,host,wheel,pets,family,heart,lanterns,balloon,mate,mateId});
  });
  return {
+   showSite:avenue.showSite,
    get riding(){return !!ride},
    celebrate(i){areas[i].party=8},
    ride(){
@@ -183,6 +219,8 @@ export function buildDistricts(W,{G,mesh,std,tree,makeAvatar,animateAvatar,label
      W.familyFollowers.forEach(av=>av.position.copy(p));
    },
    nearest(){
+     const site=avenue.near();
+     if(site>=0)return {kind:'district',index:site,mode:'site'};
      for(const [index,{g}] of areas.entries()){
        const p=g.worldToLocal(new THREE.Vector3(W.ply.x,0,W.ply.z));
        if(Math.abs(p.x)<15&&p.z>=-5&&p.z<17)return {kind:'district',index,mode:p.x< -4?'safety':'play'};
@@ -199,11 +237,24 @@ export function buildDistricts(W,{G,mesh,std,tree,makeAvatar,animateAvatar,label
      return [nx,nz];
    },
    update(t){
+     avenue.update(t);
      if(ride&&Math.hypot(ride.x-W.ply.x,ride.z-W.ply.z)>.1)ride=null;
-     for(const area of areas){
+     for(const [index,area] of areas.entries()){
        const {g,x,z,host,wheel,pets}=area;
        g.visible=Math.hypot(x-W.ply.x,z-W.ply.z)<102;
        if(!g.visible)continue;
+       if(area.mate){
+         area.mate.visible=!friend(area.mateId);
+         animateAvatar(area.mate.children[0],t,false);
+       }
+       area.heart.visible=!!W.festival?.friends[index];
+       const f=area.family;
+       animateAvatar(f,t,false);
+       f.rotation.y=.38+Math.sin(t*.7)*.2;
+       f.userData.armR.rotation.z=2.2+Math.sin(t*4)*.36;
+       area.balloon.position.y=12+Math.sin(t*.72+index)*1.8;
+       area.balloon.position.x=-14+Math.cos(t*.31)*4;
+       area.lanterns.forEach((m,n)=>m.scale.y=.5+.2*Math.sin(n+t*2));
        if(area.party){area.until=t+area.party;area.party=0}
        const happy=t<area.until;
        if(wheel){

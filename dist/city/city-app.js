@@ -1,18 +1,18 @@
-import {explorer} from './explore.js';
+import {explorer} from './explore.js?v=festival1';
 import {decorateCity} from "./city-icons.js";
-import {race} from './race.js?v=garden3';
-import {openCloset} from './closet.js?v=garden3';
+import {race} from './race.js?v=festival1';
+import {openCloset} from './closet.js?v=festival1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
-import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=garden3';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=garden3';
+import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=festival1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=festival1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=garden3';
-function playHop(family=true){
+import {startHop} from './skyhop.js?v=festival1';
+function playHop(family=true,mission){
   if(world.hop || lessons.busy) return;
   fairy().hide();
-  world.hop=(family?race:startHop)(world,{sayEn,stopSound,toast,chime:()=>chime(true,state.sound)});
+  world.hop=(family?race:startHop)(world,{sayEn,stopSound,toast,mission,festival:()=>outings.resume(),chime:()=>chime(true,state.sound)});
 }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -227,6 +227,7 @@ document.addEventListener('click', async e => {
       document.querySelectorAll('#panel .swatch').forEach(btn=>btn.classList.toggle('on',draft[btn.dataset.key]===Number(btn.dataset.v)));
     });
   }
+  if(a==='lantern')return outings.resume();
   if(a==='outing')return outings.map();
   if(a==='sky') return playHop();
   if (await lessons.action(a, el)) return;
@@ -278,7 +279,7 @@ document.addEventListener('change', e => {
   const lv = level(); document.documentElement.style.setProperty('--accent', lv.accent);
   world.build(lv, data.byLevel[lv.id], state, look());
   if (localStorage.getItem('bong-city-quality') === 'low') world.setQuality('low');
-  outings=explorer(world,lessons,sayEn,()=>chime(true,state.sound),toast);
+  outings=explorer(world,lessons,sayEn,()=>chime(true,state.sound),toast,mission=>playHop(true,mission));
   decorateCity();
   bindControls(canvas);
   const onResize = () => world.resize(); window.addEventListener('resize', onResize); onResize();
@@ -291,6 +292,7 @@ document.addEventListener('change', e => {
     playHop(!['island','practice','closet'].some(key=>params.has(key)));
     if(params.has('closet'))document.querySelector('#sky .sky-style')?.click();
   }
+  else if(params.has('festival'))outings.resume();
   else if(params.has('explore'))outings.map();
   else if (params.get('guide') === '1') guide(0);
   else if (!state.tutorial) wardrobe(true);

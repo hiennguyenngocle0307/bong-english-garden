@@ -27,8 +27,8 @@ function shuffle(items){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a;
 }
-export function checkpoint(host,level,word,say,chime,pass,back){
- const deck=themes[level].split(' ').map(item=>item.match(/^(.+?)([a-z]+)$/u).slice(1));
+export function checkpoint(host,level,word,say,chime,pass,back,theme){
+ const deck=(theme||themes[level]).split(' ').map(item=>item.match(/^(.+?)([a-z]+)$/u).slice(1));
  let missingIndex,stage=0,goal,pool,chosen=[],showing=true,feedback='';
  function prepare(){
    chosen=[];feedback='';showing=true;
@@ -62,7 +62,7 @@ export function checkpoint(host,level,word,say,chime,pass,back){
      chosen.push(i);chime();
      if(stage!==1&&chosen.length<goal.length){render();return}
      if(++stage<3){prepare();return}
-     host.innerHTML=`<h2>Giỏi quá, Bông ơi!</h2><p>Đã vượt cả 3 thử thách. Khi thấy lời nhắc, con có thể bấm Nhảy sớm một lần. ${level>=12?'Tường nhiều bậc cần một lần nhảy mỗi bậc.':'Bông sẽ tự bật tiếp trên tường cao.'}</p><p>📱 Giữ máy thẳng trước mặt rồi bật Nghiêng để đổi làn. 🪽 Hai lượt trợ lực giúp con vượt vật cản. Mỗi cổng cần trả lời đúng để đi tiếp.</p><button id="go-race">Bắt đầu đua →</button>`;
+     host.innerHTML=`<h2>Giỏi quá, Bông ơi!</h2><p>Đã vượt cả 3 thử thách. Khi thấy lời nhắc, con có thể bấm Nhảy sớm một lần. ${theme||level>=12?'Tường nhiều bậc cần một lần nhảy mỗi bậc.':'Bông sẽ tự bật tiếp trên tường cao.'}</p><p>📱 Giữ máy thẳng trước mặt rồi bật Nghiêng để đổi làn. 🪽 Hai lượt trợ lực giúp con vượt vật cản. Mỗi cổng cần trả lời đúng để đi tiếp.</p><button id="go-race">Bắt đầu đua →</button>`;
      btn('go-race').onclick=pass;
    });
  }
@@ -70,8 +70,8 @@ export function checkpoint(host,level,word,say,chime,pass,back){
 }
 
 // A locked arch always needs a correct English answer, even with climbing aids.
-export function quizGate(card,level,number,say,unlock){
- const deck=shuffle(themes[level].split(' ').map(s=>s.match(/^(.+?)([a-z]+)$/u).slice(1)));
+export function quizGate(card,level,number,say,unlock,theme){
+ const deck=shuffle((theme||themes[level]).split(' ').map(s=>s.match(/^(.+?)([a-z]+)$/u).slice(1)));
  const answers=deck.slice(0,level>=18?3:level>=12?2:1);
  let step=0;
  function show(){

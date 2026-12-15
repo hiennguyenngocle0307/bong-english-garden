@@ -19,3 +19,6 @@ export function dress(id,look){
  saved[id]={...look};
  try{localStorage.setItem('city-crew-v1',JSON.stringify(saved));return true}catch{return false}
 }
+
+// Classmates can join the travelling party only after meeting in town.
+export const classmates=[null,'kai',null,'lin',null,'mai'];
