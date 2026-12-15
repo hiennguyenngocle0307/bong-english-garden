@@ -1,5 +1,5 @@
 import {crew,friend,outfit,dress} from './crew.js';
-import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=tower2';
+import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=garden3';
 
 const groups={
  top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai','Hán phục','Áo hiệp khách','Áo phi hành gia'],

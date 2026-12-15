@@ -390,3 +390,27 @@ body .mg-fairy-box .mg-fairy svg{opacity:0}
 @media(orientation:portrait){
  #sky #powers:not([hidden]){top:auto;bottom:calc(max(24px,env(safe-area-inset-bottom)) + clamp(118px,30vmin,182px))}
 }
+#outings{align-self:center;padding:10px 12px;white-space:nowrap;min-width:max-content;color:#fff;background:linear-gradient(140deg,#0a917b,#136592);font-weight:900}
+.outing{background:linear-gradient(150deg,#fffaf1,#fff 42%,#e6f9ff);color:#32295a;text-align:center}
+.outing h2{margin:0 38px 12px;font-size:clamp(20px,4vw,28px)}
+.outing h3,.outing p{line-height:1.5;margin:12px auto;max-width:540px}
+.outing button:not(.panel-close){border:2px solid #eee7fc;border-radius:17px;padding:12px;background:#fff;color:#443072;font-weight:800;box-shadow:0 4px #e2d8fa;min-height:44px}
+.outing button:not(:disabled):hover,.outing button[aria-pressed=true]{border-color:#1c947c;background:#d6fff4}
+.outing button:disabled{opacity:.48}
+.outing .places,.outing .shelves,.outing .choices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px auto}
+.outing .shelves{grid-template-columns:repeat(3,1fr)}
+.outing .choices{grid-template-columns:1fr;max-width:520px}
+.outing .places button,.outing .shelves button{display:grid;align-content:center;gap:5px;border-top:5px solid var(--theme,#54c2ac)}
+.outing span{display:block;font-size:2.4rem}
+.outing small{color:#665888;font-size:13px}
+.outing footer{display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.outing footer button:not(.panel-close),.outing button[data-trip=pay]{background:#452f79;color:white;border:0}
+@media(max-width:620px){.outing .places,.outing .shelves{grid-template-columns:repeat(2,1fr)}.outing button:not(.panel-close){padding:9px}.outing .places{gap:9px}.outing h2{margin:0 35px}.outing span{font-size:1.8rem}}
+body.outside .quest,body.outside .top-btns>:not(#outings,[data-act=closet],[data-act=plaza]),body.outside .me-card{display:none}
+body.outside .top-btns{flex:none;max-width:100%;flex-wrap:nowrap;gap:8px;justify-content:center}
+body.outside .top-btns small{display:none}
+body.outside .hud-top{justify-content:center}
+body.outside #outings{font-size:15px}
+body.outside .top-btns [data-act=plaza]{font-size:14px;align-items:center;min-width:max-content}
+body:not(.outside) .top-btns [data-act=plaza]{display:none}
+@media(max-height:500px){.outing .places button{padding:5px}.outing .places span{font-size:1.65rem}.outing .places{gap:7px;margin:8px auto}.outing p{margin:5px 0}.outing h2{margin-bottom:5px}}

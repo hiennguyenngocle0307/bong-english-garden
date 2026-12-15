@@ -1,13 +1,14 @@
+import {explorer} from './explore.js';
 import {decorateCity} from "./city-icons.js";
-import {race} from './race.js?v=tower2';
-import {openCloset} from './closet.js?v=tower2';
+import {race} from './race.js?v=garden3';
+import {openCloset} from './closet.js?v=garden3';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
-import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=tower2';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=tower2';
+import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=garden3';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=garden3';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=tower2';
+import {startHop} from './skyhop.js?v=garden3';
 function playHop(family=true){
   if(world.hop || lessons.busy) return;
   fairy().hide();
@@ -17,7 +18,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hex = n => '#' + n.toString(16).padStart(6, '0');
 
-let data, state = loadState(), profile = loadProfile(), world, lessons;
+let outings,data, state = loadState(), profile = loadProfile(), world, lessons;
 const level = () => LEVELS.find(l => l.id === state.level);
 const look = () => ({ ...state.look, gender: profile.gender });
 function save() { if (!saveState(state)) toast('Bộ nhớ trình duyệt đầy — mẹ xem Góc của mẹ nhé.'); }
@@ -197,7 +198,7 @@ function bindControls(canvas) {
 // Bà Tiên: shows the next step whenever no lesson panel is open
 function cityFairy() {
   const f = fairy(), panel = $('#panel'), open = () => world.hop || panel && !panel.hidden && panel.childElementCount > 0;
-  const hint = (voice) => { if (open()) return; const nu = nextUnit(); f.show('br').avoidBottom().say(nu ? `${callKid()}! Chạm “🚀 Đến ngay” để bay tới ngôi nhà có ngôi sao vàng nhé!` : `${callKid()}! Con giỏi quá! Chạm cửa phép ở quảng trường để sang Vương quốc hoặc Đảo truyện nhé!`, { target: nu ? $('#btn-go') : null, voice, hold: 9000 }); };
+  const hint = (voice) => { if (open()||Math.hypot(world.ply.x,world.ply.z)>86) return; const nu = nextUnit(); f.show('br').avoidBottom().say(nu ? `${callKid()}! Chạm “🚀 Đến ngay” để bay tới ngôi nhà có ngôi sao vàng nhé!` : `${callKid()}! Con giỏi quá! Chạm cửa phép ở quảng trường để sang Vương quốc hoặc Đảo truyện nhé!`, { target: nu ? $('#btn-go') : null, voice, hold: 9000 }); };
   const sync = () => { if (open()) f.hide(); else { f.show('br').avoidBottom(); f.idle(30000, () => hint(false)); } };
   if (panel) new MutationObserver(sync).observe(panel, { attributes: true, childList: true });
   new MutationObserver(sync).observe($('#sky'), {attributeFilter:['hidden']});
@@ -206,6 +207,7 @@ function cityFairy() {
 }
 function interact(t) {
   if (!t || world.hop) return;
+  if(t.kind==='district')return outings.enter(t.index,t.mode);
   if(t.kind==='crew')return openCloset(world,look(),draft=>{Object.assign(state.look,draft);save();applyLook()},t.id);
   if(t.href==='wallhop') return playHop();
   if (t.kind === 'portal') { portalGo(t.href, { label: t.href.includes('princess') ? '✨ Vương quốc công chúa' : '✨ Đảo truyện tranh' }); return; }
@@ -225,6 +227,7 @@ document.addEventListener('click', async e => {
       document.querySelectorAll('#panel .swatch').forEach(btn=>btn.classList.toggle('on',draft[btn.dataset.key]===Number(btn.dataset.v)));
     });
   }
+  if(a==='outing')return outings.map();
   if(a==='sky') return playHop();
   if (await lessons.action(a, el)) return;
   switch (a) {
@@ -275,6 +278,7 @@ document.addEventListener('change', e => {
   const lv = level(); document.documentElement.style.setProperty('--accent', lv.accent);
   world.build(lv, data.byLevel[lv.id], state, look());
   if (localStorage.getItem('bong-city-quality') === 'low') world.setQuality('low');
+  outings=explorer(world,lessons,sayEn,()=>chime(true,state.sound),toast);
   decorateCity();
   bindControls(canvas);
   const onResize = () => world.resize(); window.addEventListener('resize', onResize); onResize();
@@ -287,6 +291,7 @@ document.addEventListener('change', e => {
     playHop(!['island','practice','closet'].some(key=>params.has(key)));
     if(params.has('closet'))document.querySelector('#sky .sky-style')?.click();
   }
+  else if(params.has('explore'))outings.map();
   else if (params.get('guide') === '1') guide(0);
   else if (!state.tutorial) wardrobe(true);
   else if (!state.seen['intro:' + lv.id]) { state.seen['intro:' + lv.id] = 1; save(); storyIntro(lv); }

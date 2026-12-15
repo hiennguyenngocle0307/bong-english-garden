@@ -1,3 +1,4 @@
+import {buildDistricts} from './districts.js';
 import {followers,outfit} from './crew.js';
 // Thành phố Tiếng Anh — 3D world (Three.js r128, global THREE).
 /* global THREE */
@@ -644,6 +645,7 @@ export function createWorld(canvas) {
     for (let i = 0; i < 8; i++) { const c = new THREE.Group(), cm = std(0xffffff, { roughness: 1, emissive: 0xffffff, emissiveIntensity: night ? 0.05 : 0.25 }); [[0, 0, 0, 5], [4, -1, 1, 3.6], [-4, -1, 0, 3.8]].forEach(([a, b, d, r]) => c.add(mesh(G.sphere, cm, a, b, d, r, r * 0.7, r, false))); const a = i / 8 * Math.PI * 2; c.position.set(Math.sin(a) * 110, 48 + (i % 3) * 8, Math.cos(a) * 110); grp.add(c); }
     // citizens
     ['Pat', 'Jill', 'Hoa', 'Nam', 'Vy', 'Bao', 'Ruby', 'Kai', 'Lan', 'Minh', 'Tess', 'Duc'].forEach((n, i) => { const c = makeCitizen(n, i, lv); grp.add(c.av); W.citizens.push(c); });
+    W.districts=buildDistricts(W,{G,mesh,std,tree,makeAvatar,animateAvatar,labelSprite});
     // target beacon + arrow
     W.beacon = new THREE.Group(); const ring = mesh(G.torus, std(0xffd34d, { emissive: 0xffc21a, emissiveIntensity: 1.2 }), 0, 0.2, 0, 4.4, 4.4, 1.2, false); ring.rotation.x = Math.PI / 2; W.beacon.add(ring);
     const bigStar = emojiSprite('⭐', 3.2); bigStar.position.y = 0; W.beacon.add(bigStar); W.beacon.userData.star = bigStar; grp.add(W.beacon);
@@ -689,6 +691,7 @@ export function createWorld(canvas) {
   W.toPlaza = function () { W.ply.x = 0; W.ply.z = 19; W.ply.ry = 0; W.cam.yaw = 0; };
   W.nearest = function () {
     if(Math.hypot(W.ply.x,W.ply.z-32)<5)return {kind:'portal',href:'wallhop'};
+    const stop=W.districts.nearest();if(stop)return {...stop,mode:"menu"};
     let best = null, bd = 9;
     for (const h of W.houses) { const k = (RING - h.d / 2 - 2.5) / RING, d = Math.hypot(W.ply.x - h.x * k, W.ply.z - h.z * k); if (d < bd) { bd = d; best = { kind: 'house', house: h }; } }
     const od = Math.hypot(W.ply.x, W.ply.z - OWL_Z); if (od < 6.5 && od < bd) { bd = od; best = { kind: 'owl' }; }
@@ -699,7 +702,7 @@ export function createWorld(canvas) {
   W.pick = function (cx, cy) {
     const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(W.pickables, true)[0]; if (!hit) return null;
-    const u = hit.object.userData; if(u.npc?.kind==='crew')return u.npc; if (u.portal) return { kind: 'portal', href: u.portal }; if (u.house) return { kind: 'house', house: u.house }; if (u.npc?.kind === 'owl') return { kind: 'owl' }; if (u.npc?.kind === 'citizen') return { kind: 'citizen', c: u.npc.c }; return null;
+    const u = hit.object.userData; if(u.district)return u.district; if(u.npc?.kind==='crew')return u.npc; if (u.portal) return { kind: 'portal', href: u.portal }; if (u.house) return { kind: 'house', house: u.house }; if (u.npc?.kind === 'owl') return { kind: 'owl' }; if (u.npc?.kind === 'citizen') return { kind: 'citizen', c: u.npc.c }; return null;
   };
   W.cheer = function () { burst(W.ply.x, 3.5, W.ply.z); W.player.userData.cheer = 1.2; };
   W.setQuality = function (q) { W.quality = q; renderer.setPixelRatio(q === 'low' ? 1 : Math.min(window.devicePixelRatio, 1.75)); renderer.shadowMap.enabled = q !== 'low'; sun.castShadow = q !== 'low'; scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); };
@@ -708,8 +711,8 @@ export function createWorld(canvas) {
     for (const h of W.houses) { const dx = nx - h.x, dz = nz - h.z, d = Math.hypot(dx, dz), r = h.hit.r + 0.8; if (d < r) { nx = h.x + dx / d * r; nz = h.z + dz / d * r; } }
     const fd = Math.hypot(nx, nz); if (fd < 5.2) { nx = nx / fd * 5.2; nz = nz / fd * 5.2; }
     const od = Math.hypot(nx, nz - OWL_Z); if (od < 2.4) { nx = nx / od * 2.4; nz = OWL_Z + (nz - OWL_Z) / od * 2.4; }
-    const R = Math.hypot(nx, nz); if (R > 120) { nx *= 120 / R; nz *= 120 / R; }
-    return [nx, nz];
+    const R = Math.hypot(nx, nz); if (R > 149) { nx *= 149 / R; nz *= 149 / R; }
+    return W.districts.collide(nx,nz);
   }
 
   W.update = function (dt, t) {
@@ -735,7 +738,9 @@ export function createWorld(canvas) {
     W.ply.vy -= 30 * dt; W.ply.y = Math.max(0, W.ply.y + W.ply.vy * dt); if (W.ply.y === 0) W.ply.vy = 0;
     W.player.position.set(W.ply.x, W.ply.y, W.ply.z); W.player.rotation.y = W.ply.ry;
     animateAvatar(W.player, t, moving);
+    const outer=Math.hypot(W.ply.x,W.ply.z)>86;
     W.familyFollowers.forEach((sticker, i) => {
+      sticker.userData.nameplate.visible=!outer;
       const side = [0.55,1,-1,-.55,1.12,-1.12][i], back = [5.2,2,2,5.2,6,6][i], yaw = W.ply.ry;
       const tx = W.ply.x - Math.sin(yaw) * back + Math.cos(yaw) * side * 2.7;
       const tz = W.ply.z - Math.cos(yaw) * back - Math.sin(yaw) * side * 2.7;
@@ -748,9 +753,10 @@ export function createWorld(canvas) {
     });
     if (W.player.userData.cheer > 0) { W.player.userData.cheer -= dt; W.player.userData.armL.rotation.x = W.player.userData.armR.rotation.x = Math.PI * 0.9; W.player.userData.armL.rotation.z = -0.3; W.player.userData.armR.rotation.z = 0.3; }
     // camera
-    const c = W.cam, viewDist = c.dist * Math.max(1, Math.min(2, .9 / camera.aspect));
+    if(outer!==W.outer){W.outer=outer;document.body.classList.toggle('outside',outer)}
+    const c = W.cam, viewDist = c.dist * (outer ? Math.max(1.25,Math.min(3.1,1.45/camera.aspect)) : Math.max(1, Math.min(2, .9 / camera.aspect)));
     const cx = W.ply.x - Math.sin(c.yaw) * viewDist * Math.cos(c.pitch), cz = W.ply.z - Math.cos(c.yaw) * viewDist * Math.cos(c.pitch), cy = W.ply.y + 2.5 + viewDist * Math.sin(c.pitch);
-    camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 8)); camera.lookAt(W.ply.x, W.ply.y + 2.6, W.ply.z);
+    camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 8)); camera.lookAt(W.ply.x, W.ply.y + (W.districts.riding?8.4:outer?6.6:2.6), W.ply.z);
     sun.position.set(W.ply.x + 30, 60, W.ply.z + 22); sun.target.position.set(W.ply.x, 0, W.ply.z);
     // fountain drops
     W.drops.children.forEach((d, i) => { const p = (t * 0.9 + i / 16) % 1, a = i / 16 * Math.PI * 2, r = 0.4 + p * 2.6; d.position.set(Math.cos(a) * r, 3.4 + Math.sin(p * Math.PI) * 1.4 - p * 2.4, Math.sin(a) * r); });
@@ -762,11 +768,12 @@ export function createWorld(canvas) {
       c.av.position.set(x, 0, z); c.av.rotation.y = near ? Math.atan2(W.ply.x - x, W.ply.z - z) : c.a + (c.speed > 0 ? Math.PI / 2 : -Math.PI / 2);
       animateAvatar(c.av, t, !near);
     });
+    W.districts.update(t);
     // beacon + arrow
     if (W.beacon.visible) {
       W.beacon.children[0].rotation.z = t; W.beacon.userData.star.position.y = 5 + Math.sin(t * 3) * 0.5;
       const dx = W.beacon.position.x - W.ply.x, dz = W.beacon.position.z - W.ply.z, d = Math.hypot(dx, dz);
-      W.arrow.visible = d > 7; W.arrow.position.set(W.ply.x + dx / d * 2.4, W.ply.y + 5.6 + Math.sin(t * 4) * 0.15, W.ply.z + dz / d * 2.4); W.arrow.lookAt(W.beacon.position.x, W.ply.y + 5.6, W.beacon.position.z); W.arrow.rotateX(Math.PI / 2);
+      W.arrow.visible = d > 7 && Math.hypot(W.ply.x,W.ply.z)<86; W.arrow.position.set(W.ply.x + dx / d * 2.4, W.ply.y + 5.6 + Math.sin(t * 4) * 0.15, W.ply.z + dz / d * 2.4); W.arrow.lookAt(W.beacon.position.x, W.ply.y + 5.6, W.beacon.position.z); W.arrow.rotateX(Math.PI / 2);
     } else W.arrow.visible = false;
     W.houses.forEach(h => { if (h.restored) h.flag.rotation.y = Math.sin(t * 3 + h.i) * 0.3; });
     W.fx = W.fx.filter(fx => fx.update(dt, t) !== false);

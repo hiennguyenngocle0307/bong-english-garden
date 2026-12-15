@@ -2,7 +2,7 @@ import {tiltControl} from './tilt.js';
 import {checkpoint,quizGate} from './checkpoint.js?v=tower';
 import {outfit,followers} from './crew.js';
 import {islandStage,driveControls,makePet} from './race-islands.js?v=tower';
-import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=tower2';
+import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=garden3';
 
 // J hurdle, D duck, W wall, L/R/C lane, K spelling, P colour.
 const courses=[

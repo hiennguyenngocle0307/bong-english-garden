@@ -9,7 +9,7 @@ const ctx=new Proxy({measureText:t=>({width:t.length*16})},{get:(obj,k)=>obj[k]|
 window.HTMLCanvasElement.prototype.getContext=()=>ctx;
 vm.runInThisContext(readFileSync('dist/city/three.min.js','utf8'));
 const {race}=await import('./dist/city/race.js');
-const {makeAvatar}=await import('./dist/city/city-world.js?v=tower2');
+const {makeAvatar}=await import('./dist/city/city-world.js?v=garden3');
 const group=new THREE.Group(),camera=new THREE.PerspectiveCamera(50,1.6,.1,600);
 const w={group,ply:{},player:makeAvatar({gender:'girl'}),refreshCrew(){}};
 const $=s=>document.querySelector(s), items=s=>[...document.querySelectorAll(s)];
