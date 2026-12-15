@@ -1,4 +1,4 @@
-const themes=[
+export const themes=[
  '🐰rabbit 🐻bear 🐱cat 🐶dog 🦊fox',
  '🚗car 🚲bike 🚂train 🚢ship 🚌bus',
  '🍎apple 🍋lemon 🍇grapes 🍐pear 🍊orange',
@@ -10,7 +10,17 @@ const themes=[
  '🌹rose 🌳tree 🍃leaf 🌻sunflower 🌵cactus',
  '🌙moon ⭐star ☀️sun 🌍earth 🚀rocket',
  '🌈rainbow ☁️cloud 🌧️rain ❄️snow 🌬️wind',
- '🐯tiger 🐘elephant 🦁lion 🦒giraffe 🐵monkey'
+ '🐯tiger 🐘elephant 🦁lion 🦒giraffe 🐵monkey',
+ '🍞bread 🥛milk 🍰cake 🥚egg 🧀cheese',
+ '🐼panda 🐍snake 🐸frog 🐨koala 🐒monkey',
+ '⏰clock 💡light 🛏️bed 🪑chair 🪞mirror',
+ '⛵boat 🏖️beach 🐚shell 🐋whale 🦈shark',
+ '🎈balloon 🎁gift 🪁kite 🎂cake 🧸bear',
+ '🧤gloves 🧣scarf 🧥coat 🥾boot ❄️snow',
+ '🗝️key 🏮lantern 🐉dragon 👑crown 🪭fan',
+ '🌴palm 🌵cactus 🐪camel ☀️sun 🦂scorpion',
+ '🪐planet ☄️comet 🌙moon ⭐star 🚀rocket',
+ '🏅medal 🏆cup 🏁flag 💎gem 🛡️shield'
 ];
 function shuffle(items){
  const a=[...items];
@@ -52,9 +62,34 @@ export function checkpoint(host,level,word,say,chime,pass,back){
      chosen.push(i);chime();
      if(stage!==1&&chosen.length<goal.length){render();return}
      if(++stage<3){prepare();return}
-     host.innerHTML=`<h2>Giỏi quá, Bông ơi!</h2><p>Đã vượt cả 3 thử thách. Khi thấy lời nhắc, con có thể bấm Nhảy sớm một lần. Bông sẽ tự bật tiếp trên tường cao.</p><button id="go-race">Bắt đầu đua →</button>`;
+     host.innerHTML=`<h2>Giỏi quá, Bông ơi!</h2><p>Đã vượt cả 3 thử thách. Khi thấy lời nhắc, con có thể bấm Nhảy sớm một lần. ${level>=12?'Tường nhiều bậc cần một lần nhảy mỗi bậc.':'Bông sẽ tự bật tiếp trên tường cao.'}</p><p>📱 Giữ máy thẳng trước mặt rồi bật Nghiêng để đổi làn. 🪽 Hai lượt trợ lực giúp con vượt vật cản. Mỗi cổng cần trả lời đúng để đi tiếp.</p><button id="go-race">Bắt đầu đua →</button>`;
      btn('go-race').onclick=pass;
    });
  }
  prepare();
+}
+
+// A locked arch always needs a correct English answer, even with climbing aids.
+export function quizGate(card,level,number,say,unlock){
+ const deck=shuffle(themes[level].split(' ').map(s=>s.match(/^(.+?)([a-z]+)$/u).slice(1)));
+ const answers=deck.slice(0,level>=18?3:level>=12?2:1);
+ let step=0;
+ function show(){
+   card.innerHTML=`<h2>🔐 Cổng ${number} · Nhớ từ tiếng Anh</h2><p>Nhớ các hình từ trái sang phải. Chạm để nghe tên từng hình.</p><div class="mem-row">${answers.map(([pic,word])=>`<button data-listen="${word}"><strong>${pic}</strong><small>${word}</small></button>`).join('')}</div><button id="recall">Con nhớ rồi →</button>`;
+   card.querySelectorAll('[data-listen]').forEach(b=>b.onclick=()=>say(b.dataset.listen));
+   card.querySelector('#recall').onclick=ask;
+ }
+ function ask(){
+   const [pic,word]=answers[step];
+   card.innerHTML=`<h2>🔑 Hình thứ ${step+1} / ${answers.length} là gì?</h2><div class="mem-row">${shuffle(deck).map(([,v])=>`<button data-answer="${v}">${v}</button>`).join('')}</div><p role="status">Con chọn từ tiếng Anh nhé.</p><button id="hint">💡 Gợi ý</button> <button id="review-gate">Xem lại</button>`;
+   const msg=card.querySelector('[role=status]');
+   card.querySelector('#hint').onclick=()=>{msg.textContent=pic+' · '+word[0]+'…';say(word)};
+   card.querySelector('#review-gate').onclick=show;
+   card.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+     if(b.dataset.answer!==word){b.disabled=true;msg.textContent='Thử lại nhé! Con có thể nghe gợi ý.';return}
+     say(word);
+     if(++step===answers.length)unlock();else ask();
+   });
+ }
+ show();
 }

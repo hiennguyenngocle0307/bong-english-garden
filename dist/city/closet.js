@@ -1,8 +1,8 @@
 import {crew,friend,outfit,dress} from './crew.js';
-import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=arcade1';
+import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=tower2';
 
 const groups={
- top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai'],
+ top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai','Hán phục','Áo hiệp khách','Áo phi hành gia'],
  shirt:['Màu áo',...SHIRTS],
  trim:['Viền áo và váy',...SHIRTS],
  bottom:['Quần và váy','Theo hồ sơ','Váy xòe','Jeans rộng','Quần đen','Váy xếp ly'],
@@ -16,6 +16,12 @@ const groups={
  pose:['Khi đứng yên','Thả lỏng','Vẫy tay','Ăn mừng','Nhảy múa']
 };
 const sets=[
+ ['Đào hoa',{top:9,shirt:8,trim:7,bottom:4,kicks:1,style:1,hair:1,extra:0,pose:1}],
+ ['Ngọc bích',{top:9,shirt:10,trim:6,bottom:4,kicks:3,style:3,hair:0,extra:0,pose:0}],
+ ['Vân tím',{top:9,shirt:9,trim:4,bottom:4,kicks:2,style:4,hair:1,extra:0,pose:3}],
+ ['Hiệp khách',{top:10,shirt:12,trim:6,bottom:3,kicks:2,style:2,extra:0,pose:2}],
+ ['Lửa rồng',{top:10,shirt:7,trim:12,bottom:3,kicks:4,style:3,extra:0,pose:1}],
+ ['Du hành sao',{top:11,shirt:11,trim:1,bottom:2,kicks:5,style:2,extra:1,pose:2}],
  ['Đội trưởng 10',{top:5,shirt:1,trim:11,bottom:3,kicks:5,style:2,extra:0,pose:2}],
  ['Tiền đạo 7',{top:6,shirt:7,trim:3,bottom:2,kicks:4,style:2,extra:0,pose:2}],
  ['Đại sứ',{top:7,shirt:12,trim:7,bottom:3,kicks:2,extra:1,pose:1}],

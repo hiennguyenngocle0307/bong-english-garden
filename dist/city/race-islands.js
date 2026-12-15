@@ -10,6 +10,11 @@ export function islandStage(track,block,sign,z,index){
    block(x+dx,4,z+3,3,2.2,3,0x36bc88);
    block(x+dx,5.55,z+3,2,1,2,0x9aea72);
  }
+ const pet=makePet(track,block,index,x,z);
+ sign(pet.name,x,6,z);
+ return pet;
+}
+export function makePet(track,block,index,x=0,z=0){
  const animal=new THREE.Group();track.add(animal);
  const piece=(...args)=>{const m=block(...args);animal.add(m);return m};
  const [name,coat]=[['Bunny',0xffeff9],['Fox',0xff9443],['Panda',0xffffff],['Cat',0xffd971]][index%4];
@@ -28,9 +33,13 @@ export function islandStage(track,block,sign,z,index){
    legs.push(piece(d*.6,.4,0,.56,.76,.9,panda?dark:coat));
    piece(d*1.16,1.45,0,.41,1.1,.7,panda?dark:coat).rotation.z=d*.42;
  }
+ const tail=piece(0,1.13,.96,.76,.78,.85,name==='Panda'?dark:0xfff6f1);
+ if(name==='Fox'||name==='Cat'){
+   tail.position.set(.83,1.27,1.1);tail.scale.set(.6,1.75,.65);tail.rotation.z=-.57;
+ }
  piece(0,2.38,-1.12,.7,.41,.24,0xfffbee);
  piece(0,2.54,-1.3,.23,.2,.14,dark);
- sign(name,x,6,z);
+
  return {animal,z,name,update(t){
    animal.position.set(x+Math.sin(t*1.55)*2,Math.abs(Math.sin(t*5))*.38,z);
    animal.rotation.y=-Math.cos(t*1.55)*.58;

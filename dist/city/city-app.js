@@ -1,13 +1,13 @@
 import {decorateCity} from "./city-icons.js";
-import {race} from './race.js?v=arcade1';
-import {openCloset} from './closet.js?v=arcade1';
+import {race} from './race.js?v=tower2';
+import {openCloset} from './closet.js?v=tower2';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
-import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=arcade1';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=arcade1';
+import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=tower2';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=tower2';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=arcade1';
+import {startHop} from './skyhop.js?v=tower2';
 function playHop(family=true){
   if(world.hop || lessons.busy) return;
   fairy().hide();

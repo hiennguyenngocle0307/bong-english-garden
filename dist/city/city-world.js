@@ -243,7 +243,45 @@ export function makeAvatar(look, opt = {}) {
   const white=std(0xfff9ea), ink=std(0x272546), accent=std(SHIRTS[look.trim??3]);
   const part=(parent,shape,mat,...v)=>{const m=mesh(G[shape],mat,...v);parent.add(m);return m};
   const top=look.top??0;
-  if(top===5||top===6){
+  if(top===9||top===10){
+    const gold=std(0xffce53),robe=top===9;
+    // Cross collar, silk sash, trailing ribbons and gold plum blossom pins.
+    for(const side of [-1,1]){
+      part(body,'wall',white,side*.21,2.14,.35,.18,.86,.07).rotation.z=-side*.62;
+      part(body,'wall',accent,side*.25,2.13,.4,.08,.92,.055).rotation.z=-side*.62;
+      part(body,'wall',accent,side*.29,1.08,-.65,.19,1.24,.09).rotation.z=side*.29;
+      part(body,'sphere',gold,side*.45,.5,-.65,.09,.09,.08);
+      const arm=side<0?armL:armR;
+      part(arm,'wall',shirt,0,-.68,0,.68,.68,.74);
+      part(arm,'wall',gold,0,-.94,0,.7,.07,.76);
+      if(robe){
+        for(let n=0;n<5;n++){
+          const a=n*Math.PI*2/5;
+          part(headG,'sphere',accent,side*.59+.115*Math.sin(a),.47+.115*Math.cos(a),.28,.095,.095,.085);
+        }
+        part(headG,'sphere',gold,side*.59,.47,.37,.075,.075,.065);
+        part(headG,'wall',gold,side*.76,.15,.24,.024,.64,.024);
+        part(headG,'sphere',accent,side*.76,-.16,.24,.06,.13,.06);
+      }
+    }
+    for(const [y,h,w,mat] of [[1.09,1.08,.93,shirt],[.62,.14,.94,accent],[.55,.045,.94,gold],[1.65,.22,.7,accent]]){
+      body.add(mesh(new THREE.CylinderGeometry(w*(h>1?.62:1),w,h,20),mat,0,y,0,1,1,.85,sh));
+    }
+    part(body,'wall',gold,0,1.66,.62,.22,.22,.08).rotation.z=Math.PI/4;
+    if(!robe){
+      part(headG,'sphere',hair,0,.72,0,.31,.31,.31);
+      part(headG,'wall',gold,0,.7,0,1,.065,.07).rotation.z=.18;
+      part(body,'wall',accent,0,2.35,0,1.3,.25,.94);
+    }
+  }else if(top===11){
+    for(const side of [-1,1]){
+      part(body,'wall',accent,side*.41,1.93,-.56,.34,.95,.4);
+      part(body,'wall',white,side*.41,1.91,-.57,.36,.55,.44);
+      part(headG,'sphere',accent,side*.59,0,0,.18,.31,.31);
+    }
+    part(body,'wall',ink,0,2,.37,.81,.56,.12);
+    for(let n=0;n<3;n++)part(body,'sphere',std([0xff6677,0x67fbd1,0xffdd66][n]),(n-1)*.22,2,.45,.08,.08,.06);
+  }else if(top===5||top===6){
     for(const side of [-1,1]){
       part(body,'wall',white,.39*side,1.95,0,.126,1.04,.68);
       part(body,'wall',accent,.48*side,2.38,0,.27,.12,.69);

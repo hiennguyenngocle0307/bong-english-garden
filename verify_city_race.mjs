@@ -9,7 +9,7 @@ const ctx=new Proxy({measureText:t=>({width:t.length*16})},{get:(obj,k)=>obj[k]|
 window.HTMLCanvasElement.prototype.getContext=()=>ctx;
 vm.runInThisContext(readFileSync('dist/city/three.min.js','utf8'));
 const {race}=await import('./dist/city/race.js');
-const {makeAvatar}=await import('./dist/city/city-world.js?v=arcade1');
+const {makeAvatar}=await import('./dist/city/city-world.js?v=tower2');
 const group=new THREE.Group(),camera=new THREE.PerspectiveCamera(50,1.6,.1,600);
 const w={group,ply:{},player:makeAvatar({gender:'girl'}),refreshCrew(){}};
 const $=s=>document.querySelector(s), items=s=>[...document.querySelectorAll(s)];
@@ -32,16 +32,27 @@ function pass(){
  }
  $('#go-race').click();
 }
-for(let i=0;i<12;i++){
+for(let i=0;i<22;i++){
  assert.equal(items('[data-level]:not([disabled])').length,i+1);
  assert.equal(run.key(' '),false);
  pass();
+ let gates=0;
  for(let frame=0;frame<2400&&!$('#next');frame++){
   tick();
+  if($('#recall')){
+    gates++;
+    const words=items('[data-listen]').map(b=>b.dataset.listen);
+    $('#recall').click();
+    items('[data-answer]').find(b=>b.dataset.answer!==words[0]).click();
+    $('#hint').click();assert.ok($('.gate'));
+    for(const word of words)items('[data-answer]').find(b=>b.dataset.answer===word).click();
+    assert.ok(!$('.gate'));continue;
+  }
   const cue=$('#cue')?.textContent||'';
   if(!cue.includes('Đến lượt'))continue;
   const type=$('#drive').dataset.action;
-  if(type==='jump')run.key(' ');
+  if(i===12&&cue.includes('bậc')&&!$('#lift').disabled&&$('#lift').textContent.includes('×2'))$('#lift').click();
+  else if(type==='jump')run.key(' ');
   else if(type==='duck')run.key('arrowdown');
   else{
    const n=Number($('#places').textContent.split('|')[1].split('/')[0]);
@@ -50,10 +61,28 @@ for(let i=0;i<12;i++){
   }
  }
  assert.ok($('#next'),'Finish '+i+' '+$('#cue').textContent);
+ assert.equal(gates,i<12?1:i<18?2:3);
  assert.match($('.racecard').textContent,/· 0 lần thử lại/);
  $('#again').click();assert.ok($('#start'));assert.ok(!$('#go-race'));
- if(i<11)items('[data-level]')[i+1].click();
+ if(i<21)items('[data-level]')[i+1].click();
 }
 run.exit();
 assert.equal(group.children.length,0);
-console.log('12 gated races passed with one-tap jumps, assisted steering, retries and unlocks');
+console.log('22 gated races passed with one-tap jumps, assisted steering, retries and unlocks');
+
+const {tiltControl}=await import('./dist/city/tilt.js');
+const moves=[],button=document.createElement('button');
+const sensor=tiltControl(k=>moves.push(k),()=>{});
+window.DeviceOrientationEvent={requestPermission:async()=>'denied'};
+await sensor.enable(button);
+assert.notEqual(button.getAttribute('aria-pressed'),'true');
+window.DeviceOrientationEvent.requestPermission=async()=>'granted';
+await sensor.enable(button);
+function motion(gamma,beta){
+ window.dispatchEvent(Object.assign(new window.Event('deviceorientation'),{gamma,beta}));
+}
+motion(5,0);motion(18,0);motion(17,0);motion(5,0);motion(-10,0);
+window.orientation=90;motion(0,2);motion(0,16);
+sensor.stop();motion(0,-15);
+assert.deepEqual(moves,['rightLane','middleLane','leftLane','rightLane']);
+console.log('Tilt permission, calibration, rotation, hysteresis and cleanup passed');
