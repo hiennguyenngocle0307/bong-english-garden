@@ -1,4 +1,4 @@
-import {academy} from './academy.js?v=chronos1';
+import {academy} from './academy.js?v=cast1';
 import {explorer} from './explore.js?v=chronos1';
 import {decorateCity} from "./city-icons.js";
 import {race} from './race.js?v=chronos2';

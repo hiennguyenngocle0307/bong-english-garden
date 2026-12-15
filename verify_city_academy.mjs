@@ -31,6 +31,13 @@ let mission;
 const state=loadState();
 const open=()=>academy({world:{refreshCrew(){}},panel,lessons,profile:{name:'Bông'},state,say(){},chime(){},launch:m=>mission=m});
 let app=open();
+app.team();app.home();click('topic6');
+assert.equal(all('.block-person').length,people.length);
+for(const name of [...crew.map(c=>c[0]),...people.map(p=>p[0].split('.')[0])]){
+ assert.equal(readFileSync('dist/city/cards/block-'+name+'.webp').toString('ascii',8,12),'WEBP');
+}
+click('person0');assert.ok(one('details .portrait'));
+
 const progress=()=>JSON.parse(saved['city-academy-v1']);
 app.home();click('topic2');
 for(let i=0;i<10;i++){

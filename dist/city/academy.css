@@ -61,3 +61,16 @@
  body:not(.outside) .top-btns #academy{order:-2}
  body:not(.outside) .top-btns #outings,body:not(.outside) .top-btns #lantern,body:not(.outside) .top-btns #sky-entry{padding:8px 6px;font-size:12px}
 }
+
+.lab .block-person{width:116px;height:134px;object-fit:contain;filter:drop-shadow(0 5px 3px #34236726)}
+.lab>.block-person{float:left;margin:0 14px 10px 0;background:linear-gradient(#b6eaff,#fff1cb);border-radius:22px}
+.lab .seacard{display:flex;align-items:center;justify-content:center}
+.lab .seacard img{max-width:35%}
+.lab .squad .block-person{width:52px;height:64px}
+.lab .squad label{min-width:0;overflow-wrap:anywhere}
+@media(max-width:540px){
+ .lab .squad .block-person{width:39px;height:53px}
+ .lab .squad input{margin:0;width:17px}
+ .lab .squad label{font-size:13px}
+ .labgrid .block-person{width:94px;height:114px}
+}

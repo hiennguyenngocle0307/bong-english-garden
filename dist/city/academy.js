@@ -4,6 +4,7 @@ import {sum,labs,challenges} from './lessons-lab.js';
 import {crew,followers,available,chooseParty,invite,friend} from './crew.js?v=chronos1';
 import {cleanName,saveProfile} from './city-data.js?v=chronos1';
 
+const avatar=id=>`<img class="block-person" src="cards/block-${id}.webp" alt="">`;
 const store='city-academy-v1';
 function restore(){
  let p;
@@ -44,7 +45,7 @@ export function academy({world,panel,profile,state,lessons,say,chime,toast,refre
    const group=followers().map(v=>v[0]);
    const pets=[['none','Không mang'],['pet_fox','🦊 Cáo'],['pet_panda','🐼 Gấu trúc'],...['dog','cat','bunny','dragon'].filter(n=>state.owned['pet_'+n]||state.look.pet==='pet_'+n).map(n=>['pet_'+n,({dog:'🐶 Cún',cat:'🐈 Mèo',bunny:'🐰 Thỏ',dragon:'🐲 Rồng'})[n]])];
    show('Đội của con',`<label>Tên nhân vật <input id="nick" maxlength="16" autocomplete="off"></label>
-   <p>Chọn tối đa 6 người. Bỏ chọn tất cả để đi một mình.</p><div class="squad">${crew.map(([id,name])=>`<label><input type="checkbox" value="${id}" ${available(id)?'':'disabled'} ${group.includes(id)?'checked':''}>${name}${available(id)?'':' 🔒'}</label>`).join('')}</div>
+   <p>Chọn tối đa 6 người. Bỏ chọn tất cả để đi một mình.</p><div class="squad">${crew.map(([id,name])=>`<label><input type="checkbox" value="${id}" ${available(id)?'':'disabled'} ${group.includes(id)?'checked':''}>${avatar(id)}${name}${available(id)?'':' 🔒'}</label>`).join('')}</div>
    <small>Gặp Mai ở Làng đèn lồng, Kai ở Công viên diều, Linh ở Rừng măng non và hai nàng tiên cá ở Vịnh san hô.</small>
    <p class="petfields"><label>Thú cưng <select id="pet">${pets.map(([id,v])=>`<option value="${id}" ${id===state.look.pet?'selected':''}>${v}</option>`).join('')}</select></label>
    <label>Tên thú cưng <input maxlength="16" id="petname"></label></p>
@@ -62,13 +63,13 @@ export function academy({world,panel,profile,state,lessons,say,chime,toast,refre
    });
  }
  function sea(){
-   show('Vương quốc biển',`<div class="seacard">🪸 🧜‍♀️ 🐬 🐚</div><h3>San Hô và Ngọc Trai</h3><p>Ghé Vịnh san hô. Chạm vào từng nàng tiên cá để học một câu tiếng Anh, trả lời câu hỏi rồi mời bạn đi cùng.</p>${button('bay','Đến Vịnh san hô →',true)}`);
+   show('Vương quốc biển',`<div class="seacard">${avatar('coral')} 🐬 ${avatar('pearl')}</div><h3>San Hô và Ngọc Trai</h3><p>Ghé Vịnh san hô. Chạm vào từng nàng tiên cá để học một câu tiếng Anh, trả lời câu hỏi rồi mời bạn đi cùng.</p>${button('bay','Đến Vịnh san hô →',true)}`);
    on('bay',()=>{lessons.close();world.districts.visit(4);toast('Chạm nàng tiên cá bên trái hoặc bên phải.')});
  }
  function meet(id){
    const coral=id==='coral',name=coral?'San Hô':'Ngọc Trai',item=labs.bio[coral?4:3];
    const line=coral?'I live near a coral reef.':'I swim with dolphins.';
-   show('🧜‍♀️ '+name,`<h3>${line}</h3><p>${coral?'Mình sống gần rạn san hô.':'Mình bơi cùng cá heo.'}</p>${button('say','🔊 Nghe bạn nói')}<p>${item[1]}<br>${item[2]}</p>${shuffle(item.slice(3,6)).map((v,i)=>button('sea'+i,v)).join(' ')}<p role="status"></p>`);
+   show('🧜‍♀️ '+name,`${avatar(id)}<h3>${line}</h3><p>${coral?'Mình sống gần rạn san hô.':'Mình bơi cùng cá heo.'}</p>${button('say','🔊 Nghe bạn nói')}<p>${item[1]}<br>${item[2]}</p>${shuffle(item.slice(3,6)).map((v,i)=>button('sea'+i,v)).join(' ')}<p role="status"></p>`);
    on('say',()=>say(line));
    for(let i=0;i<3;i++)on('sea'+i,e=>{
      const b=e.currentTarget;say(b.textContent);
@@ -104,7 +105,8 @@ export function academy({world,panel,profile,state,lessons,say,chime,toast,refre
    }
    ask();
  }
- const photo=p=>`<img class="portrait" src="cards/${p[0]}" alt="${p[1]}">`;
+ const photo=p=>avatar(p[0].split('.')[0]);
+ const original=p=>`<img class="portrait" src="cards/${p[0]}" alt="${p[1]}">`;
  function gallery(){
    show('Gặp danh nhân',`${button('who','🧩 Ai là ai?',true)}<div class="labgrid">${people.map((p,i)=>button('person'+i,photo(p)+`<b>${p[1]}</b><small>${p[2]}</small>`)).join('')}</div>`);
    people.forEach((p,i)=>on('person'+i,()=>talk(i)));on('who',who);
@@ -112,7 +114,7 @@ export function academy({world,panel,profile,state,lessons,say,chime,toast,refre
  function talk(i,back=gallery){
    const p=people[i];
    show(p[1],`${photo(p)}<b>${p[2]}</b><p>${p[3]}</p><small>Hội thoại mô phỏng do Học viện biên soạn</small>
-   <div class="labrow">${button('intro','Who are you?')+button('ask',p[4])}</div><p role="status">Chọn câu để hỏi nhân vật.</p>${button('back',back===gallery?'Các nhân vật':'Dòng thời gian')} ${button('hear','🔊 Nghe lời đáp')}<p><small><a href="https://commons.wikimedia.org/wiki/File:${p[8]}" target="_blank" rel="noopener">Nguồn ảnh · Wikimedia Commons</a></small></p>`);
+   <div class="labrow">${button('intro','Who are you?')+button('ask',p[4])}</div><p role="status">Chọn câu để hỏi nhân vật.</p>${button('back',back===gallery?'Các nhân vật':'Dòng thời gian')} ${button('hear','🔊 Nghe lời đáp')}<details><summary>Xem chân dung gốc</summary>${original(p)}<small><a href="https://commons.wikimedia.org/wiki/File:${p[8]}" target="_blank" rel="noopener">Nguồn ảnh · Wikimedia Commons</a></small></details>`);
    let reply='My name is '+p[1]+'.';
    on('intro',()=>{say('Who are you?');reply='My name is '+p[1]+'.';q('[role=status]').textContent=reply});
    on('ask',()=>{say(p[4]);reply=p[5];q('[role=status]').textContent=reply+' · '+p[6]});
