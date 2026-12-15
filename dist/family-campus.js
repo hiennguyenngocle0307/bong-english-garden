@@ -96,7 +96,7 @@ export function campus({state,save,e,root,stop,sayEn,programs,sticker,toast,next
  function banner(){
   const n=dues().length;
   return `<section class="cp-banner"><div><b>HÔM NAY MÌNH CHƠI GÌ?</b><h2>${n?'Có '+n+' mục đến hẹn ôn':'Cùng Sữa tìm mèo Muffin'}</h2><p>${n?'Mình ôn từng nhóm nhỏ, bắt đầu từ phần con cần mẹ giúp.':'Tự nói, đổi vai rồi mang câu vừa học đi khám phá.'}</p>
-  <div class="cp-links">${a(n?'due':'muffin',n?'Ôn cùng mẹ →':'Tìm Muffin →')}${state.cpSession?.tasks?.length?a('resume','Tiếp tục lượt dò'):''}${a('home','Chọn hành trình') }${a('report','Sổ của mẹ')}</div></div>
+  <div class="cp-links">${a(n?'due':'muffin',n?'Ôn cùng mẹ →':'Tìm Muffin →')}${state.cpSession?.tasks?.length?a('resume','Tiếp tục lượt dò'):''}${a('home','Chọn hành trình') }<a href="so-vui/">Sổ vui học bộ số</a>${a('report','Sổ của mẹ')}</div></div>
   <div class="cp-portraits">${sticker('bong')}${sticker('sua')}</div></section>`;
  }
  const sessionLink=()=>state.cpSession?.tasks?.length?row(a('resume','↻ Tiếp tục lượt đang dở · '+state.cpSession.tasks.length+' mục','accent')):'';
@@ -106,7 +106,7 @@ export function campus({state,save,e,root,stop,sayEn,programs,sticker,toast,next
    <div class="cp-feature">${image('life-town-stickers/home-room')}<div><h2>${n?'Đến hẹn ôn · '+n+' mục':'Bài gợi ý · '+title(u)}</h2>
    <p>${n?'Ôn tối đa sáu lượt mỗi lần. Con có thể dừng bất cứ lúc nào.':'Chọn nhịp học vừa sức. Khi con tự dùng được câu vừa học, mình đổi bối cảnh nhé.'}</p>
    ${row(a(n?'due':'plan~'+u.id,n?'Ôn từng chút':'Bắt đầu','main')+a('mix','Chọn Unit')+a('plan','Bài đang chọn'))}</div></div>
-   ${sessionLink()}${menu([
+   ${sessionLink()}<div class="cp-links"><a href="so-vui/">🦋 Siêu trí nhớ · Sổ vui học bộ số · 15 bài</a></div>${menu([
     ['story-companions/cat','Muffin trốn ở đâu?','Starters · Unit 1','muffin'],
     ['life-town-scenes/school','Cô giáo Bông','8 bước cùng mẹ · '+label(),'guide'],
     ['life-town-scenes/park','Luyện theo kỹ năng','14 cách thử sức','plan'],

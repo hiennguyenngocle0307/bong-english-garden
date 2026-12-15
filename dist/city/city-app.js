@@ -1,4 +1,4 @@
-import {island} from './island.js?v=joy1';
+import {island} from './island.js?v=sovui1';
 import {academy} from './academy.js?v=joy1';
 import {explorer} from './explore.js?v=joy1';
 import {decorateCity} from "./city-icons.js";

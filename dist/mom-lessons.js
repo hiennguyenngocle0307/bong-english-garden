@@ -1,4 +1,4 @@
-import {campus} from './family-campus.js?v=orchard1';
+import {campus} from './family-campus.js?v=sovui1';
 import { addCurriculum } from './mom-curriculum.js?v=1';
 import { createReview, reviewGroups } from './mom-review.js?v=orchard1';
 import { populate, suggest, companion } from './mom-path.js?v=full-units-1';

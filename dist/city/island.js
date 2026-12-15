@@ -176,7 +176,7 @@ export function island({due,review,gender,world,state,lessons,panel,say,chime,to
  }
  function memory(){
   const list=[['🔐','Rương bí mật','Nhớ mã '+s.sequence+' số',()=>chain()],['👀','Nhớ tên','Ai vừa chào con?',()=>observe(0)],['🧭','Mê cung','Nhớ các ngã rẽ',()=>observe(1)],['🧺','Đi chợ','Nhớ danh sách',()=>observe(2)],['🛋️','Trong phòng','Nhớ vị trí',()=>observe(3)],['🎧','Thám tử','Nghe và tìm chi tiết mới',()=>observe(4)]];
-  show('Siêu trí nhớ',`<h3>Vui học bộ số · ${s.learned.length}/100</h3><small>Gợi nhớ theo bộ số Master Memory, dùng biểu tượng minh họa riêng. Thẻ 48 là mèo máy, 77 là súng nước.</small>
+  show('Siêu trí nhớ',`<p><a href="../so-vui/" style="display:block;padding:12px;border-radius:18px;background:#ffe38a;color:#332667;font-weight:900">Sổ vui học bộ số · 15 bài cùng mẹ →</a></p><h3>Vui học bộ số · ${s.learned.length}/100</h3><small>Gợi nhớ theo bộ số Master Memory, dùng biểu tượng minh họa riêng. Thẻ 48 là mèo máy, 77 là súng nước.</small>
    ${row(Array.from({length:5},(_,i)=>b('unit'+i,two(i*20)+'–'+(i*20+19))).join(''))}
    ${s.missed.length?b('retry','Ôn '+s.missed.length+' cặp nhầm',true):''}${menu(list)}`);
   for(let i=0;i<5;i++)on('unit'+i,()=>unit(i));
