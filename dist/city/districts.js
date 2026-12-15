@@ -1,4 +1,4 @@
-import {crew,outfit,friend,classmates} from './crew.js?v=festival1';
+import {crew,outfit,friend,classmates} from './crew.js?v=chronos1';
 import {stories,looks} from './lanterns.js';
 import {boulevard} from './boulevard.js';
 // Each neighbourhood has a play venue and a second, independent safety stop.
@@ -164,6 +164,13 @@ export function buildDistricts(W,{G,mesh,std,tree,makeAvatar,animateAvatar,label
      }
    }
    label(g,person,0,i===1?3.4:5,6);target(host,i,'story');
+   const merfolk=[];
+   if(i===4)for(const [n,id] of ['coral','pearl'].entries()){
+     const av=makeAvatar(outfit(id),{shadow:false});
+     av.position.set(n?6:-6,.45,9);g.add(av);target(av,i,id);merfolk.push(av);
+     label(g,n?'Ngọc Trai':'San Hô',av.position.x,5.6,9);
+     part(g,'cyl',0x54d5f2,av.position.x,.14,9,1.88,.22,1.88);
+   }
    const mateId=classmates[i];
    let mate;
    if(mateId){
@@ -200,7 +207,7 @@ export function buildDistricts(W,{G,mesh,std,tree,makeAvatar,animateAvatar,label
      const pet=animal(g,d*3.2,7,d===1?3:4);pet.scale.setScalar(.46);pets.push(pet);target(pet,i,'play');
    }
    g.updateMatrixWorld(true);
-   areas.push({g,a,x,z,host,wheel,pets,family,heart,lanterns,balloon,mate,mateId});
+   areas.push({g,a,x,z,host,wheel,pets,family,heart,lanterns,balloon,mate,mateId,merfolk});
  });
  return {
    showSite:avenue.showSite,
@@ -243,6 +250,9 @@ export function buildDistricts(W,{G,mesh,std,tree,makeAvatar,animateAvatar,label
        const {g,x,z,host,wheel,pets}=area;
        g.visible=Math.hypot(x-W.ply.x,z-W.ply.z)<102;
        if(!g.visible)continue;
+       area.merfolk.forEach((av,k)=>{
+         animateAvatar(av,t,false);av.position.y=.6+.25*Math.sin(t*2+k);av.rotation.y=(k?-.4:.4)+Math.sin(t)*.2;
+       });
        if(area.mate){
          area.mate.visible=!friend(area.mateId);
          animateAvatar(area.mate.children[0],t,false);

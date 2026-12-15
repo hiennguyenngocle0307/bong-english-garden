@@ -1,8 +1,9 @@
 import {tiltControl} from './tilt.js';
-import {checkpoint,quizGate} from './checkpoint.js?v=festival1';
-import {outfit,followers} from './crew.js?v=festival1';
+import {pastScenery,eras} from './past.js?v=chronos1';
+import {checkpoint,quizGate} from './checkpoint.js?v=chronos1';
+import {outfit,followers} from './crew.js?v=chronos1';
 import {islandStage,driveControls,makePet} from './race-islands.js?v=tower';
-import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=festival1';
+import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=chronos1';
 
 // J hurdle, D duck, W wall, L/R/C lane, K spelling, P colour.
 const courses=[
@@ -20,7 +21,7 @@ const colors=[0xff496a,0x338bff,0xffbb22], names=['Red','Blue','Yellow'];
 const worlds=['Thung lũng Slime','Phố Phím Đàn','Xứ Gạch Màu','Đảo Cầu Vồng','Thung lũng Ngọc','Miền Mây','Thiên Cung','Tháp Sao'];
 const store='bong-family-race-v1';
 const lane=i=>(1-i)*4;
-export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
+export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab}){
  const root=document.querySelector('#sky'),saved={...w.ply},track=new THREE.Group();
  const hidden=w.group.children.filter(o=>o.visible&&o!==w.player&&o!==w.sky);
  hidden.forEach(o=>o.visible=false);
@@ -53,7 +54,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
    clearTeam();
    team=followers().map(([id,name],i)=>{
      const av=makeAvatar(outfit(id),{shadow:false});
-     av.scale.setScalar(id==='sua' ? .78 : i>=3 ? .87 : 1);
+     av.scale.setScalar(id==='nana' ? .56 : id==='sua' ? .78 : i>=3 ? .87 : 1);
      const tag=labelSprite([name],{size:.91});tag.position.y=4.65;av.add(tag);
      return {id,name,av,tag,x:[8,-8,-11,8,-8,-11][i]};
    });
@@ -80,7 +81,8 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
      Object.assign(r,{z:n>=3?-5:0,time:null,pace:speed*(.77+((n+i)%3)*.075+Math.random()*.07),wait:0,step:0});
      track.add(r.av);
    });
-   const base=[0x146d78,0x433188,0x305aa9,0x733896,0x087268,0x3772bc,0x783061,0x24255e][zone];
+   if(mission?.past)pastScenery(block,sign,i,finish);
+   const base=mission?.past?[0xa25c31,0x18665e,0x156e97,0x975448,0x785046,0x302579,0x713864,0x32779b][i]:[0x146d78,0x433188,0x305aa9,0x733896,0x087268,0x3772bc,0x783061,0x24255e][zone];
    for(let z=14,n=0;z<finish+60;z+=21,n++){
      const x=(n%2?1:-1)*(23+n%4*5),y=-6+(n%5)*3;
      block(x,y,z,7,2,4,0xfff8fe,1);
@@ -88,8 +90,8 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
    }
    block(-1.5,-.85,finish/2,24,1.5,finish+20,base);
    for(const x of [-13,-9.5,-6,-2,2,6,10])block(x,0,finish/2,.13,.08,finish+20,0xfff6da);
-   for(let z=30,n=0;z<finish;z+=60,n++)stages.push(islandStage(track,block,sign,z,n+i));
-   for(let z=-4;z<=finish;z+=10){
+   if(!mission?.past)for(let z=30,n=0;z<finish;z+=60,n++)stages.push(islandStage(track,block,sign,z,n+i));
+   if(!mission?.past)for(let z=-4;z<=finish;z+=10){
      if(stages.some(s=>Math.abs(s.z-z)<9))continue;
      for(const s of [-1,1]){
        const x=s>0?13:-16,c=colors[(z+4)/10%3];
@@ -168,19 +170,19 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
    });
    for(let n=0;n<12;n++)for(let j=0;j<2;j++)block(9-n*2,.05,finish+j*2,2,.1,2,(n+j)%2?0xffffff:0x241d48);
    sign('FINISH',0,5,finish);
-   root.innerHTML=`<div class="racetop"><button id="back">‹ Thành phố</button><b>${i+1}/${mission?8:courses.length} · ${title}</b><button id="pause">Tạm dừng</button></div>
+   root.innerHTML=`<div class="racetop"><button id="back">‹ ${mission?.past?'Dòng thời gian':'Thành phố'}</button><b>${i+1}/${mission?8:courses.length} · ${title}</b><button id="pause">Tạm dừng</button></div>
      <div id="raceinfo" hidden><div id="places"></div><progress max="${finish}" value="0"></progress><div id="cue"></div></div>
      <div id="powers" hidden><button id="tilt" aria-pressed="false">📱 Nghiêng</button> <button id="lift">🪽 Trợ lực ×2</button></div>
      <div id="drive" hidden><button id="race-stick" aria-label="Kéo trái, giữa, phải để chọn làn, lên để nhảy, xuống để cúi"><i></i><span>◀　　▶</span></button><button data-move="arrowdown">↓<small>Cúi</small></button><button data-move=" ">↑<small>Nhảy</small></button></div>
-     <section class="racecard"><b>ĐẢO CỦA BÔNG · ★ ${records.reduce((s,r)=>s+r.stars,0)}/${courses.length*3}</b>
+     <section class="racecard"><b>ĐẢO CỦA CON · ★ ${records.reduce((s,r)=>s+r.stars,0)}/${courses.length*3}</b>
      <h2>${worlds[zone]} · ${title}</h2>
      <div class="routemap">${courses.map(([label],n)=>`<button data-level="${n}" title="${label}" ${n>records.length?'disabled':''} aria-pressed="${n===i}">${n+1}${records[n]?'★'.repeat(records[n].stars):n>records.length?' 🔒':''}</button>`).join('')}</div>
      <div class="familyline">${team.map(r=>`<span>${r.name}</span>`).join('')}</div>
-     <p class="route-intro">Cùng cả nhà qua ${layout.length} cửa. ${layout.includes('K')?'Ghép từ '+word+'. ':''}Về đích để mở vòng mới.</p>
+     <p class="route-intro">${team.length?'Cùng cả đội':'Con thử một mình'} qua ${layout.length} cửa. ${layout.includes('K')?'Ghép từ '+word+'. ':''}Về đích để mở vòng mới.</p>
      <p class="route-how">Nhớ hình, tìm hình thiếu và đánh vần để mở đường đua. Kéo nút tròn để chọn làn.</p>
      <label><input id="assist" type="checkbox" ${assist?'checked':''}> Chờ con trước chướng ngại vật</label>
-     <div class="race-actions"><button id="start">Thử trí nhớ →</button><button data-act="closet">Bạn &amp; tủ đồ</button>${!mission&&festival?`<button id="start-festival">🏮 Đêm hội ${w.festival?.builds.length||0}/8</button>`:''}</div>
-     <div class="pet-list">Đi cùng con ${['🐰 Thỏ','🦊 Cáo','🐼 Gấu','🐱 Mèo','Tắt'].map((name,n)=>`<button data-pet="${n}" aria-pressed="${n===petIndex}">${name}</button>`).join('')}</div>
+     <div class="race-actions"><button id="start">Thử trí nhớ →</button><button data-act="closet">Bạn &amp; tủ đồ</button>${!mission&&pastLab?'<button id="start-past">⏳ Về quá khứ</button>':''}${!mission&&festival?`<button id="start-festival">🏮 Đêm hội ${w.festival?.builds.length||0}/8</button>`:''}</div>
+     <div class="pet-list">Đi cùng con ${['🐰 Thỏ','🦊 Cáo','🐼 Gấu','🐱 Mèo',w.player.userData.pet?'Thú của con':'Tắt'].map((name,n)=>`<button data-pet="${n}" aria-pressed="${n===petIndex}">${name}</button>`).join('')}</div>
      <div class="practice-links">Tập nhảy <a href="?wallhop&island=slime">Slime</a> <a href="?wallhop&island=keys">Phím chữ</a> <a href="?wallhop&island=bricks">Gạch màu</a></div></section>`;
    root.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>{
      choosePet(+b.dataset.pet);
@@ -190,8 +192,8 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
    const map=$('.routemap');
    if(mission){
      const card=$('.racecard');
-     card.querySelector('b').textContent='🏮 ĐÊM HỘI · CHẶNG '+(i+1)+'/8';
-     card.querySelector('h2').textContent='Ghép '+word+' · Nhận đèn xây '+title;
+     card.querySelector('b').textContent=mission.past?'⏳ '+eras[i][0]:'🏮 ĐÊM HỘI · CHẶNG '+(i+1)+'/8';
+     card.querySelector('h2').textContent='Ghép '+word+(mission.past?' · ':' · Nhận đèn xây ')+title;
      map.outerHTML='<p>Chọn chữ theo thứ tự. Bấm Nhảy mỗi bậc. Chỉ cần về đích, con không cần về nhất.</p>';
      card.querySelector('.practice-links').remove();card.querySelector('.route-intro').remove();
    }else{
@@ -206,6 +208,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
      auto=true;charges--;$('#lift').textContent='🪽 Trợ lực ×'+charges;
      $('#lift').disabled=true;
    };
+   if($('#start-past'))$('#start-past').onclick=()=>{exit();pastLab()};
    if($('#start-festival'))$('#start-festival').onclick=()=>{exit();festival()};
    $('#back').onclick=exit;$('#pause').hidden=true;
    root.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>load(+b.dataset.level));
@@ -247,7 +250,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
    if(mission){
      mission.win();
      for(const id of ['raceinfo','drive','pause'])$('#'+id).hidden=true;
-     root.insertAdjacentHTML('beforeend',`<section class="racecard"><h2>🏮 Con mang được đèn về rồi!</h2><p>${passed} cửa · ${mission.word} · ${doors} cổng trí nhớ</p><button id="next">Xây ${mission.title} →</button></section>`);
+     root.insertAdjacentHTML('beforeend',`<section class="racecard"><h2>${mission.past?'⏳ '+mission.title+' · Về đích!':'🏮 Con mang được đèn về rồi!'}</h2><p>${passed} cửa · ${mission.word} · ${doors} cổng trí nhớ</p><button id="next">${mission.past?'Ghi dấu hành trình':'Xây '+mission.title} →</button></section>`);
      $('#next').onclick=exit;return;
    }
    const stars=1+Number(rank===1)+Number(!errors),prev=records[level];
@@ -392,8 +395,9 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
          }
        }else help.textContent='Go! · Về đích nào!';
      }
-     const order=[{name:'Bông',z:position},...team].sort((a,b)=>b.z-a.z||(a.time||Infinity)-(b.time||Infinity));
-     rank=order.findIndex(r=>r.name==='Bông')+1;
+     const playerEntry={name:w.playerName||'Bông',z:position};
+     const order=[playerEntry,...team].sort((a,b)=>b.z-a.z||(a.time||Infinity)-(b.time||Infinity));
+     rank=order.indexOf(playerEntry)+1;
      const places=order.map((r,i)=>(i+1)+' '+r.name).join(' · ')+ '   |   '+passed+'/'+obstacles.length+' · 🪙 '+earned+(boost?' ⚡':'');
      if(places!==lastRank){$('#places').textContent=places;lastRank=places}
      $('progress').value=position;
@@ -405,6 +409,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
      pet.animal.rotation.y=Math.PI;
    }
    const p=w.ply,av=w.player;
+   if(av.userData.pet)av.userData.pet.visible=!pet;
    p.z=position-75;p.y=24+height;
    av.position.set(p.x,p.y,p.z);av.rotation.y=phase==='done'?Math.PI:0;
    av.scale.y=duck ? .42 : 1;
@@ -418,6 +423,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival}){
  function blur(){if(phase==='play')pause()}
  function exit(){
    tilt.stop();stopSound();window.removeEventListener('blur',blur);w.hop=null;w.keys={};w.player.scale.y=1;
+   if(w.player.userData.pet)w.player.userData.pet.visible=true;
    Object.assign(w.ply,saved);hidden.forEach(o=>o.visible=true);
    w.group.remove(track);shapes.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());
    signs.forEach(s=>{s.material.map.dispose();s.material.dispose()});

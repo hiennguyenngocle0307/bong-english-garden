@@ -1,5 +1,5 @@
-import {buildDistricts} from './districts.js?v=festival1';
-import {followers,outfit} from './crew.js?v=festival1';
+import {buildDistricts} from './districts.js?v=chronos1';
+import {followers,outfit} from './crew.js?v=chronos1';
 // Thành phố Tiếng Anh — 3D world (Three.js r128, global THREE).
 /* global THREE */
 
@@ -213,7 +213,7 @@ function faceTex(gender, expression=0) {
 // ---------- avatar (boy / girl) ----------
 export function makeAvatar(look, opt = {}) {
   const G = geos(), root = new THREE.Group(), body = new THREE.Group(); root.add(body);
-  const skin = std(SKINS[look.skin ?? 0], { roughness: 0.55 }), hair = std(opt.hairHex ?? HAIRS[look.hair ?? 0], { roughness: 0.48 });
+  const skin = std(SKINS[look.skin ?? 0], { roughness: 0.55 }), hair = std(opt.hairHex ?? [,,,0x878796,0xffffff,0x574244,0xb2b1ac][look.relative] ?? HAIRS[look.hair ?? 0], { roughness: 0.48 });
   const shirt = std(opt.shirtHex ?? SHIRTS[look.shirt ?? 0], { roughness: 0.7 }), boy = look.gender === 'boy';
   const skirtOn=look.bottom===4||look.bottom===1||(!look.bottom&&!boy);
   const pants = std(look.bottom===2?0x475985:look.bottom===3?0x29243c:boy ? 0x35507e : 0xffffff, { roughness: 0.75 }), shoe = std([null,0xff708f,0x4a46a2,0x32b59b,0xffb336,0xfffaf3][look.kicks]??(boy ? 0x2f2f3a : 0xff6f91), { roughness: 0.5 });
@@ -419,9 +419,30 @@ export function makeAvatar(look, opt = {}) {
   }
   headG.scale.setScalar(1.22);
   headG.position.y=3.16;
+  if(look.relative===1)headG.scale.setScalar(1.45);
+  if(look.relative===5)body.scale.set(1.32,1,1.25);
+  if(look.relative===6)body.scale.set(.83,1.06,.85);
+  if(look.mermaid){
+    legL.visible=legR.visible=false;
+    const fin=std(look.mermaid===1?0x21cbcb:0xae6ee3,{metalness:.3,roughness:.23});
+    const pearl=std(0xfff2c8);
+    for(let k=0;k<6;k++){
+      const r=.61-.069*k;
+      part(body,'sphere',k%2?fin:accent,0,1.43-.216*k,-.045*k*k,r,.37,r*.8);
+    }
+    for(const d of [-1,1]){
+      part(body,'sphere',fin,d*.36,.37,-1.6,.34,.14,.76).rotation.y=-d*.66;
+      part(headG,'sphere',pearl,d*.6,-.15,.22,.084,.15,.1);
+      for(let k=0;k<4;k++)part(body,'sphere',pearl,d*k*.14,2.16+k*.04,.36,.068,.068,.068);
+    }
+  }
   addHat(headG, look.hat, opt.hatHex);
   root.userData = { pose:look.pose, armL, armR, legL, legR, headG, body, phase: Math.random() * 6 };
-  if (look.pet && look.pet !== 'none') { const pet = makePet(look.pet); pet.position.set(1.8, 0, -1.2); root.add(pet); root.userData.pet = pet; }
+  if (look.pet && look.pet !== 'none') { const pet = makePet(look.pet); pet.position.set(1.8, 0, -1.2); root.add(pet); root.userData.pet = pet;
+    if(look.petName){
+      const label=labelSprite([look.petName],{size:.64});label.position.y=2.15;pet.add(label);root.userData.petLabel=label;
+    }
+  }
   return root;
 }
 function addHat(headG, hat, hex) {
@@ -435,18 +456,23 @@ function addHat(headG, hat, hex) {
 }
 function makePet(kind) {
   const G = geos(), g = new THREE.Group();
-  const col = { pet_dog: 0xd9a066, pet_cat: 0xf2b880, pet_bunny: 0xffffff, pet_dragon: 0x6fd38f }[kind] || 0xffffff;
+  const col = { pet_fox:0xff883e,pet_panda:0xffffff,pet_dog: 0xd9a066, pet_cat: 0xf2b880, pet_bunny: 0xffffff, pet_dragon: 0x6fd38f }[kind] || 0xffffff;
   const m = std(col), dark = std(0x2b2233);
   g.add(mesh(G.sphere, m, 0, 0.55, 0, 0.5, 0.42, 0.62), mesh(G.sphere, m, 0, 1.0, 0.45, 0.4, 0.38, 0.38));
   [-0.14, 0.14].forEach(x => g.add(mesh(G.sphere, dark, x, 1.06, 0.8, 0.06, 0.07, 0.04, false)));
+  if(kind==='pet_panda')for(const d of [-1,1]){
+    g.add(mesh(G.sphere,dark,d*.28,1.34,.45,.16,.16,.15),mesh(G.sphere,dark,d*.16,1.07,.78,.11,.13,.06),mesh(G.sphere,std(0xffffff),d*.15,1.1,.85,.032,.032,.032));
+  }
+  else if(kind==='pet_fox')g.add(mesh(G.sphere,m,.35,.67,-.48,.2,.48,.23),mesh(G.sphere,std(0xffffff),.35,1.03,-.49,.16,.2,.17));
   if (kind === 'pet_bunny') [-0.14, 0.14].forEach(x => g.add(mesh(G.wall, m, x, 1.55, 0.4, 0.13, 0.62, 0.08)));
   else if (kind === 'pet_dragon') { [-0.5, 0.5].forEach(x => { const w = mesh(G.cone, std(0x3fae6a), x, 0.8, -0.05, 0.3, 0.6, 0.08); w.rotation.z = -Math.sign(x) * 1.1; g.add(w); }); [-0.14, 0.14].forEach(x => g.add(mesh(G.cone, std(0xffe08a), x, 1.42, 0.4, 0.07, 0.22, 0.07))); }
-  else [-0.24, 0.24].forEach(x => g.add(mesh(G.cone, kind === 'pet_dog' ? std(0x8a5a33) : m, x, 1.38, 0.42, 0.13, 0.26, 0.1)));
+  else if(kind!=='pet_panda')[-0.24, 0.24].forEach(x => g.add(mesh(G.cone, kind === 'pet_dog' ? std(0x8a5a33) : m, x, 1.38, 0.42, 0.13, 0.26, 0.1)));
   [[-0.25, 0.3], [0.25, 0.3], [-0.25, -0.3], [0.25, -0.3]].forEach(([x, z]) => g.add(mesh(G.cyl, m, x, 0.15, z, 0.1, 0.3, 0.1)));
   g.scale.setScalar(0.9);
   return g;
 }
 export function releaseAvatar(av){
+  av.userData.petLabel?.material.map.dispose();
   av.traverse(o=>{
     if(o.geometry && !o.isSprite && !Object.values(GEO).includes(o.geometry))o.geometry.dispose();
     o.material?.dispose();
@@ -663,7 +689,7 @@ export function createWorld(canvas) {
     }
     W.familyFollowers=followers().map(([id,name],i)=>{
       const av=makeAvatar(outfit(id),{shadow:false});
-      av.scale.setScalar(id==='sua'?.73:i>=3?.86:1);
+      av.scale.setScalar(id==='nana'?.56:id==='sua'?.73:1);
       const tag=labelSprite([name],{size:.78,border:'#e2baff'});tag.position.y=4.65;
       av.add(tag);av.userData.nameplate=tag;
       av.traverse(o=>o.userData.npc={kind:'crew',id});

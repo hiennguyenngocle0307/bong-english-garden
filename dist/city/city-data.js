@@ -87,7 +87,7 @@ export function loadState() {
       headwear:num(look.headwear,0,3), bag:num(look.bag,0,2), top:num(look.top,0,11), bottom:num(look.bottom,0,4), kicks:num(look.kicks,0,5),
       trim:num(look.trim,0,13), extra:num(look.extra,0,3), style:num(look.style,0,4),
       face:num(look.face,0,3), pose:num(look.pose,0,3),
-      skin: num(look.skin, 0, 5), hair: num(look.hair,0,11), shirt: num(look.shirt,0,13), hat: str(look.hat, 'none'), pet: str(look.pet, 'none') },
+      skin: num(look.skin, 0, 5), hair: num(look.hair,0,11), shirt: num(look.shirt,0,13), hat: str(look.hat, 'none'), petName:cleanName(look.petName), pet: str(look.pet, 'none') },
     level: ['starters', 'movers', 'flyers'].includes(s.level) ? s.level : 'starters',
     stars: obj(s.stars), coins: Number.isFinite(s.coins) ? Math.max(0, s.coins) : 0,
     words: obj(s.words), friends: obj(s.friends), owned: obj(s.owned), seen: obj(s.seen),

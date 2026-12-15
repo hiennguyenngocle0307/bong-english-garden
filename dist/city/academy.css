@@ -1,0 +1,63 @@
+#academy,#sky .race-actions #start-past{display:block;min-width:max-content;align-self:center;background:linear-gradient(135deg,#075b83,#473589);color:white;font-weight:900;padding:10px 12px}
+.panel.lab{max-width:860px;padding:clamp(14px,2vw,24px);background:linear-gradient(160deg,#effcff,#fffbf4 68%,#fff1ec);border:3px solid white;line-height:1.5;color:#232b51;overscroll-behavior:contain}
+.labtitle,.labrow,.decades{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.labtitle{margin-top:0;padding-right:40px;min-height:46px}
+.labtitle h2{font-size:clamp(19px,3.5vw,27px);line-height:1.2;margin:0}
+.lab [data-a],.lab #picture,.lab .squad label{background:white;border:2px solid #d9e2f4;box-shadow:0 3px #d3def1;border-radius:17px;font-weight:800;min-height:46px;padding:9px 13px;line-height:1.35;overflow-wrap:anywhere}
+.lab [data-a]:enabled:hover,.lab .squad label:has(:checked){border-color:#4a9da6;background:#d6f8ed;color:#155857}
+.lab [data-a].selected,.lab [data-a].selected:hover{background:#52439f;color:white;border-color:#352b81;box-shadow:0 3px #352b81}
+.lab small{display:block;font-size:.87rem;font-weight:600}
+.lab [role=status]:not(:empty){background:#fff2be;border-radius:16px;padding:12px}
+.lab summary{cursor:pointer;margin:14px 0;color:#463a88;font-weight:700}
+.lab input:not([type=checkbox]),.lab select{border-radius:14px;border:2px solid #b9cada;max-width:100%;padding:8px;font:inherit;background:white;min-height:44px;margin:4px}
+.labgrid,.timeline,.numbercards,.squad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.labgrid button,.timeline button,.numbercards button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}
+.labgrid [data-a]{background:linear-gradient(#e9f3ff,white)}
+.labgrid [data-a]:nth-child(3n+2){background:linear-gradient(#d6f8f3,white)}
+.labgrid [data-a]:nth-child(3n){background:linear-gradient(#ffeedc,white)}
+.labgrid span{font-size:2rem}
+.labgrid b,.timeline b{font-size:1.06rem}
+.lab .timetravel,.lab .timetravel:enabled:hover,.lab .seacard{display:grid;width:100%;min-height:100px;text-align:left;align-content:center;border-radius:22px;border:0;padding:17px 35% 17px 18px;color:white;background:url('time-sky.svg') right bottom / auto 100% no-repeat,linear-gradient(115deg,#162656,#51408c);box-shadow:0 4px #332360}
+.lab .timetravel b{font-size:clamp(18px,3vw,24px)}
+.lab .timetravel:enabled:hover{filter:brightness(1.15)}
+.lab .seacard{font-size:clamp(30px,7vw,64px);padding:20px;text-align:center;background:linear-gradient(#91edea,#498fcc)}
+.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+.timeline [data-a]{align-items:flex-start;border-left:6px solid #ef9850}
+.timeline button:nth-child(4n+2),.timeline button:nth-child(4n+3){border-left-color:#349a9c}
+.lab .squad label{display:flex;align-items:center;padding:5px;gap:4px;cursor:pointer}
+.lab .squad input{height:21px;width:21px;accent-color:#087f74;flex:none}
+.lab .squad label:has(:disabled){background:#e7eef5;color:#555d79}
+.lab .portrait{display:block;width:98px;height:108px;object-fit:cover;object-position:50% 24%;border-radius:14px;margin:4px auto}
+.lab>.portrait{width:132px;height:156px;float:left;margin:0 15px 12px 0}
+.labrow{clear:both}
+.numbercards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.numbercards.pick{grid-template-columns:repeat(4,minmax(0,1fr))}
+.numbercards img{width:min(100%,78px)}
+.lab .numbercards button{padding:6px;font-size:1.2rem}
+.lab .decades button{flex:1;min-width:62px;font-size:14px;padding:5px}
+.bigpic{display:grid;place-items:center;font-size:66px;font-weight:900;color:#51408c}
+.bigpic img{width:min(40vw,145px)}
+.lab #sketch{background:white;border:2px dashed #8a78cc;border-radius:14px;touch-action:none;display:block;width:100%;max-width:640px;margin:15px auto}
+.lab #picture{display:inline-block;cursor:pointer}
+@media(max-width:600px){
+ .labgrid,.squad{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .labgrid,.squad,.numbercards,.timeline{gap:8px}
+ .lab .labgrid button,.lab .timeline button,.lab .squad label{padding:6px;font-size:.9rem}
+ .lab .timetravel{background-size:53% auto,cover;padding:14px 37% 14px 14px}
+ .lab small{font-size:12px}
+ .lab .numbercards button{padding:3px}
+ .numbercards:not(.pick){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .labtitle{padding:0;margin-right:37px}
+ .lab .portrait{width:76px;height:90px}
+ #academy{font-size:12px;padding:9px 6px}
+}
+.lab .petfields{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.lab .petfields label{display:grid;max-width:100%}
+@media(max-width:620px) and (orientation:portrait){
+ body:not(.outside) .hud-top{gap:6px}
+ body:not(.outside) .top-btns{max-width:100%;overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap;padding:0 0 6px}
+ body:not(.outside) .top-btns>*{flex-shrink:0}
+ body:not(.outside) .top-btns #sky-entry{order:-1;margin-left:2px}
+ body:not(.outside) .top-btns #academy{order:-2}
+ body:not(.outside) .top-btns #outings,body:not(.outside) .top-btns #lantern,body:not(.outside) .top-btns #sky-entry{padding:8px 6px;font-size:12px}
+}

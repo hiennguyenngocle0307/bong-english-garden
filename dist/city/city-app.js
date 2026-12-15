@@ -1,24 +1,25 @@
-import {explorer} from './explore.js?v=festival1';
+import {academy} from './academy.js?v=chronos1';
+import {explorer} from './explore.js?v=chronos1';
 import {decorateCity} from "./city-icons.js";
-import {race} from './race.js?v=festival1';
-import {openCloset} from './closet.js?v=festival1';
+import {race} from './race.js?v=chronos1';
+import {openCloset} from './closet.js?v=chronos1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
-import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=festival1';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=festival1';
+import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=chronos1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=chronos1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=festival1';
+import {startHop} from './skyhop.js?v=chronos1';
 function playHop(family=true,mission){
   if(world.hop || lessons.busy) return;
   fairy().hide();
-  world.hop=(family?race:startHop)(world,{sayEn,stopSound,toast,mission,festival:()=>outings.resume(),chime:()=>chime(true,state.sound)});
+  world.hop=(family?race:startHop)(world,{sayEn,stopSound,toast,mission,pastLab:()=>school.past(),festival:()=>outings.resume(),chime:()=>chime(true,state.sound)});
 }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hex = n => '#' + n.toString(16).padStart(6, '0');
 
-let outings,data, state = loadState(), profile = loadProfile(), world, lessons;
+let school,outings,data, state = loadState(), profile = loadProfile(), world, lessons;
 const level = () => LEVELS.find(l => l.id === state.level);
 const look = () => ({ ...state.look, gender: profile.gender });
 function save() { if (!saveState(state)) toast('Bộ nhớ trình duyệt đầy — mẹ xem Góc của mẹ nhé.'); }
@@ -30,7 +31,7 @@ function nextUnit() {
 function hud() {
   const lv = level(), us = data.byLevel[lv.id], done = levelDone(state, us);
   const total = data.units.reduce((a, u) => a + unitStars(state, u.id), 0);
-  $('#hud-name').textContent = 'Bông & Sữa';
+  world.playerName=profile.name;$('#hud-name').textContent=profile.name;
   const duo = $('#hud-avatar'); duo.classList.add('me-avatar-duo');
   let family = {}; try { family = JSON.parse(localStorage.getItem('bong-family-photos-v1') || '{}') || {}; } catch {}
   const photo = (person) => typeof family[person] === 'string' && family[person].startsWith('data:image/') ? family[person] : `../assets/family-stickers/${person}.webp`;
@@ -110,6 +111,7 @@ function wardrobe(first = false) {
   const owned = SHOP.filter(s => state.owned[s.id]);
   lessons.open(`<h2 class="panel-title">${first ? '👋 Chào mừng đến Thành phố Tiếng Anh!' : '👕 Tủ đồ của con'}</h2>
     <button class="big-btn" data-act="closet">Phối đồ 3D · Biểu cảm và cử chỉ</button>
+    <button class="soft-btn" data-act="party">Đội của con · Bạn và thú cưng</button>
     <label class="field">Tên của con <input id="pf-name" maxlength="16" value="${esc(profile.name)}" autocomplete="off"></label>
     <div class="field">Con là <div class="seg"><button class="seg-btn ${profile.gender === 'girl' ? 'on' : ''}" data-act="gender" data-v="girl">👧 Bé gái</button><button class="seg-btn ${profile.gender === 'boy' ? 'on' : ''}" data-act="gender" data-v="boy">👦 Bé trai</button></div></div>
     <div class="field">Màu da <div class="swatches">${sw(SKINS, 'skin')}</div></div>
@@ -207,6 +209,7 @@ function cityFairy() {
 }
 function interact(t) {
   if (!t || world.hop) return;
+  if(t.kind==='district'&&['coral','pearl'].includes(t.mode))return school.meet(t.mode);
   if(t.kind==='district')return outings.enter(t.index,t.mode);
   if(t.kind==='crew')return openCloset(world,look(),draft=>{Object.assign(state.look,draft);save();applyLook()},t.id);
   if(t.href==='wallhop') return playHop();
@@ -227,6 +230,11 @@ document.addEventListener('click', async e => {
       document.querySelectorAll('#panel .swatch').forEach(btn=>btn.classList.toggle('on',draft[btn.dataset.key]===Number(btn.dataset.v)));
     });
   }
+  if(a==='party'){
+    const name=$('#pf-name').value;school.team();$('#nick').value=name;return;
+  }
+  if(a==='academy')return school.home();
+  if(a==='coral'||a==='pearl')return school.meet(a);
   if(a==='lantern')return outings.resume();
   if(a==='outing')return outings.map();
   if(a==='sky') return playHop();
@@ -279,6 +287,8 @@ document.addEventListener('change', e => {
   const lv = level(); document.documentElement.style.setProperty('--accent', lv.accent);
   world.build(lv, data.byLevel[lv.id], state, look());
   if (localStorage.getItem('bong-city-quality') === 'low') world.setQuality('low');
+  school=academy({world,panel:$('#panel'),profile,state,lessons,say:sayEn,chime:()=>chime(true,state.sound),toast,
+    refresh:()=>{save();applyLook();world.refreshCrew();hud()},launch:mission=>playHop(true,mission)});
   outings=explorer(world,lessons,sayEn,()=>chime(true,state.sound),toast,mission=>playHop(true,mission));
   decorateCity();
   bindControls(canvas);
@@ -292,6 +302,8 @@ document.addEventListener('change', e => {
     playHop(!['island','practice','closet'].some(key=>params.has(key)));
     if(params.has('closet'))document.querySelector('#sky .sky-style')?.click();
   }
+  else if(params.has('academy'))school.home();
+  else if(params.has('past'))school.past();
   else if(params.has('festival'))outings.resume();
   else if(params.has('explore'))outings.map();
   else if (params.get('guide') === '1') guide(0);

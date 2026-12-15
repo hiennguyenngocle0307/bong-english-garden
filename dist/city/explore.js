@@ -1,6 +1,6 @@
-import {crew,outfit,friend,dress,classmates} from './crew.js?v=festival1';
+import {crew,followers,friend,invite as join,classmates} from './crew.js?v=chronos1';
 import {journal,stories,waypoints} from './lanterns.js';
-import {districts} from './districts.js?v=festival1';
+import {districts} from './districts.js?v=chronos1';
 
 // Prompt, safe choice, alternative, reason, spoken phrase.
 const cases=[
@@ -165,14 +165,14 @@ export function explorer(world,lessons,say,chime,toast,startRace){
    panel.querySelector('[data-trip=invite-say]').onclick=()=>say(phrase);
    panel.querySelector('[data-trip=invite-ok]').onclick=()=>{
      if(!arrived(i))return;
-     const saved=dress(id,outfit(id));
+     const saved=join(id);
      world.refreshCrew();chime();say('Yes, please!');
-     page('♡ '+name+' đã vào đội',`<p>${name} sẽ chạy cùng con trong thành phố và Wallhop. Con có thể chọn trang phục cho bạn.</p>${saved?'':'Máy chỉ lưu trong lượt chơi này.'}${button('boutique','Phối đồ')}${button('walk','Đi cùng nhau')}`);
+     page('♡ Con đã kết bạn với '+name,`<p>${followers().some(v=>v[0]===id)?name+' đã vào đội.':'Đội đã đủ sáu người. Con có thể đổi bạn ở Học viện.'} Con có thể chọn trang phục cho bạn.</p>${saved?'':'Máy chỉ lưu trong lượt chơi này.'}${button('boutique','Phối đồ')}${button('walk','Đi cùng nhau')}`);
    };
  }
  function spot(){
    const [icon,name,host,venue,stop]=districts[index];
-   page(icon+' '+name,`${classmates[index]&&!friend(classmates[index])?button('invite','♡ Mời '+crew.find(([id])=>id===classmates[index])[1]+' vào đội'):''} ${button('meet',log.friends[index]?'♥ '+host+' · '+stories[index][0]:'Chào '+host+' cùng '+stories[index][0])}<p>${host} đang chờ con ở ${venue}. Con muốn chơi hay tập xử lý tình huống?</p><div class="choices">${button('play','🎪 '+venue+' · '+(games[index]?.[0]||'Mua hàng và tính tiền'))}${button('safety','🛟 '+stop+' · Kỹ năng an toàn')}${index===0?button('boutique','👗 Cửa hàng trang phục · Thử đồ 3D')+button('shop','🎁 Mua phụ kiện bằng xu học tập'):''}${button('walk','👣 Đi dạo trong khu')}</div>`);
+   page(icon+' '+name,`${classmates[index]&&!friend(classmates[index])?button('invite','♡ Mời '+crew.find(([id])=>id===classmates[index])[1]+' vào đội'):''} ${button('meet',log.friends[index]?'♥ '+host+' · '+stories[index][0]:'Chào '+host+' cùng '+stories[index][0])}<p>${host} đang chờ con ở ${venue}. Con muốn chơi hay tập xử lý tình huống?</p><div class="choices">${button('play','🎪 '+venue+' · '+(games[index]?.[0]||'Mua hàng và tính tiền'))}${button('safety','🛟 '+stop+' · Kỹ năng an toàn')}${index===0?button('boutique','👗 Cửa hàng trang phục · Thử đồ 3D')+button('shop','🎁 Mua phụ kiện bằng xu học tập'):''}${index===4?'<button data-act="coral">🧜‍♀️ San Hô</button><button data-act="pearl">🧜‍♀️ Ngọc Trai</button>':''}${button('walk','👣 Đi dạo trong khu')}</div>`);
  }
  function safety(n){
    const [prompt,correct,wrong,reason,line]=cases[index][n];
