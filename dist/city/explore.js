@@ -1,6 +1,6 @@
-import {crew,followers,friend,invite as join,classmates} from './crew.js?v=chronos1';
+import {crew,followers,friend,invite as join,classmates} from './crew.js?v=joy1';
 import {journal,stories,waypoints} from './lanterns.js';
-import {districts} from './districts.js?v=chronos1';
+import {districts} from './districts.js?v=joy1';
 
 // Prompt, safe choice, alternative, reason, spoken phrase.
 const cases=[

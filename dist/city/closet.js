@@ -1,5 +1,5 @@
-import {crew,outfit,dress,available} from './crew.js?v=chronos1';
-import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=chronos1';
+import {crew,outfit,dress,available} from './crew.js?v=joy1';
+import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=joy1';
 
 const groups={
  top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai','Hán phục','Áo hiệp khách','Áo phi hành gia'],
@@ -13,9 +13,12 @@ const groups={
  style:['Kiểu tóc','Theo hồ sơ','Hai búi','Tóc ngắn','Sóng dài','Đuôi đôi'],
  hair:['Màu tóc',...HAIRS],
  face:['Biểu cảm','Mỉm cười','Nháy mắt','Cười tít mắt','Ngạc nhiên'],
- pose:['Khi đứng yên','Thả lỏng','Vẫy tay','Ăn mừng','Nhảy múa']
+ pose:['Khi đứng yên','Thả lỏng','Vẫy tay','Ăn mừng','Nhảy múa','Ôm bạn','Bẽn lẽn']
 };
 const sets=[
+ ['Thiên thần',{top:8,bottom:4,shirt:11,trim:9,headwear:3,style:3,hair:4,pose:4}],
+ ['Nàng biển',{top:9,bottom:4,shirt:6,trim:10,style:4,hair:7,pose:5}],
+ ['Preppy',{top:4,bottom:4,shirt:8,trim:11,style:1,hair:2,bag:1,pose:1}],
  ['Đào hoa',{top:9,shirt:8,trim:7,bottom:4,kicks:1,style:1,hair:1,extra:0,pose:1}],
  ['Ngọc bích',{top:9,shirt:10,trim:6,bottom:4,kicks:3,style:3,hair:0,extra:0,pose:0}],
  ['Vân tím',{top:9,shirt:9,trim:4,bottom:4,kicks:2,style:4,hair:1,extra:0,pose:3}],
@@ -36,7 +39,7 @@ const sets=[
  ['Dã ngoại',{top:2,shirt:6,trim:3,bottom:2,kicks:4,extra:0,bag:1,style:0,hair:0,face:0,pose:2}]
 ];
 
-export function openCloset(world,look,commit,person="bong"){
+export function openCloset(world,look,commit,person="bong",back){
  let draft=person==="bong"?{...look}:outfit(person); const dialog=document.createElement('dialog');
  if(draft.extra===3){draft.extra=0;draft.bag=1}
  dialog.className='closet';
@@ -128,7 +131,7 @@ export function openCloset(world,look,commit,person="bong"){
    ctx.drawImage(source,(source.width-size)/2,(source.height-size)/2,size,size,0,0,560,560);
  };
  dialog.onclose=()=>{
-   world.preview=null;releaseAvatar(model);podium.geometry.dispose();podium.material.dispose();dialog.remove();
+   world.preview=null;releaseAvatar(model);podium.geometry.dispose();podium.material.dispose();dialog.remove();back?.();
  };
  dialog.showModal();
 }

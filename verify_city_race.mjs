@@ -9,7 +9,7 @@ const ctx=new Proxy({measureText:t=>({width:t.length*16})},{get:(obj,k)=>obj[k]|
 window.HTMLCanvasElement.prototype.getContext=()=>ctx;
 vm.runInThisContext(readFileSync('dist/city/three.min.js','utf8'));
 const {race}=await import('./dist/city/race.js');
-const {makeAvatar}=await import('./dist/city/city-world.js?v=chronos1');
+const {makeAvatar}=await import('./dist/city/city-world.js?v=joy1');
 const group=new THREE.Group(),camera=new THREE.PerspectiveCamera(50,1.6,.1,600);
 const w={group,ply:{},player:makeAvatar({gender:'girl'}),refreshCrew(){}};
 const $=s=>document.querySelector(s), items=s=>[...document.querySelectorAll(s)];
@@ -89,12 +89,13 @@ sensor.stop();motion(0,-15);
 assert.deepEqual(moves,['rightLane','middleLane','leftLane','rightLane']);
 console.log('Tilt permission, calibration, rotation, hysteresis and cleanup passed');
 
-const {eras}=await import('./dist/city/past.js?v=chronos1');
+const {eras}=await import('./dist/city/past.js?v=joy1');
 const records=data['bong-family-race-v1'];
-for(const past of [false,true])
-for(const [i,[,title,word,theme]] of (past?eras.map(([d,t,,,,w,th])=>[d,t,w,th]):stories).entries()){
+const {course,lands}=await import('./dist/city/dream-routes.js');
+for(const past of [false,true,'dream'])
+for(const [i,[,title,word,theme]] of (past==='dream'?lands:past?eras.map(([d,t,,,,w,th])=>[d,t,w,th]):stories).entries()){
  let won=false,returned=false;
- run=race(w,{sayEn(){},stopSound(){},chime(){},toast(){},mission:{past,index:i,title,word,theme,win(){won=true},back(){returned=true}}});
+ run=race(w,{sayEn(){},stopSound(){},chime(){},toast(){},mission:{past:past===true,index:i,title,word,theme,...(past==='dream'?course(i):{}),win(){won=true},back(){returned=true}}});
  assert.equal(items('[data-level]').length,0);
  pass(i);
  let gates=0;
@@ -126,4 +127,4 @@ for(const [i,[,title,word,theme]] of (past?eras.map(([d,t,,,,w,th])=>[d,t,w,th])
 
  assert.ok(won);$('#next').click();assert.ok(returned);assert.equal(data['bong-family-race-v1'],records);
 }
-console.log('8 story routes, 8 historical routes, return to city and preservation of race records passed');
+console.log('8 story routes, 8 historical routes, 10 island routes, return to city and preservation of race records passed');

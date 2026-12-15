@@ -1,25 +1,26 @@
-import {academy} from './academy.js?v=cast1';
-import {explorer} from './explore.js?v=chronos1';
+import {island} from './island.js?v=joy1';
+import {academy} from './academy.js?v=joy1';
+import {explorer} from './explore.js?v=joy1';
 import {decorateCity} from "./city-icons.js";
-import {race} from './race.js?v=chronos2';
-import {openCloset} from './closet.js?v=chronos1';
+import {race} from './race.js?v=joy1';
+import {openCloset} from './closet.js?v=joy1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
-import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=chronos1';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=chronos1';
+import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=joy1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=joy1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=chronos1';
+import {startHop} from './skyhop.js?v=joy1';
 function playHop(family=true,mission){
   if(world.hop || lessons.busy) return;
   fairy().hide();
-  world.hop=(family?race:startHop)(world,{sayEn,stopSound,toast,mission,pastLab:()=>school.past(),festival:()=>outings.resume(),chime:()=>chime(true,state.sound)});
+  world.hop=(family?race:startHop)(world,{sayEn,stopSound,toast,mission,dreams:()=>garden.races(),onFinish:()=>{if(!mission)garden.earn(4,'Wallhop')},pastLab:()=>school.past(),festival:()=>outings.resume(),chime:()=>chime(true,state.sound)});
 }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hex = n => '#' + n.toString(16).padStart(6, '0');
 
-let school,outings,data, state = loadState(), profile = loadProfile(), world, lessons;
+let garden,school,outings,data, state = loadState(), profile = loadProfile(), world, lessons;
 const level = () => LEVELS.find(l => l.id === state.level);
 const look = () => ({ ...state.look, gender: profile.gender });
 function save() { if (!saveState(state)) toast('Bộ nhớ trình duyệt đầy — mẹ xem Góc của mẹ nhé.'); }
@@ -53,6 +54,7 @@ let pending = [];
 function refresh() { world.refreshStars(state, true); hud(); if (pending.length) { const fn = pending.shift(); setTimeout(fn, 500); } }
 
 function onStar(unit, stepId) {
+  garden?.earn(0,unit.english);
   const d = today();
   if (state.daily.date !== d) state.daily = { date: d, stars: 0, chest: false };
   state.daily.stars++;
@@ -153,6 +155,7 @@ function parentCorner() {
   const due = dueWords(state, learned).length;
   const recent = state.log.slice(0, 8).map(l => { const u = data.units.find(x => x.id === l.unit), s = STEPS.find(x => x.id === l.step); return u ? `<li>${new Date(l.at).toLocaleDateString('vi-VN')} · ${u.emoji} ${esc(u.english)} · ${s?.icon} ${s?.vi}</li>` : ''; }).join('');
   lessons.open(`<h2 class="panel-title">👩‍👧 Góc của bố mẹ</h2>
+    <button class="soft-btn" data-act="letter">💌 Thu thư cho con</button> <button class="soft-btn" data-act="report">🏆 Sổ hành trình</button>
     <p class="hint">Thành phố dùng 60 chủ đề Starters–Movers–Flyers của khu vườn. Mỗi nhà = 1 chủ đề (4 từ, 1 mẫu câu, 3 câu nói). Từ con đã học được ôn lại theo lịch 1–2–4–7–14 ngày.</p>
     <table class="ptable"><thead><tr><th>Khu</th><th>Nhà xong</th><th>Sao</th><th>Từ đã học</th><th>Từ nhớ chắc</th></tr></thead><tbody>${rows}</tbody></table>
     <p>🔥 Chuỗi ngày học: <b>${state.streak.count || 0}</b> · 📅 Từ đến hạn ôn hôm nay: <b>${due}</b> · 🤝 Bạn bè: <b>${Object.keys(state.friends).length}/12</b></p>
@@ -209,6 +212,7 @@ function cityFairy() {
 }
 function interact(t) {
   if (!t || world.hop) return;
+  if(t.kind==='district'&&['secret','schoolbus','cafe','house'].includes(t.mode))return garden[t.mode]();
   if(t.kind==='district'&&['coral','pearl'].includes(t.mode))return school.meet(t.mode);
   if(t.kind==='district')return outings.enter(t.index,t.mode);
   if(t.kind==='crew')return openCloset(world,look(),draft=>{Object.assign(state.look,draft);save();applyLook()},t.id);
@@ -233,6 +237,10 @@ document.addEventListener('click', async e => {
   if(a==='party'){
     const name=$('#pf-name').value;school.team();$('#nick').value=name;return;
   }
+  if(a==='island')return garden.home();
+  if(a==='letter')return garden.letter(true);
+  if(a==='report')return garden.report();
+  if(a==='book')return garden.memory();
   if(a==='academy')return school.home();
   if(a==='coral'||a==='pearl')return school.meet(a);
   if(a==='lantern')return outings.resume();
@@ -290,6 +298,10 @@ document.addEventListener('change', e => {
   school=academy({world,panel:$('#panel'),profile,state,lessons,say:sayEn,chime:()=>chime(true,state.sound),toast,
     refresh:()=>{save();applyLook();world.refreshCrew();hud()},launch:mission=>playHop(true,mission)});
   outings=explorer(world,lessons,sayEn,()=>chime(true,state.sound),toast,mission=>playHop(true,mission));
+  garden=island({world,state,lessons,panel:$('#panel'),say:sayEn,chime:()=>chime(true,state.sound),toast,
+    launch:mission=>playHop(true,mission),refresh:()=>{save();applyLook();hud()},school,next:nextUnit,
+    closet:back=>openCloset(world,look(),draft=>{Object.assign(state.look,draft);save();applyLook()},'bong',back),
+    due:()=>dueWords(state,data.units.flatMap(u=>u.words).filter(v=>state.words[v.en])).length,review:()=>lessons.openReview({kind:'owl'}),gender:()=>profile.gender,study:unit=>lessons.openHouse(unit)});
   decorateCity();
   bindControls(canvas);
   const onResize = () => world.resize(); window.addEventListener('resize', onResize); onResize();
@@ -302,6 +314,11 @@ document.addEventListener('change', e => {
     playHop(!['island','practice','closet'].some(key=>params.has(key)));
     if(params.has('closet'))document.querySelector('#sky .sky-style')?.click();
   }
+  else if(params.has('letter'))garden.letter(true);
+  else if(params.has('journey'))garden.report();
+  else if(params.has('myworld'))garden.home();
+  else if(params.has('book'))garden.memory();
+  else if(params.has('dreams'))garden.races();
   else if(params.has('academy'))school.home();
   else if(params.has('past'))school.past();
   else if(params.has('festival'))outings.resume();

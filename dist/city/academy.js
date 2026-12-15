@@ -1,8 +1,8 @@
 import {numberLab} from './mnemonics.js';
 import {people,eras} from './past.js';
 import {sum,labs,challenges} from './lessons-lab.js';
-import {crew,followers,available,chooseParty,invite,friend} from './crew.js?v=chronos1';
-import {cleanName,saveProfile} from './city-data.js?v=chronos1';
+import {crew,followers,available,chooseParty,invite,friend} from './crew.js?v=joy1';
+import {cleanName,saveProfile} from './city-data.js?v=joy1';
 
 const avatar=id=>`<img class="block-person" src="cards/block-${id}.webp" alt="">`;
 const store='city-academy-v1';
@@ -38,7 +38,7 @@ export function academy({world,panel,profile,state,lessons,say,chime,toast,refre
     ['💡','Phát minh','Đồ vật hoạt động thế nào?',()=>round('invent')],
     ['🎨','Xưởng sáng tạo','Thiết kế, thử và vẽ ý tưởng',()=>create(0)]
    ];
-   show('Học viện thời gian',`<button class="timetravel" data-a="past"><b>⏳ Wallhop về quá khứ</b><small>Ai Cập cổ đại đến chuyến bay năm 1903 · ${progress.past.length}/8</small></button><div class="labgrid">${list.map(([ico,name,detail],i)=>button('topic'+i,`<span>${ico}</span><b>${name}</b><small>${detail}</small>`)).join('')}</div>`,true);
+   show('Học viện thời gian',`<button class="timetravel" data-a="past"><b>⏳ Wallhop về quá khứ</b><small>Ai Cập cổ đại đến chuyến bay năm 1903 · ${progress.past.length}/8</small></button><div class="labrow"><button class="soft-btn" data-act="island">🏝️ Đảo của con</button><button class="soft-btn" data-act="book">🔢 Vui học bộ số</button></div><div class="labgrid">${list.map(([ico,name,detail],i)=>button('topic'+i,`<span>${ico}</span><b>${name}</b><small>${detail}</small>`)).join('')}</div>`,true);
    on('past',past);list.forEach((v,i)=>on('topic'+i,v[3]));
  }
  function team(){

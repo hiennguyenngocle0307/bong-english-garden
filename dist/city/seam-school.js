@@ -1,4 +1,4 @@
-import {animateAvatar} from './city-world.js?v=chronos1';
+import {animateAvatar} from './city-world.js?v=joy1';
 
 // Heights are relative to the last seam. A new impulse is earned only once per seam.
 const drills=[

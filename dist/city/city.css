@@ -406,7 +406,7 @@ body .mg-fairy-box .mg-fairy svg{opacity:0}
 .outing footer{display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap}
 .outing footer button:not(.panel-close),.outing button[data-trip=pay]{background:#452f79;color:white;border:0}
 @media(max-width:620px){.outing .places,.outing .shelves{grid-template-columns:repeat(2,1fr)}.outing button:not(.panel-close){padding:9px}.outing .places{gap:9px}.outing h2{margin:0 35px}.outing span{font-size:1.8rem}}
-body.outside .quest,body.outside .top-btns>:not(#academy,#lantern,#outings,[data-act=closet],[data-act=plaza]),body.outside .me-card{display:none}
+body.outside .quest,body.outside .top-btns>:not(#myworld,#academy,#lantern,#outings,[data-act=closet],[data-act=plaza]),body.outside .me-card{display:none}
 body.outside .top-btns{flex:none;max-width:100%;flex-wrap:nowrap;gap:8px;justify-content:center}
 body.outside .top-btns small{display:none}
 body.outside .hud-top{justify-content:center}

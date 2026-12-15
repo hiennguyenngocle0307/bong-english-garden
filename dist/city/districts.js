@@ -1,4 +1,4 @@
-import {crew,outfit,friend,classmates} from './crew.js?v=chronos1';
+import {crew,outfit,friend,classmates} from './crew.js?v=joy1';
 import {stories,looks} from './lanterns.js';
 import {boulevard} from './boulevard.js';
 // Each neighbourhood has a play venue and a second, independent safety stop.

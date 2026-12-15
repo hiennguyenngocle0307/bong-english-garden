@@ -1,5 +1,6 @@
-import {buildDistricts} from './districts.js?v=chronos1';
-import {followers,outfit} from './crew.js?v=chronos1';
+import {seasons} from './seasons.js';
+import {buildDistricts} from './districts.js?v=joy1';
+import {followers,outfit} from './crew.js?v=joy1';
 // Thành phố Tiếng Anh — 3D world (Three.js r128, global THREE).
 /* global THREE */
 
@@ -486,6 +487,8 @@ export function animateAvatar(av, t, moving) {
   u.headG.rotation.z = moving ? 0 : Math.sin(t * 0.9 + u.phase) * 0.05;
   u.armL.rotation.z=u.armR.rotation.z=u.body.rotation.z=0;
   if(!moving){
+    if(u.pose===4){u.armL.rotation.set(-1.15,-.48,-.3);u.armR.rotation.set(-1.15,.48,.3);u.headG.rotation.z=.17}
+    if(u.pose===5){u.headG.rotation.z=.24;u.armL.rotation.set(-1.3,-.35,-.4);u.body.rotation.z=.08}
     if(u.pose===1)u.armR.rotation.z=2.35+.38*Math.sin(t*7);
     if(u.pose===2){
       u.armL.rotation.z=-2.45;u.armR.rotation.z=2.45;
@@ -671,6 +674,8 @@ export function createWorld(canvas) {
     for (let i = 0; i < 8; i++) { const c = new THREE.Group(), cm = std(0xffffff, { roughness: 1, emissive: 0xffffff, emissiveIntensity: night ? 0.05 : 0.25 }); [[0, 0, 0, 5], [4, -1, 1, 3.6], [-4, -1, 0, 3.8]].forEach(([a, b, d, r]) => c.add(mesh(G.sphere, cm, a, b, d, r, r * 0.7, r, false))); const a = i / 8 * Math.PI * 2; c.position.set(Math.sin(a) * 110, 48 + (i % 3) * 8, Math.cos(a) * 110); grp.add(c); }
     // citizens
     ['Pat', 'Jill', 'Hoa', 'Nam', 'Vy', 'Bao', 'Ruby', 'Kai', 'Lan', 'Minh', 'Tess', 'Duc'].forEach((n, i) => { const c = makeCitizen(n, i, lv); grp.add(c.av); W.citizens.push(c); });
+    W.seasons=seasons(W,{G,mesh,std,sky,sun,hemi,labelSprite});
+    if(W.almanac)W.seasons.set(W.almanac);
     W.districts=buildDistricts(W,{G,mesh,std,tree,makeAvatar,animateAvatar,labelSprite});
     // target beacon + arrow
     W.beacon = new THREE.Group(); const ring = mesh(G.torus, std(0xffd34d, { emissive: 0xffc21a, emissiveIntensity: 1.2 }), 0, 0.2, 0, 4.4, 4.4, 1.2, false); ring.rotation.x = Math.PI / 2; W.beacon.add(ring);
@@ -741,6 +746,7 @@ export function createWorld(canvas) {
     const fd = Math.hypot(nx, nz); if (fd < 5.2) { nx = nx / fd * 5.2; nz = nz / fd * 5.2; }
     const od = Math.hypot(nx, nz - OWL_Z); if (od < 2.4) { nx = nx / od * 2.4; nz = OWL_Z + (nz - OWL_Z) / od * 2.4; }
     const R = Math.hypot(nx, nz); if (R > 209) { nx *= 209 / R; nz *= 209 / R; }
+    if(W.seasons.plot.blocked(nx,nz)&&!W.seasons.plot.blocked(W.ply.x,W.ply.z))return [W.ply.x,W.ply.z];
     return W.districts.collide(nx,nz);
   }
 
@@ -760,7 +766,7 @@ export function createWorld(canvas) {
     const mag = Math.min(1, Math.hypot(f, s)), moving = mag > 0.08 && !W.frozen;
     if (moving) {
       const yaw = W.cam.yaw, dirX = Math.sin(yaw) * f - Math.cos(yaw) * s, dirZ = Math.cos(yaw) * f + Math.sin(yaw) * s;
-      const len = Math.hypot(dirX, dirZ) || 1, sp = 11 * mag;
+      const len = Math.hypot(dirX, dirZ) || 1, sp = 11 * mag * W.seasons.speed();
       [W.ply.x, W.ply.z] = collide(W.ply.x + dirX / len * sp * dt, W.ply.z + dirZ / len * sp * dt);
       const want = Math.atan2(dirX, dirZ); let dr = want - W.ply.ry; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); W.ply.ry += dr * Math.min(1, dt * 12);
     }
@@ -797,7 +803,7 @@ export function createWorld(canvas) {
       c.av.position.set(x, 0, z); c.av.rotation.y = near ? Math.atan2(W.ply.x - x, W.ply.z - z) : c.a + (c.speed > 0 ? Math.PI / 2 : -Math.PI / 2);
       animateAvatar(c.av, t, !near);
     });
-    W.districts.update(t);
+    W.districts.update(t);W.seasons.update(dt,t,moving);
     // beacon + arrow
     if (W.beacon.visible) {
       W.beacon.children[0].rotation.z = t; W.beacon.userData.star.position.y = 5 + Math.sin(t * 3) * 0.5;
