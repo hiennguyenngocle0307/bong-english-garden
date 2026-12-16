@@ -1,16 +1,16 @@
-import {island} from './island.js?v=sovui1';
+import {island} from './island.js?v=passport1';
 import {academy} from './academy.js?v=joy1';
 import {explorer} from './explore.js?v=joy1';
 import {decorateCity} from "./city-icons.js";
-import {race} from './race.js?v=joy1';
-import {openCloset} from './closet.js?v=joy1';
+import {race} from './race.js?v=passport1';
+import {openCloset} from './closet.js?v=passport1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
-import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=joy1';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=joy1';
+import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=passport1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=passport1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=joy1';
+import {startHop} from './skyhop.js?v=passport1';
 function playHop(family=true,mission){
   if(world.hop || lessons.busy) return;
   fairy().hide();

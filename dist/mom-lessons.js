@@ -1,3 +1,4 @@
+import {credit,progressLink} from './day-pass.js';
 import {campus} from './family-campus.js?v=sovui1';
 import { addCurriculum } from './mom-curriculum.js?v=1';
 import { createReview, reviewGroups } from './mom-review.js?v=orchard1';
@@ -406,7 +407,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
         <h3>Mẫu câu vừa học</h3><div class="mom-sum-pats">${u.patterns.map((p, pi) => `<div class="mom-sum-pat"><div class="mom-sum-pat-t">${e(p.title)}</div>${p.rows.map(row => `<div class="mom-line small">${row.parts.map(x => typeof x === 'object' ? `<span class="mom-slot filled">${e(x.same !== undefined ? '(như trên)' : x.slot.filter(c => c.ok !== false).map(c => c.w).join(' / '))}</span>` : /^[.?!,]+$/.test(x) ? `<span class="mom-punct">${e(x)}</span>` : `<span class="mom-fixed">${e(x)}</span>`).join(' ')}</div>`).join('')}${p.examples.map((x, k) => `<button class="mom-example" data-action="mom-sum-example" data-p="${pi}" data-k="${k}">🔊 <span>${e(x.en)}</span><small>${e(x.vi)}</small></button>`).join('')}</div>`).join('')}</div>
         ${r.done ? `<div class="mom-sticker-reward collected">${stickerArt(stickerMember(u), 'mom-reward-preview')}<div><b>Sticker đã thuộc về Bông!</b><small>Sticker ${e(personNames[stickerMember(u)])} đã được cất vào album gia đình.</small></div><span>✅</span></div>` : `<div class="mom-sticker-reward">${stickerArt(stickerMember(u), 'mom-reward-preview')}<div><b>Quà đang chờ Bông</b><small>Hoàn thành bài để nhận sticker ${e(personNames[stickerMember(u)])} và 3 ngôi sao.</small></div><span>🎁</span></div>`}
       </div>
-      <div class="cp-links"><a href="#together/guide~${u.id}">Con dạy lại cho Sữa</a><a href="#together/worlds~${u.id}">Đi chơi với bài vừa học</a></div>${review.link(u)}${nextBtn('Hoàn thành bài học 🏆', { ready: true, action: 'mom-finish' })}`;
+      ${progressLink()}<div class="cp-links"><a href="#together/guide~${u.id}">Con dạy lại cho Sữa</a><a href="#together/worlds~${u.id}">Đi chơi với bài vừa học</a></div>${review.link(u)}${nextBtn('Hoàn thành bài học 🏆', { ready: true, action: 'mom-finish' })}`;
   }
 
   // ------------------------------------------------------------ actions
@@ -429,7 +430,7 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
         if (L.step === 0) goStep(1);
         else if (L.step === 1) { if (!L.heard.has(L.wi)) return; if (L.wi < u.words.length - 1) { L.wi++; stop(); render(u.id); } else goStep(2); }
         else if (L.step === 2) { if (!patternReady()) return; if (L.pi < u.patterns.length - 1) { L.pi++; stop(); render(u.id); } else goStep(3); }
-        else if (L.step === 3) { if (!L.solved) return; if (L.qi < u.practice.length - 1) { L.qi++; resetQ(); render(u.id); window.scrollTo({ top: 0, behavior: 'smooth' }); autoPlay(); } else goStep(4); }
+        else if (L.step === 3) { if (!L.solved) return; if (L.qi < u.practice.length - 1) { L.qi++; resetQ(); render(u.id); window.scrollTo({ top: 0, behavior: 'smooth' }); autoPlay(); } else {try{credit(u.id,'guided')}catch(error){toast(error.message)}goStep(4);} }
         break;
       case 'mom-say-word': { const w = u.words[L.wi]; sayEn(w.say || w.en, w.audio); if (!L.heard.has(L.wi)) { L.heard.add(L.wi); render(u.id); stars(document.querySelector('.mom-speaker'), 8); } break; }
       case 'mom-say-model': { const pt = u.patterns[L.pi], x = pt.examples[0]; sayEn(pt.dialogue?pt.examples.map(line=>line.en).join(' '):x.en, x.audio); const ps = patState(); if (!ps.heard) { ps.heard = true; render(u.id); } break; }

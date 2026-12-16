@@ -1,8 +1,9 @@
+import {cuts,moods,styles} from './fashion.js';
 import {crew,outfit,dress,available} from './crew.js?v=joy1';
-import {makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=joy1';
+import {faceTex,makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=passport1';
 
 const groups={
- top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai','Hán phục','Áo hiệp khách','Áo phi hành gia'],
+ top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai','Hán phục','Áo hiệp khách','Áo phi hành gia',...cuts],
  shirt:['Màu áo',...SHIRTS],
  trim:['Viền áo và váy',...SHIRTS],
  bottom:['Quần và váy','Theo hồ sơ','Váy xòe','Jeans rộng','Quần đen','Váy xếp ly'],
@@ -12,10 +13,10 @@ const groups={
  bag:['Ba lô','Bỏ ra','Nơ xinh','Thỏ bông'],
  style:['Kiểu tóc','Theo hồ sơ','Hai búi','Tóc ngắn','Sóng dài','Đuôi đôi'],
  hair:['Màu tóc',...HAIRS],
- face:['Biểu cảm','Mỉm cười','Nháy mắt','Cười tít mắt','Ngạc nhiên'],
+ face:['Biểu cảm','Mỉm cười','Nháy mắt','Cười tít mắt','Ngạc nhiên',...moods],
  pose:['Khi đứng yên','Thả lỏng','Vẫy tay','Ăn mừng','Nhảy múa','Ôm bạn','Bẽn lẽn']
 };
-const sets=[
+export const sets=[
  ['Thiên thần',{top:8,bottom:4,shirt:11,trim:9,headwear:3,style:3,hair:4,pose:4}],
  ['Nàng biển',{top:9,bottom:4,shirt:6,trim:10,style:4,hair:7,pose:5}],
  ['Preppy',{top:4,bottom:4,shirt:8,trim:11,style:1,hair:2,bag:1,pose:1}],
@@ -37,7 +38,7 @@ const sets=[
  ['Dâu sữa',{top:0,shirt:0,trim:4,bottom:1,kicks:1,extra:1,style:1,hair:2,face:1,pose:1}],
  ['Phố đêm',{top:1,shirt:4,trim:6,bottom:3,kicks:2,extra:2,style:2,hair:1,face:2,pose:3}],
  ['Dã ngoại',{top:2,shirt:6,trim:3,bottom:2,kicks:4,extra:0,bag:1,style:0,hair:0,face:0,pose:2}]
-];
+,...styles];
 
 export function openCloset(world,look,commit,person="bong",back){
  let draft=person==="bong"?{...look}:outfit(person); const dialog=document.createElement('dialog');
@@ -48,8 +49,16 @@ export function openCloset(world,look,commit,person="bong",back){
  <nav class="choose-crew">${[['bong','Bông'],...crew].map(([id,name])=>`<button data-person="${id}" ${!available(id)?'disabled':''}>${name}${!available(id)?' 🔒':''}</button>`).join('')}</nav>
  <main><aside><canvas width="560" height="560" aria-label="Nhân vật đang mặc thử"></canvas>
  <input type="range" min="-180" max="180" value="0" aria-label="Xoay nhân vật"><small>Kéo để xoay</small><small>Gặp Kai ở Công viên diều, Linh ở Rừng măng non, Mai ở Làng đèn lồng, San Hô và Ngọc Trai ở Vịnh san hô.</small></aside>
- <section><button id="mix">✦ Phối ngẫu nhiên</button> <b>Thử một bộ</b><div>${sets.map(([name],i)=>`<button data-set="${i}">${name}</button>`).join('')}</div>
+ <section><button id="mix">✦ Phối ngẫu nhiên</button> <b>${sets.length} bộ đồ</b>
+ <div class="fashion-tabs"><button data-filter="all" aria-pressed="true">Tất cả</button><button data-filter="culture">Các nước</button><button data-filter="street">Hiện đại</button><button data-filter="faces">Biểu cảm</button></div>
+ <div class="presets">${sets.map(([name,options],i)=>`<button data-set="${i}" data-kind="${options.top>=12&&options.top<=18||options.top===9||options.top===10?'culture':'street'}"><i style="background:linear-gradient(120deg,#${SHIRTS[options.shirt].toString(16).padStart(6,'0')} 54%,#${SHIRTS[options.trim].toString(16).padStart(6,'0')} 54%)"></i>${name}</button>`).join('')}</div>
  ${Object.entries(groups).map(([key,[title,...choices]])=>`<b>${title}</b><div>${choices.map((name,i)=>`<button data-slot="${key}" data-index="${i}" ${typeof name==='number'?`class="pigment" style="background:#${name.toString(16).padStart(6,'0')}" aria-label="${title} ${i+1}"`:' '}>${typeof name==='number'?'':name}</button>`).join('')}</div>`).join('')}</section></main>`;
+ for(const btn of dialog.querySelectorAll('[data-slot=face]')){
+   const img=document.createElement('img');
+   img.width=48;img.height=48;img.alt='';
+   img.src=faceTex('girl',Number(btn.dataset.index)).image.toDataURL();
+   btn.prepend(img);
+ }
  const storage='bong-city-favourites-v1';
  let saved=[];
  try{
@@ -78,6 +87,8 @@ export function openCloset(world,look,commit,person="bong",back){
    dialog.querySelectorAll('[data-person]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.person===person));
    dialog.querySelector('[data-person=bong]').textContent=world.playerName||'Bông';
    dialog.querySelector('#dress').textContent='Mặc bộ này ✓';
+   const active=dialog.querySelector('[data-person][aria-pressed=true]');
+   if(active)active.parentElement.scrollLeft=active.offsetLeft-active.parentElement.offsetLeft-(active.parentElement.clientWidth-active.offsetWidth)/2;
    model=makeAvatar(draft);scene.add(model);
    for(const btn of dialog.querySelectorAll('[data-slot]')){
      btn.setAttribute('aria-pressed',draft[btn.dataset.slot]===Number(btn.dataset.index));
@@ -85,6 +96,17 @@ export function openCloset(world,look,commit,person="bong",back){
  }
  dialog.onclick=e=>{
    const btn=e.target.closest('button');if(!btn)return;
+   if(btn.dataset.filter){
+     const filter=btn.dataset.filter;
+     for(const tab of dialog.querySelectorAll('[data-filter]'))tab.setAttribute('aria-pressed',tab===btn);
+     for(const item of dialog.querySelectorAll('[data-set]'))item.hidden=filter!=='all'&&item.dataset.kind!==filter;
+     if(filter==='faces')dialog.querySelector('[data-slot=face]').scrollIntoView({block:'center'});
+     else dialog.querySelector('section').scrollTop=0;
+     return;
+   }
+   if(btn.dataset.person||btn.id==='mix'||btn.dataset.fav!==undefined||btn.dataset.slot){
+     dialog.querySelectorAll('[data-set]').forEach(el=>el.removeAttribute('aria-pressed'));
+   }
    if(btn.dataset.person){
      if(!available(btn.dataset.person))return;
      person=btn.dataset.person;draft=person==='bong'?{...look}:outfit(person);
@@ -114,7 +136,10 @@ export function openCloset(world,look,commit,person="bong",back){
      for(const key of Object.keys(groups))draft[key]=saved[btn.dataset.fav][key];
    }else if(btn.id==='mix'){
      for(const [key,options] of Object.entries(groups))draft[key]=Math.floor(Math.random()*(options.length-1));
-   }else if(set!==undefined)Object.assign(draft,{headwear:0,bag:0},sets[set][1]);
+   }else if(set!==undefined){
+     Object.assign(draft,{headwear:0,bag:0,extra:0,face:0,kicks:0},sets[set][1]);
+     dialog.querySelectorAll('[data-set]').forEach(el=>el.setAttribute('aria-pressed',el===btn));
+   }
    else draft[slot]=Number(index);
    slider.value=slot==='bag'&&draft.bag?150:0;
    refresh();
@@ -122,6 +147,7 @@ export function openCloset(world,look,commit,person="bong",back){
  world.keys={};world.joy.x=world.joy.y=0;
  refresh();
  world.preview=t=>{
+   camera.zoom=draft.hat==='hat_wizard'||draft.relative===1?1:1.15;
    const size=Math.min(source.width,source.height);
    camera.left=-2.8*source.width/size;camera.right=-camera.left;
    camera.top=2.8*source.height/size;camera.bottom=-camera.top;

@@ -9,7 +9,7 @@ const ctx=new Proxy({measureText:t=>({width:t.length*16})},{get:(obj,k)=>obj[k]|
 window.HTMLCanvasElement.prototype.getContext=()=>ctx;
 vm.runInThisContext(readFileSync('dist/city/three.min.js','utf8'));
 const {race}=await import('./dist/city/race.js');
-const {makeAvatar}=await import('./dist/city/city-world.js?v=joy1');
+const {makeAvatar}=await import('./dist/city/city-world.js?v=passport1');
 const group=new THREE.Group(),camera=new THREE.PerspectiveCamera(50,1.6,.1,600);
 const w={group,ply:{},player:makeAvatar({gender:'girl'}),refreshCrew(){}};
 const $=s=>document.querySelector(s), items=s=>[...document.querySelectorAll(s)];
@@ -34,7 +34,7 @@ function pass(course){
  $('#go-race').click();
 }
 const {stories}=await import('./dist/city/lanterns.js');
-for(let i=0;i<22;i++){
+for(let i=0;i<32;i++){
  assert.equal(items('[data-level]:not([disabled])').length,i+1);
  assert.equal(run.key(' '),false);
  pass(i);
@@ -66,11 +66,11 @@ for(let i=0;i<22;i++){
  assert.equal(gates,i<12?1:i<18?2:3);
  assert.match($('.racecard').textContent,/· 0 lần thử lại/);
  $('#again').click();assert.ok($('#start'));assert.ok(!$('#go-race'));
- if(i<21)items('[data-level]')[i+1].click();
+ if(i<31)items('[data-level]')[i+1].click();
 }
 run.exit();
 assert.equal(group.children.length,0);
-console.log('22 gated races passed with one-tap jumps, assisted steering, retries and unlocks');
+console.log('32 gated races passed with one-tap jumps, assisted steering, retries and unlocks');
 
 const {tiltControl}=await import('./dist/city/tilt.js');
 const moves=[],button=document.createElement('button');

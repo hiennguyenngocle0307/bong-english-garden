@@ -1,13 +1,13 @@
 import {lands,decor} from './dream-routes.js';
 import {tiltControl} from './tilt.js';
 import {pastScenery,eras} from './past.js?v=joy1';
-import {checkpoint,quizGate} from './checkpoint.js?v=joy1';
+import {checkpoint,quizGate} from './checkpoint.js?v=passport1';
 import {outfit,followers} from './crew.js?v=joy1';
 import {islandStage,driveControls,makePet} from './race-islands.js?v=tower';
-import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=joy1';
+import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=passport1';
 
 // J hurdle, D duck, W wall, L/R/C lane, K spelling, P colour.
-const courses=[
+export const courses=[
  ['Đồi thạch','JJJJJ','HOP'],['Ngã rẽ','LJRJCL','RUN'],['Cầu vồng','PJPLJPR','RED'],
  ['Đường hầm','DJDLJDR','LOW'],['Phố bàn phím','KJKDKJL','CAT'],['Ga tàu','LKDKJRKDP','BUS'],
  ['Tháp gạch','JWJWLRW','UP'],['Cảng kẹo','PKWKLKJDK','BOAT'],['Vườn hoa','KDWKPKRKW','ROSE'],
@@ -16,10 +16,17 @@ const courses=[
  ['Nhà đồng hồ','WLKJKRWKDKPKW','CLOCK'],['Vịnh san hô','KDWKJLPKWKRWKJ','WHALE'],
  ['Hội diều','WJKWPKLDKWKJWRW','KITE'],['Đèo băng','WKLKDWKPWRKJWKKW','GLOVES'],
  ['Phố đèn lồng','KWKDLKWPKJWRKWDKW','DRAGON'],['Ốc đảo','WPKWKLJKDWKRWKPWJW','CAMEL'],
- ['Trạm sao','KWWKLKDWPKWJKRWKWDW','PLANET'],['Đỉnh vinh quang','WKWKPDKWKLWWKJRKWPDW','SHIELD']
+ ['Trạm sao','KWWKLKDWPKWJKRWKWDW','PLANET'],['Đỉnh vinh quang','WKWKPDKWKLWWKJRKWPDW','SHIELD'],
+ ...[
+ ['Thành phố diều','WIND','WPLDCRJ'],['Suối đom đóm','GLOW','JRWCDLP'],
+ ['Cổng hoa anh đào','BLOOM','LWCPDWR'],['Phố đèn giấy','PAPER','WDRWJCL'],
+ ['Bến thuyền rồng','RIVER','PWLCRWD'],['Cầu băng pha lê','CRYSTAL','LDWPCRW'],
+ ['Đài thiên văn','COMET','RWCWDLJ'],['Rừng nấm phát sáng','FOREST','WDPJWRL'],
+ ['Trạm nghiên cứu','SCIENCE','CWLDPWR'],['Lễ hội gia đình','TOGETHER','WJPWCLDR']
+ ].map(([title,word,path],i)=>[title,[...word].map((_,j)=>'K'+path.slice(j,j+2)+'W').join('')+path.slice(0,3+Math.floor(i/2)),word])
 ];
 const colors=[0xff496a,0x338bff,0xffbb22], names=['Red','Blue','Yellow'];
-const worlds=['Thung lũng Slime','Phố Phím Đàn','Xứ Gạch Màu','Đảo Cầu Vồng','Thung lũng Ngọc','Miền Mây','Thiên Cung','Tháp Sao'];
+const worlds=['Thung lũng Slime','Phố Phím Đàn','Xứ Gạch Màu','Đảo Cầu Vồng','Thung lũng Ngọc','Miền Mây','Thiên Cung','Tháp Sao','Vườn Nhật','Bến Ngọc','Đảo Ánh Sáng'];
 const store='bong-family-race-v1';
 const lane=i=>(1-i)*4;
 export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dreams,onFinish}){
@@ -77,7 +84,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    const gates=mission?(i<4?1:2):i<12?1:i<18?2:3;
    for(let n=gates;n>0;n--)routeParts.splice(Math.floor(route.length*n/(gates+1)),0,'Q');
    const layout=routeParts.join('');
-   speed=6.7+i*.28;finish=layout.length*20+18;
+   speed=6.7+Math.min(i,21)*.28;finish=layout.length*20+18;
    time=passed=errors=combo=boost=position=height=vy=duck=hold=0;second=false;target=1;rank=1;lastRank='';
    Object.assign(w.ply,{x:0,z:-75,y:24,vy:0});
    team.forEach((r,n)=>{
@@ -86,7 +93,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    });
    if(dream)decor(block,sign,land,finish);
    if(mission?.past)pastScenery(block,sign,i,finish);
-   const base=dream?lands[land][6]:mission?.past?[0xa25c31,0x18665e,0x156e97,0x975448,0x785046,0x302579,0x713864,0x32779b][i]:[0x146d78,0x433188,0x305aa9,0x733896,0x087268,0x3772bc,0x783061,0x24255e][zone];
+   const base=dream?lands[land][6]:mission?.past?[0xa25c31,0x18665e,0x156e97,0x975448,0x785046,0x302579,0x713864,0x32779b][i]:[0x146d78,0x433188,0x305aa9,0x733896,0x087268,0x3772bc,0x783061,0x24255e,0xb44872,0x227694,0x503080][zone];
    for(let z=14,n=0;z<finish+60;z+=21,n++){
      const x=(n%2?1:-1)*(23+n%4*5),y=-6+(n%5)*3;
      block(x,y,z,7,2,4,0xfff8fe,1);
@@ -95,11 +102,21 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    block(-1.5,-.85,finish/2,24,1.5,finish+20,base);
    for(const x of [-13,-9.5,-6,-2,2,6,10])block(x,0,finish/2,.13,.08,finish+20,0xfff6da);
    if(!dream&&!mission?.past)for(let z=30,n=0;z<finish;z+=60,n++)stages.push(islandStage(track,block,sign,z,n+i));
-   if(!dream&&!mission?.past)for(let z=-4;z<=finish;z+=10){
+   if(!dream&&!mission?.past)for(let z=-4,n=0;z<=finish;z+=10,n++){
      if(stages.some(s=>Math.abs(s.z-z)<9))continue;
      for(const s of [-1,1]){
        const x=s>0?13:-16,c=colors[(z+4)/10%3];
-       if(zone===0){
+       if(i>=22&&n%2===0){
+         if(zone===8){
+           block(x,2,z,.64,7,.64,0x804b64);
+           for(const dx of [-1,0,1])block(x+dx*1.6,5-Math.abs(dx),z,2.3,2,2.6,dx?0xff95bd:0xffcedd,1);
+         }else if(zone===9){
+           for(const dx of [-1,1])block(x+dx,2.5,z,1.4,dx<0?8:6,1.5,dx<0?0x8efbef:0x77c4fd).rotation.z=-dx*.23;
+         }else{
+           block(x,2,z,.4,6,.4,0xffeec1);
+           block(x,5,z,1.9,2.1,1.9,c,1);sign('★',x,5,z-2);
+         }
+       }else if(zone===0){
          block(x,1,z,2.6,2.3,2.5,0x40efb4,1);
          for(const dx of [-.8,.8])block(x+dx,1.5,z-2.31,.21,.31,.16,0x242253,1);
        }else if(zone===1){
@@ -269,7 +286,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    root.insertAdjacentHTML('beforeend',`<section class="racecard"><b>HẠNG ${rank}/${team.length+1} · ${time.toFixed(1)} giây · 🪙 ${earned}/${coins.length} · ♥ ${rescued}/${stages.length}</b><h2>${'⭐'.repeat(stars)} · ${courses[level][0]}</h2>
      <p>${passed} cửa · ${errors} lần thử lại · Kỷ lục ${records[level].time.toFixed(1)} giây</p>
      <p>★ Về đích · ★ Về nhất · ★ Không mắc lỗi</p>
-     <p>${level===courses.length-1?'Con đã chinh phục cả 22 vòng!':'Đã mở '+courses[level+1][0]} ${warning}</p>
+     <p>${level===courses.length-1?'Con đã chinh phục cả '+courses.length+' vòng!':'Đã mở '+courses[level+1][0]} ${warning}</p>
      <button id="again">Đua lại</button> <button id="next">${level===courses.length-1?'Bản đồ':'Vòng tiếp theo'} →</button></section>`);
    $('#again').onclick=()=>load(level);
    $('#next').onclick=()=>load((level+1)%courses.length);

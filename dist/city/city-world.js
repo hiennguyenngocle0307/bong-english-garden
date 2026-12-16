@@ -1,3 +1,4 @@
+import {kawaii,tailor} from './fashion.js';
 import {seasons} from './seasons.js';
 import {buildDistricts} from './districts.js?v=joy1';
 import {followers,outfit} from './crew.js?v=joy1';
@@ -191,6 +192,7 @@ function faceTex(gender, expression=0) {
   if (faceCache[kind]) return faceCache[kind];
   return (faceCache[kind] = canvasTex(256, 256, (g) => {
     g.clearRect(0, 0, 256, 256);
+    if(expression>=4)return kawaii(g,expression);
     const eye = (x) => {
       if(expression===2 || (expression===1 && x>128)){
         g.beginPath();g.strokeStyle='#302139';g.lineWidth=10;g.lineCap='round';
@@ -245,7 +247,8 @@ export function makeAvatar(look, opt = {}) {
   const white=std(0xfff9ea), ink=std(0x272546), accent=std(SHIRTS[look.trim??3]);
   const part=(parent,shape,mat,...v)=>{const m=mesh(G[shape],mat,...v);parent.add(m);return m};
   const top=look.top??0;
-  if(top===9||top===10){
+  if(top>=12)tailor({top,body,arms:[armL,armR],shirt,accent,white,ink,part,std});
+  else if(top===9||top===10){
     const gold=std(0xffce53),robe=top===9;
     // Cross collar, silk sash, trailing ribbons and gold plum blossom pins.
     for(const side of [-1,1]){
@@ -438,7 +441,7 @@ export function makeAvatar(look, opt = {}) {
     }
   }
   addHat(headG, look.hat, opt.hatHex);
-  root.userData = { pose:look.pose, armL, armR, legL, legR, headG, body, phase: Math.random() * 6 };
+  root.userData = { longHem:[12,13,14,15,17].includes(top), pose:look.pose, armL, armR, legL, legR, headG, body, phase: Math.random() * 6 };
   if (look.pet && look.pet !== 'none') { const pet = makePet(look.pet); pet.position.set(1.8, 0, -1.2); root.add(pet); root.userData.pet = pet;
     if(look.petName){
       const label=labelSprite([look.petName],{size:.64});label.position.y=2.15;pet.add(label);root.userData.petLabel=label;
@@ -500,6 +503,13 @@ export function animateAvatar(av, t, moving) {
       u.armR.rotation.z=1.2+.55*Math.sin(t*5);
       u.legL.rotation.x=.32*Math.sin(t*5);u.legR.rotation.x=-u.legL.rotation.x;
     }
+  }
+  if(u.longHem){
+    // Small steps and a vertical heel lift keep shoes below ankle-length fabric.
+    u.legL.rotation.x*=.07;
+    u.legR.rotation.x*=.07;
+    const lift=moving?.06*Math.sin(ph):0;
+    u.legL.position.y=1.34+lift; u.legR.position.y=1.34-lift;
   }
   if (u.pet) { u.pet.position.y = Math.abs(Math.sin(t * 7 + u.phase)) * (moving ? 0.25 : 0.06); }
 }

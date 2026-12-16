@@ -1,4 +1,4 @@
-import {labelSprite} from './city-world.js?v=joy1';
+import {labelSprite} from './city-world.js?v=passport1';
 
 const words=[['SUN','mặt trời'],['PLAY','chơi'],['JUICE','nước ép'],['READER','người đọc'],['BASKETS','những chiếc giỏ']];
 const colours=[['Red',0xff424c],['Blue',0x296eff],['Yellow',0xffc61a],['Green',0x09bd76]];

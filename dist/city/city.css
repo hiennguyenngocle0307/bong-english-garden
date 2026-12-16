@@ -430,3 +430,14 @@ body:not(.outside) .top-btns [data-act=plaza]{display:none}
 #sky #start-festival{background:linear-gradient(120deg,#84276a,#493692);border-color:#ffdb79}
 #sky .race-actions{flex-wrap:wrap}
 .choose-crew button:disabled{opacity:.68}
+
+.closet .fashion-tabs{position:sticky;top:-12px;padding:9px 0;background:#fff;z-index:2;border-bottom:1px solid #dfdcf8}
+.closet .fashion-tabs button{padding:7px 9px;font-size:14px;min-height:37px}
+.closet .presets button:not([hidden]){display:flex;align-items:center;gap:7px;text-align:left;font-size:15px}
+.closet .presets button[hidden]{display:none}
+.closet .presets button[aria-pressed=true]{background:#6644bf;color:white}
+.closet .presets i{width:24px;height:24px;flex-shrink:0;border:2px solid white;box-shadow:0 2px 4px #46275130;border-radius:9px 9px 50% 50%}
+@media(max-width:640px){.closet aside small:last-child{display:none}.closet .fashion-tabs{gap:4px}.closet .fashion-tabs button{font-size:13px;padding:7px}}
+.closet [data-slot=face]{display:flex;align-items:center;gap:6px;padding:6px 10px}
+.closet [data-slot=face] img{border-radius:50%;background:#ffddbc;object-fit:contain}
+@media(max-width:640px) and (orientation:portrait){.closet main{grid-template-rows:45% 1fr}.closet aside small{display:none}.closet canvas{max-height:87%}}

@@ -20,7 +20,17 @@ export const themes=[
  '🗝️key 🏮lantern 🐉dragon 👑crown 🪭fan',
  '🌴palm 🌵cactus 🐪camel ☀️sun 🦂scorpion',
  '🪐planet ☄️comet 🌙moon ⭐star 🚀rocket',
- '🏅medal 🏆cup 🏁flag 💎gem 🛡️shield'
+ '🏅medal 🏆cup 🏁flag 💎gem 🛡️shield',
+ '🪁kite 🍃leaf 🌬️wind ☁️cloud 🕊️dove',
+ '✨glow 🐛bug 🌙moon 🔦torch 🌱plant',
+ '🌸bloom 🌳tree 🌹rose 🐝bee 🦋butterfly',
+ '📄paper 🏮lantern ✏️pencil ✂️scissors 🖍️crayon',
+ '🏞️river 🐲dragon 🛶canoe 🐟fish 🪷lotus',
+ '💎crystal 🧊ice ❄️snow 🧣scarf 🐻bear',
+ '☄️comet 🔭telescope ⭐star 🪐planet 🌍earth',
+ '🌲forest 🍄mushroom 🦌deer 🦔hedgehog 🐿️squirrel',
+ '🔬science 🧪tube 🧲magnet 🧬dna 💡light',
+ '🤝together 💌letter 🎂cake 🎵music 🎈balloon'
 ];
 function shuffle(items){
  const a=[...items];

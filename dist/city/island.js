@@ -1,8 +1,9 @@
+import {day} from '../day-pass.js';
 import {book,scenes,chapters} from './island-lessons.js';
 import {lands,course} from './dream-routes.js';
 import {crew,available,followers} from './crew.js?v=joy1';
 import {letters} from './letter.js';
-import {studio} from './studio.js';
+import {studio} from './studio.js?v=passport1';
 
 const key='bong-island-v1',awards=['⭐ Kiến thức','💗 Tử tế','🧠 Trí nhớ','🎨 Sáng tạo','🦁 Can đảm'];
 const seasons=['🌸 Xuân','🌻 Hạ','🍁 Thu','❄️ Đông'],times=['🌤 Sáng','🌇 Chiều','🌙 Tối'];
@@ -19,6 +20,11 @@ function restore(){
 }
 export function island({due,review,gender,world,state,lessons,panel,say,chime,toast,launch,refresh,school,next,closet,study}){
  const s=restore(),q=sel=>panel.querySelector(sel);
+ const earned=day().coins;
+ if(earned>(s.schoolCoins||0)){
+  s.wallet+=earned-(s.schoolCoins||0);
+  s.schoolCoins=earned;save();
+ }
  function save(){
   try{localStorage.setItem(key,JSON.stringify(s))}catch{toast('Bộ nhớ đầy. Thay đổi chỉ còn trong lượt này.')}
  }

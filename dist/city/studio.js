@@ -1,4 +1,4 @@
-import {makeAvatar,releaseAvatar,animateAvatar} from './city-world.js?v=joy1';
+import {makeAvatar,releaseAvatar,animateAvatar} from './city-world.js?v=passport1';
 import {outfit,crew,followers,available} from './crew.js?v=joy1';
 import {lands} from './dream-routes.js';
 const furnishing=['🪴','🛏️','🪑','💡','🛋️','📺','🧸','🎹','🖼️','🛁','🪞','💐'];
