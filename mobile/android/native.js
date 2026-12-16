@@ -1,5 +1,7 @@
 // Runs only in the bundled app. Saved files always go through the Android picker.
 (() => {
+ window.bongUpdate = () => prompt("bong:update","");
+ window.bongApply = () => prompt("bong:apply","");
  const send = (name,href) => {
    if(href.startsWith('blob:')){
      fetch(href).then(r=>r.blob()).then(blob=>{

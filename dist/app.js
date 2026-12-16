@@ -1,6 +1,6 @@
 import {guard,credit,progressLink,studyNote,unlocked,day} from './day-pass.js?v=hands1';
 import {bootGardenLayout} from "./garden-layout.js?v=kids-levels-20261130-r1";
-import {createPhoneApp} from './phone-app.js?v=hands1';
+import {createPhoneApp} from './phone-app.js?v=updates2';
 import {createParentReports} from './parent-reports.js';
 import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
@@ -105,7 +105,7 @@ function home(){
  const next=nextTopic();
  const date=new Intl.DateTimeFormat('vi-VN',{weekday:'long',day:'numeric',month:'numeric',timeZone:'Asia/Bangkok'}).format(new Date());
  return `<div class="greeting"><div><h1>Chào Bông, bông hoa nhỏ! <span>🌼</span></h1><p>Hôm nay, mình cùng khám phá điều gì mới nhỉ?</p></div><span class="date-pill">${date}</span></div>
- ${progressLink()}${phoneApp.installCardHTML()}${mom.family.banner()}${mom.homeCardHTML()}${kid.cityCardHTML()}${roundsCardHTML()}
+ ${phoneApp.updateHTML()}${progressLink()}${phoneApp.installCardHTML()}${mom.family.banner()}${mom.homeCardHTML()}${kid.cityCardHTML()}${roundsCardHTML()}
  <section class="hero" aria-label="Goldilocks chào đón Bông"><img src="assets/goldilocks-garden.webp" alt="Goldilocks tóc vàng đọc sách cùng gấu bông và thỏ dưới cây hoa hồng"><div class="hero-copy"><div class="eyebrow">A LITTLE GARDEN, A LOT OF LOVE</div><h2>Mỗi ngày một chút,<br>ước mơ thêm lớn.</h2><p>Cùng Goldilocks mở những trang sách,<br>nghe điều hay và lớn lên thật vui, Bông nhé.</p><a class="primary" href="#lesson/${next.id}">✦ Cùng học với Bông</a><a class="text-button hero-shadow" href="#shadow">🎙 Nhại cùng Goldilocks</a><span class="hero-tiny">Chỉ cần một chút tò mò. Mẹ luôn bên con.</span></div></section>
  <div class="section-heading"><div><h2>Hành trình của bông hoa nhỏ</h2><p>Từng bước nhỏ, thật nhiều niềm vui.</p></div><small>Con có thể bắt đầu ở bất cứ đâu ♡</small></div>
  <div class="levels-grid">${['starters','movers','flyers'].map((l,i)=>{const count=state.completed.filter(id=>id.startsWith(l+'-')).length,total=content.units.filter(u=>u.level===l).length;return `<a class="level-card" href="#learn/${l}"><div class="level-top"><span class="level-emblem">${['🌱','🦋','🌟'][i]}</span><span class="tag">${['Pre A1','A1','A2'][i]}</span></div><h3>${names[l]}</h3><p>${['Gieo những hạt mầm đầu tiên','Tự tin vươn những chiếc lá','Dang cánh đến những điều mới'][i]}</p><div class="bar"><i style="width:${count/total*100}%"></i></div><div class="card-bottom"><span>${count}/${total} chủ đề đã khám phá</span><b>${['Bắt đầu nảy mầm','Cùng lớn lên','Cùng bay xa'][i]}</b></div></a>`}).join('')}</div>

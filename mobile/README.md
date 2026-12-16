@@ -28,3 +28,9 @@ Sau khi tạo lại danh mục, dùng Python 3 với thư viện `cryptography`,
 Đặt biến FAMILY_CARDS trỏ tới gói riêng `Bong-100-hinh.zip` khi đóng gói APK gia đình. Trên web, nhập gói ZIP hoặc PDF trong Đôi tay kỳ diệu để lưu tranh trên thiết bị. Giữ cả hai tệp ngoài kho công khai.
 
 Kiểm thử tương tác bằng Python Playwright với Chromium. Chạy `python3 -m http.server 8950 --directory dist` và ở cửa sổ khác, chạy `python3 verify_hands.py`. Có thể đặt FAMILY_CARDS để kiểm tra thêm 100 hình gốc và CHROMIUM để chỉ định trình duyệt.
+
+## Phát hành chung từ 1.2
+
+Mỗi khi cập nhật website, phát hành nội dung app cùng đợt. Chạy `bash mobile/prepare-update.sh` sau khi sửa web để tạo danh mục, ký rồi kiểm tra. Đưa cả hai tệp JSON phát hành lên cùng commit với website. Trên máy ký tin cậy, có thể cài bản sao `mobile/pre-commit` vào `.git/hooks/pre-commit` nếu chưa có hook riêng. Hook chỉ chạy khi có thay đổi dist đã chọn, cần chọn đủ các thay đổi trong dist trước. Hook là cài đặt cục bộ. Máy khác cần cấu hình riêng hoặc chạy lệnh trên. Sau khi phát hành kiểm tra bản ký và tệp thay đổi trên Pages.
+
+Nút Cập nhật có trên trang chủ và mục ứng dụng. Android 1.2 tự kiểm tra lúc khởi động hoặc khi quay lại sau 5 phút kể từ lần kiểm tra trước. Bấm Cập nhật để kiểm tra ngay. Khi đã xác thực và tải xong, bấm Mở lại để dùng bản mới. Không tải APK qua nút này. Android 1.1 dùng kiểm tra khi khởi động, cần cài đè 1.2 để có thao tác kiểm tra ngay. Các tệp trong nội dung phát hành phải tương thích danh sách đường dẫn và định dạng trong Lessons.java. Thay đổi ngoài danh mục, xóa hẳn tài nguyên gốc, sửa bridge hoặc thay đổi vượt hạn mức cần APK mới.

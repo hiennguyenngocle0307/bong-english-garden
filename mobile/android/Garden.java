@@ -244,6 +244,8 @@ public final class Garden extends Activity {
                 if(!local(Uri.parse(url))||!msg.startsWith("bong:"))return false;
                 result.confirm("");
                 if(msg.startsWith("bong:save:"))save(msg.substring(10),value);
+                else if(msg.equals("bong:update"))v.post(()->checkLessons(true));
+                else if(msg.equals("bong:apply")&&readyToApply)v.post(()->recreate());
                 else if(msg.equals("bong:speak"))speak(value);
                 else if(msg.equals("bong:quiet"))voice.stop();
                 return true;
@@ -252,9 +254,7 @@ public final class Garden extends Activity {
         web.setDownloadListener((url,ua,cd,type,size)->save("",url));
         try{
             lessons=new Lessons(this);
-            lessons.check(()->runOnUiThread(()->{
-                if(!isFinishing() && !isDestroyed())message("Đã tải bài mới. Ứng dụng sẽ cập nhật vào lần mở tiếp theo.");
-            }));
+            checkLessons(false);
         }catch(Exception ignored){}
         web.loadUrl(ORIGIN+"/");
     }
@@ -262,7 +262,23 @@ public final class Garden extends Activity {
         if(web.canGoBack())web.goBack();else super.onBackPressed();
     }
     @Override protected void onPause(){if(web!=null)web.onPause();if(voice!=null)voice.stop();super.onPause();}
-    @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
+    private long lastCheck;
+    private boolean readyToApply;
+    private void checkLessons(boolean manual){
+        if(lessons==null)return;
+        lastCheck=System.currentTimeMillis();
+        lessons.check(state->runOnUiThread(()->{
+            if(web==null||isFinishing()||isDestroyed())return;
+            if("ready".equals(state)){
+                readyToApply=true;
+                if(!manual)message("Bài mới đã sẵn sàng. Mở lại ứng dụng để dùng.");
+            }
+            if(manual||readyToApply)web.evaluateJavascript("window.bongUpdateStatus && window.bongUpdateStatus('"+state+"')",null);
+        }));
+    }
+    @Override protected void onResume(){super.onResume();
+        if(!readyToApply && System.currentTimeMillis()-lastCheck>300000)checkLessons(false);
+        if(web!=null)web.onResume();}
     @Override protected void onDestroy(){
         if(web!=null){web.destroy();web=null;}
         if(voice!=null)voice.shutdown();

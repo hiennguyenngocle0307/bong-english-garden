@@ -11,3 +11,9 @@
 .phone-app-page small{display:block;color:#675276;line-height:1.6}
 .phone-platform-guides article:first-child{background:#f4fcf9;border-color:#c5e3db}
 .phone-app-page .phone-platform-guides h3{margin-top:0}
+.phone-update-line{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+#phone-update{background:#6346a3;color:white;min-height:46px;padding:9px 18px;border-radius:18px;box-shadow:0 4px 0 #422d77;font-size:1rem;font-weight:850}
+#phone-update::before{content:"↻";display:inline-block;font-size:1.22em;line-height:1;margin-right:.45em}
+#phone-update:active{transform:translateY(3px);box-shadow:none}
+#phone-update-info{flex:1 1 190px;font-size:.96rem;color:#473869;font-weight:700}
+#phone-update-info:empty{display:none}

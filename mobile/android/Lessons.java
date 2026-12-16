@@ -22,6 +22,7 @@ final class Lessons {
     private long version;
     final ZipFile patch;
     private static boolean busy;
+    private volatile boolean staged;
     Lessons(Context context) throws Exception {
         ctx=context.getApplicationContext();
         bundled=new JSONObject(text(asset("android-release.json"))).getLong("version");
@@ -80,12 +81,13 @@ final class Lessons {
     private static void put(ZipOutputStream out,String path,byte[] bytes)throws IOException{
         out.putNextEntry(new ZipEntry("assets/web/"+path));out.write(bytes);out.closeEntry();
     }
-    private boolean refresh()throws Exception{
-        JSONObject release=new JSONObject(text(fetch("android-release.json",4096)));
+    private String refresh()throws Exception{
+        JSONObject release=new JSONObject(text(fetch("android-release.json?check="+System.currentTimeMillis(),4096)));
         long next=release.getLong("version");
-        if(next<=version||!verified(release))return false;
+        if(!verified(release))return "invalid";
+        if(next<=version)return "current";
         byte[] index=fetch("offline-index.json?v="+next,2000000);
-        if(!hash(index).equals(release.getString("sha256")))return false;
+        if(!hash(index).equals(release.getString("sha256")))return "invalid";
         JSONArray original=new JSONArray(text(asset("offline-index.json"))),items=new JSONArray(text(index));
         Map<String,String> known=new HashMap<>();
         for(int i=0;i<original.length();i++){
@@ -102,25 +104,34 @@ final class Lessons {
                     String name=row.getString(0),sha=row.getString(2);
                     if(sha.equals(known.get(name)))continue;
                     if(!name.matches("[a-zA-Z0-9_./-]+")||name.contains("..")||name.startsWith("/")||
-                       name.equals("native.js")||!name.matches(".*\\.(html|js|css|webmanifest|json|svg|jpg|webp|png|mp3|wav|bin|pdf|pptx|txt|md)"))return false;
+                       name.equals("native.js")||!name.matches(".*\\.(html|js|css|webmanifest|json|svg|jpg|webp|png|mp3|wav|bin|pdf|pptx|txt|md)"))return "invalid";
                     int size=row.getInt(1);
-                    if(size<0||size>budget)return false;
+                    if(size<0)return "invalid";
+                    if(size>budget)return "large";
                     budget-=size;
                     byte[] bytes=fetch(name+"?bongPack="+sha,size);
-                    if(bytes.length!=size||!hash(bytes).startsWith(sha))return false;
+                    if(bytes.length!=size||!hash(bytes).startsWith(sha))return "invalid";
                     if(name.endsWith(".html"))bytes=text(bytes).replace("</head>","<script src=\"/native.js\"></script></head>").getBytes("UTF-8");
                     put(out,name,bytes);
                 }
             }
-            return tmp.renameTo(library);
+            staged=tmp.renameTo(library);
+            return staged?"ready":"error";
         }finally{tmp.delete();}
     }
-    void check(Runnable onReady){
-        synchronized(Lessons.class){if(busy)return;busy=true;}
+    interface Result {void report(String state);}
+    void check(Result result){
+        synchronized(Lessons.class){
+            if(staged){result.report("ready");return;}
+            if(busy){result.report("busy");return;}
+            busy=true;
+        }
         new Thread(()->{
-            try{if(refresh())onReady.run();}
-            catch(Exception ignored){/* Offline or interrupted: continue using the last complete copy. */}
+            String status;
+            try{status=refresh();}
+            catch(Exception ignored){status="error";}
             finally{synchronized(Lessons.class){busy=false;}}
+            result.report(status);
         },"check-lessons").start();
     }
 }

@@ -1,0 +1,10 @@
+#!/bin/bash
+# Local hook for the trusted signing workstation. Never ship the signing key to CI.
+set -eu
+git diff --cached --quiet -- dist && exit 0
+if ! git diff --quiet -- dist || [ -n "$(git ls-files --others --exclude-standard -- dist)" ]; then
+  echo 'Có tệp dist chưa được chọn. Hãy kiểm tra các thay đổi trước khi ký bản chung.' >&2
+  exit 1
+fi
+bash mobile/prepare-update.sh
+git add -- dist/offline-index.json dist/android-release.json

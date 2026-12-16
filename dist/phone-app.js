@@ -13,13 +13,60 @@ export function createPhoneApp(ctx){
  const cacheName='bong-library-v1:'+scope;
  const el=id=>document.getElementById(id);
  let prompt,registration,active=false,stop=false,info='',progress=0;
+ const messages={
+  idle:'',checking:'Đang kiểm tra bài mới…',current:'Đã có nội dung mới nhất.',
+  ready:'Bài mới đã tải xong. Mở lại để áp dụng.',web:'Đã lấy bản web mới. Mở lại để dùng.',
+  busy:'Máy đang tải bài. Chờ một chút rồi kiểm tra lại nhé.',
+  large:'Gói mới vượt 25 MB. Hãy cài bản APK mới khi có.',
+  error:'Chưa thể kiểm tra. Mẹ kiểm tra mạng và thử lại nhé. Bài đã lưu vẫn còn.',
+  invalid:'Chưa xác minh được bản mới. Ứng dụng giữ bài cũ, mẹ thử lại sau nhé.',
+  legacy:'Bản 1.1 tự tải khi khởi động. Đóng hẳn rồi mở lại app khi có mạng. Cài 1.2 để cập nhật bằng nút này.',
+  partial:'Thư viện chưa tải đủ. Mở mục tải bài và chọn lại gói để tiếp tục.',
+  limit:'Bản mới lớn hơn 25 MB. Chọn gói trong mục tải bài để cập nhật bằng Wi-Fi.'
+ };
+ let updateState='idle',watch;
+ const canApply=()=>['ready','web'].includes(updateState);
+ const label=()=>canApply()?'Mở lại':updateState==='checking'?'Đang kiểm tra…':'Cập nhật';
+ function showUpdate(state){
+  clearTimeout(watch);
+  updateState=Object.prototype.hasOwnProperty.call(messages,state)?state:'error';
+  const button=el('phone-update'),message=el('phone-update-info');
+  if(button){button.disabled=state==='checking';button.textContent=label()}
+  if(message)message.textContent=messages[updateState];
+ }
+ function updateHTML(){
+  return `<div class="phone-update-line"><button id="phone-update" type="button" data-action="phone-update" ${updateState==='checking'?'disabled':''}>${label()}</button><span role="status" id="phone-update-info">${messages[updateState]}</span></div>`;
+ }
+ async function update(){
+  if(canApply()){
+   if(native)window.bongApply();
+   else location.replace(new URL('?bongPack='+Date.now()+'#home',scope));
+   return;
+  }
+  if(updateState==='checking')return;
+  if(native){
+   if(!window.bongUpdate)return showUpdate('legacy');
+   showUpdate('checking');
+   watch=setTimeout(()=>showUpdate('busy'),30000);
+   window.bongUpdate();
+   return;
+  }
+  if(active)return showUpdate('busy');
+  showUpdate('checking');
+  try{
+   const res=await fetch(new URL('android-release.json?bongPack='+Date.now(),scope),{cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(15000)});
+   if(!res.ok||!(await res.json()).version)throw Error();
+   const result=await refreshLibrary(true);
+   showUpdate(result||'web');
+  }catch{showUpdate('error')}
+ }
  function worker(){
   if(!registration)registration=navigator.serviceWorker.register(new URL('garden-sw.js',scope),{scope})
    .then(()=>navigator.serviceWorker.ready).catch(error=>{registration=null;throw error});
   return registration;
  }
  function boot(){
-  if(native)return;
+  if(native){window.bongUpdateStatus=showUpdate;return;}
   window.addEventListener?.('beforeinstallprompt',event=>{event.preventDefault();prompt=event;render()});
   window.addEventListener?.('appinstalled',()=>{prompt=null;render()});
   retireInstalledShell().then(()=>{
@@ -35,7 +82,7 @@ export function createPhoneApp(ctx){
   return `<a class="phone-home" href="#phone-app"><img src="icons/app-192.png" alt="" width="36" height="36"><b>${standalone()?'Tải bài để học khi mất mạng':'Cài ứng dụng trên điện thoại'}</b><span>›</span></a>`;
  }
  function pageHTML(){
-  return `<section class="phone-app-page"><a class="text-button" href="#home">‹ Về khu vườn</a>
+  return `<section class="phone-app-page">${updateHTML()}<a class="text-button" href="#home">‹ Về khu vườn</a>
   <div class="phone-app-hero"><img src="icons/app-192.png" alt="" width="90" height="90"><div>
   <div class="eyebrow">KHU VƯỜN TIẾNG ANH</div><h1>Vườn Bông</h1>
   <p>${native?'Bản Android đã có sẵn thư viện. Khi mở ứng dụng có mạng, máy kiểm tra nội dung mới và dùng bản đã tải ở lần mở tiếp theo.':standalone()?'Ứng dụng đã mở từ màn hình chính.':'Mang cả khu vườn theo con mỗi ngày.'}</p></div></div>
@@ -86,8 +133,11 @@ export function createPhoneApp(ctx){
   if(!native&&navigator.serviceWorker)worker().then(status).catch(()=>{});
  }
  // Only refresh a library already downloaded by this family. Never reload an active lesson.
- async function refreshLibrary(){
-  if(active||!navigator.onLine||navigator.connection?.saveData||!globalThis.caches)return;
+ async function refreshLibrary(manual=false){
+  manual=manual===true;
+  if(active)return 'busy';
+  if(!navigator.onLine)return 'error';
+  if((!manual&&navigator.connection?.saveData)||!globalThis.caches)return;
   try{
    const cache=await caches.open(cacheName);
    const old=await cache.match(new URL('offline-index.json',scope));
@@ -103,9 +153,9 @@ export function createPhoneApp(ctx){
    if(pack)full=(await pack.text())==='full';
    else if(previous.every(has))full=true;
    else if(previous.filter(row=>row[3]).every(has))full=false;
-   else return;
-   await download(full,true);
-  }catch{}
+   else return 'partial';
+   return await download(full,true);
+  }catch{return 'error'}
  }
  async function download(full,auto=false){
   if(active)return;
@@ -125,7 +175,7 @@ export function createPhoneApp(ctx){
      const u=new URL(name,scope);u.searchParams.set('bongPack',hash);
      return sum+(saved.get(u.pathname)===u.href?0:size);
     },0);
-    if(delta>25e6){info='Có bản mới lớn hơn 25 MB. Mẹ chọn gói để cập nhật bằng Wi-Fi nhé.';return}
+    if(delta>25e6){info='Có bản mới lớn hơn 25 MB. Mẹ chọn gói để cập nhật bằng Wi-Fi nhé.';return 'limit'}
    }
    let i=0,done=0,failed=0,bytes=0;
    const total=files.reduce((sum,row)=>sum+row[1],0);
@@ -169,13 +219,15 @@ export function createPhoneApp(ctx){
    }else if(!auto&&!await cache.match(index))await cache.put(index,res);
    info=done===files.length?`Đã lưu đủ ${done} tệp của gói ${full?'đầy đủ':'cơ bản'} trên máy này.`:
     `Đã dừng ở ${done}/${files.length} tệp. ${failed?'Kiểm tra Wi-Fi và dung lượng trống. ':''}Chọn lại gói để tiếp tục.`;
-  }catch{info='Chưa thể tải thư viện. Hãy mở bằng Safari hoặc Chrome, kiểm tra mạng và dung lượng trống.'}
+   return done===files.length?'web':'partial';
+  }catch{info='Chưa thể tải thư viện. Hãy mở bằng Safari hoặc Chrome, kiểm tra mạng và dung lượng trống.';return 'error'}
   finally{active=false;render()}
  }
  async function action(a){
+  if(a==='phone-update')return update();
   if(a==='phone-install'&&prompt){const p=prompt;prompt=null;await p.prompt();render()}
   if(a==='phone-all'||a==='phone-small')await download(a==='phone-all');
   if(a==='phone-stop')stop=true;
  }
- return {boot,installCardHTML,pageHTML,note,action};
+ return {boot,updateHTML,installCardHTML,pageHTML,note,action};
 }
