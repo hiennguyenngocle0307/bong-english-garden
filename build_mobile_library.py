@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parent / "dist"
 out = root / "offline-index.json"
 items = []
 for p in sorted(root.rglob("*")):
-    if not p.is_file() or p == out or p.name in {".nojekyll", "service-worker.js", "garden-sw.js"}:
+    if not p.is_file() or p == out or p.name in {".nojekyll", "service-worker.js", "garden-sw.js", "android-release.json"}:
         continue
     name = p.relative_to(root).as_posix()
     core = not name.startswith("assets/") or name.startswith(("assets/family-stickers/", "assets/words/")) or name == "assets/goldilocks-garden.webp"

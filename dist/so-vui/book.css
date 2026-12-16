@@ -120,3 +120,9 @@ footer{padding-block:30px;text-align:center;color:var(--muted);font-size:.85em}
 #sequence .icon.double{font-size:1.15rem!important}
 @media(max-width:410px){#sequence .icon{font-size:1.7rem}#sequence .icon.double{font-size:1rem!important}}
 .studio-links{text-align:center;padding:9px;font-weight:800}
+
+.book-sketch{display:block;width:min(100%,170px);aspect-ratio:378/169;overflow:hidden;border-radius:12px;margin:auto}
+.book-sketch img{display:block;width:100%}
+.clue .book-sketch,.write .book-sketch{width:min(100%,290px)}
+.draw-this{display:block;text-align:center;padding:12px}
+.tray .book-sketch{width:100%}

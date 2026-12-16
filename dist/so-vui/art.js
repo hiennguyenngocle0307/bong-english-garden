@@ -39,20 +39,40 @@ function storage(mode,blobs){
   };
  });
 }
+
+// Use the exact, untouched JPEG streams from the family's workbook.
+const inApk=globalThis.location?.hostname==='appassets.androidplatform.net';
+export function drawing(n){
+ return photos[n]?`<span class="book-sketch"><img src="${photos[n]}" alt="${pairs[n][2]}"></span>`:icon(n);
+}
+async function readCards(file){
+ const zip=file.size===1484277;
+ const expected=zip?'47dc9b179c4904ff28ccd62939e6d05473a8b98588e5e622576f8b7d53587838':'85bd2db24a972dd2f0c544f0605133d5db5e5f876f8f68ea82c1ba494d38ef1f';
+ const wrong='Mẹ chọn gói Bong-100-hinh.zip hoặc đúng bản Sổ vui học bộ số 75 trang nhé.';
+ if(!zip&&file.size!==44685036)throw Error(wrong);
+ const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+ if(Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')!==expected)throw Error(wrong);
+ // The verified ZIP stores uncompressed entries 00.jpg ... 99.jpg, 36-byte local headers.
+ let at=0;
+ return plates.map(([start,length])=>{
+  if(zip){start=at+36;at=start+length}
+  return file.slice(start,start+length,'image/jpeg');
+ });
+}
 export async function restore(){
  try{
   const cached=await storage('readonly');
-  if(cached?.length===100)useImages(cached);
+  if(cached?.length===100){useImages(cached);return}
  }catch{}
+ if(inApk){
+  try{
+   const res=await fetch(new URL('cards.zip',import.meta.url));
+   if(res.ok)useImages(await readCards(await res.blob()));
+  }catch{}
+ }
 }
 export async function setPDF(file){
- let blobs=[];
- if(file){
-  if(file.size!==44685036)throw Error('Mẹ chọn đúng bản “2. SỔ VUI HỌC BỘ SỐ.pdf” gồm 75 trang nhé.');
-  const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
-  if(Array.from(new Uint8Array(digest),twoHex=>twoHex.toString(16).padStart(2,'0')).join('')!=='85bd2db24a972dd2f0c544f0605133d5db5e5f876f8f68ea82c1ba494d38ef1f')throw Error('Đây là bản PDF khác. Mình vẫn dùng thẻ minh hoạ nhé.');
-  blobs=await Promise.all(plates.map(async ([start,length])=>new Blob([await file.slice(start,start+length).arrayBuffer()],{type:'image/jpeg'})));
- }
+ const blobs=file?await readCards(file):[];
  await storage('readwrite',blobs);
  useImages(blobs);
 }

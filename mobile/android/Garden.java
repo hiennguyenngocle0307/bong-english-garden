@@ -22,6 +22,11 @@ public final class Garden extends Activity {
     static final int PICK=21, SAVE=22, MIC=23;
     WebView web;
     ZipFile apk;
+    Lessons lessons;
+    ZipFile source(String name){
+        if(name!=null && lessons!=null && lessons.patch!=null && lessons.patch.getEntry(name)!=null)return lessons.patch;
+        return apk;
+    }
     ValueCallback<Uri[]> picker;
     PermissionRequest microphone;
     byte[] pending;
@@ -64,7 +69,7 @@ public final class Garden extends Activity {
             return error(403);
         }
         String name=path(u);
-        ZipEntry file=name==null?null:apk.getEntry(name);
+        ZipEntry file=name==null?null:source(name).getEntry(name);
         if(file==null||file.isDirectory())return error(404);
         long size=file.getSize(),start=0,end=size-1;
         String range=null;
@@ -87,7 +92,7 @@ public final class Garden extends Activity {
             }
             final long length=end-start+1;
             headers.put("Content-Length",Long.toString(length));
-            InputStream data=apk.getInputStream(file);
+            InputStream data=source(name).getInputStream(file);
             while(start>0){
                 long skipped=data.skip(start);
                 if(skipped<=0){data.close();return error(416);}
@@ -114,7 +119,7 @@ public final class Garden extends Activity {
             Uri uri=Uri.parse(url);
             if(local(uri)){
                 String file=path(uri);
-                if(file==null||apk.getEntry(file)==null)return;
+                if(file==null||source(file).getEntry(file)==null)return;
                 asset=file;
                 if(title.isEmpty())title=uri.getLastPathSegment();
             }else if(url.startsWith("data:") && url.contains(";base64,") && url.length()<40000000){
@@ -141,7 +146,7 @@ public final class Garden extends Activity {
             final Uri target=data.getData();
             if(!"content".equals(target.getScheme()))return;
             new Thread(()->{
-                try(InputStream in=file==null?new ByteArrayInputStream(bytes):getAssets().open(file.substring(7));
+                try(InputStream in=file==null?new ByteArrayInputStream(bytes):source(file).getInputStream(source(file).getEntry(file));
                     OutputStream out=getContentResolver().openOutputStream(target,"wt")){
                     byte[] b=new byte[32768];int n;
                     while((n=in.read(b))!=-1)out.write(b,0,n);
@@ -245,6 +250,12 @@ public final class Garden extends Activity {
             }
         });
         web.setDownloadListener((url,ua,cd,type,size)->save("",url));
+        try{
+            lessons=new Lessons(this);
+            lessons.check(()->runOnUiThread(()->{
+                if(!isFinishing() && !isDestroyed())message("Đã tải bài mới. Ứng dụng sẽ cập nhật vào lần mở tiếp theo.");
+            }));
+        }catch(Exception ignored){}
         web.loadUrl(ORIGIN+"/");
     }
     @Override public void onBackPressed(){
@@ -255,7 +266,7 @@ public final class Garden extends Activity {
     @Override protected void onDestroy(){
         if(web!=null){web.destroy();web=null;}
         if(voice!=null)voice.shutdown();
-        try{if(apk!=null)apk.close();}catch(IOException ignored){}
+        try{if(lessons!=null&&lessons.patch!=null)lessons.patch.close();if(apk!=null)apk.close();}catch(IOException ignored){}
         super.onDestroy();
     }
 }

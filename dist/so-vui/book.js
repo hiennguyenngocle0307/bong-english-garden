@@ -1,6 +1,6 @@
 import {lessons,runs,columns,titles,pairs,two,attempt} from './lessons.js';
 import {hints} from './hints.js';
-import {icon,picture,setPDF,restore,ready} from './art.js';
+import {drawing as icon,picture,setPDF,restore,ready} from './art.js';
 import {speakAs,stopVoice} from '../family-voice.js';
 
 const root=document.getElementById('book'),alertBox=document.getElementById('alert');
@@ -89,8 +89,8 @@ function mom(){
  <div class="row">${d.length?b('due','Ôn '+Math.min(d.length,5)+' cặp đến hẹn','gold'):''}${data.review&&!done(reviewPart())?b('play:review','Tiếp tục dò bài','primary'):''}
  <select aria-label="Phạm vi mẹ dò" id="scope">${[1,2,3,4,5,11,12,15].map(i=>`<option value="${i}">${lessons[i-1].span}</option>`).join('')}</select>${b('sample','Dò 5 cặp','primary')}</div>
  <h2>Tranh trong sách</h2>
- <p>${ready()?'Đã có 100 tranh để xem khi lật thẻ.':'Chọn bản “2. SỔ VUI HỌC BỘ SỐ.pdf” 75 trang để hiện 100 tranh gốc khi học và xem đáp án.'} Chỉ lưu tranh trên trình duyệt này. File không gửi lên mạng. Số trang theo số in trong sách.</p>
- ${ready()?b('remove','Bỏ bản tranh đã lưu trên máy'):`<label class="file">Chọn PDF của mẹ<input type="file" accept="application/pdf,.pdf" id="pdf"></label>`}
+ <p>${ready()?'Đã có 100 tranh để xem khi lật thẻ.':'Chọn gói Bong-100-hinh.zip hoặc bản “2. SỔ VUI HỌC BỘ SỐ.pdf” 75 trang để hiện 100 tranh gốc khi học và xem đáp án.'} Chỉ lưu tranh trên trình duyệt này. File không gửi lên mạng. Số trang theo số in trong sách.</p>
+ ${ready()?b('remove','Bỏ bản tranh đã lưu trên máy'):`<label class="file">Chọn PDF hoặc ZIP của mẹ<input type="file" accept="application/pdf,.pdf,application/zip,.zip" id="pdf"></label>`}
  <h2>Tra 100 cặp số</h2><p>Chạm vào thẻ để xem gợi ý và kết quả. Màu vàng là cặp đến hẹn ôn.</p>
  <div class="atlas">${ids.map(n=>b('card:'+n,deck(n),d.includes(n)?'due':data.stats[n]?'finished':'')).join('')}</div></section>`,'mom');
  const input=document.getElementById('pdf');
@@ -111,7 +111,7 @@ function card(n){
 }
 function reveal(n){
  return `<div class="pair"><strong>${two(n)}</strong>${picture(n)}<div>${pairs[n][2]}<small lang="en">${pairs[n][1]}</small></div></div>
- ${note(hints[n])}<div class="sounds">${b('vi:'+n,'▷ Nghe mẹ') }${b('en:'+n,'▷ Tiếng Anh')}</div>`;
+ ${note(hints[n])}<a class="draw-this" href="hands.html?n=${two(n)}">Vẽ ${two(n)} bằng hai tay →</a><div class="sounds">${b('vi:'+n,'▷ Nghe mẹ') }${b('en:'+n,'▷ Tiếng Anh')}</div>`;
 }
 function shuffle(list){
  const copy=[...list];
@@ -305,5 +305,5 @@ document.addEventListener('click',async e=>{
  }
 });
 window.addEventListener('pagehide',stopVoice);
+await restore();
 home();
-restore();

@@ -19,4 +19,12 @@ Sau khi sửa dist, chạy `python3 build_mobile_library.py` để tạo lại d
 - PASS_FILE trỏ tới tệp mật khẩu riêng của kho khóa
 - OUT trỏ tới tệp APK cần xuất
 
-Giữ kho khóa, mật khẩu và tệp cài đặt bên ngoài kho mã. Bản cập nhật APK cần cùng khóa ký và tên gói vn.bong.garden. Cài đè để giữ dữ liệu. Phát hành web không thay đổi nội dung đã đóng gói trong APK.
+Giữ kho khóa, mật khẩu và tệp cài đặt bên ngoài kho mã. Bản cập nhật APK cần cùng khóa ký và tên gói vn.bong.garden. Cài đè để giữ dữ liệu. Bản 1.0 cần cài đè APK 1.1 một lần.
+
+## Cập nhật bài học từ bản 1.1
+
+Sau khi tạo lại danh mục, dùng Python 3 với thư viện `cryptography`, đặt SIGN_KEY và PASS_FILE như trên rồi chạy `python3 mobile/android/sign.py`. Đưa `dist/android-release.json`, `dist/offline-index.json` và các tệp đã sửa lên GitHub Pages cùng lúc. Khi mở có mạng, ứng dụng kiểm tra chữ ký bằng chứng chỉ cài đặt, đối chiếu mã băm và tải phần thay đổi so với APK gốc (tối đa 25 MB). Bài mới dùng từ lần khởi động tiếp theo. Khi vượt giới hạn hoặc thay mã Android, phát hành APK mới. Trên web, gói ngoại tuyến đã tải cũng có thể tự làm mới nếu có mạng và không bật tiết kiệm dữ liệu.
+
+Đặt biến FAMILY_CARDS trỏ tới gói riêng `Bong-100-hinh.zip` khi đóng gói APK gia đình. Trên web, nhập gói ZIP hoặc PDF trong Đôi tay kỳ diệu để lưu tranh trên thiết bị. Giữ cả hai tệp ngoài kho công khai.
+
+Kiểm thử tương tác bằng Python Playwright với Chromium. Chạy `python3 -m http.server 8950 --directory dist` và ở cửa sổ khác, chạy `python3 verify_hands.py`. Có thể đặt FAMILY_CARDS để kiểm tra thêm 100 hình gốc và CHROMIUM để chỉ định trình duyệt.

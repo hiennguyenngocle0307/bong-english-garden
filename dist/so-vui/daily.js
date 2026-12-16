@@ -1,7 +1,7 @@
 import {day,update,ready,unlocked,destination} from '../day-pass.js';
 import {two,pairs} from './lessons.js';
 import {hints} from './hints.js';
-import {icon,picture,restore} from './art.js';
+import {drawing as icon,picture,restore} from './art.js';
 const book=document.querySelector('#book');
 const units=await fetch('../content.json').then(r=>r.json()).then(data=>data.units).catch(()=>[]);
 if(!units.length)book.innerHTML='<section class="sheet"><h2>Chưa tải được bài học</h2><a href="daily.html">Tải lại bài</a></section>';
@@ -31,7 +31,7 @@ function home(){
  <progress max="12" value="${Number(!!d.unit)+Number(ready(d))+d.round}"></progress>
  ${open?btn('enter','Vào thế giới chơi →'):''}
  <p>Con nhận 2 xu mỗi dãy đúng. Xu sẽ có trong ví ở Đảo của con khi mở Thành phố 3D.</p>
- <details><summary>Cùng mẹ học cách ghi nhớ</summary><ol>${guides.map(t=>'<li>'+t+'</li>').join('')}</ol><a href="art.html">Thử với tên mình và vẽ một câu chuyện →</a></details>
+ <a href="hands.html">✍ Vẽ hai tay và dò trí nhớ · 00–99</a><details><summary>Cùng mẹ học cách ghi nhớ</summary><ol>${guides.map(t=>'<li>'+t+'</li>').join('')}</ol><a href="art.html">Thử với tên mình và vẽ một câu chuyện →</a></details>
  </section>`;
  on('begin',start);on('enter',()=>{if(unlocked())location.href=destination();else home()});
 }
@@ -88,6 +88,6 @@ function start(){
  }
  learn();
 }
-if(units.length)home();restore();
+await restore();if(units.length)home();
 window.addEventListener('pageshow',e=>{if(e.persisted&&units.length)home()});
 window.addEventListener('storage',e=>{if(units.length&&e.key==='bong-school-day-v1')home()});

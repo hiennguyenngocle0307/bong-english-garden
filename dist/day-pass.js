@@ -51,7 +51,7 @@ export function guard(){
 }
 export function progressLink(){
  const d=day();
- return `<div class="cp-links"><a href="so-vui/daily.html">★ ${d.round===10?'Đã mở thế giới hôm nay':!d.unit?'Học trước, chơi sau · Vào Unit':!ready(d)?'Làm bài để mở trò chơi':'Siêu trí nhớ · '+d.round+'/10 dãy'} →</a><a href="so-vui/art.html">🎨 Xưởng vẽ & chữ</a></div>`;
+ return `<div class="cp-links"><a href="so-vui/daily.html">★ ${d.round===10?'Đã mở thế giới hôm nay':!d.unit?'Học trước, chơi sau · Vào Unit':!ready(d)?'Làm bài để mở trò chơi':'Siêu trí nhớ · '+d.round+'/10 dãy'} →</a><a href="so-vui/hands.html">✍ Vẽ hai tay 00–99</a><a href="so-vui/art.html">🎨 Xưởng vẽ & chữ</a></div>`;
 }
 export function studyNote(u){
  const flags=day().words[u.id]||0;

@@ -11,15 +11,19 @@ cp -R "$src/res" "$work/res"
 cp dist/icons/app-512.png "$work/res/drawable/flower.png"
 "$TOOLS/aapt2" compile --dir "$work/res" -o "$work/res.zip"
 "$TOOLS/aapt2" link -I "$ANDROID_JAR" --manifest "$src/AndroidManifest.xml" -o "$work/app.apk" "$work/res.zip"
-java -jar "$ECJ" -8 -proc:none -bootclasspath "$ANDROID_JAR:$TOOLS/core-lambda-stubs.jar" -d "$work/classes" "$src/Garden.java"
+java -jar "$ECJ" -8 -proc:none -bootclasspath "$ANDROID_JAR:$TOOLS/core-lambda-stubs.jar" -d "$work/classes" "$src/Garden.java" "$src/Lessons.java"
 "$TOOLS/d8" --lib "$ANDROID_JAR" --min-api 26 --output "$work" "$work"/classes/vn/bong/garden/*.class
 python3 - "$work" <<'PY'
-import zipfile,sys
+import zipfile,sys,os,hashlib
 from pathlib import Path
 work=Path(sys.argv[1])
 with zipfile.ZipFile(work/'app.apk','a') as z:
  z.write(work/'classes.dex','classes.dex')
  z.write('mobile/android/native.js','assets/web/native.js')
+ if os.getenv('FAMILY_CARDS'):
+  cards=Path(os.environ['FAMILY_CARDS']).read_bytes()
+  assert hashlib.sha256(cards).hexdigest()=='47dc9b179c4904ff28ccd62939e6d05473a8b98588e5e622576f8b7d53587838'
+  z.writestr('assets/web/so-vui/cards.zip',cards)
  for p in sorted(Path('dist').rglob('*')):
   if not p.is_file():continue
   path='assets/web/'+p.relative_to('dist').as_posix()

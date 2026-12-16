@@ -1,0 +1,62 @@
+from playwright.sync_api import sync_playwright
+import os
+P=sync_playwright().start()
+browser=P.chromium.launch(executable_path=os.getenv('CHROMIUM'),headless=True)
+ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True)
+t=ctx.new_page()
+t.on('pageerror',lambda err: print('ERR',err))
+t.set_default_timeout(12000)
+url=os.getenv('SITE','http://127.0.0.1:8950/')
+t.goto(url+'so-vui/hands.html?n=13')
+def hit(q):t.locator(q).first.click()
+t.wait_for_selector('#test')
+if os.getenv('FAMILY_CARDS'):
+ t.locator('#source').set_input_files(os.environ['FAMILY_CARDS'])
+ t.wait_for_selector('.thumb img')
+ assert t.evaluate("""async()=>{const a=await import('./art.js');const pics=Array.from({length:100},(_,i)=>{let s=document.createElement('div');s.innerHTML=a.drawing(i);return s.firstChild.firstChild});await Promise.all(pics.map(i=>i.decode()));return pics.filter(i=>i.naturalWidth===378).length}""")==100
+def stroke(q):
+ c=t.locator(q);c.scroll_into_view_if_needed();rect=c.bounding_box()
+ t.mouse.move(rect['x']+rect['width']*.4,rect['y']+25);t.mouse.down()
+ t.mouse.move(rect['x']+rect['width']*.6,rect['y']+rect['height']*.8,steps=10);t.mouse.up()
+stroke('canvas')
+assert t.locator('#test').is_disabled()
+hit('#swap');assert t.locator('.thumb').is_hidden()
+stroke('canvas')
+t.reload();t.wait_for_selector('#test:enabled')
+hit('[data-mode="both"]')
+hit('#test')
+for v in '20✓':hit('[data-digit="'+v+'"]')
+hit('#more')
+hit('[data-choice="13"]')
+hit('#more')
+for v in '13✓':hit('[data-digit="'+v+'"]')
+hit('#more')
+assert '1/2' in t.locator('.num').inner_text()
+hit('#replay')
+for v in '13✓':hit('[data-digit="'+v+'"]')
+hit('#more')
+hit('[data-choice="13"]')
+hit('#more')
+assert '2/2' in t.locator('.num').inner_text()
+hit('#continue')
+hit('#album')
+assert t.locator('[data-number]').count()==100
+hit('[data-number="0"]')
+t.wait_for_selector('[data-mode=both]')
+hit('[data-mode=both]')
+t.set_viewport_size({'width':850,'height':500})
+t.locator('#boards').scroll_into_view_if_needed()
+cdp=ctx.new_cdp_session(t)
+pts=[]
+for j,c in enumerate(t.locator('canvas').all()):
+ r=c.bounding_box()
+ pts.append(dict(x=r['x']+50,y=r['y']+40,id=j))
+for cmd in ['touchStart','touchMove','touchEnd']:
+ if cmd=='touchMove':
+  for z in pts:z['x']+=90
+ cdp.send('Input.dispatchTouchEvent',{'type':cmd,'touchPoints':pts if cmd!='touchEnd' else []})
+t.wait_for_selector('#test:enabled')
+hit('#review');hit('#start')
+print(t.locator('.row').inner_text())
+print('Passed two-hand drawing, reload, recall, retry, review and multi-touch.')
+browser.close()

@@ -5,7 +5,7 @@ const galleryKey='bong-paintings-v1';
 let gallery=[];
 try{gallery=JSON.parse(localStorage.getItem(galleryKey))||[]}catch{}
 $('#book').innerHTML=`<section class="sheet art">
- <h1>Từ chữ đến tranh</h1><p>Nhập chữ hoặc số. Mỗi chữ có một hình gợi nhớ, mỗi cặp số dùng một thẻ của Sổ số. Con thử kể một chuyện nối các hình rồi che chữ và đọc lại nhé.</p>
+ <a href="hands.html">✍ Vẽ hai tay và dò trí nhớ · 00–99 →</a><h1>Từ chữ đến tranh</h1><p>Nhập chữ hoặc số. Mỗi chữ có một hình gợi nhớ, mỗi cặp số dùng một thẻ của Sổ số. Con thử kể một chuyện nối các hình rồi che chữ và đọc lại nhé.</p>
  <input id="phrase" maxlength="36" value="Bông 13" aria-label="Chữ hoặc dãy số">
  <div id="symbols" class="tray"></div>
  <div class="actions"><button id="mask">Che chữ</button><button id="export">Tải dữ liệu JSON</button></div>
