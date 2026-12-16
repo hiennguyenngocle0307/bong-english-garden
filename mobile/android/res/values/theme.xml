@@ -1,0 +1,8 @@
+<resources>
+ <style name="Garden" parent="android:style/Theme.Material.Light.NoActionBar">
+   <item name="android:colorAccent">#7552B3</item>
+   <item name="android:windowBackground">#FCF8FF</item>
+   <item name="android:statusBarColor">#7962AD</item>
+   <item name="android:navigationBarColor">#442D71</item>
+ </style>
+</resources>
