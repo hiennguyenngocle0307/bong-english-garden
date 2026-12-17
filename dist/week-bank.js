@@ -1,0 +1,127 @@
+// Original practice keyed to Grade 2 printables. No accounts, session links or PDF content.
+const unit=(name,story,listenFor,choice,spell,sentence)=>({name,story,listenFor,choice,spell,sentence});
+const english=[
+ unit('Chào lớp mới','Hello! My name is Mai. This is my classroom. I have a blue pencil case and two red crayons.',
+ ['What is blue?','A pencil case','A crayon','A ruler','Tìm màu blue ở câu cuối.','Đồ vật nằm ngay sau blue. Red mới là màu của hai cây sáp.'],
+ ['What is your name?','My name is Mai.','I am seven.','It is red.','Name là tên.','Muốn giới thiệu tên, con bắt đầu bằng My name is…'],
+ ['Cái thước · r _ l e r','ruler','Ở giữa r và l có âm /uː/.','Con viết đủ 5 chữ, đặt u sau r.'],
+ ['my / This / classroom / is','This is my classroom.','Con đang chỉ một phòng học.','Bắt đầu bằng This is, rồi nói phòng học của con.']),
+ unit('Xin phép trong lớp','I am thirsty. I put down my pencil and ask my teacher for water. My friend is hungry.',
+ ['How does my friend feel?','Hungry','Thirsty','Sad','Nghe câu có my friend.','Người kể khát nước. Người bạn thì muốn ăn.'],
+ ['Con muốn xin nước. Con nói gì?','May I have some water, please?','May I have some glue, please?','I have a ruler.','Xin phép bằng May I…?','Water là nước, glue là keo dán.'],
+ ['Cây bút chì · p e n _ i l','pencil','Bắt đầu bằng pen.','Chỗ trống là c, con viết cả từ nhé.'],
+ ['please / May / drink / I / water','May I drink water, please?','Đặt May trước I để xin phép.','Sau I là hành động drink water, kết thúc bằng please.']),
+ unit('Sân chơi đang vui','Sam is riding a bike. Anna is singing. Two boys are running to the swings.',
+ ['Who is singing?','Anna','Sam','Two boys','Singing nghĩa là đang hát.','Nghe tên đứng ngay trước is singing.'],
+ ['The boys ___ running.','are','is','am','Có mấy bạn trai?','The boys thay được bằng they. Ghép they với are.'],
+ ['Chiếc nhẫn · r _ n g','ring','Tìm vần giống sing.','Giữ đuôi ing và đổi s thành r.'],
+ ['riding / he / Is / a bike','Is he riding a bike?','Câu hỏi về một bạn nam.','Đưa Is ra đầu, rồi he và cụm riding a bike.']),
+ unit('Đố con đang làm gì','Two girls are skipping. Dad is reading. I am kicking a ball. Look at the birds! They are flying.',
+ ['What is Dad doing?','Reading','Skipping','Flying','Tìm từ Dad.','Nghe hành động ngay sau Dad is.'],
+ ['Look at the birds! What ___ they doing?','are','is','am','They chỉ nhiều con chim.','Trong câu hỏi, đưa are ra trước they.'],
+ ['Viết dạng đang làm của swim · s w i _ _ i n g','swimming','Swim có nguyên âm ngắn trước m.','Gấp đôi m rồi thêm ing.'],
+ ['a ball / I / kicking / am','I am kicking a ball.','Người kể tự nói về mình.','I đi với am, rồi đến động từ có ing và quả bóng.']),
+ unit('Một ngày của con','It is Tuesday. It is half past three. I am tired after school, but my brother is happy.',
+ ['What time is it?','3:30','3:00','2:30','Nghe half past.','Half past nghĩa là đã qua nửa giờ. Three chỉ số giờ.'],
+ ['Which day comes before Tuesday?','Monday','Wednesday','Friday','Before nghĩa là ngay trước.','Đọc lần lượt Monday, Tuesday, Wednesday. Lùi một ngày từ Tuesday.'],
+ ['Mệt · t i _ e d','tired','Con cảm thấy thế nào sau khi chạy lâu?','Chèn r sau ti, rồi viết ed.'],
+ ['is / half past / It / three','It is half past three.','Nói giờ bằng It is…','Đặt half past ngay trước số giờ.']),
+ unit('Chuyến đi ngày thứ Bảy','On Saturday I go to the zoo. I see a duck by a rock. At four o’clock I go home.',
+ ['Where do I go on Saturday?','The zoo','The beach','School','Nghe câu đầu tiên.','Go to the… đi cùng nơi có nhiều con vật.'],
+ ['Which word ends in the same sound as duck?','Clock','Cow','Train','Đọc chậm phần cuối của duck.','Duck kết thúc bằng âm /k/. Tìm từ có hai chữ ck ở cuối.'],
+ ['Chiếc tất · s o _ _','sock','Từ này có vần giống rock.','Giữ ock và thay chữ đầu thành s.'],
+ ['the zoo / We / at / are','We are at the zoo.','We nghĩa là chúng mình.','Đặt are sau We. At the zoo cho biết địa điểm.']),
+ unit('Đoàn tàu nhỏ','We are at the train station. Mum is buying two tickets. I am holding a bag by the door.',
+ ['What is Mum buying?','Two tickets','Two bags','Two books','Tìm hành động buying.','Để lên tàu cả hai mẹ con đều cần vé.'],
+ ['What are you doing? Con đang viết.','I am writing.','She is writing.','I am riding.','Bạn hỏi you, con trả lời I.','Write là viết. Bỏ e rồi thêm ing.'],
+ ['Tàu hỏa · t r _ i n','train','Tàu dừng ở train station.','Tìm chữ còn thiếu trong cụm ai.'],
+ ['holding / I / a bag / am','I am holding a bag.','Nói việc chính con đang làm.','Sau I am là holding và vật con cầm.']),
+ unit('Thám tử âm đầu','A green truck stops at the park. A girl is reading on the grass. Her friends are playing.',
+ ['What colour is the truck?','Green','Brown','Red','Nghe phần đầu câu thứ nhất.','Từ màu sắc đứng ngay trước truck.'],
+ ['Chọn câu hỏi đúng cho “She is reading.”','Is she reading?','Are she reading?','Is reading she?','Con giữ nguyên she và reading.','Đảo is lên trước she để hỏi có phải bạn đang đọc không.'],
+ ['Cỏ · _ _ a s s','grass','Âm đầu giống green.','Ghép gr với ass.'],
+ ['are / What / doing / they','What are they doing?','Con hỏi cả nhóm đang làm gì.','Mở đầu What are, tiếp đến they và động từ đang làm.']),
+ unit('Cửa hàng bí mật','There is a bookshop next to the toy shop. Two bikes are in front of the bookshop. My bag is under a chair.',
+ ['Where is the bag?','Under a chair','In a box','On a bike','Tìm câu có my bag.','Under là ở bên dưới. Nghe tên đồ vật ngay sau under.'],
+ ['There ___ two bikes.','are','is','am','Two bikes là số nhiều.','Với hai đồ vật trở lên, con dùng There are.'],
+ ['Hiệu sách · b o o k _ _ _ _','bookshop','Ghép sách và cửa hàng.','Thêm shop sau book, viết thành một từ.'],
+ ['next to / The bookshop / the toy shop / is','The bookshop is next to the toy shop.','Bắt đầu bằng The bookshop.','Đặt is rồi next to giữa tên hai cửa hàng.']),
+ unit('Bánh cho cả nhà','There is a cake shop between a bank and a toy shop. There are six cakes in the window. We buy one cake.',
+ ['How many cakes are in the window at first?','Six','One','Three','Con tìm số bánh trước khi mua.','Nghe There are. Đừng nhầm với số bánh gia đình mua.'],
+ ['Where can I buy a cake?','At the cake shop.','At the shoe shop.','At the bank.','Tìm cửa hàng bán thứ con cần.','Cake là bánh. Tên món đồ đứng trước shop.'],
+ ['Ở giữa hai nơi · b e t _ e e n','between','Tìm từ đứng trước a bank trong bài đọc.','Con thêm w sau bet và giữ đuôi een.'],
+ ['in the window / six cakes / There / are','There are six cakes in the window.','Con giới thiệu sáu chiếc bánh.','Dùng There are rồi số lượng, sau cùng là vị trí.']),
+ unit('Bản đồ phố hoa','Walk from left to right. First, there is a bank. Next, there is a flower shop. Last, there is a cafe. A blue flag is on the cafe.',
+ ['Which shop is between the bank and the cafe?','The flower shop','The toy shop','The bookshop','Dùng ba ngón tay làm ba tòa nhà.','Đặt ngân hàng bên trái, quán cà phê bên phải. Nghe địa điểm ở giữa.'],
+ ['Which word starts like flower?','Flag','Clown','Grass','Đọc chậm hai âm đầu của flower.','Chọn từ bắt đầu bằng fl, không phải cl hay gr.'],
+ ['Lá cờ · f l _ g','flag','Cờ ở trên quán cà phê.','Ghép fl với ag.'],
+ ['the cafe / A blue flag / on / is','A blue flag is on the cafe.','Bắt đầu với lá cờ màu xanh.','Dùng is rồi vị trí on the cafe.']),
+ unit('Tìm đồ theo âm','A duck is on a rock. A frog is in the grass. Two birds are singing in a tree.',
+ ['What is on the rock?','A duck','A frog','Two birds','Rock nghĩa là tảng đá.','Tìm con vật có tên kết thúc bằng ck.'],
+ ['Two birds are singing. ___ are in a tree.','They','He','It','Con cần một từ thay cho hai chú chim.','He và It chỉ một. Chọn đại từ chỉ nhiều đối tượng.'],
+ ['Màu xanh dương · _ _ u e','blue','Màu này mở đầu cùng âm với black.','Thêm bl trước ue.'],
+ ['a frog / in the grass / is / There','There is a frog in the grass.','Chỉ có một con ếch.','There is đứng trước a frog, cuối cùng là nơi ếch ở.']),
+ unit('Hướng dẫn viên nhí','I am in the park. There is a kite in a tree. There are two bags under a bench. My sister is behind the bench.',
+ ['Where is my sister?','Behind the bench','Under the bench','In the tree','Phân biệt người và hai chiếc túi.','Nghe câu cuối. Behind nghĩa là ở phía sau.'],
+ ['Con kể về một chiếc diều. Chọn câu đúng.','There is a kite.','There are a kite.','There is two kites.','Tìm cụm a kite chỉ một chiếc.','Một thứ đi với is. Nói lại cả câu cho Mẹ nghe.'],
+ ['Ghế dài · b e n _ h','bench','Đọc tên đồ vật ở trên hai chiếc túi.','Ghép ben và ch.'],
+ ['two bags / under the bench / There are','There are two bags under the bench.','Con nói có hai chiếc túi.','Đặt There are trước tên đồ, rồi nói chỗ đặt túi.']),
+ unit('Quái vật biết đếm','My monster has got thirteen teeth, three eyes and two arms. It has got thirty red spots.',
+ ['How many teeth has it got?','13','30','3','Teeth là răng. Nghe thật kỹ phần cuối của số.','Thirteen kết thúc bằng teen. Thirty là số đốm đỏ.'],
+ ['My monster ___ got three eyes.','has','have','am','My monster thay bằng it được.','He, she, it dùng has got. I và we dùng have got.'],
+ ['Ba · _ _ r e e','three','Bắt đầu bằng âm giống đầu từ thirteen.','Ghép th với ree.'],
+ ['two arms / got / It / has','It has got two arms.','Bắt đầu bằng It.','Giữ liền cụm has got trước số lượng và bộ phận.']),
+ unit('Chân dung của tớ','This is my robot. It has got two short legs and two long arms. It has got big feet. Its name is Pip.',
+ ['Which body parts are long?','The arms','The legs','The feet','Long là dài. Lắng nghe từ ngay sau long.','Legs là chân ngắn, feet là bàn chân to. Hãy tìm bộ phận còn lại.'],
+ ['Con chọn câu viết đúng chữ hoa và dấu câu.','Pip has got big feet.','pip has got big feet.','Pip has got big feet','Tên riêng phải viết hoa chữ đầu.','Kiểm tra chữ P và dấu chấm ở cuối câu kể.'],
+ ['Hai bàn chân · f _ _ t','feet','Một bàn chân là foot. Số nhiều thay cặp oo.','Đặt hai chữ e giữa f và t.'],
+ ['Viết lại đúng chữ hoa và dấu chấm · pip has got two short legs','Pip has got two short legs.','Tìm tên riêng ngay đầu câu.','Viết hoa P trong Pip, giữ nguyên các từ khác và thêm dấu chấm.'])
+];
+const folders=[[14388, 14389, 14818, 14819], [14390, 14391, 14820, 14821], [14392, 14393, 14822, 14823], [14394, 14395, 14824, 14825], [14396, 14397, 14826, 14827], [14398, 14399, 14828, 14829], [14400, 14401, 14830, 14831], [14402, 14403, 14832, 14833], [14404, 14405, 14834, 14835], [14406, 14407, 14836, 14837], [14408, 14409, 14838, 14839], [14410, 14411, 14840, 14841], [14412, 14413, 14842, 14843], [14414, 14415, 14844, 14845], [14416, 14417, 14846]];
+const across=[
+ [['Which number is the smallest?','14','41','40','So sánh hàng chục trước.','Một chục ít hơn bốn chục, dù hàng đơn vị lớn hơn.'],
+ ['What does a puppy need to stay alive?','Water','A toy car','A ribbon','Chó con cũng khát như con.','Tìm thứ chó con có thể uống.']],
+ [['How many months are in a year?','12','7','10','Đừng nhầm với số ngày một tuần.','Đếm từ January đến December, chia thành hai nhóm sáu tháng.'],
+ ['Which snack is a fruit?','An apple','A biscuit','A sweet','Fruit là trái cây.','Tìm món mọc trên cây và có hạt bên trong.']],
+ [['Which number is greater than 56?','65','55','46','Greater than là lớn hơn.','So sánh hàng chục. 6 chục lớn hơn 5 chục.'],
+ ['Which activity is exercise?','Skipping rope','Watching TV','Reading','Exercise giúp cơ thể vận động.','Tìm việc phải nhảy lên và tiếp đất nhiều lần.']],
+ [['Number bond · 13 + ___ = 20','7','Từ 13 đếm tiếp đến 20.','Tách 13 thành 10 và 3. Số nào đi với 3 để tạo thêm một chục?'],
+ ['What comes after the baby stage?','Child','Adult','Egg','Nghĩ về lúc con mới sinh và bây giờ.','Trước khi thành người lớn, em bé sẽ thành trẻ em.']],
+ [['A bus has 50 seats. 30 are full. How many are empty?','20','Empty là trống. Bớt ghế có người ngồi.','Có 5 chục ghế, bớt 3 chục. Đổi số chục còn lại thành số ghế.'],
+ ['The girl is singing. ___ is singing.','She','He','They','The girl chỉ một bạn gái.','Thay một bạn gái bằng she rồi đọc to cả câu.']],
+ [['Add 23 and 15. Điền số.','38','Tách hai số thành chục và đơn vị.','20 + 10 = 30. Cộng thêm 3 + 5 đơn vị.'],
+ ['I hear a bell ringing. What is the source of the sound?','The bell','My ear','My hand','Source là nguồn phát ra âm thanh.','Tai nhận âm thanh. Vật gì đang rung và phát ra tiếng?']],
+ [['Which unit is best for measuring a pencil?','Centimetres','Metres','Minutes','Con dùng thước học sinh để đo.','Tìm đơn vị nhỏ trên thước, viết tắt là cm.'],
+ ['Which body part helps us hear a drum?','Our ears','Our eyes','Our knees','Âm thanh truyền từ trống qua không khí.','Con dùng bộ phận nào để nghe?']],
+ [['Three runners finish before me. What is my place?','Fourth','Third','Second','Xếp 3 bạn đứng trước con.','Đếm first, second, third. Đến lượt con là vị trí tiếp theo.'],
+ ['I walk away from a ringing bell. How does it sound?','Quieter','Louder','Brighter','Walk away là đi xa dần.','Khi nguồn âm giữ nguyên, càng xa thì tiếng càng nhỏ.']],
+ [['Each ★ means two votes. How many votes are ★ ★ ★ ★?','8','Mỗi ngôi sao được tính hai phiếu.','Chạm mỗi ngôi sao một lần, đếm thêm hai từ 0.'],
+ ['A caterpillar eats a leaf. A bird eats the caterpillar. What does the bird eat?','A caterpillar','A leaf','A tree','Xem ai ăn ai trong câu thứ hai.','Tìm tên con vật đứng sau A bird eats.']],
+ [['Which shape has three straight sides?','Triangle','Square','Circle','Con vẽ ba đoạn thẳng nối kín.','Hình tạo thành có ba góc. Tên tiếng Anh bắt đầu bằng tri.'],
+ ['Which habitat is very cold and icy?','A polar habitat','A hot desert','A jungle','Cold là lạnh, icy là có băng.','Polar chỉ vùng cực. Ở đó có nhiều băng tuyết.']],
+ [['How many lines of symmetry does a square have?','4','Thử gấp hình vuông sao cho hai nửa trùng khít.','Có một đường ngang, một đường dọc và hai đường chéo. Cộng các đường lại.'],
+ ['Where would a whale live?','In the ocean','On the savannah','In a tree','Cá voi cần vùng nước rộng.','Ocean là đại dương, savannah là đồng cỏ.']],
+ [['What month comes after May?','June','April','March','After nghĩa là sau.','Đọc April, May, June. Chọn ngay sau May.'],
+ ['Which word begins with a vowel?','Apple','Pen','Duck','Vowel là nguyên âm.','Kiểm tra chữ đầu có thuộc nhóm a, e, i, o, u không.']],
+ [['What is half of 18?','9','Half là một nửa. Chia đều 18 hạt thành hai phần.','Tách 18 thành 10 và 8. Lấy một nửa mỗi nhóm rồi cộng 5 với 4.'],
+ ['Which animal is suited to a hot desert?','Camel','Polar bear','Whale','Sa mạc nóng và khô.','Con vật này có bướu và bàn chân rộng để đi trên cát.']],
+ [['Face north. Turn right. Which way are you facing?','East','West','South','Vẽ mũi tên hướng lên như phía bắc trên bản đồ.','Quay sang phải một góc vuông. Trên bản đồ, phía phải là đông.'],
+ ['Which material lets you see through a window?','Clear glass','Brick','Wood','Con cần vật liệu trong suốt.','Gạch và gỗ chắn tầm nhìn. Con nhìn qua kính trong.']],
+ [['It is quarter to six. What time is it?','5:45','6:15','6:45','Quarter to nghĩa là còn 15 phút nữa mới tới giờ được nói.','Từ 6 giờ lùi 15 phút. Kim phút chỉ số 9 và kim giờ vẫn chưa đến 6.'],
+ ['Which stretches easily?','A rubber band','A glass bottle','A brick','Stretch là kéo giãn.','Nghĩ đến sợi dây chun. Khi buông tay, nó co lại.']]
+];
+function exercise(row){
+ const [prompt,key,...rest]=row;
+ const [hint,step]=rest.splice(-2);
+ return {prompt,key,hint,step,...(rest.length?{opts:[key,...rest]}:{})};
+}
+export const weeks=english.map(({name,story,listenFor,choice,spell,sentence},i)=>{
+ const week=i+1;
+ const qs=[listenFor,choice,spell,sentence,...across[i]].map(exercise);
+ qs[0].audio=story;
+ qs[1].strict=qs[3].strict=week===15;
+ qs[3].prompt=(qs[3].strict?'':'Xếp câu · ')+qs[3].prompt;
+ qs[4].prompt='Maths · '+qs[4].prompt;
+ qs[5].prompt=([5,12,15].includes(week)?'Ôn thêm · ':'Science · ')+qs[5].prompt;
+ return {id:'w'+week,s:'e',week,name,title:'Tuần '+week+' · '+name,story,questions:qs,folders:folders[i]};
+});

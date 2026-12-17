@@ -1,0 +1,69 @@
+.bc,.bc-pop{font:800 17px/1.4 Nunito,system-ui,sans-serif;color:#392f56;text-align:center}
+.bc{max-width:min(960px,114svh);margin:auto}
+.bc header,.bc-strip,.bc-controls,.bc-rail,.bc-tabs,.bc nav,.bc-dots,.bc-story{display:flex;align-items:center;justify-content:center;gap:8px}
+.bc header,.bc-controls{justify-content:space-between}
+.bc h2,.bc-pop h2{margin:0;color:#342858;font-weight:1000;font-size:clamp(21px,4vw,32px);line-height:1.18}
+.bc :is(a,button),.bc-pop button,.bc-pop a{font:inherit;text-decoration:none;cursor:pointer;color:inherit;display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 14px;border-radius:19px;border:2px solid #443558;background:#fffefa;box-shadow:0 3px #443558}
+.bc button[hidden]{display:none}
+.bc nav{flex-wrap:wrap;margin:14px auto 42px}
+.bc header strong{font-size:clamp(17px,4vw,24px);font-weight:1000}
+.bc small,.bc-pop small,.bc-story small{font-size:13px;display:block;color:#7b437a;font-weight:1000;letter-spacing:.06em}
+.bc .bm-main,.bc a.bm-main,.bc #bc-dress,.bc nav a:first-child,.bc [aria-pressed=true]{background-color:#ffdb63;box-shadow:0 3px #443558,inset 0 -4px #ffb63d}
+.bc-strip{margin:15px auto;gap:6%}
+.bc-strip button,.bc-controls button{min-width:46px;line-height:1;font-size:28px;padding:3px}
+.bc-strip div{min-width:52%}
+.bc-town,.bc .bc-dots button,.bm-home .bb-link,.bb-link[href="#bay"]{background-image:url(assets/bong-bay/arc.png);background-size:200% 200%;background-position:0 0}
+.bc-town{position:relative;aspect-ratio:1.5;width:100%;border-radius:28px;border:4px solid #fff;box-shadow:0 6px #7ec0d2,0 16px 29px #3c709d33;touch-action:pan-y;animation:bc-slide .36s ease-out;isolation:isolate;overflow:hidden}
+.bc-town button[data-door]{position:absolute;background:transparent;transform:translateX(-50%);box-shadow:none;width:30%;border:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:53%;padding:0;color:#322850;font-size:clamp(12px,2.9vw,19px);animation:bc-hop .44s backwards var(--delay)}
+.bc-town [data-door="1"],.bc-town [data-door="4"],.bc-town [data-door="7"],.bc-town [data-door="10"]{height:56%}
+.bc-town button[data-door] i,.bc-town button[data-door] span,.bc-town .bc-secret{background:#fffef3;border:2px solid #402d59;box-shadow:0 3px #41274d77;border-radius:22px;white-space:nowrap;font-weight:1000}
+.bc-town button[data-door] i{font-style:normal;display:grid;place-items:center;width:clamp(27px,5vw,41px);aspect-ratio:1;background:#ffdd55;transform:translateY(-26%);animation:bc-bob 1.7s ease-in-out infinite alternate var(--delay)}
+.bc-town button[data-door] span{padding:4px 9px}
+.bc-town button[data-door]:is(:hover,:focus-visible) span{background:#ffe481;transform:scale(1.07)}
+.bc-town .bc-secret{position:absolute;top:1%;transform:translateX(-50%);width:44px;min-height:44px;border:none;font-size:30px;color:#ffea61;text-shadow:0 2px #b75c26,1px -1px white;background:transparent;box-shadow:none}
+.bc-cast{position:absolute;display:flex;height:28%;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none;align-items:end;filter:drop-shadow(0 2px 1px #25357844)}
+.bc-cast svg{height:100%;animation:bc-float 2s alternate infinite}
+.bc-cast svg+svg{height:83%;animation-delay:-1s}
+.bc .bc-dots button{width:19%;max-width:94px;aspect-ratio:1.52;border:3px solid #fff;padding:0;border-radius:14px;box-shadow:0 3px 0 #635384}
+.bc .bc-dots [aria-pressed=true]{outline:3px solid #493b64;border-color:#ffdc59;transform:translateY(-4px)}
+.bc-dots{margin:24px 0 8px;gap:12px}
+.bc p{margin:12px auto;max-width:520px}
+.bc-pop{margin:auto;box-sizing:border-box;border:3px solid;border-radius:26px;padding:16px;width:min(94vw,440px);max-height:91dvh;overflow:auto;overscroll-behavior:contain;background:#fffcf5;box-shadow:0 7px #392f56}
+.bc-pop[open]{animation:bc-in .33s ease-out}
+.bc-pop::backdrop{background:#2b214673;backdrop-filter:blur(4px)}
+.bc .bc-pop .bc-x{position:absolute;top:8px;right:9px;width:44px;padding:0;font-size:25px;z-index:1}
+.bc-peek{height:clamp(105px,22svh,215px);background-size:200% 200%;border-radius:18px}
+.bc-story{font:800 16px/1.42 Nunito,system-ui,sans-serif;background:#fff9e8;border-radius:24px;margin:12px auto;padding:10px;text-align:left;max-width:760px}
+.bc-story svg{width:74px;flex-shrink:0}
+.bc-story a{margin:6px 5px;padding:4px 12px;background:#fff}
+.bc-prize{width:140px}
+.bc .bc-pop .bm-main{margin:12px auto 5px}
+.bc-look h2{padding-right:36px}
+.bc-tabs{margin:14px auto}
+.bc-tabs button{padding:5px 12px}
+.bc-mirror{border-radius:22px;background:radial-gradient(ellipse,#fff 15%,#ffe5ee 65%,#d1d7ff);height:clamp(138px,29dvh,270px)}
+.bc-mirror svg{height:100%}
+.bc-controls{margin-top:7px;background:#f2eafa;border-radius:19px}
+.bc-controls i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px}
+.bc-house{position:relative;overflow:hidden;touch-action:none;background:linear-gradient(var(--wall),var(--wall)),url(assets/bong-bay/party.png) center/cover;aspect-ratio:1.5;border-radius:22px;border:4px solid white;box-shadow:0 4px #56456c;margin-bottom:18px}
+.bc .bc-hunting{touch-action:pan-y}
+.bc-hunting button[data-toy]{opacity:.38;pointer-events:none}
+.bc .bc-finds button{position:absolute;z-index:5;transform:translate(-50%,-50%);background:#fff4cc;padding:0;width:42px;height:42px;min-height:42px;border-radius:50%;color:#63346f}
+.bc-rail[hidden]{display:none}
+.bc-house button[data-toy]{position:absolute;padding:0;background:transparent;box-shadow:none;border:0;width:17%;height:38%;transform:translate(-50%,-50%)}
+.bc-house .chosen{filter:drop-shadow(0 0 4px #ffec35);z-index:3}
+.bc-house svg,.bc-rail svg,.bc-rail img,.bc-house img{max-width:100%;max-height:100%;pointer-events:none}
+.bc-rail{overflow:auto;justify-content:start;padding:6px 6px 12px;margin-bottom:14px}
+.bc-rail button{height:74px;min-width:58px;padding:6px}
+@keyframes bc-slide{from{transform:translateX(var(--dx)) rotate(1deg);opacity:.45}}
+@keyframes bc-hop{from{transform:translate(-50%,14%) scale(.5);opacity:0}70%{transform:translate(-50%,-3%) scale(1.05)}}
+@keyframes bc-in{from{transform:scale(.65);opacity:.3}75%{transform:scale(1.03)}}
+@keyframes bc-bob{to{transform:translateY(-6%)}}
+@keyframes bc-float{to{transform:translateY(-4%) rotate(-2deg)}}
+@media(max-width:480px){.bc,.bc-pop{font-size:15px}.bc header a,.bc header button{padding:6px 10px}.bc .bc-town{border-radius:19px}.bc-story{font-size:15px}.bc-tabs button{padding:4px 9px}.bc-town button[data-door] span{padding:3px 6px}}
+@media(prefers-reduced-motion:reduce){.bc *,.bc-pop[open]{animation:none!important}}
+/* The party sails along the curved waterfront. */
+.bc-cast{bottom:4%;height:25%;padding:0 2%}
+.bc-cast::after{content:"";position:absolute;bottom:-9%;left:-8%;width:116%;height:19%;border:2px solid #493358;border-radius:8% 8% 50% 50%/12% 12% 95% 95%;background:linear-gradient(#fffde4 27%,#fd9773 28% 58%,#e55b69 59%);box-shadow:0 3px 0 #defdff}
+.bc-cast::before{content:"";position:absolute;bottom:-14%;width:136%;left:-18%;height:12%;background:#64ecffbb;border-radius:50%;box-shadow:0 2px 0 #fffe}
+@media(min-width:900px) and (min-height:615px){.bc-town{max-width:min(960px,94svh);margin-inline:auto}.bc-strip{margin:10px auto 14px}.bc-dots{margin:20px 0 6px}}

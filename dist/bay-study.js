@@ -30,7 +30,7 @@ export function studyIsland(arg,toast){
   place=(stamp+(s.runs||0))%12;
   shell('Mẹ dò cùng Bông',`<section class="is-card">
    <a class="is-discover" href="#island-study/explore">${image()}<b>Dò tiếng Anh qua tranh →</b></a><h2>Mình thử gì hôm nay?</h2>
-   <a class="bm-main" href="term.html">Ôn học kỳ I · 34 đề →</a><br><div class="is-grid"><a href="#island-study/chat">Nói theo tình huống</a><a href="#island-study/read">Đọc hiểu lớp 2</a>
+   <a class="bm-main" href="term.html#weeks">Tiếng Anh EMG · 15 tuần →</a><a class="bm-jump" href="term.html">Ôn học kỳ I · 34 đề →</a><br><div class="is-grid"><a href="#island-study/chat">Nói theo tình huống</a><a href="#island-study/read">Đọc hiểu lớp 2</a>
    ${levels.map((l,i)=>`<a href="#island-study/m${i}">${l}<small>Toán · Việt / Anh</small></a>`).join('')}</div>
    <p>Chạm đáp án. Mẹ sẽ gợi ý nếu con cần.</p>
    ${s.best?`<p>Kỷ lục siêu nhanh · ${s.best.toFixed(1)} giây</p>`:''}

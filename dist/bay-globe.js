@@ -70,7 +70,7 @@ export function globe(root,rooms,progress,album,total){
  if(to<0)to=(from+1)%12;
  const options=rooms.map(([name],i)=>`<option value="${i}">${name}</option>`).join('');
  root.innerHTML=`<section class="orbit">
-  <header><a href="#home">‹ Về nhà</a><strong>Vịnh Bí Mật</strong><b>★ ${total} / 12</b></header>
+  <header><a href="#bay">‹ Về phố</a><strong>Vịnh Bí Mật</strong><b>★ ${total} / 12</b></header>
   <div class="o-stage">
    <div class="o-stars" aria-hidden="true">✦</div>
    <div class="o-planet" tabindex="0" aria-label="Kéo quả địa cầu hoặc dùng phím trái phải để xoay">

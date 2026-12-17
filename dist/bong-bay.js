@@ -1,3 +1,4 @@
+import {coast,party,episode,clues} from './bay-arc.js';
 import {unlocked,today,guard} from './day-pass.js';
 import {vocabulary,speak as listen,scenes} from './bay-english.js';
 import {globe,arrived} from './bay-globe.js';
@@ -24,7 +25,7 @@ function read(){
 }
 export function bayLink(){
  const data=read(),n=rooms.filter((_,i)=>data[i]?.won).length;
- return `<a class="bb-link" href="#bay"><span><small>${unlocked()?'VÉ CỦA BÔNG · '+n+'/12 QUÀ':'SAU BUỔI HỌC'}</small><b>Vịnh Bí Mật</b> Xoay quả cầu cùng Sữa →</span></a>`;
+ return `<a class="bb-link" href="#bay"><span><small>${unlocked()?'VÉ CỦA BÔNG · '+n+'/12 QUÀ':'SAU BUỔI HỌC'}</small><b>Vịnh Bí Mật</b> 4 khu phố · 12 tập cùng Sữa →</span></a>`;
 }
 function zoom(i,index){
  const [x,y]=rooms[i][4][index];
@@ -82,9 +83,11 @@ export function openBay(arg,toast,study=false){
  window.scrollTo(0,0);
  const collected=rooms.some((_,idx)=>data[idx]?.found);
  if(arg==='album'&&collected)return album(root,data,save);
- if(i<0&&arg!=='map')return globe(root,rooms,data,collected,total());
+ if(arg==='house')return party(root,rooms,data);
+ if(i<0&&arg!=='map'&&arg!=='globe')return coast(root,rooms,data,collected,total());
+ if(i<0&&arg==='globe')return globe(root,rooms,data,collected,total());
  if(i<0){
-  root.innerHTML=`<div class="bb-shell"><header><a href="#bay">‹ Quả cầu</a><h2>Vịnh Bí Mật</h2>${badge()}</header>
+  root.innerHTML=`<div class="bb-shell"><header><a href="#bay">‹ Về phố</a><h2>Vịnh Bí Mật</h2>${badge()}</header>
    <div class="bb-sea"><div class="bb-map">
    <img src="assets/bong-bay/harbour.png" alt="Vịnh của Bông" draggable="false">
    ${rooms.slice(0,8).map(([name,x,y],k)=>`<a href="#bay/${k}" style="left:${x}%;top:${y}%">${data[k]?.won?'★ ':''}${name}</a>`).join('')}
@@ -98,21 +101,31 @@ export function openBay(arg,toast,study=false){
   });
   return;
  }
- if(!study)arrived(i);
+ if(!study){
+  arrived(i);
+  try{localStorage.setItem('bong-bay-district',String(Math.floor(i/3)))}catch{}
+ }
  const [name,,,gift,words]=rooms[i],partial=data[i]??={found:0};
+ // A child who earned a gift before the episode update can still collect it.
+ if(!study&&partial.episode===undefined){
+  partial.episode=words.filter((_,j)=>partial.found&(1<<j)).length>=3?'earned':'clues';
+  save();
+ }
  const [en,vi]=prizes[gift];
  const bg=background(i);
  let active=-1,hint=false,moving=false,big=false;
  const count=()=>words.filter((_,j)=>partial.found&(1<<j)).length;
  function render(){
-  const k=words.findIndex((_,j)=>!(partial.found&(1<<j)));
+  const missing=partial.episode==='earned'?[]:clues[i].filter(j=>!(partial.found&(1<<j)));
+  const k=!study&&!partial.won&&missing.length?missing[0]:words.findIndex((_,j)=>!(partial.found&(1<<j)));
   const old=root.querySelector('.bb-pan');
   const center=old?(old.scrollLeft+old.clientWidth/2)/old.scrollWidth:.5;
-  const giftTime=!study&&count()>=3&&!partial.won;
+  const giftTime=!study&&missing.length===0&&!partial.won;
   const prompt=giftTime?'Kéo '+vi+' đến Sữa hoặc chạm vào quà.':k<0?'Đủ 7 hình rồi! Mình thử nói nhé.':'Tìm '+words[k][3]+' trong tranh nhé!';
-  root.innerHTML=`<div class="bb-shell"><header><a href="${study?'#island-study/explore':'#bay'}">‹ ${study?'Đổi tranh':'Quả cầu'}</a><h2>${name}</h2><b>${count()}/7 hình</b></header>
-   <div class="bb-task"><img alt="Sữa" src="assets/family-stickers/sua.webp"><div><small>${study?'CHẠM ĐỂ NGHE VÀ GHÉP CÂU':partial.won?'★ ĐÃ TẶNG SỮA':giftTime?'QUÀ CỦA SỮA':'TÌM 3 HÌNH ĐỂ NHẬN QUÀ'}</small><strong role="status">${prompt}</strong></div>
+  root.innerHTML=`<div class="bb-shell"><header><a href="${study?'#island-study/explore':'#bay'}">‹ ${study?'Đổi tranh':'Về phố'}</a><h2>${name}</h2><b>${count()}/7 hình</b></header>
+   <div class="bb-task"><img alt="Sữa" src="assets/family-stickers/sua.webp"><div><small>${study?'CHẠM ĐỂ NGHE VÀ GHÉP CÂU':partial.won?'★ ĐÃ TẶNG SỮA':giftTime?'QUÀ CỦA SỮA':'MANH MỐI · '+(3-missing.length)+'/3'}</small><strong role="status">${prompt}</strong></div>
    ${k<0||giftTime?'':'<button id="bb-hint">Chỉ con</button>'}</div>
+   ${study?'':episode(i,partial.won)}
    <div class="bb-pan"><div class="bb-scene ${big?'bb-big':''}" style="${bg}">
     ${words.map(([x,y,,label],j)=>`<button type="button" class="bb-hit ${hint&&k===j?'bb-glow':''}" style="left:${x}%;top:${y}%" aria-label="${label}" data-find="${j}">${partial.found&(1<<j)?'<span>'+((partial.spoken||0)&(1<<j)?'★':'✓')+'</span>':'<i>'+(j<3?'+':'?')+'</i>'}</button>`).join('')}
    </div></div>
@@ -121,7 +134,8 @@ export function openBay(arg,toast,study=false){
    <a class="bm-main" href="#island-study/${study?'talk':'room'}${i}">${scenes[i][0]} · 3 câu →</a>
    ${!study&&count()?'<a href="#bay/album" class="bb-other">Túi ảnh của Bông →</a>':''}</div>`;
   const pan=root.querySelector('.bb-pan');
-  pan.scrollLeft=center*pan.scrollWidth-pan.clientWidth/2;
+  const target=!old&&k>=0&&!giftTime?words[k][0]/100:center;
+  pan.scrollLeft=target*pan.scrollWidth-pan.clientWidth/2;
   root.querySelector('#bb-errand').onclick=()=>playErrands(root.querySelector('.bb-shell'),i,zoom,partial,save);
   root.querySelectorAll('.bb-foot button:not(#bb-errand)').forEach((b,n)=>{
    if(n===1){b.onclick=()=>{big=!big;render()};return}
