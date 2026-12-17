@@ -37,11 +37,12 @@ export function destination(){
  try{
   const saved=sessionStorage.getItem(RETURN);
   if(saved){
+   sessionStorage.removeItem(RETURN);
    const url=new URL(saved);
    if(url.origin===site.origin&&(url.pathname===site.pathname+'city/'||url.pathname===site.pathname+'city/index.html'||([site.pathname,site.pathname+'index.html'].includes(url.pathname)&&url.hash)))return url.href;
   }
  }catch{}
- return new URL('#play',site).href;
+ return new URL('#bay',site).href;
 }
 export function guard(){
  if(unlocked())return true;

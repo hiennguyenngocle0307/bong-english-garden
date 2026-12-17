@@ -485,5 +485,5 @@ export function createMomLessons({ state, save, toast, escapeHTML: e, familyPhot
   function autoPlay() { const q = L?.unit.practice[L.qi]; if (q && q.say && (q.type === 'pick' || q.type === 'listen' || q.auto)) setTimeout(() => { if(L?.step===3 && L.unit.practice[L.qi]===q && !L.solved) sayEn(q.say, q.audio); }, 350); }
 
   function leave() { family.leave(); L=null; stop(); document.body.classList.remove('mom-active'); }
-  return { family, configure, openReview:id=>review.openRoute(id,MOM_PROGRAMS,findMomUnit), suggestedLevel, companionLink, recommendation, hub, render, action, leave, cardHTML, homeCardHTML: () => cardHTML(true) };
+  return { family, configure, studied:id=>allMomUnits.some(x=>x.unit.origin===id&&rec(x.unit.id).done), openReview:id=>review.openRoute(id,MOM_PROGRAMS,findMomUnit), suggestedLevel, companionLink, recommendation, hub, render, action, leave, cardHTML, homeCardHTML: () => cardHTML(true) };
 }
