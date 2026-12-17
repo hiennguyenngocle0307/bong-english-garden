@@ -58,7 +58,7 @@ uiTrip={completedLessons:35};space.render();q=currentSpaceQuestion(uiTrip);space
 space.leave();
 
 // Squad profile, role and per-companion equipment retain the current coin/level rules.
-assert.equal(teamMembers.length,5);
+assert.equal(teamMembers.length,7);
 assert.ok(worldGoods.filter(g=>g.slot==='team-gear').length>=5);
 const missions=Object.fromEntries(Object.keys(placeDialogues).map(id=>[id,{round:0,count:1}]));
 let crew=sanitizeAdventure({missions,teamProfiles:{luna:{name:'Luna Star',role:'Map captain',skill:'guide'}}});
@@ -74,13 +74,13 @@ const restored=sanitizeAdventure(JSON.parse(JSON.stringify(crew)));assert.deepEq
 const allFriends=teamMembers.map(t=>t.id),fullJourney={friends:allFriends,supplies:journeyDiscoveries.filter(d=>d.kind==='supply').map(d=>d.id),completed:journeyQuests.map(q=>q.id),forestCamp:{completedNights:0},spaceTrip:{completedLessons:0}};
 let adventureState=crew;
 const adventure=createWorldAdventure({escapeHTML:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),state:()=>adventureState,save:next=>{adventureState=next},journey:()=>fullJourney,biome:()=> 'city',talks:()=>({}),music:{hold(){}},toast(){},open(){}});
-adventure.show('team');assert.match($('#world-panel').textContent,/Bông dẫn dắt tiểu đội/);assert.equal(document.querySelectorAll('.world-team-card').length,5);
+adventure.show('team');assert.match($('#world-panel').textContent,/Bông dẫn dắt tiểu đội/);assert.equal(document.querySelectorAll('.world-team-card').length,7);
 $('#world-panel [data-team-name="luna"]').setAttribute('value','Luna Nova');$('#world-panel [data-team-role="luna"]').setAttribute('value','Star guide');$('#world-panel [data-team-skill="luna"] option[value="guide"]').setAttribute('selected','');
 adventure.action('world-team-save',$('#world-panel [data-action="world-team-save"][data-buddy="luna"]'));
 assert.equal(adventureState.teamProfiles.luna.name,'Luna Nova');assert.equal(adventureState.teamProfiles.luna.role,'Star guide');
 adventureState=purchased.state;adventure.show('team');$('#world-panel [data-team-gear="luna"] option[value="team-telescope"]').setAttribute('selected','');
 adventure.action('world-team-equip',$('#world-panel [data-action="world-team-equip"][data-buddy="luna"]'));
 assert.equal(adventureState.teamProfiles.luna.gear,'team-telescope');assert.match($('#world-panel .world-team-card').innerHTML,/🔭/);
-assert.match(adventure.barHTML(),/VŨ TRỤ & CÁC VÌ SAO/);assert.match(adventure.barHTML(),/Tiểu đội · 5\/5/);
+assert.match(adventure.barHTML(),/VŨ TRỤ & CÁC VÌ SAO/);assert.match(adventure.barHTML(),/Tiểu đội · 7\/7/);
 
 console.log('PASS: nine bilingual astronomy destinations, 36 distinct A1/A2 questions, balanced keys, retry-safe progress and nine badges; Bông-led five-friend roster with editable names, roles, team skills, coin-bought personal gear, saved inventory and visible companion equipment. DOM/TTS simulated.');

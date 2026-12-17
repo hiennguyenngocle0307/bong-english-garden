@@ -16,7 +16,7 @@ import {sanitizeStoryState} from './story-state.js?v=three-pigs-stickers-2026120
 import {createStoryRounds,roundsSummary} from './story-rounds.js?v=three-pigs-stickers-20261205-r1';
 import {characterSVG} from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 import {coverSVG} from './story-scenes.js?v=rounds-character-stickers-20261205-r2';
-import {createPrincessWorld} from './princess-world.js?v=skyhop-1';
+import {createPrincessWorld} from './princess-world.js?v=gates17';
 import {createPrincessSalon} from './princess-salon.js';
 import {sanitizeSalonState} from './salon-game-state.js';
 import {sanitizeWorldState} from './world-map.js?v=world-expansion-20261201-r1';
