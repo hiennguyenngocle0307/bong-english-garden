@@ -12,7 +12,7 @@
 .bc-strip{margin:15px auto;gap:6%}
 .bc-strip button,.bc-controls button{min-width:46px;line-height:1;font-size:28px;padding:3px}
 .bc-strip div{min-width:52%}
-.bc-town,.bc .bc-dots button,.bm-home .bb-link,.bb-link[href="#bay"]{background-image:url(assets/bong-bay/arc.png);background-size:200% 200%;background-position:0 0}
+.bc-town,.bc .bc-dots button,.bm-home .bb-link,.bb-link[href="#bay"]{background-image:url(assets/bong-bay/arc.webp);background-size:200% 200%;background-position:0 0}
 .bc-town{position:relative;aspect-ratio:1.5;width:100%;border-radius:28px;border:4px solid #fff;box-shadow:0 6px #7ec0d2,0 16px 29px #3c709d33;touch-action:pan-y;animation:bc-slide .36s ease-out;isolation:isolate;overflow:hidden}
 .bc-town button[data-door]{position:absolute;background:transparent;transform:translateX(-50%);box-shadow:none;width:30%;border:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:53%;padding:0;color:#322850;font-size:clamp(12px,2.9vw,19px);animation:bc-hop .44s backwards var(--delay)}
 .bc-town [data-door="1"],.bc-town [data-door="4"],.bc-town [data-door="7"],.bc-town [data-door="10"]{height:56%}
@@ -45,7 +45,7 @@
 .bc-mirror svg{height:100%}
 .bc-controls{margin-top:7px;background:#f2eafa;border-radius:19px}
 .bc-controls i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px}
-.bc-house{position:relative;overflow:hidden;touch-action:none;background:linear-gradient(var(--wall),var(--wall)),url(assets/bong-bay/party.png) center/cover;aspect-ratio:1.5;border-radius:22px;border:4px solid white;box-shadow:0 4px #56456c;margin-bottom:18px}
+.bc-house{position:relative;overflow:hidden;touch-action:none;background:linear-gradient(var(--wall),var(--wall)),url(assets/bong-bay/party.webp) center/cover;aspect-ratio:1.5;border-radius:22px;border:4px solid white;box-shadow:0 4px #56456c;margin-bottom:18px}
 .bc .bc-hunting{touch-action:pan-y}
 .bc-hunting button[data-toy]{opacity:.38;pointer-events:none}
 .bc .bc-finds button{position:absolute;z-index:5;transform:translate(-50%,-50%);background:#fff4cc;padding:0;width:42px;height:42px;min-height:42px;border-radius:50%;color:#63346f}
