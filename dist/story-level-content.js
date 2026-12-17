@@ -1,6 +1,264 @@
 // Reviewed A1 and B1 adaptations for kids. A2 retains the existing edition.
 export const readerLevelContent = {
  "a1": {
+  "secret-garden": {
+   "pages": [
+    {
+     "en": "A fairy waits by the gate. Bông finds a silver key. It is under a blue flower.",
+     "vi": "Bà tiên đợi bên cổng. Bông tìm thấy một chiếc chìa khóa bạc. Nó nằm dưới một bông hoa xanh.",
+     "key": [
+      "key",
+      "chìa khóa"
+     ]
+    },
+    {
+     "en": "May I come in, please? The fairy smiles and opens the gate. Bông walks along the path.",
+     "vi": "Bông lễ phép hỏi “Con vào được không ạ?” Bà tiên mỉm cười mở cổng. Bông bước theo lối đi.",
+     "key": [
+      "path",
+      "lối đi"
+     ]
+    },
+    {
+     "en": "Look at the rose! Tiny drops of dew shine on it. Pip the bee flies past.",
+     "vi": "Nhìn bông hồng kìa! Những giọt sương bé xíu lấp lánh trên hoa. Ong Pip bay ngang qua.",
+     "key": [
+      "dew",
+      "sương"
+     ]
+    },
+    {
+     "en": "Pip lands on a blue flower. He finds sweet nectar. Bông watches from the path.",
+     "vi": "Pip đậu trên bông hoa xanh. Bạn ấy tìm thấy mật hoa ngọt lịm. Bông đứng trên lối đi quan sát.",
+     "key": [
+      "nectar",
+      "mật hoa"
+     ]
+    },
+    {
+     "en": "Leaves stop the water. Bông and the fairy move them. They ask the gardener for help.",
+     "vi": "Lá rụng chặn dòng nước. Bông và bà tiên nhặt lá đi. Hai bà cháu nhờ bác làm vườn giúp.",
+     "key": [
+      "leaves",
+      "những chiếc lá"
+     ]
+    },
+    {
+     "en": "The water runs again. Flowers open under the moon. Bông rings a little bell.",
+     "vi": "Nước lại chảy rồi. Hoa nở dưới ánh trăng. Bông rung chiếc chuông nhỏ.",
+     "key": [
+      "bell",
+      "cái chuông"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "q": [
+      "Who opens the gate?",
+      "Ai mở cổng?"
+     ],
+     "options": [
+      [
+       "The fairy",
+       "Bà tiên"
+      ],
+      [
+       "Pip",
+       "Ong Pip"
+      ],
+      [
+       "A bear",
+       "Một chú gấu"
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "The fairy smiles and lets Bông in.",
+      "Ở trang 2, bà tiên mỉm cười và mở cổng cho Bông."
+     ]
+    },
+    {
+     "q": [
+      "What does Pip find in the flower?",
+      "Pip tìm thấy gì trong hoa?"
+     ],
+     "options": [
+      [
+       "A key",
+       "Chìa khóa"
+      ],
+      [
+       "Nectar",
+       "Mật hoa"
+      ],
+      [
+       "A bell",
+       "Cái chuông"
+      ]
+     ],
+     "correct": 1,
+     "explanation": [
+      "The key is under a flower. The nectar is inside it.",
+      "Chìa khóa ở dưới bông hoa. Mật hoa ở bên trong hoa."
+     ]
+    },
+    {
+     "q": [
+      "What do the friends move to help the water flow?",
+      "Các bạn dọn thứ gì để nước chảy được?"
+     ],
+     "options": [
+      [
+       "Leaves",
+       "Lá rụng"
+      ],
+      [
+       "Roses",
+       "Hoa hồng"
+      ],
+      [
+       "Bees",
+       "Những chú ong"
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "The leaves stop the water. The friends move them and ask for help.",
+      "Lá rụng chặn nước. Hai bà cháu nhặt lá rồi nhờ bác làm vườn giúp."
+     ]
+    }
+   ]
+  },
+  "goldilocks-garden": {
+   "pages": [
+    {
+     "en": "A golden door opens. Bông meets Goldilocks and a fairy. They find a map.",
+     "vi": "Một cánh cửa vàng mở ra. Bông gặp Goldilocks và bà tiên. Cả nhóm tìm thấy bản đồ.",
+     "key": [
+      "map",
+      "bản đồ"
+     ]
+    },
+    {
+     "en": "They follow a path through the woods. They cross a little bridge. A sign points to a cottage.",
+     "vi": "Các bạn đi theo lối mòn qua rừng. Họ qua một cây cầu nhỏ. Tấm biển chỉ về ngôi nhà nhỏ.",
+     "key": [
+      "bridge",
+      "cây cầu"
+     ]
+    },
+    {
+     "en": "Mother Bear brings three bowls of porridge. One is hot. The middle one is warm.",
+     "vi": "Mẹ Gấu mang đến ba bát cháo. Một bát nóng. Bát ở giữa thì ấm.",
+     "key": [
+      "porridge",
+      "cháo"
+     ]
+    },
+    {
+     "en": "May I try some, please? Baby Bear and Bông share a bowl. Bông says thank you.",
+     "vi": "“Cho mình nếm thử nhé?” Gấu Con và Bông cùng ăn một bát cháo. Bông nói lời cảm ơn.",
+     "key": [
+      "share",
+      "chia sẻ"
+     ]
+    },
+    {
+     "en": "Goldilocks makes a path. Bông plants some seeds. Baby Bear waters them.",
+     "vi": "Goldilocks làm lối đi. Bông gieo vài hạt giống. Gấu Con tưới nước cho hạt.",
+     "key": [
+      "seeds",
+      "hạt giống"
+     ]
+    },
+    {
+     "en": "The flowers open. The friends invite their neighbours. The fairy opens another door.",
+     "vi": "Hoa nở rồi. Các bạn mời hàng xóm đến chơi. Bà tiên mở một cánh cửa khác.",
+     "key": [
+      "neighbours",
+      "hàng xóm"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "q": [
+      "What opens at the start?",
+      "Lúc đầu, cái gì mở ra?"
+     ],
+     "options": [
+      [
+       "A golden door",
+       "Cánh cửa vàng"
+      ],
+      [
+       "A box",
+       "Chiếc hộp"
+      ],
+      [
+       "A book",
+       "Quyển sách"
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "The door opens before the friends find a map.",
+      "Cánh cửa mở trước khi các bạn tìm thấy bản đồ."
+     ]
+    },
+    {
+     "q": [
+      "What is in the bowls?",
+      "Trong các bát có gì?"
+     ],
+     "options": [
+      [
+       "Porridge",
+       "Cháo"
+      ],
+      [
+       "Milk",
+       "Sữa"
+      ],
+      [
+       "Rice",
+       "Cơm"
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "Mother Bear brings three bowls of porridge.",
+      "Mẹ Gấu mang đến ba bát cháo. Con thử đếm số bát trên tranh nhé."
+     ]
+    },
+    {
+     "q": [
+      "Who waters the seeds?",
+      "Ai tưới nước cho hạt giống?"
+     ],
+     "options": [
+      [
+       "Baby Bear",
+       "Gấu Con"
+      ],
+      [
+       "The fairy",
+       "Bà tiên"
+      ],
+      [
+       "Goldilocks",
+       "Goldilocks"
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "Bông plants the seeds. Baby Bear gives them water.",
+      "Bông gieo hạt. Gấu Con nhận việc tưới nước."
+     ]
+    }
+   ]
+  },
   "rose-castle": {
    "pages": [
     {
@@ -262,48 +520,48 @@ export const readerLevelContent = {
   "snow-white": {
    "pages": [
     {
-     "en": "Snow White lives in a bright city palace. The Queen asks her magic mirror, “Who is kindest?” The mirror says, “Snow White!”",
-     "vi": "Bạch Tuyết sống trong cung điện sáng rực giữa thành phố. Hoàng hậu hỏi gương thần: “Ai tốt bụng nhất?” Gương đáp: “Bạch Tuyết!”",
+     "en": "Snow White lives in a city palace. The Queen asks her mirror about kindness. It names Snow White.",
+     "vi": "Bạch Tuyết sống trong cung điện giữa phố. Hoàng hậu hỏi gương về lòng tốt. Gương gọi tên Bạch Tuyết.",
      "key": [
       "mirror",
-      "gương thần"
+      "gương"
      ]
     },
     {
-     "en": "A kind gardener rides the tram with Snow White to the flower market. They see bright shops and friendly neighbors in the busy square.",
-     "vi": "Người làm vườn tốt bụng đi xe điện cùng Bạch Tuyết đến chợ hoa. Họ ngắm cửa hàng rực rỡ và những người hàng xóm thân thiện ở quảng trường nhộn nhịp.",
+     "en": "Snow White rides a tram. The gardener sits beside her. They visit the flower market.",
+     "vi": "Bạch Tuyết đi xe điện. Bác làm vườn ngồi bên cô. Họ đến chợ hoa.",
      "key": [
       "tram",
       "xe điện"
      ]
     },
     {
-     "en": "Snow White finds a cosy home above a city workshop. Seven friendly dwarf friends welcome her. They share warm soup and funny stories.",
-     "vi": "Bạch Tuyết tìm được ngôi nhà ấm cúng trên một xưởng nhỏ trong phố. Bảy người bạn chú lùn vui vẻ đón cô. Họ cùng ăn súp nóng và kể chuyện vui.",
+     "en": "Seven friends live above a workshop. They welcome Snow White. They share warm soup.",
+     "vi": "Bảy người bạn sống trên tầng cao của xưởng. Họ chào đón Bạch Tuyết và mời cô ăn súp ấm.",
      "key": [
       "workshop",
       "xưởng"
      ]
     },
     {
-     "en": "The Queen dresses like a fruit seller at the market. Snow White takes one tiny bite of a shiny apple and falls into a magic sleep.",
-     "vi": "Hoàng hậu cải trang thành người bán trái cây ở chợ. Bạch Tuyết cắn một miếng táo bóng nhỏ rồi chìm vào giấc ngủ phép thuật.",
+     "en": "The Queen brings an apple. Snow White takes a bite. A spell makes her sleep.",
+     "vi": "Hoàng hậu mang đến một quả táo. Bạch Tuyết cắn một miếng. Phép thuật khiến cô ngủ say.",
      "key": [
       "apple",
       "quả táo"
      ]
     },
     {
-     "en": "Her friends take her to the neighborhood clinic. A kind doctor checks her. They sing a happy city song, and the spell ends.",
-     "vi": "Các bạn đưa cô đến phòng khám khu phố. Bác sĩ tốt bụng thăm khám. Họ cùng hát bài ca thành phố vui tươi và lời nguyền tan biến.",
+     "en": "Her friends get help at the clinic. A doctor checks her. They sing and the spell ends.",
+     "vi": "Các bạn tìm người giúp ở phòng khám. Bác sĩ kiểm tra cho cô. Khi các bạn hát, phép thuật tan biến.",
      "key": [
       "clinic",
       "phòng khám"
      ]
     },
     {
-     "en": "Snow White wakes up with her friends beside her. The neighbors celebrate in the sunny city plaza. She waves and smiles.",
-     "vi": "Bạch Tuyết tỉnh dậy, các bạn vẫn ở bên. Những người hàng xóm cùng vui ở quảng trường đầy nắng. Cô vẫy tay và mỉm cười.",
+     "en": "Snow White wakes up. Her friends are beside her. They celebrate in the sunny plaza.",
+     "vi": "Bạch Tuyết tỉnh dậy. Các bạn đang ở cạnh cô. Họ mừng vui ở quảng trường đầy nắng.",
      "key": [
       "plaza",
       "quảng trường"
@@ -2212,6 +2470,264 @@ export const readerLevelContent = {
   }
  },
  "b1": {
+  "secret-garden": {
+   "pages": [
+    {
+     "en": "As the sun goes down, Bông notices a flash of silver under a blue flower. She picks up a tiny key and looks towards the gate, where a smiling fairy is waiting behind the ivy.",
+     "vi": "Khi mặt trời lặn, Bông thấy ánh bạc lóe lên dưới một bông hoa xanh. Em nhặt chiếc chìa khóa nhỏ và nhìn về phía cổng. Sau đám thường xuân, bà tiên đang mỉm cười đợi em.",
+     "key": [
+      "ivy",
+      "cây thường xuân"
+     ]
+    },
+    {
+     "en": "The key fits the lock, but Bông stops before she turns it. She asks the fairy if she may explore the garden. The fairy welcomes her inside and points to a path between the roses.",
+     "vi": "Chìa vừa ổ khóa, nhưng Bông dừng lại trước khi xoay. Em xin phép bà tiên vào khám phá vườn. Bà vui vẻ đón em và chỉ lối đi giữa những khóm hồng.",
+     "key": [
+      "lock",
+      "ổ khóa"
+     ]
+    },
+    {
+     "en": "When Bông returns the next morning, the roses seem to be covered in tiny stars. A closer look shows her that each star is a drop of dew. Suddenly, a little bee flies past her nose.",
+     "vi": "Sáng hôm sau, Bông trở lại. Những đóa hồng trông như phủ đầy sao nhỏ. Nhìn kỹ, em nhận ra mỗi ngôi sao là một giọt sương. Bỗng một chú ong nhỏ bay ngang qua mũi em.",
+     "key": [
+      "dew",
+      "sương"
+     ]
+    },
+    {
+     "en": "Pip lands on a blue flower to drink its sweet nectar. The fairy explains that yellow pollen can stick to the bee and travel to another flower. Bông stays on the path to give Pip space.",
+     "vi": "Pip đậu trên bông hoa xanh để hút mật. Bà tiên giải thích rằng phấn hoa vàng có thể bám vào mình ong và theo ong sang bông khác. Bông đứng trên lối đi để Pip được tự do bay.",
+     "key": [
+      "pollen",
+      "phấn hoa"
+     ]
+    },
+    {
+     "en": "Bông remembers hearing water near the roses, yet today the fountain is silent. She spots fallen leaves in the little channel. Together they lift out the leaves and ask the gardener to check the fountain.",
+     "vi": "Bông nhớ từng nghe tiếng nước gần khóm hồng, vậy mà hôm nay đài phun lại im lìm. Em phát hiện lá rụng trong rãnh nhỏ. Hai bà cháu nhặt lá và nhờ bác làm vườn kiểm tra đài phun.",
+     "key": [
+      "channel",
+      "rãnh dẫn nước"
+     ]
+    },
+    {
+     "en": "By moonrise, water is running along the channel again. As the first white flowers open, Bông rings her silver bell. She promises to come back and listen for the sound of water before she starts exploring.",
+     "vi": "Khi trăng lên, nước đã chảy trong rãnh trở lại. Những bông hoa trắng đầu tiên hé nở, Bông rung chuông bạc. Em hứa lần tới sẽ lắng nghe tiếng nước trước khi bắt đầu khám phá.",
+     "key": [
+      "promises",
+      "hứa"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "q": [
+      "Why does Bông wait even though the key fits?",
+      "Vì sao Bông chờ dù chìa đã vừa ổ khóa?"
+     ],
+     "options": [
+      [
+       "She wants permission to enter.",
+       "Em muốn xin phép vào."
+      ],
+      [
+       "She is looking for another key.",
+       "Em đang tìm một chìa khác."
+      ],
+      [
+       "She wants to pick the roses.",
+       "Em muốn hái hoa hồng."
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "A key can open a gate, but the fairy is the one who welcomes her in.",
+      "Chìa khóa mở được cổng. Bông vẫn hỏi ý bà tiên trước khi bước vào."
+     ]
+    },
+    {
+     "q": [
+      "How might Pip help a second flower while looking for nectar?",
+      "Khi tìm mật, Pip có thể giúp một bông hoa khác thế nào?"
+     ],
+     "options": [
+      [
+       "By carrying dew to it",
+       "Mang sương tới"
+      ],
+      [
+       "By bringing pollen to it",
+       "Mang phấn hoa tới"
+      ],
+      [
+       "By ringing a bell",
+       "Rung chuông"
+      ]
+     ],
+     "correct": 1,
+     "explanation": [
+      "Pollen can stick to Pip on one visit and rub off on the next flower.",
+      "Phấn hoa bám vào Pip ở bông đầu và có thể rơi lên bông tiếp theo."
+     ]
+    },
+    {
+     "q": [
+      "What first tells Bông that something may be wrong?",
+      "Dấu hiệu nào đầu tiên khiến Bông nghĩ có điều bất thường?"
+     ],
+     "options": [
+      [
+       "She cannot hear the water.",
+       "Em không nghe thấy tiếng nước."
+      ],
+      [
+       "The moon rises.",
+       "Trăng lên."
+      ],
+      [
+       "The flowers open.",
+       "Hoa nở."
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "She notices the silence before she sees the leaves. Listening helps her find the problem.",
+      "Bông nhận thấy sự im lặng trước khi thấy lá rụng. Nhờ lắng nghe, em phát hiện vấn đề."
+     ]
+    }
+   ]
+  },
+  "goldilocks-garden": {
+   "pages": [
+    {
+     "en": "A golden door swings open beside the secret garden. Goldilocks holds up a map, but the writing is too small to read. Bông spots a picture of a little bridge near the bears’ cottage.",
+     "vi": "Một cánh cửa vàng mở bên khu vườn bí mật. Goldilocks giơ bản đồ lên, nhưng chữ quá nhỏ. Bông nhận ra hình cây cầu nhỏ gần nhà gấu.",
+     "key": [
+      "map",
+      "bản đồ"
+     ]
+    },
+    {
+     "en": "In the woods, two paths lead away from a tall tree. Bông recognises the bridge from the map. Once the friends cross it together, they find a sign pointing towards the cottage.",
+     "vi": "Trong rừng, từ một cây cao có hai lối rẽ. Bông nhận ra cây cầu trên bản đồ. Cả nhóm cùng qua cầu rồi thấy tấm biển chỉ về nhà gấu.",
+     "key": [
+      "recognises",
+      "nhận ra"
+     ]
+    },
+    {
+     "en": "Mother Bear sets three bowls of porridge on the garden table. Steam rises from the first bowl, while the last one is already cool. Mother Bear tells them that the middle bowl is still warm.",
+     "vi": "Mẹ Gấu đặt ba bát cháo lên bàn ngoài vườn. Bát đầu bốc hơi nghi ngút, bát cuối đã nguội. Mẹ Gấu bảo các bạn bát ở giữa vẫn còn ấm.",
+     "key": [
+      "steam",
+      "hơi nước"
+     ]
+    },
+    {
+     "en": "Although Bông is hungry, she asks before tasting the porridge. Baby Bear offers to share the warm bowl. After Mother Bear checks the temperature, Bông tries a spoonful and thanks her new friend.",
+     "vi": "Dù đói, Bông vẫn xin phép trước khi nếm cháo. Gấu Con mời em ăn chung bát còn ấm. Sau khi Mẹ Gấu kiểm tra nhiệt độ, Bông nếm một thìa và cảm ơn bạn mới.",
+     "key": [
+      "spoonful",
+      "một thìa đầy"
+     ]
+    },
+    {
+     "en": "Beside the cottage, the friends notice an empty patch of ground. Goldilocks marks a path so that nobody will step on the seeds. Bông plants them in rows while Baby Bear brings water.",
+     "vi": "Cạnh nhà có một khoảng đất trống. Goldilocks đánh dấu lối đi để không ai giẫm lên hạt. Bông gieo hạt thành hàng, còn Gấu Con đi lấy nước.",
+     "key": [
+      "rows",
+      "các hàng"
+     ]
+    },
+    {
+     "en": "Several weeks later, flowers fill the space beside the cottage. The friends invite their neighbours to walk along the path. Just as Bông finishes telling them how the garden began, the fairy opens another golden door.",
+     "vi": "Vài tuần sau, hoa nở kín khoảng đất cạnh nhà. Các bạn mời hàng xóm đi dạo trên lối nhỏ. Bông vừa kể xong khu vườn ra đời thế nào thì bà tiên mở thêm một cánh cửa vàng.",
+     "key": [
+      "invite",
+      "mời"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "q": [
+      "How does Bông choose between the paths?",
+      "Bông chọn đường ở ngã rẽ bằng cách nào?"
+     ],
+     "options": [
+      [
+       "She matches the bridge to the map.",
+       "Em đối chiếu cây cầu với bản đồ."
+      ],
+      [
+       "She follows the smell of food.",
+       "Em đi theo mùi thức ăn."
+      ],
+      [
+       "She waits for a neighbour.",
+       "Em chờ người hàng xóm."
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "The same bridge appears on the map and in the woods. It helps the team find the sign.",
+      "Cây cầu có cả trên bản đồ và trong rừng. Đó là mốc giúp cả đội tìm thấy biển chỉ đường."
+     ]
+    },
+    {
+     "q": [
+      "What does Bông do before eating?",
+      "Bông làm gì trước khi ăn?"
+     ],
+     "options": [
+      [
+       "She asks and waits for a safety check.",
+       "Em xin phép và chờ kiểm tra nhiệt độ."
+      ],
+      [
+       "She drinks from the hottest bowl.",
+       "Em uống từ bát nóng nhất."
+      ],
+      [
+       "She takes the biggest spoon.",
+       "Em lấy chiếc thìa to nhất."
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "Even a warm bowl might hold hot food. Mother Bear checks before Bông tastes it.",
+      "Bát ấm vẫn có thể đựng thức ăn nóng. Mẹ Gấu kiểm tra rồi Bông mới nếm."
+     ]
+    },
+    {
+     "q": [
+      "Why does Goldilocks mark a path before the flowers grow?",
+      "Vì sao Goldilocks đánh dấu lối đi trước khi hoa mọc?"
+     ],
+     "options": [
+      [
+       "To keep feet away from the seeds",
+       "Để tránh giẫm lên hạt"
+      ],
+      [
+       "To help the bears find the kitchen",
+       "Để gấu tìm được bếp"
+      ],
+      [
+       "To hide the new garden",
+       "Để giấu khu vườn"
+      ]
+     ],
+     "correct": 0,
+     "explanation": [
+      "People can follow the path without walking on the rows that Bông has planted.",
+      "Mọi người có thể đi theo lối nhỏ mà không giẫm lên những hàng hạt Bông vừa gieo."
+     ]
+    }
+   ]
+  },
   "rose-castle": {
    "pages": [
     {
@@ -2473,120 +2989,128 @@ export const readerLevelContent = {
   "snow-white": {
    "pages": [
     {
-     "en": "Princess Snow White lives in a bright castle. Her stepmother, the Queen, asks a magic mirror who is the fairest of all. The mirror names Snow White.",
-     "vi": "Công chúa Bạch Tuyết sống trong lâu đài rực rỡ. Mẹ kế của cô, Hoàng hậu, hỏi gương thần ai là người xinh đẹp nhất. Gương gọi tên Bạch Tuyết.",
+     "en": "From a high palace window, Snow White can see the whole city. The Queen asks her magic mirror who is the kindest person there. To her surprise, the mirror names Snow White.",
+     "vi": "Từ cửa sổ cao trong cung điện, Bạch Tuyết nhìn thấy cả thành phố. Hoàng hậu hỏi gương thần xem ai tốt bụng nhất nơi đây. Bà ngạc nhiên khi gương gọi tên Bạch Tuyết.",
      "key": [
       "mirror",
-      "gương thần"
+      "gương"
      ]
     },
     {
-     "en": "The jealous Queen sends a huntsman to the forest. He feels sorry for Snow White and lets her go. “Find a safe place,” he says. “Thank you,” she replies. She follows a flower path to a cottage.",
-     "vi": "Hoàng hậu ghen tị sai người thợ săn đưa Bạch Tuyết vào rừng. Ông thương cô và để cô đi. “Hãy tìm nơi an toàn,” ông nói. “Cảm ơn ông,” cô đáp. Cô theo lối hoa đến ngôi nhà nhỏ.",
+     "en": "On their way to the flower market, Snow White and the gardener take a tram through the square. When an older passenger gets on, Snow White offers her seat and stands beside the gardener.",
+     "vi": "Trên đường đến chợ hoa, Bạch Tuyết và bác làm vườn đi xe điện qua quảng trường. Khi một hành khách lớn tuổi lên xe, cô nhường ghế rồi đứng cạnh bác làm vườn.",
      "key": [
-      "forest",
-      "khu rừng"
+      "seat",
+      "chỗ ngồi"
      ]
     },
     {
-     "en": "Seven miners return from the mountain and find Snow White. “May I stay here?” she asks. “Yes, welcome!” they reply. They share the work, and she prepares warm soup.",
-     "vi": "Bảy người thợ mỏ từ trên núi trở về và tìm thấy Bạch Tuyết. “Tôi có thể ở lại đây không?” cô hỏi. “Được, chào mừng bạn!” họ đáp. Họ chia sẻ công việc và cô nấu súp ấm.",
+     "en": "Near the market, seven friends invite Snow White upstairs to their home above a workshop. Although they have only one pot of soup, they find an extra bowl and make room for her at the table.",
+     "vi": "Gần chợ, bảy người bạn mời Bạch Tuyết lên nhà ở tầng trên của xưởng. Dù chỉ có một nồi súp, họ tìm thêm bát và nhường chỗ cho cô bên bàn ăn.",
      "key": [
-      "share",
-      "chia sẻ"
+      "workshop",
+      "xưởng"
      ]
     },
     {
-     "en": "The Queen returns in a disguise and offers a bright red apple. Snow White takes one bite and falls into a deep enchanted sleep. Her friends stay close and look after her.",
-     "vi": "Hoàng hậu cải trang quay lại và đưa ra quả táo đỏ tươi. Bạch Tuyết cắn một miếng rồi chìm vào giấc ngủ sâu do phép thuật. Các bạn ở gần và chăm sóc cô.",
+     "en": "The Queen puts on a fruit seller’s hat so that nobody will recognise her. She offers Snow White a shiny apple. When a single bite sends Snow White into a magic sleep, her friends call for help.",
+     "vi": "Hoàng hậu đội mũ của người bán trái cây để không ai nhận ra. Bà mời Bạch Tuyết một quả táo bóng đẹp. Cô vừa cắn một miếng thì chìm vào giấc ngủ phép thuật. Các bạn liền gọi người giúp.",
      "key": [
-      "disguise",
-      "cải trang"
+      "bite",
+      "miếng cắn"
      ]
     },
     {
-     "en": "A kind prince arrives, and the spell finally breaks. “Are you safe now?” he asks. “Yes, my friends helped me,” Snow White replies. She chooses a safe home and a hopeful new beginning.",
-     "vi": "Một hoàng tử tốt bụng đến và lời nguyền cuối cùng được hóa giải. “Giờ nàng đã an toàn chưa?” chàng hỏi. “Vâng, bạn bè đã giúp tôi,” Bạch Tuyết đáp. Cô chọn ngôi nhà an toàn và khởi đầu mới đầy hy vọng.",
+     "en": "At the local clinic, a doctor checks Snow White while her friends explain what happened at the market. They stay nearby and sing a familiar song. In this story, the song breaks the spell.",
+     "vi": "Ở phòng khám gần đó, bác sĩ kiểm tra cho Bạch Tuyết, còn các bạn kể chuyện xảy ra ở chợ. Họ ở bên cô và hát một bài quen thuộc. Trong câu chuyện này, bài hát hóa giải phép thuật.",
      "key": [
-      "safe",
-      "an toàn"
+      "clinic",
+      "phòng khám"
+     ]
+    },
+    {
+     "en": "Snow White opens her eyes and sees the friends who stayed with her. Later, as the city celebrates in the sunny plaza, she thanks them for calling for help quickly and for keeping her company.",
+     "vi": "Bạch Tuyết mở mắt và thấy những người bạn đã ở bên mình. Sau đó, khi cả thành phố ăn mừng ngoài quảng trường đầy nắng, cô cảm ơn các bạn vì đã nhanh chóng gọi người giúp và luôn bên cô.",
+     "key": [
+      "plaza",
+      "quảng trường"
      ]
     }
    ],
    "questions": [
     {
      "q": [
-      "What does the mirror tell the Queen?",
-      "Gương nói với Hoàng hậu điều gì?"
+      "Which action shows the kindness the mirror describes?",
+      "Việc gì cho thấy lòng tốt mà gương nhắc tới?"
      ],
      "options": [
       [
-       "Snow White is the fairest.",
-       "Bạch Tuyết là người xinh đẹp nhất."
+       "Offering a seat to an older passenger",
+       "Nhường ghế cho khách lớn tuổi"
       ],
       [
-       "The cottage is empty.",
-       "Ngôi nhà nhỏ đang trống."
+       "Looking out of a window",
+       "Nhìn qua cửa sổ"
       ],
       [
-       "The mountain is near.",
-       "Ngọn núi ở gần."
+       "Riding through the square",
+       "Đi xe qua quảng trường"
       ]
      ],
      "correct": 0,
      "explanation": [
-      "The mirror names Snow White as the fairest.",
-      "Gương gọi Bạch Tuyết là người xinh đẹp nhất."
+      "Snow White notices that another passenger needs the seat and offers hers.",
+      "Bạch Tuyết để ý thấy người khác cần ghế và nhường chỗ của mình."
      ]
     },
     {
      "q": [
-      "How do the miners welcome Snow White?",
-      "Những người thợ mỏ chào đón Bạch Tuyết thế nào?"
+      "What do the seven friends do to include their guest?",
+      "Bảy người bạn làm gì để khách cùng dùng bữa?"
      ],
      "options": [
       [
-       "They share their home and work.",
-       "Họ cùng chia sẻ ngôi nhà và công việc."
+       "Find another bowl and make room",
+       "Lấy thêm bát và nhường chỗ"
       ],
       [
-       "They hide the path.",
-       "Họ giấu lối đi."
+       "Take the tram home",
+       "Đi xe điện về nhà"
       ],
       [
-       "They take her apple.",
-       "Họ lấy quả táo của cô."
+       "Close the market",
+       "Đóng cửa chợ"
       ]
      ],
      "correct": 0,
      "explanation": [
-      "The miners welcome her and share the work.",
-      "Những người thợ mỏ chào đón cô và cùng chia sẻ công việc."
+      "They have one pot of soup but make sure everyone can share it.",
+      "Chỉ có một nồi súp, các bạn vẫn tìm cách để ai cũng được ăn cùng."
      ]
     },
     {
      "q": [
-      "How does the story end?",
-      "Câu chuyện kết thúc thế nào?"
+      "What should you do in real life if someone suddenly falls ill?",
+      "Ngoài đời, nếu ai đó đột nhiên bị ốm, con nên làm gì?"
      ],
      "options": [
       [
-       "Snow White wakes and chooses a safe home.",
-       "Bạch Tuyết tỉnh dậy và chọn ngôi nhà an toàn."
+       "Call for adult help immediately",
+       "Gọi người lớn giúp ngay"
       ],
       [
-       "The Queen hides the mirror.",
-       "Hoàng hậu giấu chiếc gương."
+       "Wait for a magic song",
+       "Đợi bài hát phép thuật"
       ],
       [
-       "The miners leave the cottage.",
-       "Những người thợ mỏ rời ngôi nhà."
+       "Taste the same food",
+       "Nếm cùng thức ăn đó"
       ]
      ],
      "correct": 0,
      "explanation": [
-      "Snow White wakes and chooses a safe new beginning.",
-      "Bạch Tuyết tỉnh dậy và chọn một khởi đầu an toàn mới."
+      "The spell belongs to a fairy tale. In real life, get help and explain what happened.",
+      "Phép thuật chỉ có trong cổ tích. Ngoài đời, con hãy gọi người lớn ngay và kể rõ chuyện vừa xảy ra."
      ]
     }
    ]
@@ -4417,6 +4941,636 @@ export const readerLevelContent = {
 };
 export const questLevelContent = {
  "a1": {
+  "secret-silver-gate": {
+   "story": [
+    "Bông finds a silver key. She asks the fairy for help. The key opens the garden gate.",
+    "Bông tìm thấy chìa khóa bạc. Em nhờ bà tiên giúp. Chìa khóa mở được cổng vườn."
+   ],
+   "fact": [
+    "Ivy can climb a wall.",
+    "Thường xuân có thể leo lên tường."
+   ],
+   "quiz": {
+    "q": [
+     "What does the silver key open?",
+     "Chìa khóa bạc mở gì?"
+    ],
+    "options": [
+     [
+      "A garden gate",
+      "Cổng khu vườn"
+     ],
+     [
+      "A school bus",
+      "Xe buýt trường học"
+     ],
+     [
+      "A bowl of soup",
+      "Bát súp"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Ask to come in.",
+      "Con xin phép vào nhé."
+     ],
+     "model": [
+      "May I come in, please?",
+      "Con vào được không ạ?"
+     ]
+    },
+    {
+     "prompt": [
+      "Ask about the key.",
+      "Hỏi về chìa khóa."
+     ],
+     "model": [
+      "What does this key open?",
+      "Chìa này mở gì ạ?"
+     ]
+    },
+    {
+     "prompt": [
+      "Describe the gate.",
+      "Tả cánh cổng."
+     ],
+     "model": [
+      "I see green leaves.",
+      "Con thấy lá xanh."
+     ]
+    }
+   ]
+  },
+  "secret-petal-path": {
+   "story": [
+    "Bông sees roses beside the path. She stays on the path to keep the flowers safe.",
+    "Bông thấy hoa hồng bên đường. Em đi đúng lối để không làm hỏng hoa."
+   ],
+   "fact": [
+    "Dew is water in tiny drops.",
+    "Sương đọng thành những giọt nước nhỏ."
+   ],
+   "quiz": {
+    "q": [
+     "Why does Bông stay on the path?",
+     "Vì sao Bông đi trên lối mòn?"
+    ],
+    "options": [
+     [
+      "To protect the flower beds",
+      "Để bảo vệ luống hoa"
+     ],
+     [
+      "To hide the garden map",
+      "Để giấu bản đồ vườn"
+     ],
+     [
+      "To step on every rose",
+      "Để giẫm lên hoa hồng"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Ask the way.",
+      "Hỏi đường."
+     ],
+     "model": [
+      "Where is the fountain?",
+      "Đài phun nước ở đâu ạ?"
+     ]
+    },
+    {
+     "prompt": [
+      "Give a direction.",
+      "Chỉ đường."
+     ],
+     "model": [
+      "Turn left at the flower.",
+      "Rẽ trái ở bông hoa."
+     ]
+    },
+    {
+     "prompt": [
+      "Describe the dew.",
+      "Tả giọt sương."
+     ],
+     "model": [
+      "It looks like a star.",
+      "Nó trông như ngôi sao."
+     ]
+    }
+   ]
+  },
+  "secret-bee-orchard": {
+   "story": [
+    "Pip is a bee. He looks for nectar in a flower. Bông steps back and watches.",
+    "Pip là một chú ong. Bạn tìm mật trong hoa. Bông lùi lại quan sát."
+   ],
+   "fact": [
+    "Nectar is a sweet liquid.",
+    "Mật hoa là chất lỏng có vị ngọt."
+   ],
+   "quiz": {
+    "q": [
+     "What is Pip looking for in the flower?",
+     "Pip đang tìm gì trong hoa?"
+    ],
+    "options": [
+     [
+      "Nectar",
+      "Mật hoa"
+     ],
+     [
+      "A silver key",
+      "Chìa khóa bạc"
+     ],
+     [
+      "A garden map",
+      "Bản đồ vườn"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "How can you watch safely?",
+      "Quan sát thế nào cho an toàn?"
+     ],
+     "model": [
+      "I can stand back.",
+      "Con đứng lùi lại."
+     ]
+    },
+    {
+     "prompt": [
+      "What is Pip doing?",
+      "Pip đang làm gì?"
+     ],
+     "model": [
+      "He is looking for nectar.",
+      "Bạn ấy đang tìm mật hoa."
+     ]
+    },
+    {
+     "prompt": [
+      "Help the bees.",
+      "Nghĩ cách giúp ong."
+     ],
+     "model": [
+      "Let us plant flowers.",
+      "Mình trồng hoa nhé."
+     ]
+    }
+   ]
+  },
+  "secret-moon-fountain": {
+   "story": [
+    "The fountain stops. Leaves block the water. Bông asks the gardener for help.",
+    "Đài phun ngừng chảy. Lá chặn nước. Bông nhờ bác làm vườn giúp."
+   ],
+   "fact": [
+    "Plants need water and light to grow.",
+    "Cây cần nước và ánh sáng để lớn lên."
+   ],
+   "quiz": {
+    "q": [
+     "What helps the garden plants grow?",
+     "Điều gì giúp cây trong vườn lớn lên?"
+    ],
+    "options": [
+     [
+      "Suitable water and light",
+      "Nước và ánh sáng phù hợp"
+     ],
+     [
+      "A pile of dry leaves",
+      "Một đống lá khô"
+     ],
+     [
+      "A closed garden gate",
+      "Cánh cổng đóng kín"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "What is wrong?",
+      "Chuyện gì vậy?"
+     ],
+     "model": [
+      "Leaves block the water.",
+      "Lá chặn nước."
+     ]
+    },
+    {
+     "prompt": [
+      "Ask for help.",
+      "Nhờ người lớn giúp."
+     ],
+     "model": [
+      "Can you check it, please?",
+      "Bác kiểm tra giúp con nhé?"
+     ]
+    },
+    {
+     "prompt": [
+      "What changed?",
+      "Điều gì đã thay đổi?"
+     ],
+     "model": [
+      "The water runs again.",
+      "Nước chảy lại rồi."
+     ]
+    }
+   ]
+  },
+  "gold-map": {
+   "story": [
+    "A golden door opens. Goldilocks needs a map to the cottage. Bông helps her find it.",
+    "Cửa vàng mở ra. Goldilocks cần bản đồ đến ngôi nhà nhỏ. Bông giúp bạn tìm."
+   ],
+   "fact": [
+    "A map shows places.",
+    "Bản đồ cho biết vị trí các địa điểm."
+   ],
+   "quiz": {
+    "q": [
+     "What is Goldilocks looking for?",
+     "Goldilocks đang tìm gì?"
+    ],
+    "options": [
+     [
+      "A map to the cottage",
+      "Bản đồ đến ngôi nhà"
+     ],
+     [
+      "A spaceship",
+      "Tàu vũ trụ"
+     ],
+     [
+      "A glass slipper",
+      "Giày thủy tinh"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Offer to help.",
+      "Đề nghị giúp bạn."
+     ],
+     "model": [
+      "I can help you.",
+      "Mình có thể giúp bạn."
+     ]
+    },
+    {
+     "prompt": [
+      "Ask about the cottage.",
+      "Hỏi về ngôi nhà."
+     ],
+     "model": [
+      "Where is the cottage?",
+      "Ngôi nhà ở đâu?"
+     ]
+    },
+    {
+     "prompt": [
+      "Stay safe together.",
+      "Cùng giữ an toàn."
+     ],
+     "model": [
+      "Let us stay together.",
+      "Mình đi cùng nhau nhé."
+     ]
+    }
+   ]
+  },
+  "gold-woodland-path": {
+   "story": [
+    "The friends see a sign. They follow a marked path. It leads to the cottage.",
+    "Các bạn thấy biển chỉ đường. Họ đi theo lối có đánh dấu đến ngôi nhà."
+   ],
+   "fact": [
+    "Signs help us find the way.",
+    "Biển chỉ đường giúp ta tìm lối."
+   ],
+   "quiz": {
+    "q": [
+     "What helps the friends follow the map?",
+     "Điều gì giúp các bạn đi theo bản đồ?"
+    ],
+    "options": [
+     [
+      "A marked path",
+      "Lối mòn có đánh dấu"
+     ],
+     [
+      "A toy boat",
+      "Thuyền đồ chơi"
+     ],
+     [
+      "A dark room",
+      "Căn phòng tối"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "What can you see?",
+      "Con thấy gì?"
+     ],
+     "model": [
+      "I see a little bridge.",
+      "Con thấy một cây cầu nhỏ."
+     ]
+    },
+    {
+     "prompt": [
+      "Give a direction.",
+      "Chỉ đường."
+     ],
+     "model": [
+      "Follow the marked path.",
+      "Đi theo lối có đánh dấu."
+     ]
+    },
+    {
+     "prompt": [
+      "Check the way.",
+      "Hỏi lại đường."
+     ],
+     "model": [
+      "Is this the right way?",
+      "Đây là đường đúng phải không ạ?"
+     ]
+    }
+   ]
+  },
+  "gold-three-bowls": {
+   "story": [
+    "There are three bowls. The first is hot. The middle bowl is warm. The last is cool.",
+    "Có ba bát. Bát đầu nóng. Bát giữa ấm. Bát cuối nguội."
+   ],
+   "fact": [
+    "Hot food can hurt your mouth.",
+    "Thức ăn nóng có thể làm bỏng miệng."
+   ],
+   "quiz": {
+    "q": [
+     "Which bowl is warm?",
+     "Bát nào ấm?"
+    ],
+    "options": [
+     [
+      "The bowl in the middle",
+      "Bát ở giữa"
+     ],
+     [
+      "The biggest tree",
+      "Cây to nhất"
+     ],
+     [
+      "The blue map",
+      "Bản đồ xanh"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Ask about the food.",
+      "Hỏi về thức ăn."
+     ],
+     "model": [
+      "Is the porridge hot?",
+      "Cháo có nóng không ạ?"
+     ]
+    },
+    {
+     "prompt": [
+      "Compare two bowls.",
+      "So sánh hai bát."
+     ],
+     "model": [
+      "This one is warmer.",
+      "Bát này ấm hơn."
+     ]
+    },
+    {
+     "prompt": [
+      "Ask to taste it.",
+      "Xin phép nếm thử."
+     ],
+     "model": [
+      "May I try some, please?",
+      "Con nếm thử nhé ạ?"
+     ]
+    }
+   ]
+  },
+  "gold-shared-garden": {
+   "story": [
+    "The friends plant flower seeds. Baby Bear brings water. Everyone helps in the garden.",
+    "Các bạn gieo hạt hoa. Gấu Con mang nước đến. Ai cũng giúp làm vườn."
+   ],
+   "fact": [
+    "A seed can grow into a plant.",
+    "Hạt có thể mọc thành cây."
+   ],
+   "quiz": {
+    "q": [
+     "What do the friends plant?",
+     "Các bạn trồng gì?"
+    ],
+    "options": [
+     [
+      "Flower seeds",
+      "Hạt hoa"
+     ],
+     [
+      "A silver key",
+      "Chìa khóa bạc"
+     ],
+     [
+      "A toy train",
+      "Tàu đồ chơi"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Choose a job.",
+      "Chọn một việc."
+     ],
+     "model": [
+      "I can plant seeds.",
+      "Mình có thể gieo hạt."
+     ]
+    },
+    {
+     "prompt": [
+      "Ask a friend to help.",
+      "Nhờ bạn giúp."
+     ],
+     "model": [
+      "Can you bring water?",
+      "Bạn đem nước tới nhé?"
+     ]
+    },
+    {
+     "prompt": [
+      "Tell the story.",
+      "Kể lại câu chuyện."
+     ],
+     "model": [
+      "We planted seeds. Flowers grew.",
+      "Chúng mình gieo hạt. Hoa đã mọc."
+     ]
+    }
+   ]
+  },
+  "town-office": {
+   "story": [
+    "Bông sorts cards. Thịnh has an idea. They listen and take turns.",
+    "Bông xếp thẻ. Thịnh có một ý tưởng. Hai bạn lắng nghe và lần lượt nói."
+   ],
+   "fact": [
+    "We can learn by listening.",
+    "Ta có thể học khi lắng nghe."
+   ],
+   "quiz": {
+    "q": [
+     "What helps a team meeting?",
+     "Điều gì giúp buổi họp nhóm hiệu quả?"
+    ],
+    "options": [
+     [
+      "Listen and take turns",
+      "Lắng nghe và chờ lượt"
+     ],
+     [
+      "Talk over everyone",
+      "Nói át mọi người"
+     ],
+     [
+      "Forget the plan",
+      "Quên kế hoạch"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Choose a job.",
+      "Chọn việc."
+     ],
+     "model": [
+      "I can sort cards.",
+      "Con có thể xếp thẻ."
+     ]
+    },
+    {
+     "prompt": [
+      "Ask for help.",
+      "Xin giúp đỡ."
+     ],
+     "model": [
+      "Please show me how.",
+      "Chỉ cho con cách làm nhé."
+     ]
+    },
+    {
+     "prompt": [
+      "How can you share ideas?",
+      "Chia sẻ ý tưởng thế nào?"
+     ],
+     "model": [
+      "We can take turns.",
+      "Chúng mình lần lượt nói."
+     ]
+    }
+   ]
+  },
+  "town-square": {
+   "story": [
+    "The town fair starts. Everyone gets a job. Bông welcomes a new friend.",
+    "Hội chợ bắt đầu. Ai cũng có việc. Bông chào đón một bạn mới."
+   ],
+   "fact": [
+    "We can all help in different ways.",
+    "Mỗi người có thể giúp theo cách riêng."
+   ],
+   "quiz": {
+    "q": [
+     "What makes a town fair welcoming?",
+     "Điều gì giúp hội chợ chào đón mọi người?"
+    ],
+    "options": [
+     [
+      "Give everyone a useful way to join",
+      "Tạo cách tham gia phù hợp cho mọi người"
+     ],
+     [
+      "Let one person do every job",
+      "Để một người làm mọi việc"
+     ],
+     [
+      "Spend all the shared coins",
+      "Tiêu hết xu chung"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Welcome a friend.",
+      "Chào bạn mới."
+     ],
+     "model": [
+      "Welcome to our fair!",
+      "Chào mừng bạn đến hội chợ!"
+     ]
+    },
+    {
+     "prompt": [
+      "Plan your coins.",
+      "Tính cách dùng tiền."
+     ],
+     "model": [
+      "Let us save some coins.",
+      "Mình để dành vài đồng nhé."
+     ]
+    },
+    {
+     "prompt": [
+      "Offer a choice.",
+      "Đưa ra lựa chọn."
+     ],
+     "model": [
+      "Do you want to paint?",
+      "Bạn muốn vẽ không?"
+     ]
+    }
+   ]
+  },
   "rose-gate": {
    "story": [
     "Belle sees a broken gate. A rose grows nearby. She wants to help her friends fix the gate.",
@@ -5544,7 +6698,7 @@ export const questLevelContent = {
   },
   "snow-cottage": {
    "story": [
-    "Snow White visits a cosy home above the city workshop. Seven friends live there. She asks before moving a chair and makes room for everyone.",
+    "Snow White visits a home above a workshop. Seven friends live there. She asks before moving a chair.",
     "Bạch Tuyết đến ngôi nhà ấm cúng phía trên xưởng trong phố. Bảy người bạn sống ở đó. Cô xin phép trước khi chuyển ghế."
    ],
    "fact": [
@@ -9069,452 +10223,38 @@ export const questLevelContent = {
   },
   "town-kitchen": {
    "story": [
-    "Bông prepares a colourful breakfast with friends. They have bread and fruit. Before sharing, she asks what her friend can eat.",
-    "Bông cùng bạn chuẩn bị bữa sáng nhiều màu. Có bánh mì và quả. Trước khi chia, con hỏi bạn ăn được gì."
-   ],
-   "fact": [
-    "Ask before sharing food with friends.",
-    "Mình hỏi trước khi chia đồ ăn cho bạn."
-   ],
-   "quiz": {
-    "q": [
-     "What should you do before sharing food?",
-     "Trước khi chia đồ ăn con làm gì?"
-    ],
-    "options": [
-     [
-      "Ask what your friend can eat",
-      "Hỏi bạn ăn được gì"
-     ],
-     [
-      "Hide every plate",
-      "Giấu mọi đĩa"
-     ],
-     [
-      "Choose for everyone without asking",
-      "Chọn thay hết"
-     ]
-    ],
-    "correct": 0
-   },
-   "turns": [
-    {
-     "prompt": [
-      "What breakfast would you like?",
-      "Con muốn ăn sáng món gì?"
-     ],
-     "model": [
-      "I would like toast and banana slices.",
-      "Mình muốn bánh nướng và chuối cắt lát."
-     ],
-     "reply": [
-      "Yes. Let’s look together.",
-      "Được. Mình cùng xem nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Can you ask for some apples?",
-      "Con xin táo nhé?"
-     ],
-     "model": [
-      "May I have two apples, please?",
-      "Cho mình xin hai quả táo nhé?"
-     ],
-     "reply": [
-      "I can help with that.",
-      "Mình có thể giúp việc đó."
-     ]
-    },
-    {
-     "prompt": [
-      "What can you do first?",
-      "Con làm gì trước?"
-     ],
-     "model": [
-      "First, I wash the fruit with help.",
-      "Đầu tiên mình rửa quả với sự giúp đỡ."
-     ],
-     "reply": [
-      "Thank you for telling me.",
-      "Cảm ơn con đã kể cho mình."
-     ]
-    }
+    "Bông and Thịnh plan a snack. They ask what each friend can eat. They share the jobs.",
+    "Bông và Thịnh chuẩn bị bữa ăn nhẹ. Hai bạn hỏi xem từng bạn ăn được gì rồi chia việc."
    ]
   },
   "town-school": {
    "story": [
-    "The class chooses some books. A quiet friend draws a story animal. Everyone can add an idea to the new class story.",
-    "Lớp chọn sách. Một bạn ít nói vẽ con vật trong truyện. Ai cũng được thêm ý vào truyện mới của lớp."
-   ],
-   "fact": [
-    "Friends can share ideas by talking or drawing.",
-    "Các bạn chia sẻ ý bằng nói hoặc vẽ."
-   ],
-   "quiz": {
-    "q": [
-     "What helps the class make a story?",
-     "Điều gì giúp lớp cùng làm truyện?"
-    ],
-    "options": [
-     [
-      "Only one person may speak",
-      "Chỉ một người nói"
-     ],
-     [
-      "Listen to everyone’s ideas",
-      "Nghe ý mọi người"
-     ],
-     [
-      "Throw away every picture",
-      "Bỏ hết tranh"
-     ]
-    ],
-    "correct": 1
-   },
-   "turns": [
-    {
-     "prompt": [
-      "What can you ask a quiet friend?",
-      "Con hỏi bạn ít nói điều gì?"
-     ],
-     "model": [
-      "Would you like to draw our story animal?",
-      "Bạn muốn vẽ con vật trong truyện không?"
-     ],
-     "reply": [
-      "Yes. Let’s look together.",
-      "Được. Mình cùng xem nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "What can you ask the teacher?",
-      "Con hỏi cô điều gì?"
-     ],
-     "model": [
-      "What does this story title mean?",
-      "Tên truyện này có nghĩa gì?"
-     ],
-     "reply": [
-      "I can help with that.",
-      "Mình có thể giúp việc đó."
-     ]
-    },
-    {
-     "prompt": [
-      "What would you put by the window?",
-      "Con đặt gì cạnh cửa sổ?"
-     ],
-     "model": [
-      "I would put some soft cushions here.",
-      "Mình sẽ đặt đệm êm ở đây."
-     ],
-     "reply": [
-      "Thank you for telling me.",
-      "Cảm ơn con đã kể cho mình."
-     ]
-    }
+    "The class makes a picture story. Bông listens to each idea. Everyone has a job.",
+    "Cả lớp làm truyện tranh. Bông lắng nghe từng ý kiến. Ai cũng có việc."
    ]
   },
   "town-pets": {
    "story": [
-    "The friends play in a pretend pet clinic. Their toy puppy looks tired. They ask a vet and a grown-up for help.",
-    "Các bạn chơi phòng khám thú cưng giả. Chó bông trông mệt. Các bạn hỏi bác sĩ thú y và người lớn."
-   ],
-   "fact": [
-    "Real sick pets need a vet.",
-    "Thú thật bị bệnh cần bác sĩ thú y."
-   ],
-   "quiz": {
-    "q": [
-     "Who can help a sick pet?",
-     "Ai giúp được thú cưng bị bệnh?"
-    ],
-    "options": [
-     [
-      "A random game character only",
-      "Chỉ nhân vật game bất kỳ"
-     ],
-     [
-      "A toy robot only",
-      "Chỉ rô-bốt đồ chơi"
-     ],
-     [
-      "A qualified vet with an adult",
-      "Bác sĩ thú y cùng người lớn"
-     ]
-    ],
-    "correct": 2
-   },
-   "turns": [
-    {
-     "prompt": [
-      "What can you tell the vet?",
-      "Con nói gì với bác sĩ thú y?"
-     ],
-     "model": [
-      "Our little pretend puppy looks tired today.",
-      "Hôm nay chó con giả của mình trông mệt."
-     ],
-     "reply": [
-      "Yes. Let’s look together.",
-      "Được. Mình cùng xem nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Can you touch an animal you do not know?",
-      "Con chạm vào thú chưa quen được không?"
-     ],
-     "model": [
-      "I must ask the owner first.",
-      "Mình phải hỏi người chủ trước."
-     ],
-     "reply": [
-      "I can help with that.",
-      "Mình có thể giúp việc đó."
-     ]
-    },
-    {
-     "prompt": [
-      "How can you help care for a pet?",
-      "Con giúp chăm thú thế nào?"
-     ],
-     "model": [
-      "I can keep its bed clean.",
-      "Mình có thể giữ giường của thú sạch."
-     ],
-     "reply": [
-      "Thank you for telling me.",
-      "Cảm ơn con đã kể cho mình."
-     ]
-    }
+    "Bông and Thịnh visit a clinic with an adult. They tell the doctor how a toy patient feels.",
+    "Bông và Thịnh cùng người lớn đến phòng khám. Hai bạn kể với bác sĩ xem bệnh nhân đồ chơi thấy thế nào."
    ]
   },
   "town-boutique": {
    "story": [
-    "The friends choose clothes for a rainy walk. Bông finds a raincoat and boots. Her friend can choose a different colour.",
-    "Các bạn chọn đồ đi mưa. Bông tìm được áo mưa và bốt. Bạn của con có thể chọn màu khác."
-   ],
-   "fact": [
-    "Choose clothes for the weather.",
-    "Mình chọn quần áo theo thời tiết."
-   ],
-   "quiz": {
-    "q": [
-     "What can you wear on a rainy walk?",
-     "Đi bộ ngày mưa con mặc gì?"
-    ],
-    "options": [
-     [
-      "A raincoat and suitable boots",
-      "Áo mưa, bốt phù hợp"
-     ],
-     [
-      "Only a paper hat",
-      "Chỉ mũ giấy"
-     ],
-     [
-      "A swimming costume in cold rain",
-      "Đồ bơi giữa mưa lạnh"
-     ]
-    ],
-    "correct": 0
-   },
-   "turns": [
-    {
-     "prompt": [
-      "What do you need for the rain?",
-      "Trời mưa con cần gì?"
-     ],
-     "model": [
-      "I need a raincoat and some boots.",
-      "Mình cần áo mưa và bốt."
-     ],
-     "reply": [
-      "Yes. Let’s look together.",
-      "Được. Mình cùng xem nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "What does your outfit look like?",
-      "Bộ đồ của con trông thế nào?"
-     ],
-     "model": [
-      "It has a purple jacket and star shoes.",
-      "Nó có áo khoác tím và giày hình sao."
-     ],
-     "reply": [
-      "I can help with that.",
-      "Mình có thể giúp việc đó."
-     ]
-    },
-    {
-     "prompt": [
-      "How can your friend choose a colour?",
-      "Bạn của con chọn màu thế nào?"
-     ],
-     "model": [
-      "Which colour would you like to try?",
-      "Bạn muốn thử màu nào?"
-     ],
-     "reply": [
-      "Thank you for telling me.",
-      "Cảm ơn con đã kể cho mình."
-     ]
-    }
+    "Bông has ten coins. She needs a book and wants a toy. Can she buy both?",
+    "Bông có mười xu. Em cần sách và thích đồ chơi. Em có mua được cả hai không?"
    ]
   },
   "town-park": {
    "story": [
-    "The friends visit their playground. There is one swing and a shady bench. They take turns and rest when they feel tired.",
-    "Các bạn tới sân chơi. Có một xích đu và ghế có bóng mát. Các bạn thay phiên và nghỉ khi mệt."
-   ],
-   "fact": [
-    "Take turns when sharing a swing.",
-    "Mình thay phiên khi chơi xích đu."
-   ],
-   "quiz": {
-    "q": [
-     "How can everyone use one swing?",
-     "Làm sao ai cũng được chơi một xích đu?"
-    ],
-    "options": [
-     [
-      "Keep it all day",
-      "Giữ cả ngày"
-     ],
-     [
-      "Take turns",
-      "Luân phiên"
-     ],
-     [
-      "Push a waiting friend",
-      "Đẩy bạn đang chờ"
-     ]
-    ],
-    "correct": 1
-   },
-   "turns": [
-    {
-     "prompt": [
-      "What would you like to do here?",
-      "Ở đây con muốn làm gì?"
-     ],
-     "model": [
-      "Would you like to try the slide?",
-      "Bạn muốn chơi cầu trượt không?"
-     ],
-     "reply": [
-      "Yes. Let’s look together.",
-      "Được. Mình cùng xem nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Who can use the swing first?",
-      "Ai chơi xích đu trước?"
-     ],
-     "model": [
-      "You go first. Then it is my turn.",
-      "Bạn trước. Sau đó tới lượt mình."
-     ],
-     "reply": [
-      "I can help with that.",
-      "Mình có thể giúp việc đó."
-     ]
-    },
-    {
-     "prompt": [
-      "Where can a tired friend rest?",
-      "Bạn mệt có thể nghỉ ở đâu?"
-     ],
-     "model": [
-      "You can rest on this shady bench.",
-      "Bạn có thể nghỉ trên ghế có bóng mát này."
-     ],
-     "reply": [
-      "Thank you for telling me.",
-      "Cảm ơn con đã kể cho mình."
-     ]
-    }
+    "Bông finds a lost bottle. She asks the park ranger for help.",
+    "Bông nhặt được chiếc bình ai đó đánh rơi. Em nhờ nhân viên công viên giúp."
    ]
   },
   "town-farm": {
    "story": [
-    "Bông visits a pretend farm. She sees little plants and hears birds. Before watering a plant, she asks what it needs.",
-    "Bông thăm nông trại giả. Con thấy cây nhỏ và nghe chim. Trước khi tưới, con hỏi cây cần gì."
-   ],
-   "fact": [
-    "Different plants need different care.",
-    "Các cây cần cách chăm khác nhau."
-   ],
-   "quiz": {
-    "q": [
-     "What do you check before watering?",
-     "Trước khi tưới con kiểm tra gì?"
-    ],
-    "options": [
-     [
-      "Only the pot colour",
-      "Chỉ màu chậu"
-     ],
-     [
-      "Your shoe size",
-      "Cỡ giày mình"
-     ],
-     [
-      "What that plant needs",
-      "Loại cây ấy cần gì"
-     ]
-    ],
-    "correct": 2
-   },
-   "turns": [
-    {
-     "prompt": [
-      "What can you see beside the carrots?",
-      "Cạnh cà rốt con thấy gì?"
-     ],
-     "model": [
-      "I can see some little green leaves.",
-      "Mình thấy vài chiếc lá xanh nhỏ."
-     ],
-     "reply": [
-      "Yes. Let’s look together.",
-      "Được. Mình cùng xem nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "What can you ask the farmer?",
-      "Con hỏi người nông dân điều gì?"
-     ],
-     "model": [
-      "Does this plant need water today?",
-      "Hôm nay cây này có cần nước không?"
-     ],
-     "reply": [
-      "I can help with that.",
-      "Mình có thể giúp việc đó."
-     ]
-    },
-    {
-     "prompt": [
-      "What can you hear on the farm?",
-      "Ở nông trại con nghe gì?"
-     ],
-     "model": [
-      "I can hear birds in the tree.",
-      "Mình nghe thấy chim trên cây."
-     ],
-     "reply": [
-      "Thank you for telling me.",
-      "Cảm ơn con đã kể cho mình."
-     ]
-    }
+    "Bông and Thịnh tidy a study corner. They ask the family how they can help.",
+    "Bông và Thịnh dọn góc học tập. Hai bạn hỏi cả nhà xem mình giúp được gì."
    ]
   },
   "life-curie": {
@@ -12839,6 +13579,636 @@ export const questLevelContent = {
   }
  },
  "b1": {
+  "secret-silver-gate": {
+   "story": [
+    "A silver key lies beneath a flower. Instead of trying the key at once, Bông asks the fairy who owns the garden. The fairy invites her to unlock the gate.",
+    "Một chiếc chìa khóa bạc nằm dưới bông hoa. Thay vì thử ngay, Bông hỏi bà tiên xem vườn của ai. Bà mời em mở khóa cổng."
+   ],
+   "fact": [
+    "Ivy holds on to walls with tiny roots along its stems.",
+    "Thường xuân bám lên tường nhờ các rễ nhỏ dọc theo thân."
+   ],
+   "quiz": {
+    "q": [
+     "What does the silver key open?",
+     "Chìa khóa bạc mở gì?"
+    ],
+    "options": [
+     [
+      "A garden gate",
+      "Cổng khu vườn"
+     ],
+     [
+      "A school bus",
+      "Xe buýt trường học"
+     ],
+     [
+      "A bowl of soup",
+      "Bát súp"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Ask to come in.",
+      "Con xin phép vào nhé."
+     ],
+     "model": [
+      "May I explore your garden if I stay on the path?",
+      "Nếu đi trên lối nhỏ thì con có thể khám phá khu vườn không ạ?"
+     ]
+    },
+    {
+     "prompt": [
+      "Ask about the key.",
+      "Hỏi về chìa khóa."
+     ],
+     "model": [
+      "Could you tell me what this silver key opens?",
+      "Bà cho con biết chiếc chìa bạc này mở gì được không ạ?"
+     ]
+    },
+    {
+     "prompt": [
+      "Describe the gate.",
+      "Tả cánh cổng."
+     ],
+     "model": [
+      "I almost missed the gate because ivy covers it.",
+      "Con suýt không thấy cổng vì thường xuân phủ kín."
+     ]
+    }
+   ]
+  },
+  "secret-petal-path": {
+   "story": [
+    "Bông could reach the fountain faster by walking across the flower beds. She chooses the longer path instead because small plants might be hidden under the leaves.",
+    "Bông có thể đến đài phun nhanh hơn nếu băng qua luống hoa. Em chọn lối dài hơn vì có thể có cây non ẩn dưới lá."
+   ],
+   "fact": [
+    "Water in the air forms drops on cool petals.",
+    "Hơi nước trong không khí đọng thành giọt trên cánh hoa mát."
+   ],
+   "quiz": {
+    "q": [
+     "Why does Bông stay on the path?",
+     "Vì sao Bông đi trên lối mòn?"
+    ],
+    "options": [
+     [
+      "To protect the flower beds",
+      "Để bảo vệ luống hoa"
+     ],
+     [
+      "To hide the garden map",
+      "Để giấu bản đồ vườn"
+     ],
+     [
+      "To step on every rose",
+      "Để giẫm lên hoa hồng"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Ask the way.",
+      "Hỏi đường."
+     ],
+     "model": [
+      "Which path leads to the fountain without crossing the flower beds?",
+      "Lối nào tới đài phun mà không phải băng qua luống hoa ạ?"
+     ]
+    },
+    {
+     "prompt": [
+      "Give a direction.",
+      "Chỉ đường."
+     ],
+     "model": [
+      "Turn left at the blue flower and follow the path to the pond.",
+      "Rẽ trái ở bông hoa xanh rồi theo lối đi đến ao."
+     ]
+    },
+    {
+     "prompt": [
+      "Describe the dew.",
+      "Tả giọt sương."
+     ],
+     "model": [
+      "The drops shine like stars when the light reaches them.",
+      "Khi ánh sáng chiếu vào, những giọt nước lấp lánh như sao."
+     ]
+    }
+   ]
+  },
+  "secret-bee-orchard": {
+   "story": [
+    "Pip moves from flower to flower looking for nectar. Bông wants to see his wings, but she remembers that a tiny visitor needs room to move. She watches from the path.",
+    "Pip bay từ hoa này sang hoa khác tìm mật. Bông muốn nhìn đôi cánh nhưng nhớ rằng vị khách nhỏ cần khoảng trống để bay. Em quan sát từ lối đi."
+   ],
+   "fact": [
+    "Bees can carry pollen between flowers, helping plants make seeds.",
+    "Ong có thể đưa phấn từ hoa này sang hoa khác, giúp cây tạo hạt."
+   ],
+   "quiz": {
+    "q": [
+     "What is Pip looking for in the flower?",
+     "Pip đang tìm gì trong hoa?"
+    ],
+    "options": [
+     [
+      "Nectar",
+      "Mật hoa"
+     ],
+     [
+      "A silver key",
+      "Chìa khóa bạc"
+     ],
+     [
+      "A garden map",
+      "Bản đồ vườn"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "How can you watch safely?",
+      "Quan sát thế nào cho an toàn?"
+     ],
+     "model": [
+      "I can watch from here so that Pip has room to fly.",
+      "Con có thể quan sát từ đây để Pip có chỗ bay."
+     ]
+    },
+    {
+     "prompt": [
+      "What is Pip doing?",
+      "Pip đang làm gì?"
+     ],
+     "model": [
+      "He is looking for nectar while pollen sticks to his body.",
+      "Pip đang tìm mật, còn phấn hoa bám vào người bạn ấy."
+     ]
+    },
+    {
+     "prompt": [
+      "Help the bees.",
+      "Nghĩ cách giúp ong."
+     ],
+     "model": [
+      "We could plant flowers in a quiet corner away from the path.",
+      "Mình có thể trồng hoa ở góc yên tĩnh xa lối đi."
+     ]
+    }
+   ]
+  },
+  "secret-moon-fountain": {
+   "story": [
+    "The path is dry even though the gardener watered the garden this morning. Bông follows the channel and finds a pile of leaves. She calls the gardener before touching anything.",
+    "Lối đi khô dù sáng nay bác làm vườn đã tưới vườn. Bông men theo rãnh và phát hiện đống lá. Em gọi bác trước khi chạm vào thứ gì."
+   ],
+   "fact": [
+    "Different plants need different amounts of light and water.",
+    "Mỗi loại cây cần lượng ánh sáng và nước khác nhau."
+   ],
+   "quiz": {
+    "q": [
+     "What helps the garden plants grow?",
+     "Điều gì giúp cây trong vườn lớn lên?"
+    ],
+    "options": [
+     [
+      "Suitable water and light",
+      "Nước và ánh sáng phù hợp"
+     ],
+     [
+      "A pile of dry leaves",
+      "Một đống lá khô"
+     ],
+     [
+      "A closed garden gate",
+      "Cánh cổng đóng kín"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "What is wrong?",
+      "Chuyện gì vậy?"
+     ],
+     "model": [
+      "I think the water has stopped because leaves are blocking the channel.",
+      "Con nghĩ nước ngừng chảy vì lá chặn rãnh."
+     ]
+    },
+    {
+     "prompt": [
+      "Ask for help.",
+      "Nhờ người lớn giúp."
+     ],
+     "model": [
+      "Could you check the fountain while I collect leaves from the path?",
+      "Bác kiểm tra đài phun trong lúc con nhặt lá trên lối đi nhé?"
+     ]
+    },
+    {
+     "prompt": [
+      "What changed?",
+      "Điều gì đã thay đổi?"
+     ],
+     "model": [
+      "Once the channel was clear, we could hear the water again.",
+      "Khi rãnh đã thông, chúng mình lại nghe thấy tiếng nước."
+     ]
+    }
+   ]
+  },
+  "gold-map": {
+   "story": [
+    "Goldilocks remembers the bears’ cottage but cannot remember the way there. Bông suggests looking for a map together. Behind the golden door, they find one with a picture of a bridge.",
+    "Goldilocks nhớ ngôi nhà gấu nhưng không nhớ đường. Bông rủ bạn cùng tìm bản đồ. Sau cánh cửa vàng, hai bạn tìm được tấm bản đồ có hình cây cầu."
+   ],
+   "fact": [
+    "A picture on a map can stand for a real place.",
+    "Một hình trên bản đồ có thể đại diện cho một địa điểm thật."
+   ],
+   "quiz": {
+    "q": [
+     "What is Goldilocks looking for?",
+     "Goldilocks đang tìm gì?"
+    ],
+    "options": [
+     [
+      "A map to the cottage",
+      "Bản đồ đến ngôi nhà"
+     ],
+     [
+      "A spaceship",
+      "Tàu vũ trụ"
+     ],
+     [
+      "A glass slipper",
+      "Giày thủy tinh"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Offer to help.",
+      "Đề nghị giúp bạn."
+     ],
+     "model": [
+      "Would you like me to help you look for the map?",
+      "Bạn muốn mình giúp tìm bản đồ không?"
+     ]
+    },
+    {
+     "prompt": [
+      "Ask about the cottage.",
+      "Hỏi về ngôi nhà."
+     ],
+     "model": [
+      "Can you show me where the cottage is on this map?",
+      "Bạn chỉ cho mình ngôi nhà trên bản đồ được không?"
+     ]
+    },
+    {
+     "prompt": [
+      "Stay safe together.",
+      "Cùng giữ an toàn."
+     ],
+     "model": [
+      "If we are unsure, we should stop and ask an adult.",
+      "Nếu không chắc đường, chúng mình nên dừng lại hỏi người lớn."
+     ]
+    }
+   ]
+  },
+  "gold-woodland-path": {
+   "story": [
+    "A sign points across a bridge, just like the picture on the map. Bông checks the route with the fairy. The friends stay on the marked path until they reach the cottage.",
+    "Biển chỉ qua cây cầu giống hình trên bản đồ. Bông hỏi lại bà tiên cho chắc. Cả nhóm đi theo lối có đánh dấu đến tận ngôi nhà."
+   ],
+   "fact": [
+    "A landmark is something easy to recognise along a route.",
+    "Mốc chỉ đường là thứ dễ nhận ra trên đường đi."
+   ],
+   "quiz": {
+    "q": [
+     "What helps the friends follow the map?",
+     "Điều gì giúp các bạn đi theo bản đồ?"
+    ],
+    "options": [
+     [
+      "A marked path",
+      "Lối mòn có đánh dấu"
+     ],
+     [
+      "A toy boat",
+      "Thuyền đồ chơi"
+     ],
+     [
+      "A dark room",
+      "Căn phòng tối"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "What can you see?",
+      "Con thấy gì?"
+     ],
+     "model": [
+      "I recognise the little bridge because it is on our map.",
+      "Mình nhận ra cây cầu nhỏ vì nó có trên bản đồ."
+     ]
+    },
+    {
+     "prompt": [
+      "Give a direction.",
+      "Chỉ đường."
+     ],
+     "model": [
+      "Follow the marked path until you reach the bridge.",
+      "Đi theo lối có đánh dấu cho đến khi tới cầu."
+     ]
+    },
+    {
+     "prompt": [
+      "Check the way.",
+      "Hỏi lại đường."
+     ],
+     "model": [
+      "Could you check whether this path leads to the cottage?",
+      "Bà xem giúp con lối này có dẫn đến ngôi nhà không ạ?"
+     ]
+    }
+   ]
+  },
+  "gold-three-bowls": {
+   "story": [
+    "Mother Bear puts three bowls of porridge on the table. The middle bowl is warmer than the last one but cooler than the first. Bông waits for Mother Bear to check it.",
+    "Mẹ Gấu đặt ba bát cháo lên bàn. Bát giữa ấm hơn bát cuối nhưng nguội hơn bát đầu. Bông chờ Mẹ Gấu kiểm tra."
+   ],
+   "fact": [
+    "A bowl may feel cool even when the food inside is hot.",
+    "Bát có thể mát dù thức ăn bên trong vẫn nóng."
+   ],
+   "quiz": {
+    "q": [
+     "Which bowl is warm?",
+     "Bát nào ấm?"
+    ],
+    "options": [
+     [
+      "The bowl in the middle",
+      "Bát ở giữa"
+     ],
+     [
+      "The biggest tree",
+      "Cây to nhất"
+     ],
+     [
+      "The blue map",
+      "Bản đồ xanh"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Ask about the food.",
+      "Hỏi về thức ăn."
+     ],
+     "model": [
+      "Could you check whether the porridge is cool enough to eat?",
+      "Bác xem giúp con cháo đã đủ nguội để ăn chưa ạ?"
+     ]
+    },
+    {
+     "prompt": [
+      "Compare two bowls.",
+      "So sánh hai bát."
+     ],
+     "model": [
+      "The middle bowl is warmer than the last one.",
+      "Bát ở giữa ấm hơn bát cuối."
+     ]
+    },
+    {
+     "prompt": [
+      "Ask to taste it.",
+      "Xin phép nếm thử."
+     ],
+     "model": [
+      "May I have a small spoonful once it has cooled down?",
+      "Khi cháo nguội con xin nếm một thìa nhỏ nhé ạ?"
+     ]
+    }
+   ]
+  },
+  "gold-shared-garden": {
+   "story": [
+    "The friends want to turn an empty patch into a garden. They agree to share the work. Bông plants flower seeds while Baby Bear brings water and Goldilocks marks a path.",
+    "Các bạn muốn biến khoảng đất trống thành vườn. Cả nhóm cùng chia việc. Bông gieo hạt hoa, Gấu Con mang nước và Goldilocks đánh dấu lối đi."
+   ],
+   "fact": [
+    "Many seeds need water, air and warmth to start growing.",
+    "Nhiều loại hạt cần nước, không khí và hơi ấm để nảy mầm."
+   ],
+   "quiz": {
+    "q": [
+     "What do the friends plant?",
+     "Các bạn trồng gì?"
+    ],
+    "options": [
+     [
+      "Flower seeds",
+      "Hạt hoa"
+     ],
+     [
+      "A silver key",
+      "Chìa khóa bạc"
+     ],
+     [
+      "A toy train",
+      "Tàu đồ chơi"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Choose a job.",
+      "Chọn một việc."
+     ],
+     "model": [
+      "I can plant the seeds in rows so we can find them later.",
+      "Mình gieo hạt theo hàng để sau này dễ tìm."
+     ]
+    },
+    {
+     "prompt": [
+      "Ask a friend to help.",
+      "Nhờ bạn giúp."
+     ],
+     "model": [
+      "Could you bring some water while I finish planting?",
+      "Bạn mang giúp mình ít nước trong lúc mình gieo nốt hạt nhé?"
+     ]
+    },
+    {
+     "prompt": [
+      "Tell the story.",
+      "Kể lại câu chuyện."
+     ],
+     "model": [
+      "We shared the work, and a few weeks later the garden was full of flowers.",
+      "Chúng mình chia việc và vài tuần sau vườn đã đầy hoa."
+     ]
+    }
+   ]
+  },
+  "town-office": {
+   "story": [
+    "During an office visit, Bông wants to sort cards by colour, but Thịnh suggests sorting them by size. They take turns explaining their ideas before deciding which plan to try.",
+    "Khi thăm văn phòng, Bông muốn xếp thẻ theo màu còn Thịnh đề nghị xếp theo kích thước. Hai bạn lần lượt giải thích rồi chọn cách thử."
+   ],
+   "fact": [
+    "A meeting gives people time to share ideas and make a plan.",
+    "Cuộc họp giúp mọi người chia sẻ ý tưởng và lập kế hoạch."
+   ],
+   "quiz": {
+    "q": [
+     "What helps a team meeting?",
+     "Điều gì giúp buổi họp nhóm hiệu quả?"
+    ],
+    "options": [
+     [
+      "Listen and take turns",
+      "Lắng nghe và chờ lượt"
+     ],
+     [
+      "Talk over everyone",
+      "Nói át mọi người"
+     ],
+     [
+      "Forget the plan",
+      "Quên kế hoạch"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Choose a job.",
+      "Chọn việc."
+     ],
+     "model": [
+      "I would like to sort the cards by colour first.",
+      "Con muốn thử xếp thẻ theo màu trước."
+     ]
+    },
+    {
+     "prompt": [
+      "Ask for help.",
+      "Xin giúp đỡ."
+     ],
+     "model": [
+      "Could you show me the first step so I can try the next one?",
+      "Chú làm mẫu bước đầu để con thử bước tiếp theo nhé?"
+     ]
+    },
+    {
+     "prompt": [
+      "How can you share ideas?",
+      "Chia sẻ ý tưởng thế nào?"
+     ],
+     "model": [
+      "I will listen to your idea before I explain mine.",
+      "Mình sẽ nghe ý tưởng của bạn trước khi trình bày ý mình."
+     ]
+    }
+   ]
+  },
+  "town-square": {
+   "story": [
+    "At the town fair, a new neighbour feels shy about speaking to visitors. Bông offers a choice between painting signs and greeting people. The neighbour picks up a brush and smiles.",
+    "Ở hội chợ, một bạn hàng xóm mới ngại nói với khách. Bông cho bạn chọn vẽ biển hoặc đón khách. Bạn cầm cọ lên và mỉm cười."
+   ],
+   "fact": [
+    "Offering a choice can help someone feel included.",
+    "Được lựa chọn giúp bạn cảm thấy mình là một phần của nhóm."
+   ],
+   "quiz": {
+    "q": [
+     "What makes a town fair welcoming?",
+     "Điều gì giúp hội chợ chào đón mọi người?"
+    ],
+    "options": [
+     [
+      "Give everyone a useful way to join",
+      "Tạo cách tham gia phù hợp cho mọi người"
+     ],
+     [
+      "Let one person do every job",
+      "Để một người làm mọi việc"
+     ],
+     [
+      "Spend all the shared coins",
+      "Tiêu hết xu chung"
+     ]
+    ],
+    "correct": 0
+   },
+   "turns": [
+    {
+     "prompt": [
+      "Welcome a friend.",
+      "Chào bạn mới."
+     ],
+     "model": [
+      "Welcome to our fair! Would you like to join our team?",
+      "Chào mừng bạn đến hội chợ! Bạn muốn vào nhóm mình không?"
+     ]
+    },
+    {
+     "prompt": [
+      "Plan your coins.",
+      "Tính cách dùng tiền."
+     ],
+     "model": [
+      "We could save some coins to buy seeds for the garden.",
+      "Chúng mình có thể để dành vài đồng mua hạt giống cho vườn."
+     ]
+    },
+    {
+     "prompt": [
+      "Offer a choice.",
+      "Đưa ra lựa chọn."
+     ],
+     "model": [
+      "Would you rather paint a sign or welcome visitors?",
+      "Bạn thích vẽ biển hơn hay đón khách hơn?"
+     ]
+    }
+   ]
+  },
   "rose-gate": {
    "fact": [
     "A gate is an entrance in a fence or wall.",
@@ -20810,458 +22180,142 @@ export const questLevelContent = {
    ]
   },
   "town-kitchen": {
-   "fact": [
-    "Ask about food needs before sharing a snack.",
-    "Hỏi nhu cầu ăn trước khi chia đồ ăn."
-   ],
-   "quiz": {
-    "q": [
-     "What should you do before sharing food?",
-     "Trước chia đồ ăn nên làm gì?"
-    ],
-    "options": [
-     [
-      "Ask what your friend can eat",
-      "Hỏi bạn ăn được gì"
-     ],
-     [
-      "Hide every plate",
-      "Giấu mọi đĩa"
-     ],
-     [
-      "Choose for everyone without asking",
-      "Chọn thay hết"
-     ]
-    ],
-    "correct": 0
-   },
-   "turns": [
-    {
-     "prompt": [
-      "Describe a breakfast you would make for your friend. Add a reason or one story detail.",
-      "Tả bữa sáng con làm cho bạn. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "I would make toast with banana slices. What would you like to drink? The fruit makes breakfast colourful, but we should ask about food needs before sharing a plate.",
-      "Mình làm bánh nướng với chuối. Bạn muốn uống gì? Quả làm bữa sáng nhiều màu, nhưng mình cần hỏi nhu cầu trước khi chia đĩa."
-     ],
-     "reply": [
-      "That helps us see what you mean. Let’s look at the next part.",
-      "Điều đó giúp mình hiểu ý con. Mình xem phần tiếp nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Ask for an ingredient politely in Bông’s kitchen. Add a reason or one story detail.",
-      "Xin nguyên liệu lịch sự ở bếp Bông. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "Could I have two apples, please? I want to make a fruit salad for our team. The fruit makes breakfast colourful, but we should ask about food needs before sharing a plate.",
-      "Cho mình hai táo nhé? Mình làm salad quả cho đội. Quả làm bữa sáng nhiều màu, nhưng mình cần hỏi nhu cầu trước khi chia đĩa."
-     ],
-     "reply": [
-      "You have given us something to think about. Let’s check it together.",
-      "Con cho mình một điều để nghĩ. Mình cùng kiểm tra nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Explain two steps for preparing your pretend snack. Add a reason or one story detail.",
-      "Nói hai bước chuẩn bị món ăn giả. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "First I wash the fruit with help. Then I arrange the pieces on a plate. The fruit makes breakfast colourful, but we should ask about food needs before sharing a plate.",
-      "Đầu tiên mình rửa quả với hỗ trợ. Rồi xếp miếng lên đĩa. Quả làm bữa sáng nhiều màu, nhưng mình cần hỏi nhu cầu trước khi chia đĩa."
-     ],
-     "reply": [
-      "Thank you for sharing your idea. We can return to this story whenever you like.",
-      "Cảm ơn con chia sẻ ý. Mình có thể trở lại truyện khi con muốn."
-     ]
-    }
-   ],
    "story": [
-    "We plan a colourful breakfast with fruit, bread and a drink. The fruit makes breakfast colourful, but we should ask about food needs before sharing a plate. Bông says, “I would like toast and banana slices.”",
-    "Mình chuẩn bị bữa sáng nhiều màu có quả, bánh, đồ uống. Quả làm bữa sáng nhiều màu, nhưng mình cần hỏi nhu cầu trước khi chia đĩa. Bông nói: “Mình muốn bánh nướng và chuối cắt lát.”"
+    "Before choosing a snack at the café, Bông asks each friend about food allergies. Thịnh writes down the answers so the team can check with an adult before sharing food.",
+    "Trước khi chọn món ở quán, Bông hỏi xem các bạn có dị ứng thức ăn không. Thịnh ghi lại để cả nhóm hỏi người lớn trước khi chia đồ ăn."
    ]
   },
   "town-school": {
-   "fact": [
-    "Classmates can share ideas in different ways.",
-    "Bạn lớp có thể chia ý theo nhiều cách."
-   ],
-   "quiz": {
-    "q": [
-     "What helps a group story?",
-     "Điều gì giúp truyện nhóm?"
-    ],
-    "options": [
-     [
-      "Only one person may speak",
-      "Chỉ một người nói"
-     ],
-     [
-      "Listen to everyone’s ideas",
-      "Nghe ý mọi người"
-     ],
-     [
-      "Throw away every picture",
-      "Bỏ hết tranh"
-     ]
-    ],
-    "correct": 1
-   },
-   "turns": [
-    {
-     "prompt": [
-      "Invite a shy classmate to add an idea to your story. Add a reason or one story detail.",
-      "Mời bạn rụt rè thêm ý cho truyện. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "Would you like to choose our story animal? You could tell us or draw your idea. A classmate can add an idea by drawing, so a quiet voice does not mean having no ideas.",
-      "Bạn chọn con vật cho truyện nhé? Bạn nói hay vẽ ý cũng được. Bạn có thể thêm ý bằng vẽ, nên ít nói không có nghĩa là không có ý."
-     ],
-     "reply": [
-      "That helps us see what you mean. Let’s look at the next part.",
-      "Điều đó giúp mình hiểu ý con. Mình xem phần tiếp nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Ask the teacher a question about your new class book. Add a reason or one story detail.",
-      "Hỏi cô về sách mới của lớp. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "Could you explain this story title, please? I want to understand where the adventure starts. A classmate can add an idea by drawing, so a quiet voice does not mean having no ideas.",
-      "Cô giải thích tên truyện nhé? Con muốn hiểu chuyến đi bắt đầu đâu. Bạn có thể thêm ý bằng vẽ, nên ít nói không có nghĩa là không có ý."
-     ],
-     "reply": [
-      "You have given us something to think about. Let’s check it together.",
-      "Con cho mình một điều để nghĩ. Mình cùng kiểm tra nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Tell your team how you would organise a story corner. Add a reason or one story detail.",
-      "Kể đội cách sắp góc truyện. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "I would put books on a low shelf and cushions beside the window. Everyone could choose a comfortable spot, including a quiet friend who would rather draw than speak.",
-      "Mình đặt sách ở kệ thấp, đệm cạnh cửa sổ. Ai cũng chọn chỗ dễ chịu, kể cả bạn ít nói muốn vẽ thay vì kể."
-     ],
-     "reply": [
-      "Thank you for sharing your idea. We can return to this story whenever you like.",
-      "Cảm ơn con chia sẻ ý. Mình có thể trở lại truyện khi con muốn."
-     ]
-    }
-   ],
    "story": [
-    "At school, friends choose books and make a class story together. A classmate can add an idea by drawing, so a quiet voice does not mean having no ideas. Bông says, “Would you like to draw our story animal?”",
-    "Ở trường, các bạn chọn sách và cùng làm truyện lớp. Bạn có thể thêm ý bằng vẽ, nên ít nói không có nghĩa là không có ý. Bông nói: “Bạn muốn vẽ con vật trong truyện không?”"
+    "The class needs a beginning and an ending for a picture story. Bông suggests listening to each idea before voting. Thịnh asks who would like to draw the final scene.",
+    "Lớp cần phần mở đầu và kết thúc cho truyện tranh. Bông đề nghị nghe từng ý kiến trước khi bình chọn. Thịnh hỏi ai muốn vẽ cảnh cuối."
    ]
   },
   "town-pets": {
-   "fact": [
-    "A real animal’s health needs a qualified vet and a trusted adult.",
-    "Sức khỏe thú thật cần bác sĩ thú y và người lớn tin cậy."
-   ],
-   "quiz": {
-    "q": [
-     "Who should advise about a sick pet?",
-     "Ai tư vấn thú bị bệnh?"
-    ],
-    "options": [
-     [
-      "A random game character only",
-      "Chỉ nhân vật game bất kỳ"
-     ],
-     [
-      "A toy robot only",
-      "Chỉ rô-bốt đồ chơi"
-     ],
-     [
-      "A qualified vet with an adult",
-      "Bác sĩ thú y cùng người lớn"
-     ]
-    ],
-    "correct": 2
-   },
-   "turns": [
-    {
-     "prompt": [
-      "Describe your pretend pet and ask a vet for guidance. Add a reason or one story detail.",
-      "Tả thú giả và nhờ bác sĩ hướng dẫn. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "Our pretend puppy is tired today. Could you help us understand what a puppy needs? Our clinic is pretend, but a real pet's health needs help from an adult and a vet.",
-      "Chó con giả mệt hôm nay. Bác sĩ giúp hiểu chó cần gì nhé? Phòng khám là giả, nhưng sức khỏe thú thật cần người lớn và bác sĩ thú y."
-     ],
-     "reply": [
-      "That helps us see what you mean. Let’s look at the next part.",
-      "Điều đó giúp mình hiểu ý con. Mình xem phần tiếp nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Explain how you would approach an unfamiliar animal. Add a reason or one story detail.",
-      "Nói cách con đến gần thú chưa quen. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "I would ask its owner first and give the animal space. I would not pull its tail. Our clinic is pretend, but a real pet's health needs help from an adult and a vet.",
-      "Mình hỏi chủ trước, cho thú không gian và không kéo đuôi. Phòng khám là giả, nhưng sức khỏe thú thật cần người lớn và bác sĩ thú y."
-     ],
-     "reply": [
-      "You have given us something to think about. Let’s check it together.",
-      "Con cho mình một điều để nghĩ. Mình cùng kiểm tra nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Tell a teammate two ways to care for a pet responsibly. Add a reason or one story detail.",
-      "Nói hai cách chăm thú có trách nhiệm. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "We should learn what our pet needs and ask an adult to help. We can keep its space clean and comfortable.",
-      "Mình học thú cần gì, nhờ người lớn. Mình giữ chỗ nó sạch, dễ chịu."
-     ],
-     "reply": [
-      "Thank you for sharing your idea. We can return to this story whenever you like.",
-      "Cảm ơn con chia sẻ ý. Mình có thể trở lại truyện khi con muốn."
-     ]
-    }
-   ],
    "story": [
-    "A pretend pet clinic helps friends practise asking a vet for advice. Our clinic is pretend, but a real pet's health needs help from an adult and a vet. Bông says, “Our little pretend puppy looks tired today.”",
-    "Phòng khám giả giúp các bạn tập hỏi bác sĩ thú y. Phòng khám là giả, nhưng sức khỏe thú thật cần người lớn và bác sĩ thú y. Bông nói: “Hôm nay chó con giả của mình trông mệt.”"
+    "At the clinic, Thịnh pretends that a toy is his patient. Bông reminds him that when a real person feels ill, they need to tell an adult and ask a doctor for help.",
+    "Ở phòng khám, Thịnh giả vờ khám bệnh cho đồ chơi. Bông nhắc rằng khi có người bị ốm thật, các bạn cần báo người lớn và nhờ bác sĩ giúp."
    ]
   },
   "town-boutique": {
-   "fact": [
-    "Comfort and the weather can help us choose clothes.",
-    "Thoải mái và thời tiết giúp chọn đồ."
-   ],
-   "quiz": {
-    "q": [
-     "Which outfit suits a rainy walk?",
-     "Đồ nào hợp đi mưa?"
-    ],
-    "options": [
-     [
-      "A raincoat and suitable boots",
-      "Áo mưa, bốt phù hợp"
-     ],
-     [
-      "Only a paper hat",
-      "Chỉ mũ giấy"
-     ],
-     [
-      "A swimming costume in cold rain",
-      "Đồ bơi giữa mưa lạnh"
-     ]
-    ],
-    "correct": 0
-   },
-   "turns": [
-    {
-     "prompt": [
-      "Tell a shopkeeper what you need for a rainy day. Add a reason or one story detail.",
-      "Nói chủ tiệm con cần gì ngày mưa. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "I need a raincoat that fits comfortably. Could I try the blue one with these boots? Clothes can look colourful and still be comfortable enough for the weather and the day's activities.",
-      "Mình cần áo mưa vừa, dễ chịu. Mình thử xanh với bốt này nhé? Quần áo vừa có thể nhiều màu vừa dễ chịu cho thời tiết và hoạt động."
-     ],
-     "reply": [
-      "That helps us see what you mean. Let’s look at the next part.",
-      "Điều đó giúp mình hiểu ý con. Mình xem phần tiếp nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Describe an outfit you designed and why you like it. Add a reason or one story detail.",
-      "Tả đồ con thiết kế, vì sao thích. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "My outfit has a purple jacket and star shoes. I like it because I can move easily. Clothes can look colourful and still be comfortable enough for the weather and the day's activities.",
-      "Đồ có áo tím, giày sao. Mình thích vì dễ cử động. Quần áo vừa có thể nhiều màu vừa dễ chịu cho thời tiết và hoạt động."
-     ],
-     "reply": [
-      "You have given us something to think about. Let’s check it together.",
-      "Con cho mình một điều để nghĩ. Mình cùng kiểm tra nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Help a friend choose clothes without deciding for them. Add a reason or one story detail.",
-      "Giúp bạn chọn đồ mà không quyết thay. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "Which colour do you prefer? We can compare two outfits, and you can choose the one you like. Clothes can look colourful and still be comfortable enough for the weather and the day's activities.",
-      "Bạn thích màu nào? Mình so hai bộ rồi bạn chọn bộ thích. Quần áo vừa có thể nhiều màu vừa dễ chịu cho thời tiết và hoạt động."
-     ],
-     "reply": [
-      "Thank you for sharing your idea. We can return to this story whenever you like.",
-      "Cảm ơn con chia sẻ ý. Mình có thể trở lại truyện khi con muốn."
-     ]
-    }
-   ],
    "story": [
-    "Friends design outfits for different weather and activities. Clothes can look colourful and still be comfortable enough for the weather and the day's activities. Bông says, “I need a raincoat and some boots.” Then she adds, “Which colour would you like to try?”",
-    "Các bạn thiết kế đồ cho thời tiết, hoạt động khác nhau. Quần áo vừa có thể nhiều màu vừa dễ chịu cho thời tiết và hoạt động. Bông nói: “Mình cần áo mưa và bốt.” Rồi con nói thêm: “Bạn muốn thử màu nào?”"
+    "At the bookshop, a storybook costs seven coins and a toy costs six. Bông has ten coins. She explains to Thịnh why buying the book first will still leave three coins to save.",
+    "Ở hiệu sách, sách truyện giá bảy xu còn đồ chơi giá sáu xu. Bông có mười xu. Em giải thích cho Thịnh vì sao mua sách trước thì vẫn để dành được ba xu."
    ]
   },
   "town-park": {
-   "fact": [
-    "Taking turns helps friends share equipment.",
-    "Luân phiên giúp chia dụng cụ chơi."
-   ],
-   "quiz": {
-    "q": [
-     "What helps everyone use one swing?",
-     "Điều gì giúp mọi người dùng một xích đu?"
-    ],
-    "options": [
-     [
-      "Keep it all day",
-      "Giữ cả ngày"
-     ],
-     [
-      "Take turns",
-      "Luân phiên"
-     ],
-     [
-      "Push a waiting friend",
-      "Đẩy bạn đang chờ"
-     ]
-    ],
-    "correct": 1
-   },
-   "turns": [
-    {
-     "prompt": [
-      "Invite a friend to choose a park activity with you. Add a reason or one story detail.",
-      "Mời bạn chọn hoạt động công viên. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "Would you like to play on the slide or visit the quiet garden? We can choose together. The swing is fun, but sharing a clear turn plan helps both friends enjoy their visit.",
-      "Bạn chơi cầu trượt hay thăm vườn yên? Mình cùng chọn. Xích đu vui, nhưng chia lượt rõ giúp cả hai bạn tận hưởng chuyến chơi."
-     ],
-     "reply": [
-      "That helps us see what you mean. Let’s look at the next part.",
-      "Điều đó giúp mình hiểu ý con. Mình xem phần tiếp nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Explain a fair plan for sharing one playground toy. Add a reason or one story detail.",
-      "Nói kế hoạch công bằng chia một đồ chơi sân. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "You can have a turn first, and then it will be my turn. Let us agree on the plan before we begin.",
-      "Bạn trước, rồi mình. Mình thống nhất trước khi chơi."
-     ],
-     "reply": [
-      "You have given us something to think about. Let’s check it together.",
-      "Con cho mình một điều để nghĩ. Mình cùng kiểm tra nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Describe a place where a friend could rest in your park. Add a reason or one story detail.",
-      "Tả nơi bạn nghỉ trong công viên. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "There is a shady bench beside the flowers. You can sit there when you need a quiet break. The swing is fun, but sharing a clear turn plan helps both friends enjoy their visit.",
-      "Có ghế bóng mát cạnh hoa. Bạn ngồi khi cần nghỉ yên. Xích đu vui, nhưng chia lượt rõ giúp cả hai bạn tận hưởng chuyến chơi."
-     ],
-     "reply": [
-      "Thank you for sharing your idea. We can return to this story whenever you like.",
-      "Cảm ơn con chia sẻ ý. Mình có thể trở lại truyện khi con muốn."
-     ]
-    }
-   ],
    "story": [
-    "The team makes a playground with swings, a picnic bench and a quiet corner. The swing is fun, but sharing a clear turn plan helps both friends enjoy their visit. Bông says, “Would you like to try the slide?”",
-    "Đội làm sân chơi có xích đu, ghế picnic, góc yên. Xích đu vui, nhưng chia lượt rõ giúp cả hai bạn tận hưởng chuyến chơi. Bông nói: “Bạn muốn chơi cầu trượt không?”"
+    "When Bông finds a water bottle under a bench, Thịnh notices a name on the side. Rather than calling the name out to strangers, they take the bottle to the park ranger.",
+    "Khi Bông thấy bình nước dưới ghế, Thịnh nhận ra có ghi tên trên bình. Thay vì gọi to tên đó với người lạ, hai bạn mang bình đến chỗ nhân viên công viên."
    ]
   },
   "town-farm": {
-   "fact": [
-    "Plants need suitable light, water and space; different plants have different needs.",
-    "Cây cần ánh sáng, nước, chỗ phù hợp; mỗi loại có nhu cầu khác."
-   ],
-   "quiz": {
-    "q": [
-     "What should you check before watering a plant?",
-     "Trước tưới nên kiểm tra gì?"
-    ],
-    "options": [
-     [
-      "Only the pot colour",
-      "Chỉ màu chậu"
-     ],
-     [
-      "Your shoe size",
-      "Cỡ giày mình"
-     ],
-     [
-      "What that plant needs",
-      "Loại cây ấy cần gì"
-     ]
-    ],
-    "correct": 2
-   },
-   "turns": [
-    {
-     "prompt": [
-      "Tell a farmer what you noticed in the vegetable garden. Add a reason or one story detail.",
-      "Nói nông dân điều con thấy ở vườn rau. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "I noticed tiny green leaves beside the carrots. Could you tell me which plant they belong to? Looking closely at the leaves can start a good question about what a particular plant needs.",
-      "Mình thấy lá nhỏ cạnh cà rốt. Cho mình biết cây gì nhé? Nhìn kỹ lá có thể mở câu hỏi hay về cây đó cần gì."
-     ],
-     "reply": [
-      "That helps us see what you mean. Let’s look at the next part.",
-      "Điều đó giúp mình hiểu ý con. Mình xem phần tiếp nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Ask how to help care for one plant on the farm. Add a reason or one story detail.",
-      "Hỏi cách giúp chăm một cây trong trại. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "How much water does this plant need today? I would like to help without giving it too much. Looking closely at the leaves can start a good question about what a particular plant needs.",
-      "Cây cần nước bao nhiêu hôm nay? Mình muốn giúp mà không quá tay. Nhìn kỹ lá có thể mở câu hỏi hay về cây đó cần gì."
-     ],
-     "reply": [
-      "You have given us something to think about. Let’s check it together.",
-      "Con cho mình một điều để nghĩ. Mình cùng kiểm tra nhé."
-     ]
-    },
-    {
-     "prompt": [
-      "Describe a farm morning using two things you can see or hear. Add a reason or one story detail.",
-      "Tả sáng nông trại bằng hai điều thấy hoặc nghe. Con thêm một lý do hoặc chi tiết trong truyện."
-     ],
-     "model": [
-      "I can see sunshine on the garden and hear birds near the tree. Our team is ready to check the plants.",
-      "Mình thấy nắng trên vườn, nghe chim gần cây. Đội sẵn kiểm tra cây."
-     ],
-     "reply": [
-      "Thank you for sharing your idea. We can return to this story whenever you like.",
-      "Cảm ơn con chia sẻ ý. Mình có thể trở lại truyện khi con muốn."
-     ]
-    }
-   ],
    "story": [
-    "At a pretend farm, Bông notices plants, animals and the changing weather. Looking closely at the leaves can start a good question about what a particular plant needs. Bông says, “I can see some little green leaves.”",
-    "Ở trại giả, Bông để ý cây, con vật và thời tiết đổi. Nhìn kỹ lá có thể mở câu hỏi hay về cây đó cần gì. Bông nói: “Mình thấy vài chiếc lá xanh nhỏ.”"
+    "Bông wants a quiet place to read, while Thịnh needs room to draw. They ask the family which table they can use and agree to put everything away when they finish.",
+    "Bông muốn có chỗ yên tĩnh để đọc, còn Thịnh cần chỗ vẽ. Hai bạn xin phép cả nhà dùng bàn và hẹn làm xong sẽ cất đồ gọn gàng."
    ]
   }
  }
 };
 export const levelGlossary = {
+ "sunset": "hoàng hôn",
+ "pip": "Pip (tên chú ong)",
+ "channel": "rãnh dẫn nước",
+ "trickles": "chảy róc rách",
+ "family's": "của gia đình",
+ "explorers": "những người khám phá",
+ "patch": "khoảnh đất nhỏ",
+ "shine": "tỏa sáng",
+ "waters": "tưới nước",
+ "names": "gọi tên",
+ "flash": "ánh lóe",
+ "smiling": "đang mỉm cười",
+ "seem": "có vẻ",
+ "nose": "mũi",
+ "pollen": "phấn hoa",
+ "stick": "bám, dính",
+ "lift": "nhấc lên",
+ "steam": "hơi nước",
+ "temperature": "nhiệt độ",
+ "spoonful": "một thìa đầy",
+ "rows": "các hàng",
+ "weeks": "các tuần",
+ "older": "lớn tuổi hơn",
+ "passenger": "hành khách",
+ "extra": "thêm",
+ "calling": "đang gọi",
+ "company": "sự bầu bạn",
+ "colorful": "nhiều màu sắc",
+ "roots": "rễ cây",
+ "stems": "thân cây",
+ "almost": "suýt, gần như",
+ "curves": "uốn cong",
+ "direction": "hướng đi",
+ "forms": "tạo thành",
+ "hums": "kêu vo ve",
+ "liquid": "chất lỏng",
+ "wings": "đôi cánh",
+ "body": "cơ thể",
+ "pile": "đống",
+ "watered": "đã tưới nước",
+ "blocking": "đang chặn",
+ "spaceship": "tàu vũ trụ",
+ "unsure": "không chắc",
+ "landmark": "mốc chỉ đường",
+ "cooling": "đang nguội dần",
+ "mouth": "miệng",
+ "biggest": "lớn nhất",
+ "warmer": "ấm hơn",
+ "cooler": "mát hơn",
+ "cooled": "đã nguội",
+ "warmth": "hơi ấm",
+ "few": "vài, ít",
+ "thịnh": "Thịnh (tên bạn)",
+ "doctor's": "của bác sĩ",
+ "bookshop": "hiệu sách",
+ "coin": "đồng xu",
+ "budget": "số tiền dự tính được dùng",
+ "goal": "mục tiêu",
+ "ranger": "kiểm lâm",
+ "tidy-up": "dọn dẹp",
+ "family-friendly": "phù hợp với gia đình",
+ "office": "văn phòng",
+ "reusable": "có thể dùng lại",
+ "cards": "các tấm thẻ",
+ "mine": "của mình",
+ "brush": "cọ vẽ",
+ "bears'": "của các chú gấu",
+ "course": "lộ trình, khóa học",
+ "arch": "cổng vòm",
+ "allergies": "tình trạng dị ứng",
+ "preferences": "sở thích riêng",
+ "worry": "lo lắng",
+ "professional's": "của chuyên gia",
+ "concern": "điều đáng lo",
+ "honesty": "sự trung thực",
+ "truthful": "đúng sự thật",
+ "adults": "người lớn",
+ "costs": "có giá",
+ "wise": "khôn ngoan",
+ "saving": "tiết kiệm",
+ "gratitude": "lòng biết ơn",
+ "generosity": "sự hào phóng",
+ "voting": "bình chọn",
+ "scene": "cảnh",
+ "pretends": "giả vờ",
+ "buying": "việc mua",
+ "strangers": "những người lạ",
+ "flow": "chảy",
+ "pick": "chọn, hái",
+ "bringing": "mang đến",
+ "ringing": "rung chuông",
+ "rub": "cọ xát",
+ "contain": "chứa, đựng",
+ "rice": "gạo, cơm",
+ "hottest": "nóng nhất",
+ "tastes": "nếm",
+ "riding": "đi xe",
+ "hers": "của cô ấy",
  "admire": "ngắm nhìn và yêu thích",
  "amount": "lượng",
  "anger": "cơn giận",

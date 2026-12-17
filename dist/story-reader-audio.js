@@ -239,10 +239,10 @@ export const storyReaderAudio = {
  },
  "snow-white-p0-s0": {
   "src": "assets/story-reader-audio/snow-white-p0-s0.mp3",
-  "seconds": 5.4,
-  "hash": "4dc7aac2a9f1ff7928b466d664b84bb760fbf963f22f0634c988ddfb11bfa894",
+  "seconds": 3.71,
+  "hash": "d152c02fed046bf90d9fd36ef0ad73a231aac34a379c14ad448124fff7f62bde",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "cinderella-p3-vi": {
   "src": "assets/story-reader-audio/cinderella-p3-vi.mp3",
@@ -253,17 +253,17 @@ export const storyReaderAudio = {
  },
  "snow-white-p0-s1": {
   "src": "assets/story-reader-audio/snow-white-p0-s1.mp3",
-  "seconds": 2.5,
-  "hash": "f5a6db2f81102f97fc2fed25e812da62cdbaa66fc353ee746f63e0f56a49828a",
+  "seconds": 4.94,
+  "hash": "b37e60f6e98cb22b46fd505b8b12aab2d12a3762f6162be089dc07e4871ba6c9",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p1-s0": {
   "src": "assets/story-reader-audio/snow-white-p1-s0.mp3",
-  "seconds": 3.34,
-  "hash": "7ba8634d5e1574dbb0a8ff0a59c66f339dafe1b4270df1251385966beaf44acf",
+  "seconds": 5.67,
+  "hash": "183d2c20bf2c290c88d320876f5e469bdff1a16f958b43f05230cac605f7a780",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "cinderella-p5-vi": {
   "src": "assets/story-reader-audio/cinderella-p5-vi.mp3",
@@ -274,80 +274,80 @@ export const storyReaderAudio = {
  },
  "snow-white-p1-s1": {
   "src": "assets/story-reader-audio/snow-white-p1-s1.mp3",
-  "seconds": 2.74,
-  "hash": "a98489d6dcdb7108193666196c49651021c9537bc9d4c66cb55c56c786c06799",
+  "seconds": 3.24,
+  "hash": "e89a4dbab7e88e29d6a62a01c779739f3f67d2be540e30ddc68c9bc643912388",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p2-s0": {
   "src": "assets/story-reader-audio/snow-white-p2-s0.mp3",
-  "seconds": 4.42,
-  "hash": "499f6031a6c02610e6e47f09c78ececbfb9c2b3b4e84111a5bcf1c3e02de48b8",
+  "seconds": 4.34,
+  "hash": "085d7faffea60bebcb0c0c02bab4d4ef8c3c4c852d70376f6cb9ca3c6d97dde1",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p0-vi": {
   "src": "assets/story-reader-audio/snow-white-p0-vi.mp3",
-  "seconds": 14.5,
-  "hash": "faada09803a599f426b3a2248a8662ecd1a4e0348c37615f7e2e9a0b6b4c917c",
+  "seconds": 11.44,
+  "hash": "9508a4440019d6955667486e6b0c6743790e3fb9e848ea92362f2355b86a3ea7",
   "language": "vi",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p2-s1": {
   "src": "assets/story-reader-audio/snow-white-p2-s1.mp3",
-  "seconds": 3.43,
-  "hash": "555cc841894eb2bb1eaf5fa10a9db67d9bf30261256257699287057e655cf3b5",
+  "seconds": 3.13,
+  "hash": "d5dc38b00480ac192c2ab273da5f15c6ae98ee0e648cae5554f4a00df717ec56",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p1-vi": {
   "src": "assets/story-reader-audio/snow-white-p1-vi.mp3",
-  "seconds": 14.54,
-  "hash": "dc00192c11c2c5cc6bc099ec9f84d339d5d9b73e18ed76ae5d97509565d5e7b8",
+  "seconds": 11.36,
+  "hash": "f7afe40b7f7ced36fba68f0bb15b23d50b73f132c88f3c455052fe0dbb81dd71",
   "language": "vi",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p3-s0": {
   "src": "assets/story-reader-audio/snow-white-p3-s0.mp3",
-  "seconds": 4.63,
-  "hash": "bed5981f2203567de8aec53570d6e2efc45c5581386ff5fea90b861dc4d20ee7",
+  "seconds": 3.92,
+  "hash": "7d5be47dfa4ecfb492eb6a7d4c243b950304ae8b2135782c0211ffd86e33e532",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p3-s1": {
   "src": "assets/story-reader-audio/snow-white-p3-s1.mp3",
-  "seconds": 2.33,
-  "hash": "a3be441ea2cef6e1d77b9fc3d89d0b9ec9cb009792e7898b2619e112560c4a18",
+  "seconds": 3.11,
+  "hash": "662e8b1346ffbc5a3028ef582d17bd2a6b18e85831b237bea9b6feaaa7f6c711",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p4-s0": {
   "src": "assets/story-reader-audio/snow-white-p4-s0.mp3",
-  "seconds": 2.66,
-  "hash": "1ec6c3cb267a142b55dae8dd1cbd27262802d1e0ec1212bb0ed73e01902373a8",
+  "seconds": 3.97,
+  "hash": "cdfdc272d53048c8288a1c0f771db9dd585a0cda0058bb2ad9b29de7a226e1d5",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p4-s1": {
   "src": "assets/story-reader-audio/snow-white-p4-s1.mp3",
-  "seconds": 3.05,
-  "hash": "897a697d43e1ca90ad8ff39daeab8ea2192ba847117bc0f2b32b8a5d8838969a",
+  "seconds": 3.97,
+  "hash": "b327e3cbf599029c5318d319d0ea574fcdb51f9cf5d0c2c86babefb47f3b10c7",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p2-vi": {
   "src": "assets/story-reader-audio/snow-white-p2-vi.mp3",
-  "seconds": 14.52,
-  "hash": "d5792dd0e2a545e3ab0c0707ebafa76e5f57cb1215656cf5f21a24f0482d43a8",
+  "seconds": 13.09,
+  "hash": "7a00506e55a510a1871e5c5606d4c68bba06e4ca85ca2bb8a931caf2a12f51d3",
   "language": "vi",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p3-vi": {
   "src": "assets/story-reader-audio/snow-white-p3-vi.mp3",
-  "seconds": 14.54,
-  "hash": "a3537e23c7677396682dae2e8058ac7edf5a32bb2cecfde532fa65fe78a481e4",
+  "seconds": 12.96,
+  "hash": "8f05eb63136c7280fda77d3be7a972d4e2b1d079a792bca437cdc7554f3c657f",
   "language": "vi",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "rapunzel-p0-s0": {
   "src": "assets/story-reader-audio/rapunzel-p0-s0.mp3",
@@ -358,10 +358,10 @@ export const storyReaderAudio = {
  },
  "snow-white-p4-vi": {
   "src": "assets/story-reader-audio/snow-white-p4-vi.mp3",
-  "seconds": 16.3,
-  "hash": "535244c2590d1fdd0b2736c80e11070423f0727ca43f96f9913f3cb3fc2af0d5",
+  "seconds": 14.45,
+  "hash": "9dcdcd7a607de7147d7b27231af90245c9fb8ee4785ec976ddd57e051978b18f",
   "language": "vi",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "rapunzel-p0-s1": {
   "src": "assets/story-reader-audio/rapunzel-p0-s1.mp3",
@@ -2556,10 +2556,10 @@ export const storyReaderAudio = {
  },
  "snow-white-p0-s2": {
   "src": "assets/story-reader-audio/snow-white-p0-s2.mp3",
-  "seconds": 3.94,
-  "hash": "8af37a44bc1886417c60f05d40b954e56cf667dc8b1e0c255605cd49c4b944c7",
+  "seconds": 2.64,
+  "hash": "d24ee91f21a2bd747bd353e51d479b3b55b4b8674757a7ba918a9a763ef378d0",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p0-s4": {
   "src": "assets/story-reader-audio/snow-white-p0-s4.mp3",
@@ -2570,10 +2570,10 @@ export const storyReaderAudio = {
  },
  "snow-white-p1-s2": {
   "src": "assets/story-reader-audio/snow-white-p1-s2.mp3",
-  "seconds": 3.65,
-  "hash": "2651f6a4a4cb074176bf9356c90a56dae9d0c286b9a19c7edfc018b1ff8f5179",
+  "seconds": 2.82,
+  "hash": "2753601fdf2c1bf4844cea78f46d5067e44a17d86162ea50531de93ed135054b",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p1-s3": {
   "src": "assets/story-reader-audio/snow-white-p1-s3.mp3",
@@ -2584,10 +2584,10 @@ export const storyReaderAudio = {
  },
  "snow-white-p2-s2": {
   "src": "assets/story-reader-audio/snow-white-p2-s2.mp3",
-  "seconds": 2.35,
-  "hash": "790155c606b6e5544e47c45c46f533697aa65b6ea27c96822b5cae7284d1a0af",
+  "seconds": 3.94,
+  "hash": "fd7c8eda3d600e84d9fe99bc738505d0e6ac5077a5d33e4adc02c55d51e2d5c0",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p2-s3": {
   "src": "assets/story-reader-audio/snow-white-p2-s3.mp3",
@@ -2598,10 +2598,10 @@ export const storyReaderAudio = {
  },
  "snow-white-p3-s2": {
   "src": "assets/story-reader-audio/snow-white-p3-s2.mp3",
-  "seconds": 3.96,
-  "hash": "721d6b819c05770e9fd9d12336f5962f8b69e72336bd62e7c9cd6dfee4d9e30c",
+  "seconds": 5.62,
+  "hash": "81297ede908205586903f39dcd6fda3ed6b0a1a94971ae22bac9ad4757bd1907",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p3-s3": {
   "src": "assets/story-reader-audio/snow-white-p3-s3.mp3",
@@ -2612,10 +2612,10 @@ export const storyReaderAudio = {
  },
  "snow-white-p4-s2": {
   "src": "assets/story-reader-audio/snow-white-p4-s2.mp3",
-  "seconds": 4.44,
-  "hash": "5839c5c7fdec6df3751e699d72bb5d929bdcc32e548e15fe58d413f4714cf431",
+  "seconds": 3.94,
+  "hash": "76b6926e4d2132740a18aca393ad2a563dc49afe76eb9b325a3246dcde70c5f5",
   "language": "en",
-  "voice": "Synthetic educational reading"
+  "voice": "Google Translate TTS"
  },
  "snow-white-p4-s3": {
   "src": "assets/story-reader-audio/snow-white-p4-s3.mp3",
@@ -2630,5 +2630,33 @@ export const storyReaderAudio = {
   "hash": "aa474f390afdbb59af041231fc39aebd530dda7085dfe4cbfe745577eaae5818",
   "language": "en",
   "voice": "Synthetic educational reading"
+ },
+ "snow-white-p5-s0": {
+  "src": "assets/story-reader-audio/snow-white-p5-s0.mp3",
+  "language": "en",
+  "seconds": 3.32,
+  "hash": "99790ac135c0ea4a4cf01013261821155bc85b6492c12517df6399264364f6ff",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-p5-s1": {
+  "src": "assets/story-reader-audio/snow-white-p5-s1.mp3",
+  "language": "en",
+  "seconds": 3.4,
+  "hash": "f1f5cad34a309bc50cce1864d23560ca5ff75f561f6b00612b05a89b2e04c39e",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-p5-s2": {
+  "src": "assets/story-reader-audio/snow-white-p5-s2.mp3",
+  "language": "en",
+  "seconds": 5.28,
+  "hash": "859c45f8a8f8ddbd0824a57b4910a6bdcffcaf290ad085178c69bf6c37e450df",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-p5-vi": {
+  "src": "assets/story-reader-audio/snow-white-p5-vi.mp3",
+  "language": "vi",
+  "seconds": 13.45,
+  "hash": "f3ec64571ed112ba58ffa4f67bda9f769e6da2b6fd4e656f107f51635c633bfa",
+  "voice": "Google Translate TTS"
  }
 };

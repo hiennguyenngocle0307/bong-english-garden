@@ -1,5 +1,5 @@
-import {readerLevelContent,questLevelContent} from './story-level-content.js?v=rapunzel-reader-20261202-r1';
-import {storyLevelAudio} from './story-level-audio.js?v=rapunzel-reader-20261202-r1';
+import {readerLevelContent,questLevelContent} from './story-level-content.js?v=garden16';
+import {storyLevelAudio} from './story-level-audio.js?v=garden16';
 import {storyAudio} from './story-audio.js';
 export const storyLevels = [
   {id:'a1',name:'A1 · Dễ',description:'Câu ngắn · nghe và nói từng ý'},
@@ -18,8 +18,8 @@ export function readerForLevel(id,base,level){
 }
 export function missionForLevel(base,level){
   if(!base)return base;
-  const d=base.customWorld?null:questLevelContent[level]?.[base.id];
-  return {...base,...(d||{}),level,audioPrefix:base.customWorld?`bong-neighborhood-${base.id}-${level}`:level==='a2'?base.id:`${base.id}-${level}`,
+  const d=questLevelContent[level]?.[base.id];
+  return {...base,...(d||{}),level,audioPrefix:base.customWorld&&!d?`bong-neighborhood-${base.id}-${level}`:level==='a2'?base.id:`${base.id}-${level}`,
     turns:base.turns.map((turn,i)=>({...turn,...(d?.turns?.[i]||{})})),
     ...(base.reading?{reading:base.reading.map((q,i)=>({...q,...(d?.reading?.[i]||{})}))}:{}),
     ...(base.virtue?{virtue:{...base.virtue,...(d?.virtue||{})}}:{})};

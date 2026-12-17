@@ -330,17 +330,17 @@ export const storyLevelAudio = {
  },
  "snow-white-a1-p0-s1": {
   "src": "assets/story-level-audio/snow-white-a1-p0-s1.mp3",
-  "hash": "a6de63d917454bfbf5286e74b473af950f1597c845d9131e8d743c1bff7c57bf",
+  "hash": "b6da18dcdb284fc24c94905c91bbe6d6bc3bc39de617d92d514d674dfdd1f5ab",
   "language": "en",
-  "seconds": 2.47,
-  "voice": "Synthetic educational reading"
+  "seconds": 3.24,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p0-s0": {
   "src": "assets/story-level-audio/snow-white-a1-p0-s0.mp3",
-  "hash": "1357bce74663ce3b7ffc58144eec80d8d07f39079afe8f1fb76601cf84f75516",
+  "hash": "97db5f2e85cea31be78463e8cf3bfc56d30fe2cf73aa63820f87f9c8b52b762f",
   "language": "en",
-  "seconds": 2.38,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.93,
+  "voice": "Google Translate TTS"
  },
  "cinderella-a1-p5-vi": {
   "src": "assets/story-level-audio/cinderella-a1-p5-vi.mp3",
@@ -351,129 +351,129 @@ export const storyLevelAudio = {
  },
  "snow-white-a1-p0-s2": {
   "src": "assets/story-level-audio/snow-white-a1-p0-s2.mp3",
-  "hash": "6700d667db80879c7bd694d1f4a1db5696320f7c63a763af3b32ed67cb27ec25",
+  "hash": "133d1e80061d87ea8240a83c504bcdcb5c16751934d7192e77c189fbd3fcd972",
   "language": "en",
-  "seconds": 2.54,
-  "voice": "Synthetic educational reading"
+  "seconds": 1.67,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p0-vi": {
   "src": "assets/story-level-audio/snow-white-a1-p0-vi.mp3",
-  "hash": "34e4df30aa8409dcede740f9ecf673d7f74d34a4a824b305584d1fb92def93eb",
+  "hash": "1ced7ac1684bfe6424b5d52184a10497b73303f71ec00b3210d5cbce0f2350a4",
   "language": "vi",
-  "seconds": 7.13,
-  "voice": "Synthetic educational reading"
+  "seconds": 7.71,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p1-s1": {
   "src": "assets/story-level-audio/snow-white-a1-p1-s1.mp3",
-  "hash": "b14b76dc15d8d54517589dfe08bc1d85764f6d4ee67fe91d4e1d603541221728",
+  "hash": "069be02f879fadb0aff0216c907222502fd4d49ca4fe724870282e6a8489b6a8",
   "language": "en",
-  "seconds": 2.62,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.43,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p1-s0": {
   "src": "assets/story-level-audio/snow-white-a1-p1-s0.mp3",
-  "hash": "e66eeecd56797a0fe7b7d523be3d0b488ac56e6b18a863ef1374d455d8b41982",
+  "hash": "1b2c7d59dca06e923eeac978e6146757e29244a2abcff5964b6f1c27915c1cc7",
   "language": "en",
-  "seconds": 2.86,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.25,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p1-s2": {
   "src": "assets/story-level-audio/snow-white-a1-p1-s2.mp3",
-  "hash": "1ab87ea98af5469b9e2b84d035b1ace112468943d7b6751739750fb7da99b69d",
+  "hash": "d7256a4900e1ace6d6fd7bf9253c24b354d128ee1e647facb144c503e304e388",
   "language": "en",
-  "seconds": 1.54,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.22,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p1-vi": {
   "src": "assets/story-level-audio/snow-white-a1-p1-vi.mp3",
-  "hash": "8150234de05b09b6f22c8b41cacd56305cd71540b8d77a2a92810e3e6f188067",
+  "hash": "770ff694d3b3ef7f55cffac89fcc81705b54c5b36646b1930f3e8121e2ad8c88",
   "language": "vi",
-  "seconds": 12.05,
-  "voice": "Synthetic educational reading"
+  "seconds": 5.9,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p2-s1": {
   "src": "assets/story-level-audio/snow-white-a1-p2-s1.mp3",
-  "hash": "cf2e8d370c5aaca5ee4460bab2b19b55f67a4beb62166dc618686d6455302494",
+  "hash": "8f2edd2205285baf76a4738a6edc4083214efe26e20ad7ee4f2d55876dee1ff3",
   "language": "en",
-  "seconds": 1.34,
-  "voice": "Synthetic educational reading"
+  "seconds": 1.75,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p2-s0": {
   "src": "assets/story-level-audio/snow-white-a1-p2-s0.mp3",
-  "hash": "e91c73b0c918602ab6828de64396fa3554d04beb9fed14c46e1151d03ccaf6da",
+  "hash": "8b622034a6e6113aaa6bfc0cd610252b342e783c151c33596830f0c986dac694",
   "language": "en",
-  "seconds": 1.99,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.82,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p2-s2": {
   "src": "assets/story-level-audio/snow-white-a1-p2-s2.mp3",
-  "hash": "a395610887eb1c0b78ad403b501d2dbf8df413480b72394c46ebc3ed6584c9e4",
+  "hash": "38f090a2b35ffe14d66af0848017b6665e5850c505e59a01184381cc56ccc220",
   "language": "en",
-  "seconds": 1.82,
-  "voice": "Synthetic educational reading"
+  "seconds": 1.78,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p3-s0": {
   "src": "assets/story-level-audio/snow-white-a1-p3-s0.mp3",
-  "hash": "c07763996ddb38adecff5a8ff2ffd06ee2e1c302f731252fe453236d3a576e1f",
+  "hash": "e12d3eb24b15510ca5e171c4ec6bbffeff4ac9b478ed7c01e3223e95fec4e3c1",
   "language": "en",
-  "seconds": 2.18,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.06,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p2-vi": {
   "src": "assets/story-level-audio/snow-white-a1-p2-vi.mp3",
-  "hash": "0a54f7d28e42aad7f7384fe03dec43da472bfcdd2ff03e393ac7d8cd854bc175",
+  "hash": "59b07e1df07be433286837abf18dee74b0a9b1e4d84227f3ee2b2ac9138c3f29",
   "language": "vi",
-  "seconds": 12.02,
-  "voice": "Synthetic educational reading"
+  "seconds": 6.9,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p3-s2": {
   "src": "assets/story-level-audio/snow-white-a1-p3-s2.mp3",
-  "hash": "172d6b98d20e6c679bc434f41f494672a0eeda237899f8d5646874f1acbd1812",
+  "hash": "eccc7f0b4148557cabb2b0a6e25c91f7adeac747d763e02d781b77af8cc1505f",
   "language": "en",
-  "seconds": 2.59,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.14,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p3-vi": {
   "src": "assets/story-level-audio/snow-white-a1-p3-vi.mp3",
-  "hash": "59192f12f936268d9d3c5541e10703a32ad5b20213daeb3a5587aa9bd67c15b6",
+  "hash": "289b3fce1dbe2384434c537faeeb4301c9385fcd724b5838fe4c4ee84bcd4293",
   "language": "vi",
-  "seconds": 7.1,
-  "voice": "Synthetic educational reading"
+  "seconds": 7.29,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p3-s1": {
   "src": "assets/story-level-audio/snow-white-a1-p3-s1.mp3",
-  "hash": "ef422b4779cc1ace5bea5a170cb099cbfeb24c1bf94807d04b247dab84309e37",
+  "hash": "6c86d295ece849d05022828e227b5ffffcadb70068ba07fe26ccf65bec595dc1",
   "language": "en",
-  "seconds": 2.28,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.12,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p4-s0": {
   "src": "assets/story-level-audio/snow-white-a1-p4-s0.mp3",
-  "hash": "89b411755da13713a2d97f5c33ad6c95b441582aff417abffaa99a434b30ccd4",
+  "hash": "8e02ac2aebfa26fb9594d60496457f7d1023e58454cd688a61067454d2783d19",
   "language": "en",
-  "seconds": 2.04,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.48,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p4-s1": {
   "src": "assets/story-level-audio/snow-white-a1-p4-s1.mp3",
-  "hash": "2dd3101705e21c44f9e6febfbab7e09680e2399284e1f00c4083d00b6bf9c74e",
+  "hash": "ab76c8918094d995f1d01319e41279987913b0ffa403c5c01785564eb8135936",
   "language": "en",
-  "seconds": 2.02,
-  "voice": "Synthetic educational reading"
+  "seconds": 1.67,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p4-s2": {
   "src": "assets/story-level-audio/snow-white-a1-p4-s2.mp3",
-  "hash": "81c1360d48bd9913892ea480bb3183f75b5e88b222cd5150be4bec6416ba02b3",
+  "hash": "80413e804fced230d7d05b851af9dbc2d77e2a96917af9788482f271f046f0cc",
   "language": "en",
-  "seconds": 1.87,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.35,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p4-vi": {
   "src": "assets/story-level-audio/snow-white-a1-p4-vi.mp3",
-  "hash": "fd8bd301283bb42812d420915e90a5f8ed01c302ff7b96bac49d2632bb017383",
+  "hash": "42ba41105bed558d7d75f77c2987efdf62d54f11f864c9537a5a782bf806e9fe",
   "language": "vi",
-  "seconds": 13.34,
-  "voice": "Synthetic educational reading"
+  "seconds": 8.1,
+  "voice": "Google Translate TTS"
  },
  "rapunzel-a1-p0-s0": {
   "src": "assets/story-level-audio/rapunzel-a1-p0-s0.mp3",
@@ -3123,17 +3123,17 @@ export const storyLevelAudio = {
  },
  "snow-white-b1-p0-s0": {
   "src": "assets/story-level-audio/snow-white-b1-p0-s0.mp3",
-  "hash": "9d1272628ee5f1796d2cc1531bac997b3c8d23a382d7a8c2c59f0d1f156ee5b3",
+  "hash": "9502ab3c38fac5f8d881a560bcb560f8521fc50f198ce25c97a06dca63d5fecc",
   "language": "en",
-  "seconds": 3.19,
-  "voice": "Synthetic educational reading"
+  "seconds": 4.75,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p0-s1": {
   "src": "assets/story-level-audio/snow-white-b1-p0-s1.mp3",
-  "hash": "b8ea029b95378c49f00cd6dea3dc68480cccb44ee47d4e6cd346c9b1a31ac73c",
+  "hash": "e17dd1605555e9d81537e86b54131d050b30293ef1f69c93a21e613f8a2a58d3",
   "language": "en",
-  "seconds": 5.5,
-  "voice": "Synthetic educational reading"
+  "seconds": 4.75,
+  "voice": "Google Translate TTS"
  },
  "cinderella-b1-p4-vi": {
   "src": "assets/story-level-audio/cinderella-b1-p4-vi.mp3",
@@ -3144,17 +3144,17 @@ export const storyLevelAudio = {
  },
  "snow-white-b1-p1-s1": {
   "src": "assets/story-level-audio/snow-white-b1-p1-s1.mp3",
-  "hash": "a5b8b87efc8a156fb26fbf289018d7d33951316b22d2028d06ca018939436d84",
+  "hash": "3a7dcc24823a42bc8c57253158db41a30b6b9366b18d272d815c0f252ed90f9e",
   "language": "en",
-  "seconds": 3.29,
-  "voice": "Synthetic educational reading"
+  "seconds": 6.74,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p1-s0": {
   "src": "assets/story-level-audio/snow-white-b1-p1-s0.mp3",
-  "hash": "24cb42d64b2671ffbc4ccedca9563f3cf187147e835724ea630aa149bddd8d58",
+  "hash": "a1dfa18ff63be8426919e45c9c490b9fc382cf763872dce689d12c9a3c0a4f36",
   "language": "en",
-  "seconds": 3.43,
-  "voice": "Synthetic educational reading"
+  "seconds": 6.19,
+  "voice": "Google Translate TTS"
  },
  "cinderella-b1-p5-vi": {
   "src": "assets/story-level-audio/cinderella-b1-p5-vi.mp3",
@@ -3165,80 +3165,80 @@ export const storyLevelAudio = {
  },
  "snow-white-b1-p2-s0": {
   "src": "assets/story-level-audio/snow-white-b1-p2-s0.mp3",
-  "hash": "125af606f5fe3ab4e732e96a52bc94fc1f66e452c8c3894889bf5f20fae7959b",
+  "hash": "510bf11edae0d629d7c03f0754550e5a3d21de2d497db860d03848d803d3ee61",
   "language": "en",
-  "seconds": 3.96,
-  "voice": "Synthetic educational reading"
+  "seconds": 6.45,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p0-vi": {
   "src": "assets/story-level-audio/snow-white-b1-p0-vi.mp3",
-  "hash": "ba6d7db822116c63709ad07e89969556459c690a620d4b49d52cbb89d4b65675",
+  "hash": "45e328a34b850cd075d01305a818dc2abaa2cb75eadd9ca16481d382ba706ada",
   "language": "vi",
-  "seconds": 11.38,
-  "voice": "Synthetic educational reading"
+  "seconds": 13.01,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p2-s1": {
   "src": "assets/story-level-audio/snow-white-b1-p2-s1.mp3",
-  "hash": "c3047b487d1ee180dc3c540f30d834a5e2006af7d7daf58fc2e51899abb78ded",
+  "hash": "3176d7ba00b8a009e634302ceba371539b724bea2ff4f2a34311683e3131ac12",
   "language": "en",
-  "seconds": 2.02,
-  "voice": "Synthetic educational reading"
+  "seconds": 6.45,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p3-s1": {
   "src": "assets/story-level-audio/snow-white-b1-p3-s1.mp3",
-  "hash": "70a647294159fe197957136d37bb8dd210e37e84ec78a95f9aeb5f8e949f77e4",
+  "hash": "aae3ca584e90c4eafe65101c08c4a79ead047d022812d0fdd6046662534184d4",
   "language": "en",
-  "seconds": 5.04,
-  "voice": "Synthetic educational reading"
+  "seconds": 2.87,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p1-vi": {
   "src": "assets/story-level-audio/snow-white-b1-p1-vi.mp3",
-  "hash": "7a58b206e0300ac353076d6ed534ea41a35f2b8821834426dac19f09dad3241a",
+  "hash": "37142d32275d9e52949052ea8156c3ba7cbc67e508b43ed3231997a65002838b",
   "language": "vi",
-  "seconds": 14.76,
-  "voice": "Synthetic educational reading"
+  "seconds": 12.36,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p3-s0": {
   "src": "assets/story-level-audio/snow-white-b1-p3-s0.mp3",
-  "hash": "26299edd8da10cb6d722304f913e654147da9e1218816b4d95d8194c7227d62e",
+  "hash": "55150a322373bea914195b3f3d06b838b4c5555e9818800d1febf45ab52b1093",
   "language": "en",
-  "seconds": 4.63,
-  "voice": "Synthetic educational reading"
+  "seconds": 5.22,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p2-vi": {
   "src": "assets/story-level-audio/snow-white-b1-p2-vi.mp3",
-  "hash": "25b02af1d2501033ba03ef992c53130addbe4c36f91fe58d986125a7b3ddf84e",
+  "hash": "ff75c76849046d1a5a0be6adc8610fd394bda84d6e2758c857f77cc4e801023d",
   "language": "vi",
-  "seconds": 14.14,
-  "voice": "Synthetic educational reading"
+  "seconds": 11.65,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p4-s0": {
   "src": "assets/story-level-audio/snow-white-b1-p4-s0.mp3",
-  "hash": "e91789db506622d8a2f3d50443003c55af00018f047fb6bd8e27db0803f0a4f5",
+  "hash": "d2873de02cf38728ac5a78abced16bc71481970f4c576bc0aa539c2627ea26c0",
   "language": "en",
-  "seconds": 3.96,
-  "voice": "Synthetic educational reading"
+  "seconds": 6.56,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p4-s1": {
   "src": "assets/story-level-audio/snow-white-b1-p4-s1.mp3",
-  "hash": "a15cfb3034bf2237b2c7a725ef425750befdccecc29533aa1b6801885fc319b9",
+  "hash": "fd8ac57a9e0416d9058f21dc2db992b79a7da42b6692b65f17b8b185bc28de77",
   "language": "en",
-  "seconds": 2.09,
-  "voice": "Synthetic educational reading"
+  "seconds": 3.32,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p3-vi": {
   "src": "assets/story-level-audio/snow-white-b1-p3-vi.mp3",
-  "hash": "103f3d485f3f3ff6a69eb7d3af0c011d8b0af5e9690dc400890c8fd820fcda59",
+  "hash": "34c6a588f3cd5706ed9a6ac49473232ccb21be117c8a4228cbcf82ca81a6168d",
   "language": "vi",
-  "seconds": 12.34,
-  "voice": "Synthetic educational reading"
+  "seconds": 14.32,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p4-vi": {
   "src": "assets/story-level-audio/snow-white-b1-p4-vi.mp3",
-  "hash": "5299a5a1a1dfb1b5feafc94ff6d4fc15905213aa6530122f48a3c20626f78b23",
+  "hash": "7b85ca176740b324d3d2d4461b8891f14e0f0f0b41203781ad07925c0cf239bc",
   "language": "vi",
-  "seconds": 16.22,
-  "voice": "Synthetic educational reading"
+  "seconds": 14.0,
+  "voice": "Google Translate TTS"
  },
  "rapunzel-b1-p0-s0": {
   "src": "assets/story-level-audio/rapunzel-b1-p0-s0.mp3",
@@ -5258,45 +5258,45 @@ export const storyLevelAudio = {
  },
  "snow-cottage-a1-en": {
   "src": "assets/story-level-audio/snow-cottage-a1-en.mp3",
-  "hash": "c4f90d74ace36e76ba4074e70cdeed8fadfda255e33b9dd2199ebdd6ec7d8751",
+  "hash": "ae309436a4ca26441e56a715d7b9d3ae8590a738b0fcaff75f9d2d572760438c",
   "language": "en",
-  "seconds": 11.64,
-  "voice": "Synthetic educational reading"
+  "seconds": 10.63,
+  "voice": "Google Translate TTS"
  },
  "snow-cottage-a1-vi": {
   "src": "assets/story-level-audio/snow-cottage-a1-vi.mp3",
-  "hash": "0b4ca53587bf52b6d963ff6d00bc2a3d61ef7c91432cc45044cc7176b26ae95d",
+  "hash": "c349330b78970f949341f47d94fa627bfc029ac75575a6bcec7905d52a0b0b55",
   "language": "vi",
-  "seconds": 10.1,
-  "voice": "Synthetic educational reading"
+  "seconds": 12.43,
+  "voice": "Google Translate TTS"
  },
  "snow-kindness-a1-en": {
   "src": "assets/story-level-audio/snow-kindness-a1-en.mp3",
-  "hash": "03f4e25292d0ab746930de5fba1438157d2d7ea6e1e27de06488ee7d88dff992",
+  "hash": "c4798e276d5332593dfba97ceb21d09294ef3c29d02260ec5b00b35cc72b9927",
   "language": "en",
-  "seconds": 10.03,
-  "voice": "Synthetic educational reading"
+  "seconds": 15.12,
+  "voice": "Google Translate TTS"
  },
  "snow-orchard-a1-vi": {
   "src": "assets/story-level-audio/snow-orchard-a1-vi.mp3",
-  "hash": "472603346bd37b948da1d3377473819582dd2ba685014f79cf99b2bfbe9f2ad3",
+  "hash": "a8a0f85e806a08d5ef5ba91ac6eedeced15be81f162610e57d96d855d5504206",
   "language": "vi",
-  "seconds": 10.34,
-  "voice": "Synthetic educational reading"
+  "seconds": 12.17,
+  "voice": "Google Translate TTS"
  },
  "snow-orchard-a1-en": {
   "src": "assets/story-level-audio/snow-orchard-a1-en.mp3",
-  "hash": "3d2b5d8cf5dc38371cfd09c32f9b342ed22f4fc7d94e70a9e3f9c4dff712d66b",
+  "hash": "7e676acb7b0e6b46f62a5f970442b2e6b9813836af1b470aa4926596b748c80e",
   "language": "en",
-  "seconds": 11.64,
-  "voice": "Synthetic educational reading"
+  "seconds": 13.35,
+  "voice": "Google Translate TTS"
  },
  "snow-kindness-a1-vi": {
   "src": "assets/story-level-audio/snow-kindness-a1-vi.mp3",
-  "hash": "ff06b13d9d6677209edfc3dc4040a74c426856e0bcb09adc2d244375574b9f25",
+  "hash": "5f25d3a96600ffa2c92a843bb471e30d80c1228675d7b82a0103868982ab02b6",
   "language": "vi",
-  "seconds": 10.44,
-  "voice": "Synthetic educational reading"
+  "seconds": 14.55,
+  "voice": "Google Translate TTS"
  },
  "rapunzel-art-a1-en": {
   "src": "assets/story-level-audio/rapunzel-art-a1-en.mp3",
@@ -5916,94 +5916,94 @@ export const storyLevelAudio = {
  },
  "town-kitchen-a1-en": {
   "src": "assets/story-level-audio/town-kitchen-a1-en.mp3",
-  "hash": "3d202c39280c1463453f5c911d932f85b2fc07a548aa48517a9bc10a5600140b",
+  "hash": "5fb37b091f97a514991d1328a77191f1343cd2e8ac47f190e1d1109dc723fe17",
   "language": "en",
-  "seconds": 11.81,
-  "voice": "Synthetic educational reading"
+  "seconds": 26.46,
+  "voice": "Google Translate TTS"
  },
  "town-kitchen-a1-vi": {
   "src": "assets/story-level-audio/town-kitchen-a1-vi.mp3",
-  "hash": "1388d9e074036e9f9ceec29436123224e043b194fa3273ce3ea88f726146994f",
+  "hash": "8df22d5e34f6492053a1771354fb6ebc3198983752b36ab633991140b9e8d386",
   "language": "vi",
-  "seconds": 11.33,
-  "voice": "Synthetic educational reading"
+  "seconds": 28.0,
+  "voice": "Google Translate TTS"
  },
  "town-school-a1-en": {
   "src": "assets/story-level-audio/town-school-a1-en.mp3",
-  "hash": "17f8e7bf5a4d4dddfef9f9326c08e23845c4b7cb82a4bf5afbf927fbc41da3b8",
+  "hash": "f01bc10fc09101f63650f773d45847d39cb53a023b68f7017698dba4297dda4e",
   "language": "en",
-  "seconds": 12.19,
-  "voice": "Synthetic educational reading"
+  "seconds": 27.56,
+  "voice": "Google Translate TTS"
  },
  "town-school-a1-vi": {
   "src": "assets/story-level-audio/town-school-a1-vi.mp3",
-  "hash": "ef5116277725309900fbc24cc4f927e5cfcff76ec1d9d14e8127cb427c8306a9",
+  "hash": "10f30893754427f9a4a5cdf3ae7345a758f3f95f18dc439d55bc1b4dc5beb30c",
   "language": "vi",
-  "seconds": 10.75,
-  "voice": "Synthetic educational reading"
+  "seconds": 27.17,
+  "voice": "Google Translate TTS"
  },
  "town-pets-a1-en": {
   "src": "assets/story-level-audio/town-pets-a1-en.mp3",
-  "hash": "94781bf8f5e2998cbd95fad90a7d921452a1b5d24d64645c9f9157d6d625cd41",
+  "hash": "25d463f6048e3b6874030f55a1c4b750500827c590ed8de15dbbe2865e484456",
   "language": "en",
-  "seconds": 10.15,
-  "voice": "Synthetic educational reading"
+  "seconds": 29.6,
+  "voice": "Google Translate TTS"
  },
  "town-pets-a1-vi": {
   "src": "assets/story-level-audio/town-pets-a1-vi.mp3",
-  "hash": "4262bf5363efc1041db60714662d480916a90ea01bb6ad380339b13217d0d64c",
+  "hash": "a6010578409fac45bb0f6480c0b54432c80d4bee2c1032fd74bf704126a6de88",
   "language": "vi",
-  "seconds": 10.66,
-  "voice": "Synthetic educational reading"
+  "seconds": 30.22,
+  "voice": "Google Translate TTS"
  },
  "town-boutique-a1-en": {
   "src": "assets/story-level-audio/town-boutique-a1-en.mp3",
-  "hash": "2a26372e46aee21a980c638952c30aa121c1e4f03cf65f80a7e704b0f6288939",
+  "hash": "f7f62af65f851b0f25b90cc8931138815a3cea66604ef787782c79ea0656e273",
   "language": "en",
-  "seconds": 10.51,
-  "voice": "Synthetic educational reading"
+  "seconds": 29.73,
+  "voice": "Google Translate TTS"
  },
  "town-boutique-a1-vi": {
   "src": "assets/story-level-audio/town-boutique-a1-vi.mp3",
-  "hash": "263370395794f9a44c708444a02d98c9a490f58c675b6242dd7bf309408273ef",
+  "hash": "389fb1f0e0ad01d210be74426bb6b9cdb2a3949f45b35430e7971130bb61bd7f",
   "language": "vi",
-  "seconds": 9.77,
-  "voice": "Synthetic educational reading"
+  "seconds": 31.45,
+  "voice": "Google Translate TTS"
  },
  "town-park-a1-en": {
   "src": "assets/story-level-audio/town-park-a1-en.mp3",
-  "hash": "412c01ed204bae0d57fb7d01474fc307538fa3091a1953547c8b37bd128c34cb",
+  "hash": "0433f07d6fd6631a5aacba8bfe7fad18c97a5e5752228227155bc195933844fb",
   "language": "en",
-  "seconds": 10.75,
-  "voice": "Synthetic educational reading"
+  "seconds": 29.02,
+  "voice": "Google Translate TTS"
  },
  "town-park-a1-vi": {
   "src": "assets/story-level-audio/town-park-a1-vi.mp3",
-  "hash": "d0bd1021370061b60d5ec674dcf6c06cf5c27203853b12a33a002887319a0f88",
+  "hash": "9899069d67acb19d8ca6688e0ac61f12911248c67035c8bcba9fa6188773362a",
   "language": "vi",
-  "seconds": 10.03,
-  "voice": "Synthetic educational reading"
+  "seconds": 28.97,
+  "voice": "Google Translate TTS"
  },
  "town-farm-a1-en": {
   "src": "assets/story-level-audio/town-farm-a1-en.mp3",
-  "hash": "f96d43bee5c54ba06b6f3e91be3fbcc061f7dec4557e67cf1656f64c731bf5be",
+  "hash": "6ea5855f675decab65cd5ccb71aa5c4e8ca17a9102a89098198d5e2213a29940",
   "language": "en",
-  "seconds": 12.0,
-  "voice": "Synthetic educational reading"
+  "seconds": 24.5,
+  "voice": "Google Translate TTS"
  },
  "town-farm-a1-vi": {
   "src": "assets/story-level-audio/town-farm-a1-vi.mp3",
-  "hash": "a28804f7cf9e95178703d645c12a7fb530d4ce968fb5b9d3a5a5b3aa8a7f1229",
+  "hash": "d65f596a84d8ae074c85c2fddde96fb50d9d3847136e6ac90df0843d140c3b5d",
   "language": "vi",
-  "seconds": 11.04,
-  "voice": "Synthetic educational reading"
+  "seconds": 25.81,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p0-s2": {
   "src": "assets/story-level-audio/snow-white-b1-p0-s2.mp3",
-  "hash": "27161c4f98d537f28c472adca693bee70b686b6ba3d35f3c6956f7d39405c975",
+  "hash": "07d2a40c0f524ceb1fad794c3775a350d402f24ff4c994a458c5e23f954ad049",
   "language": "en",
-  "seconds": 2.18,
-  "voice": "Synthetic educational reading"
+  "seconds": 3.37,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p1-s2": {
   "src": "assets/story-level-audio/snow-white-b1-p1-s2.mp3",
@@ -6021,17 +6021,17 @@ export const storyLevelAudio = {
  },
  "snow-white-b1-p3-s2": {
   "src": "assets/story-level-audio/snow-white-b1-p3-s2.mp3",
-  "hash": "a6753fb6545a8c25e36f5273ff48f5546e3fdc9eca1bc6f07f702e83b6c7d9f7",
+  "hash": "af8edff5991ebfc85de720ce7d8e707e2f9d62623667aac9a2f12d21bfffdba2",
   "language": "en",
-  "seconds": 2.9,
-  "voice": "Synthetic educational reading"
+  "seconds": 6.09,
+  "voice": "Google Translate TTS"
  },
  "snow-white-b1-p4-s2": {
   "src": "assets/story-level-audio/snow-white-b1-p4-s2.mp3",
-  "hash": "d2c144beb01067d8afdc52a44d52ec7d1a2777228f9b2b4a7717c28586d808a7",
+  "hash": "a1d10eea476a402b054c2460da8f39882c57a1b13870dd3ce767912e6f97858f",
   "language": "en",
-  "seconds": 1.2,
-  "voice": "Synthetic educational reading"
+  "seconds": 3.19,
+  "voice": "Google Translate TTS"
  },
  "snow-white-a1-p1-s3": {
   "src": "assets/story-level-audio/snow-white-a1-p1-s3.mp3",
@@ -6144,5 +6144,1125 @@ export const storyLevelAudio = {
   "language": "en",
   "seconds": 3.6,
   "voice": "Synthetic educational reading"
+ },
+ "secret-garden-a1-p0-vi": {
+  "src": "assets/story-level-audio/secret-garden-a1-p0-vi.mp3",
+  "language": "vi",
+  "seconds": 7.39,
+  "hash": "788ddd69adbdb208828c7972d45bd92ccf8f69012e1da4b40b6ad5600f2b82eb",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p0-s0": {
+  "src": "assets/story-level-audio/secret-garden-a1-p0-s0.mp3",
+  "language": "en",
+  "seconds": 2.25,
+  "hash": "5c6731827dd6f0b11489e2fdc4e7af622ccc510bd45fc1d87ae25128b014c4f6",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p0-s1": {
+  "src": "assets/story-level-audio/secret-garden-a1-p0-s1.mp3",
+  "language": "en",
+  "seconds": 2.35,
+  "hash": "678f12eb08e3bbdb0093d49093e0c6ebc125664f9a76b53905776b6ede957da9",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p0-s2": {
+  "src": "assets/story-level-audio/secret-garden-a1-p0-s2.mp3",
+  "language": "en",
+  "seconds": 2.27,
+  "hash": "e183a291d0d027f6b279c9c23484bcd4fa1cfbb0730d2b4f847030311df9f328",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p1-vi": {
+  "src": "assets/story-level-audio/secret-garden-a1-p1-vi.mp3",
+  "language": "vi",
+  "seconds": 7.34,
+  "hash": "41867efe31ce929296620ebe46834b31f1da82f2e7c5ca38efa7b606f8d99347",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p1-s0": {
+  "src": "assets/story-level-audio/secret-garden-a1-p1-s0.mp3",
+  "language": "en",
+  "seconds": 2.09,
+  "hash": "c3f17b45b701a8b4abd15b99f022fdddf5336fe65a335d6d35f47fe945c0bdeb",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p1-s1": {
+  "src": "assets/story-level-audio/secret-garden-a1-p1-s1.mp3",
+  "language": "en",
+  "seconds": 2.85,
+  "hash": "eaa76659ddcd0741361cb9bc24ca4845e610c17bd7cd5503c74017caa2604148",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p1-s2": {
+  "src": "assets/story-level-audio/secret-garden-a1-p1-s2.mp3",
+  "language": "en",
+  "seconds": 2.22,
+  "hash": "b3d2ef34142499f9992c6f8362d8bcf99b7ea1ddc0cbfdd872fa1a887e804392",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p2-vi": {
+  "src": "assets/story-level-audio/secret-garden-a1-p2-vi.mp3",
+  "language": "vi",
+  "seconds": 7.05,
+  "hash": "072e54147f926b713a9d0ba558d4a93d7177b3a3a9528dc05fbe6e888e08f3d7",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p2-s0": {
+  "src": "assets/story-level-audio/secret-garden-a1-p2-s0.mp3",
+  "language": "en",
+  "seconds": 1.57,
+  "hash": "32075d9bef300c7056991e7cfa1cb05bb9559e4921db45f8be6d6e31b170c35b",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p2-s1": {
+  "src": "assets/story-level-audio/secret-garden-a1-p2-s1.mp3",
+  "language": "en",
+  "seconds": 2.48,
+  "hash": "9eabb656e4c1c4b89c42e3e59bd4c577cf71523b60fb44213c640c24a7bd2b0f",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p2-s2": {
+  "src": "assets/story-level-audio/secret-garden-a1-p2-s2.mp3",
+  "language": "en",
+  "seconds": 2.22,
+  "hash": "8adbdbb059e15e4ab3384e2357b46f296d410159ae35ea27a209ed68fdb420db",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p3-vi": {
+  "src": "assets/story-level-audio/secret-garden-a1-p3-vi.mp3",
+  "language": "vi",
+  "seconds": 7.76,
+  "hash": "9ad8ca6b8e317d0d1ce6279ccce41fcdb0870fda523b2e22e7814d3404c84a85",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p3-s0": {
+  "src": "assets/story-level-audio/secret-garden-a1-p3-s0.mp3",
+  "language": "en",
+  "seconds": 2.46,
+  "hash": "d354d48efe5898e516c4f1e781c5b9d380c235cd458107afb54f1500cee26212",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p3-s1": {
+  "src": "assets/story-level-audio/secret-garden-a1-p3-s1.mp3",
+  "language": "en",
+  "seconds": 2.01,
+  "hash": "e6aa840974f6177fc2917bc461997b798efcb7921534b489c550f290109e7c41",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p3-s2": {
+  "src": "assets/story-level-audio/secret-garden-a1-p3-s2.mp3",
+  "language": "en",
+  "seconds": 2.25,
+  "hash": "ace9a50bdbaadb1d354a0f0355a9f267fb50020cbb82ea96ee78a526fad3e9ac",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p4-vi": {
+  "src": "assets/story-level-audio/secret-garden-a1-p4-vi.mp3",
+  "language": "vi",
+  "seconds": 7.6,
+  "hash": "59b4156e301ffc3d2c439c0684ae2c00b9420eae4aec627359605657fea500d0",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p4-s0": {
+  "src": "assets/story-level-audio/secret-garden-a1-p4-s0.mp3",
+  "language": "en",
+  "seconds": 1.85,
+  "hash": "16cee2941a32129f85ae684b3a75b5000ff7f2c20378e6371c913f0e85a68db7",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p4-s1": {
+  "src": "assets/story-level-audio/secret-garden-a1-p4-s1.mp3",
+  "language": "en",
+  "seconds": 2.35,
+  "hash": "9c481238a94a2946af9afeed0c804ceefd50995a1c7bb4254d898dfd08a8bfc2",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p4-s2": {
+  "src": "assets/story-level-audio/secret-garden-a1-p4-s2.mp3",
+  "language": "en",
+  "seconds": 2.35,
+  "hash": "c14f6e76710efae09b203670862dc5f9da64ea9cab0afb147c6b8ad6bcba7538",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p5-vi": {
+  "src": "assets/story-level-audio/secret-garden-a1-p5-vi.mp3",
+  "language": "vi",
+  "seconds": 6.03,
+  "hash": "6196daee8a8d602dc5736509aed3a6915b8cd9ccad38256c61b02f49a5028118",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p5-s0": {
+  "src": "assets/story-level-audio/secret-garden-a1-p5-s0.mp3",
+  "language": "en",
+  "seconds": 1.8,
+  "hash": "757550fcb220ad2ecec75e3b45e13dcddb141bb13ee912aab3a7a371fea4ba48",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p5-s1": {
+  "src": "assets/story-level-audio/secret-garden-a1-p5-s1.mp3",
+  "language": "en",
+  "seconds": 2.32,
+  "hash": "5b3f8eb6c06e2872f8522f9af6e4e009c6a325e904fca35d7f00b7a298043cf8",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-a1-p5-s2": {
+  "src": "assets/story-level-audio/secret-garden-a1-p5-s2.mp3",
+  "language": "en",
+  "seconds": 2.09,
+  "hash": "30ca41f14fae3d3462be24d4aaab2758ab15721518a593a7c3552257399d66ba",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p0-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p0-vi.mp3",
+  "language": "vi",
+  "seconds": 7.34,
+  "hash": "d18ca9459321a67fa6d4b3b3c559660c701f64356b244962c28708fc66a3b9e2",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p0-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p0-s0.mp3",
+  "language": "en",
+  "seconds": 1.99,
+  "hash": "9fb6b29c9c9736bad1940cedebe7da48a44c1b6b490919a9607e95650f3b36d6",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p0-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p0-s1.mp3",
+  "language": "en",
+  "seconds": 2.87,
+  "hash": "627bb0af2e040e61d1b9ccc68a633c7a69527530be3f11fd650a4e4c13317de5",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p0-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p0-s2.mp3",
+  "language": "en",
+  "seconds": 1.41,
+  "hash": "cfebc938ecf7eea90733aa76bf17ed4c83d8f20bf152c20d9e96330d3969ad65",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p1-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p1-vi.mp3",
+  "language": "vi",
+  "seconds": 7.47,
+  "hash": "b01d8bae1b8a79733f6aff1725d15533df37741527116aeccb5c2fdebfed56c0",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p1-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p1-s0.mp3",
+  "language": "en",
+  "seconds": 2.64,
+  "hash": "ca56ddb6417e8ce786e144267d4bb8ff1d2c93f73a5b2ffabb4ade274342088b",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p1-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p1-s1.mp3",
+  "language": "en",
+  "seconds": 2.14,
+  "hash": "af0087c82466f1dfb01fca27c1f5e2a862ac37b555a5bd05c3a83495aac8f027",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p1-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p1-s2.mp3",
+  "language": "en",
+  "seconds": 2.46,
+  "hash": "672e4bca10d13700785f8b80ed22459cca089e01a070db8412d9c0675bab29e0",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p2-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p2-vi.mp3",
+  "language": "vi",
+  "seconds": 6.27,
+  "hash": "b497b30cd52a3ffa7276148e557ad7ecc8230303a73267e53bcd99a843d99d2a",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p2-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p2-s0.mp3",
+  "language": "en",
+  "seconds": 3.24,
+  "hash": "67fd4264f5c69c61cc6fffaae67f3aa453a02ede893d15217265383167b486a4",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p2-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p2-s1.mp3",
+  "language": "en",
+  "seconds": 1.25,
+  "hash": "66a8240c6e5072c66759117c46d5326c19957a062329de5fcc15695fbff8d9d1",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p2-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p2-s2.mp3",
+  "language": "en",
+  "seconds": 2.06,
+  "hash": "96cfd02b26b2af97ba617cf2b6f7ae7af569bdfb77030e249bde87712f86a65d",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p3-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p3-vi.mp3",
+  "language": "vi",
+  "seconds": 7.08,
+  "hash": "74ed117bd8a06cf16e8807213f942785609eb7a2686a00e8853519971e5164d1",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p3-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p3-s0.mp3",
+  "language": "en",
+  "seconds": 2.22,
+  "hash": "e8364edfecad0d5d0c20c10016c9c7bd71fd0b7813b7424837252fe53fda3b45",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p3-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p3-s1.mp3",
+  "language": "en",
+  "seconds": 2.66,
+  "hash": "b4f7e4a8bbb421f8017f9531dc04aac5bd19077758d46fcb404f08ec14266c82",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p3-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p3-s2.mp3",
+  "language": "en",
+  "seconds": 1.67,
+  "hash": "b979c88f7e7b67555ba9d2f3556c5f8ea652c4b4b3df3d00c0c2170cc0da6970",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p4-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p4-vi.mp3",
+  "language": "vi",
+  "seconds": 6.61,
+  "hash": "d95097bb9b3bc3122c7ed8bd8f570afa477d45f73d625304006b99a870791bee",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p4-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p4-s0.mp3",
+  "language": "en",
+  "seconds": 2.12,
+  "hash": "d9504704542d5159b8d75e83b8c8a76db05d3c1e70753f81af76b75c7c97fc1a",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p4-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p4-s1.mp3",
+  "language": "en",
+  "seconds": 2.14,
+  "hash": "31b82960983e68a694eaca2ce11fffb7a734e59790c0f8adf70ea1d053a95309",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p4-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p4-s2.mp3",
+  "language": "en",
+  "seconds": 1.99,
+  "hash": "96d15e685dede93c75d588d61c841e57b316bf2e9b0e931fdabf58886560b6fa",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p5-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p5-vi.mp3",
+  "language": "vi",
+  "seconds": 6.58,
+  "hash": "0272c8128e206c3eda4fcbd786c32807c084377c7ca4b86b3a0ed82b6e373fec",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p5-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p5-s0.mp3",
+  "language": "en",
+  "seconds": 1.59,
+  "hash": "a0968a98b3f898df402a01d2196fbd736ec2d451c54433a5bb8f1ad307aeb177",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p5-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p5-s1.mp3",
+  "language": "en",
+  "seconds": 2.53,
+  "hash": "401605f8b2f9263ba41dcf7759df75d6aa5d27a36a900aa214338a22296c8334",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-a1-p5-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-a1-p5-s2.mp3",
+  "language": "en",
+  "seconds": 2.48,
+  "hash": "3d3b029c1ca91497b71bbd583a625427a6ab340d1713ed014d5bc694fa051846",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-a1-p5-vi": {
+  "src": "assets/story-level-audio/snow-white-a1-p5-vi.mp3",
+  "language": "vi",
+  "seconds": 6.74,
+  "hash": "c365c74af470c1a0613172955e2cd75456af2df464c9cad511b9671d990ffcc2",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-a1-p5-s0": {
+  "src": "assets/story-level-audio/snow-white-a1-p5-s0.mp3",
+  "language": "en",
+  "seconds": 1.75,
+  "hash": "ffa165c788a54b7b7667253e6a7dae18b70f509f4f3d12cb719375d7da2ebaa6",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-a1-p5-s1": {
+  "src": "assets/story-level-audio/snow-white-a1-p5-s1.mp3",
+  "language": "en",
+  "seconds": 2.14,
+  "hash": "067c86537cc0284b273687bc7623ea02d6a3a60353a71601a65e52f0ba5d8d26",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-a1-p5-s2": {
+  "src": "assets/story-level-audio/snow-white-a1-p5-s2.mp3",
+  "language": "en",
+  "seconds": 2.69,
+  "hash": "099d22682e3884bed053840c2b30f31b30f1d2029b0d961aa52b1612cb3038d0",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p0-vi": {
+  "src": "assets/story-level-audio/secret-garden-b1-p0-vi.mp3",
+  "language": "vi",
+  "seconds": 13.61,
+  "hash": "a54fb690d2a5639a7a8facbb35ebea72198565508d966e4d9d9ca84e7d384043",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p0-s0": {
+  "src": "assets/story-level-audio/secret-garden-b1-p0-s0.mp3",
+  "language": "en",
+  "seconds": 5.9,
+  "hash": "b79d59f98470c46dad2e022f7ab0cd3674b58581e01666fd5850f19586a92c78",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p0-s1": {
+  "src": "assets/story-level-audio/secret-garden-b1-p0-s1.mp3",
+  "language": "en",
+  "seconds": 6.97,
+  "hash": "28bb5198ec67c0e97947c1467f8272e8d1b42082d43d31219f97092b4d4c93fc",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p1-vi": {
+  "src": "assets/story-level-audio/secret-garden-b1-p1-vi.mp3",
+  "language": "vi",
+  "seconds": 12.2,
+  "hash": "9d84caab899b92dcacd948a1128e3187b6916bede5f5be00d622f41f4cb2c0ea",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p1-s0": {
+  "src": "assets/story-level-audio/secret-garden-b1-p1-s0.mp3",
+  "language": "en",
+  "seconds": 4.55,
+  "hash": "b9c007e4dd1d91e2c6fc1740da985b907d64006d568109db07300cdf4a66b962",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p1-s1": {
+  "src": "assets/story-level-audio/secret-garden-b1-p1-s1.mp3",
+  "language": "en",
+  "seconds": 3.55,
+  "hash": "744b4ad7441fd86a6ee0d5f07b0ae57b655aba0b7d27075b7a8ce1db325365e4",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p1-s2": {
+  "src": "assets/story-level-audio/secret-garden-b1-p1-s2.mp3",
+  "language": "en",
+  "seconds": 5.28,
+  "hash": "a2cfb4dead94bda2646b0a698fafd03a7ca7b6f5e8b02003320c75caab90ced9",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p2-vi": {
+  "src": "assets/story-level-audio/secret-garden-b1-p2-vi.mp3",
+  "language": "vi",
+  "seconds": 13.66,
+  "hash": "e2c8cff10901ca7c814015d6f36e9466eac41a9828ce2a203f92e88e4c22c6af",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p2-s0": {
+  "src": "assets/story-level-audio/secret-garden-b1-p2-s0.mp3",
+  "language": "en",
+  "seconds": 6.01,
+  "hash": "3c0bcab8939aa6a062a391c5e776d689b2692c54fb0a329e75734866daea7130",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p2-s1": {
+  "src": "assets/story-level-audio/secret-garden-b1-p2-s1.mp3",
+  "language": "en",
+  "seconds": 4.49,
+  "hash": "351c9e577d17554100444ea3843079916ce2e4936c43ad6691f0ec20269189f4",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p2-s2": {
+  "src": "assets/story-level-audio/secret-garden-b1-p2-s2.mp3",
+  "language": "en",
+  "seconds": 3.66,
+  "hash": "d0d0f3d9320bbf6133eaf889ff68c396ee9b6742af9823901d522a2002883c63",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p3-vi": {
+  "src": "assets/story-level-audio/secret-garden-b1-p3-vi.mp3",
+  "language": "vi",
+  "seconds": 13.01,
+  "hash": "459602706dafbac5507e72607da4dc204b1cc57bb8add66e9ab99562c0af9669",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p3-s0": {
+  "src": "assets/story-level-audio/secret-garden-b1-p3-s0.mp3",
+  "language": "en",
+  "seconds": 3.89,
+  "hash": "8afb46b05c5b8e45bf3fd44f7d6bb7a744e42893c20765f9110c9227e061002f",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p3-s1": {
+  "src": "assets/story-level-audio/secret-garden-b1-p3-s1.mp3",
+  "language": "en",
+  "seconds": 6.22,
+  "hash": "167c094cd8b3b747d0417fb0ce032ea34c169f15cf3d86d4d543ecdb36c6e50c",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p3-s2": {
+  "src": "assets/story-level-audio/secret-garden-b1-p3-s2.mp3",
+  "language": "en",
+  "seconds": 3.32,
+  "hash": "3c28ba036cd1e0b86129260a5b8207c7ef139ea25448a34caa89336a4ae76ecc",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p4-vi": {
+  "src": "assets/story-level-audio/secret-garden-b1-p4-vi.mp3",
+  "language": "vi",
+  "seconds": 14.42,
+  "hash": "ebcb557af059c9b12db2212c5e5314ea7d66cf29686227f1f9a4a49a473334b0",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p4-s0": {
+  "src": "assets/story-level-audio/secret-garden-b1-p4-s0.mp3",
+  "language": "en",
+  "seconds": 5.77,
+  "hash": "2b74610358f917495f38714b95957a1720551ae048c4171778f578e2c8f4e5cb",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p4-s1": {
+  "src": "assets/story-level-audio/secret-garden-b1-p4-s1.mp3",
+  "language": "en",
+  "seconds": 3.29,
+  "hash": "d7067aa441c32f059ea88fbd7100b871400d418ddccd99aaf2dde12a54a0de04",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p4-s2": {
+  "src": "assets/story-level-audio/secret-garden-b1-p4-s2.mp3",
+  "language": "en",
+  "seconds": 5.09,
+  "hash": "ff87f7c84ef43bd0b4eb76e0bdb4a97b820f76883423f24bbb72120bc874802a",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p5-vi": {
+  "src": "assets/story-level-audio/secret-garden-b1-p5-vi.mp3",
+  "language": "vi",
+  "seconds": 13.69,
+  "hash": "8ee02fb017686eff142c11004d0d4dc410ea7d302bac4fee7e66a0c091965803",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p5-s0": {
+  "src": "assets/story-level-audio/secret-garden-b1-p5-s0.mp3",
+  "language": "en",
+  "seconds": 3.89,
+  "hash": "e0b47f5fe3a03af5376c7fe0d6f3b14720f381e5d79d996d1d5556a0b6124df0",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p5-s1": {
+  "src": "assets/story-level-audio/secret-garden-b1-p5-s1.mp3",
+  "language": "en",
+  "seconds": 4.78,
+  "hash": "1a3f90410a3459d9bf0ff229019317c9a431e526a5f91fe9f7641d28593f945b",
+  "voice": "Google Translate TTS"
+ },
+ "secret-garden-b1-p5-s2": {
+  "src": "assets/story-level-audio/secret-garden-b1-p5-s2.mp3",
+  "language": "en",
+  "seconds": 6.11,
+  "hash": "803999622b0ade4f98427f57dd5f75559a26b80bb39fd857b50a5133ea01e68c",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p0-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p0-vi.mp3",
+  "language": "vi",
+  "seconds": 10.79,
+  "hash": "d3f835f019fc43909e7feb91de36303a0b7d099278374005f9c5b7b1d58503d5",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p0-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p0-s0.mp3",
+  "language": "en",
+  "seconds": 3.79,
+  "hash": "e5b6f75f08a0cd4dad23e98c23c7058d8198f5579875904429f726149c43231b",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p0-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p0-s1.mp3",
+  "language": "en",
+  "seconds": 4.88,
+  "hash": "edd98f077887f776c19239b8a199ba82beeea339e534f09d26d6bf43c1ea5bc9",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p0-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p0-s2.mp3",
+  "language": "en",
+  "seconds": 4.73,
+  "hash": "8c2cc774dfa1a52da718e55f420c7eeeea42e7b138a7e745c72cd167bab35715",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p1-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p1-vi.mp3",
+  "language": "vi",
+  "seconds": 11.1,
+  "hash": "237bf05fd8f3d69f011e225945bc5025692ff8fc91f6216bfab6d8578cce4610",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p1-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p1-s0.mp3",
+  "language": "en",
+  "seconds": 4.31,
+  "hash": "748bb71f048644a70d88699768b9c648c624c76463df63533934d67be0e6de4b",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p1-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p1-s1.mp3",
+  "language": "en",
+  "seconds": 3.03,
+  "hash": "7fa984cc0e2697b5cd312c28f15e176ae62124557ad37603771e90451a92cc90",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p1-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p1-s2.mp3",
+  "language": "en",
+  "seconds": 5.75,
+  "hash": "c2af305238b9cf82605aa627c1adf4f6f82d01f8871ce4ffdff2b287d66109bd",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p2-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p2-vi.mp3",
+  "language": "vi",
+  "seconds": 10.89,
+  "hash": "38a174a8f6f8ebb8b9e0501634b506d8304de2316d831b1104f680d226456c0e",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p2-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p2-s0.mp3",
+  "language": "en",
+  "seconds": 4.18,
+  "hash": "dbdf9470921ef43adfd687e69284f21eaf1e9b7c2e425efce1791a7bf77a4c83",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p2-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p2-s1.mp3",
+  "language": "en",
+  "seconds": 5.28,
+  "hash": "153f4c492bc1e0c53303cff5cf08d17f7032ba60db914fc7646cb66acd63c3b9",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p2-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p2-s2.mp3",
+  "language": "en",
+  "seconds": 3.76,
+  "hash": "01b48396e9052b2382acfb3d9e5b746c1def142994a882f19bade407545cafd3",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p3-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p3-vi.mp3",
+  "language": "vi",
+  "seconds": 13.3,
+  "hash": "bd80b0c361c3108a425622e8bc4d6c99229eb71976ceeda598d66fa90dc8db95",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p3-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p3-s0.mp3",
+  "language": "en",
+  "seconds": 4.49,
+  "hash": "73bcd7232289acdc968ab55fe714ab53c27d294a58772d512ef480d55352740f",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p3-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p3-s1.mp3",
+  "language": "en",
+  "seconds": 3.03,
+  "hash": "0efd577fe9022f5ba4f2569afd261e627ec5f465ef7092468436fd04189c625e",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p3-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p3-s2.mp3",
+  "language": "en",
+  "seconds": 6.32,
+  "hash": "78eb290861a85a8e8f80e7314c67c81bb4b7909c8ab20224075c7b88d785d856",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p4-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p4-vi.mp3",
+  "language": "vi",
+  "seconds": 10.97,
+  "hash": "a5c3bf0555a73130ec14d439ed7492692a30be692612a20557b3d0c05939db0c",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p4-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p4-s0.mp3",
+  "language": "en",
+  "seconds": 4.75,
+  "hash": "9ba71f211abad99b2dcb88a46387e87051905c9766fea50f78c19e1a8a0fcbd9",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p4-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p4-s1.mp3",
+  "language": "en",
+  "seconds": 4.94,
+  "hash": "e29977ce811cfa1ffd5057ae39ad94ff077a3d8a3e02b21a348400b28eb9d199",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p4-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p4-s2.mp3",
+  "language": "en",
+  "seconds": 4.0,
+  "hash": "d3718d37970668d64774a5d05d741dd77775f975d9f29cf311e18aa0e4df2ef6",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p5-vi": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p5-vi.mp3",
+  "language": "vi",
+  "seconds": 13.35,
+  "hash": "9140f723c6a332e43296af610c368d0bfa1e6f1e52ad407795948ebd08d060a8",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p5-s0": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p5-s0.mp3",
+  "language": "en",
+  "seconds": 4.52,
+  "hash": "3669645c291d7173b9e1a8c8c7c9e9852d2a234b21241e2e68135d2c96a07760",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p5-s1": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p5-s1.mp3",
+  "language": "en",
+  "seconds": 3.63,
+  "hash": "e0b263371122c85e490391943ad4961ef6840609f3c1b7b0c175f87b185e2e75",
+  "voice": "Google Translate TTS"
+ },
+ "goldilocks-garden-b1-p5-s2": {
+  "src": "assets/story-level-audio/goldilocks-garden-b1-p5-s2.mp3",
+  "language": "en",
+  "seconds": 6.74,
+  "hash": "3c75455bc2eec50c36986449f9d0158b7090e6ff825563b58353515f58d92677",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-b1-p5-vi": {
+  "src": "assets/story-level-audio/snow-white-b1-p5-vi.mp3",
+  "language": "vi",
+  "seconds": 13.77,
+  "hash": "8d4999596b25839c2ea2c93a92cb02cbb6f7f6a696ab029f76db4b2dd3bf506e",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-b1-p5-s0": {
+  "src": "assets/story-level-audio/snow-white-b1-p5-s0.mp3",
+  "language": "en",
+  "seconds": 4.75,
+  "hash": "a428adf897233c00288057dbb73d08c68e118da064e157f823c010608b7a603a",
+  "voice": "Google Translate TTS"
+ },
+ "snow-white-b1-p5-s1": {
+  "src": "assets/story-level-audio/snow-white-b1-p5-s1.mp3",
+  "language": "en",
+  "seconds": 8.33,
+  "hash": "55134561ec29bf4b358e793ebc0b4c87d9da20ade37c34e1c8bdee2436bb02fa",
+  "voice": "Google Translate TTS"
+ },
+ "secret-silver-gate-a1-en": {
+  "src": "assets/story-level-audio/secret-silver-gate-a1-en.mp3",
+  "language": "en",
+  "seconds": 8.7,
+  "hash": "b3fe989180d138d1f3ba9c92bae100b735f716d3027f2b2577504025002cdb13",
+  "voice": "Google Translate TTS"
+ },
+ "secret-silver-gate-a1-vi": {
+  "src": "assets/story-level-audio/secret-silver-gate-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 9.09,
+  "hash": "e3bd36f897b8da2508decd5fd9ee9c4c835491e4e15070cfbc9eeae93b4635da",
+  "voice": "Google Translate TTS"
+ },
+ "secret-silver-gate-b1-en": {
+  "src": "assets/story-level-audio/secret-silver-gate-b1-en.mp3",
+  "language": "en",
+  "seconds": 15.52,
+  "hash": "843ded88e4346ae0b07a253f697d5352a3fb13b5a171f9d33681ec21350cf003",
+  "voice": "Google Translate TTS"
+ },
+ "secret-silver-gate-b1-vi": {
+  "src": "assets/story-level-audio/secret-silver-gate-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 14.86,
+  "hash": "194e62a857a1a109f4187bf0e559f24979f628412c6fd978a860e58ec9f0eddc",
+  "voice": "Google Translate TTS"
+ },
+ "secret-petal-path-a1-en": {
+  "src": "assets/story-level-audio/secret-petal-path-a1-en.mp3",
+  "language": "en",
+  "seconds": 8.72,
+  "hash": "c0fb571b2a55fe6db7b8681c89dc98663eb04bd3fff040b455677c06b0974cf4",
+  "voice": "Google Translate TTS"
+ },
+ "secret-petal-path-a1-vi": {
+  "src": "assets/story-level-audio/secret-petal-path-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 8.15,
+  "hash": "160c216c79d03ae7fb30c364e08d66a41e6eced0c303439380ddb50365ef0a9d",
+  "voice": "Google Translate TTS"
+ },
+ "secret-petal-path-b1-en": {
+  "src": "assets/story-level-audio/secret-petal-path-b1-en.mp3",
+  "language": "en",
+  "seconds": 14.94,
+  "hash": "dcdc4dc7ad3464ad50384ebe619d87c206c61c761acdb718d5125aee336f34c5",
+  "voice": "Google Translate TTS"
+ },
+ "secret-petal-path-b1-vi": {
+  "src": "assets/story-level-audio/secret-petal-path-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 13.74,
+  "hash": "015b3d8a1568d9d240287e32acae57a2fe61fa331fff657f0016766fc05714c2",
+  "voice": "Google Translate TTS"
+ },
+ "secret-bee-orchard-a1-en": {
+  "src": "assets/story-level-audio/secret-bee-orchard-a1-en.mp3",
+  "language": "en",
+  "seconds": 8.33,
+  "hash": "3dad91f83ae95d14b36ea4c53db1449659f601f196f12bcdc7104fb8dcf9c758",
+  "voice": "Google Translate TTS"
+ },
+ "secret-bee-orchard-a1-vi": {
+  "src": "assets/story-level-audio/secret-bee-orchard-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 8.72,
+  "hash": "deb21f434aeb81ca299288313a651aa58c09d16553bce81137b2270cde1886ce",
+  "voice": "Google Translate TTS"
+ },
+ "secret-bee-orchard-b1-en": {
+  "src": "assets/story-level-audio/secret-bee-orchard-b1-en.mp3",
+  "language": "en",
+  "seconds": 16.82,
+  "hash": "211a48511b5ac313c1f1b892216143054ce134b036df41f5943d13234d115719",
+  "voice": "Google Translate TTS"
+ },
+ "secret-bee-orchard-b1-vi": {
+  "src": "assets/story-level-audio/secret-bee-orchard-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 16.72,
+  "hash": "7a1fbce691ec821f35c082fa60d2d1186e00573e29e38f4509a001ef34d96d5b",
+  "voice": "Google Translate TTS"
+ },
+ "secret-moon-fountain-a1-en": {
+  "src": "assets/story-level-audio/secret-moon-fountain-a1-en.mp3",
+  "language": "en",
+  "seconds": 8.62,
+  "hash": "162e126a91159da4f4dc58fe9486bb2930a21292b9e7539ff3544be2a125f7e4",
+  "voice": "Google Translate TTS"
+ },
+ "secret-moon-fountain-a1-vi": {
+  "src": "assets/story-level-audio/secret-moon-fountain-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 8.49,
+  "hash": "f8032d08e80fd5c8c62f1ed2d29fddb5b0fb70aaeac09d6be3367c80b247d81e",
+  "voice": "Google Translate TTS"
+ },
+ "secret-moon-fountain-b1-en": {
+  "src": "assets/story-level-audio/secret-moon-fountain-b1-en.mp3",
+  "language": "en",
+  "seconds": 15.57,
+  "hash": "044c389cf5f052bfe2ccbb5d850ba22fa4d1cf9bd08350302c34f39b6185b809",
+  "voice": "Google Translate TTS"
+ },
+ "secret-moon-fountain-b1-vi": {
+  "src": "assets/story-level-audio/secret-moon-fountain-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 14.39,
+  "hash": "46e47c26219dbd3bce43a37ffb9906e803ade9f698e8cb5752d47f78c862c9a2",
+  "voice": "Google Translate TTS"
+ },
+ "gold-map-a1-en": {
+  "src": "assets/story-level-audio/gold-map-a1-en.mp3",
+  "language": "en",
+  "seconds": 8.59,
+  "hash": "b90654ddda0475854aea6af40dea480079077ad401d41e6e10156e8ecfc40f36",
+  "voice": "Google Translate TTS"
+ },
+ "gold-map-a1-vi": {
+  "src": "assets/story-level-audio/gold-map-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 9.51,
+  "hash": "2b823ada11ece73f9d7e726365af4b64ff1f8c981907237208ce6e21b3c72cda",
+  "voice": "Google Translate TTS"
+ },
+ "gold-map-b1-en": {
+  "src": "assets/story-level-audio/gold-map-b1-en.mp3",
+  "language": "en",
+  "seconds": 15.99,
+  "hash": "3c37480cd3b83800eca0a8defa3a901045672069895e8577ff32232caf1e68a4",
+  "voice": "Google Translate TTS"
+ },
+ "gold-map-b1-vi": {
+  "src": "assets/story-level-audio/gold-map-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 16.04,
+  "hash": "8f13e620f3b3b49dae6499e52d781212fe2094adc13a4f06998e13c616e414d8",
+  "voice": "Google Translate TTS"
+ },
+ "gold-woodland-path-a1-en": {
+  "src": "assets/story-level-audio/gold-woodland-path-a1-en.mp3",
+  "language": "en",
+  "seconds": 8.2,
+  "hash": "77a1f74941ecd7da17fffb1b47f54418e5ee5ee5db36a2e36ea939806b920fd2",
+  "voice": "Google Translate TTS"
+ },
+ "gold-woodland-path-a1-vi": {
+  "src": "assets/story-level-audio/gold-woodland-path-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 8.2,
+  "hash": "9856eb13c9765e730a226788d11412a010a98c47a4947313ca5c093e54e516ab",
+  "voice": "Google Translate TTS"
+ },
+ "gold-woodland-path-b1-en": {
+  "src": "assets/story-level-audio/gold-woodland-path-b1-en.mp3",
+  "language": "en",
+  "seconds": 15.52,
+  "hash": "55810e69fb35f073c775f952ffc3d7eb23bab3193ed6a84e3e89e384c2c5c551",
+  "voice": "Google Translate TTS"
+ },
+ "gold-woodland-path-b1-vi": {
+  "src": "assets/story-level-audio/gold-woodland-path-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 13.69,
+  "hash": "da030b22473f4e0fcb928b8a97d834b0df75dba1928c362d54d94afc29edefab",
+  "voice": "Google Translate TTS"
+ },
+ "gold-three-bowls-a1-en": {
+  "src": "assets/story-level-audio/gold-three-bowls-a1-en.mp3",
+  "language": "en",
+  "seconds": 8.7,
+  "hash": "633c633b4495563a7d0c34a7bc64ac3d58ee4ac7a5c31fe1fb4602b993248518",
+  "voice": "Google Translate TTS"
+ },
+ "gold-three-bowls-a1-vi": {
+  "src": "assets/story-level-audio/gold-three-bowls-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 7.81,
+  "hash": "6b04135f331e073efbe0a4c5354e71f5f47cb187a42a79a646292e6e58f1e7ee",
+  "voice": "Google Translate TTS"
+ },
+ "gold-three-bowls-b1-en": {
+  "src": "assets/story-level-audio/gold-three-bowls-b1-en.mp3",
+  "language": "en",
+  "seconds": 15.36,
+  "hash": "288050ab908e39655e5e3c58e9289d5186e35c3f5418b9b2958286d82167e62e",
+  "voice": "Google Translate TTS"
+ },
+ "gold-three-bowls-b1-vi": {
+  "src": "assets/story-level-audio/gold-three-bowls-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 12.88,
+  "hash": "1a96e46d09d42558e34bbc80c481833836e24db1702e8dd3896006267ae65654",
+  "voice": "Google Translate TTS"
+ },
+ "gold-shared-garden-a1-en": {
+  "src": "assets/story-level-audio/gold-shared-garden-a1-en.mp3",
+  "language": "en",
+  "seconds": 9.06,
+  "hash": "c29be167202a8763178e3ec89a27f600d7b7db8a0a18d23a50a7cb9138a43066",
+  "voice": "Google Translate TTS"
+ },
+ "gold-shared-garden-a1-vi": {
+  "src": "assets/story-level-audio/gold-shared-garden-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 8.28,
+  "hash": "ef0aefb5fc626eeba2cad8c418373eb961be2d81a1fbae00483c88efb0d8d689",
+  "voice": "Google Translate TTS"
+ },
+ "gold-shared-garden-b1-en": {
+  "src": "assets/story-level-audio/gold-shared-garden-b1-en.mp3",
+  "language": "en",
+  "seconds": 15.83,
+  "hash": "8e53e10e4832df34839016aedeb2e795f9a4623124ff378c62e8cd4f6505d26e",
+  "voice": "Google Translate TTS"
+ },
+ "gold-shared-garden-b1-vi": {
+  "src": "assets/story-level-audio/gold-shared-garden-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 16.12,
+  "hash": "10487d2c0349c09b797938fa4049976c6580698900924b8ea9debdabea326304",
+  "voice": "Google Translate TTS"
+ },
+ "town-office-a1-en": {
+  "src": "assets/story-level-audio/town-office-a1-en.mp3",
+  "language": "en",
+  "seconds": 23.9,
+  "hash": "864501874f628d0a6e5579ea65b219ca828f408c633ac158a3dbfd9626803a22",
+  "voice": "Google Translate TTS"
+ },
+ "town-office-a1-vi": {
+  "src": "assets/story-level-audio/town-office-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 24.76,
+  "hash": "b7edce5e0ca25e1952f76b83d388fa8e0ab0d7179a391eb337de87eb54843905",
+  "voice": "Google Translate TTS"
+ },
+ "town-office-b1-en": {
+  "src": "assets/story-level-audio/town-office-b1-en.mp3",
+  "language": "en",
+  "seconds": 33.72,
+  "hash": "4e38761e1a1c6e60ddac5fc615c8abe4d83b203987266294271e1fa92780f0c8",
+  "voice": "Google Translate TTS"
+ },
+ "town-office-b1-vi": {
+  "src": "assets/story-level-audio/town-office-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 30.48,
+  "hash": "dd422d5f8f5f67fab7592475a8cab4e8e9213a2d884aa2cb77358df521a0870e",
+  "voice": "Google Translate TTS"
+ },
+ "town-square-a1-en": {
+  "src": "assets/story-level-audio/town-square-a1-en.mp3",
+  "language": "en",
+  "seconds": 25.57,
+  "hash": "14553630d73376c177c0ab4204d1a752cb325e4d4fe0813ba288954fd31add91",
+  "voice": "Google Translate TTS"
+ },
+ "town-square-a1-vi": {
+  "src": "assets/story-level-audio/town-square-a1-vi.mp3",
+  "language": "vi",
+  "seconds": 26.57,
+  "hash": "86df98f075b3e24ac04a8ea3d59b1dec0a5fec7ccf035cf6f64cc393ec423c0d",
+  "voice": "Google Translate TTS"
+ },
+ "town-square-b1-en": {
+  "src": "assets/story-level-audio/town-square-b1-en.mp3",
+  "language": "en",
+  "seconds": 33.1,
+  "hash": "df88e781f755a788e73c36bc51cf5c893438b15c8f668d13ef5125c910e1ec64",
+  "voice": "Google Translate TTS"
+ },
+ "town-square-b1-vi": {
+  "src": "assets/story-level-audio/town-square-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 32.91,
+  "hash": "49d868b28461fc3c5202e1bdfd46766377e3155b02a0fc34eeee29cef78afb49",
+  "voice": "Google Translate TTS"
+ },
+ "snow-cottage-b1-en": {
+  "src": "assets/story-level-audio/snow-cottage-b1-en.mp3",
+  "language": "en",
+  "seconds": 18.36,
+  "hash": "51ebb3b889e0d750ffbe7b351745443d67e14194f9d7027772ec4d025c2e8dda",
+  "voice": "Google Translate TTS"
+ },
+ "snow-cottage-b1-vi": {
+  "src": "assets/story-level-audio/snow-cottage-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 16.59,
+  "hash": "a367e62a063bd59223b5cb0d614797260013241f15e2ab91a2f6ff4a11857f5c",
+  "voice": "Google Translate TTS"
+ },
+ "snow-orchard-b1-en": {
+  "src": "assets/story-level-audio/snow-orchard-b1-en.mp3",
+  "language": "en",
+  "seconds": 18.65,
+  "hash": "1a0e8f513c70c838143af8a66c80f0aefdf989e71b6cbb1a23d49563996999aa",
+  "voice": "Google Translate TTS"
+ },
+ "snow-orchard-b1-vi": {
+  "src": "assets/story-level-audio/snow-orchard-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 18.96,
+  "hash": "823892e8d4d4236cb620fdd54eced65ee59a83f6e2891c72aeaf5d6fe89db1f0",
+  "voice": "Google Translate TTS"
+ },
+ "snow-kindness-b1-en": {
+  "src": "assets/story-level-audio/snow-kindness-b1-en.mp3",
+  "language": "en",
+  "seconds": 13.35,
+  "hash": "5d8f7601d736feea503f65dd7f2eb852864eb0722fe6f73415b2c59069bc1643",
+  "voice": "Google Translate TTS"
+ },
+ "snow-kindness-b1-vi": {
+  "src": "assets/story-level-audio/snow-kindness-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 12.85,
+  "hash": "649032546cec15e058b71281f850fb2a6fc10e86cbcde2b6c2d3e5b50bf184d9",
+  "voice": "Google Translate TTS"
+ },
+ "town-kitchen-b1-en": {
+  "src": "assets/story-level-audio/town-kitchen-b1-en.mp3",
+  "language": "en",
+  "seconds": 32.03,
+  "hash": "d48a81e1a72e05068f3fba6ac2823592f8b2d96e87f65906bb7610f2d5a44372",
+  "voice": "Google Translate TTS"
+ },
+ "town-kitchen-b1-vi": {
+  "src": "assets/story-level-audio/town-kitchen-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 32.08,
+  "hash": "409b59cc2a38eecc7bd840cd2e04fbd1758b6046b71bccb631ef2f549ea8d6e9",
+  "voice": "Google Translate TTS"
+ },
+ "town-school-b1-en": {
+  "src": "assets/story-level-audio/town-school-b1-en.mp3",
+  "language": "en",
+  "seconds": 32.57,
+  "hash": "f8316ccef4110e3587c786f8fa4ff645cb7bd229f38c617216ec40e4bc15ea2b",
+  "voice": "Google Translate TTS"
+ },
+ "town-school-b1-vi": {
+  "src": "assets/story-level-audio/town-school-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 31.22,
+  "hash": "81957989c6477951754fd3d01fbbad28651f7e3f952e9fa79859765a44182e8e",
+  "voice": "Google Translate TTS"
+ },
+ "town-pets-b1-en": {
+  "src": "assets/story-level-audio/town-pets-b1-en.mp3",
+  "language": "en",
+  "seconds": 34.56,
+  "hash": "fb2553d376c384928a651ea48485dfcab12ca01b0258d3e14165177dc8e0190a",
+  "voice": "Google Translate TTS"
+ },
+ "town-pets-b1-vi": {
+  "src": "assets/story-level-audio/town-pets-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 33.44,
+  "hash": "e30ba1a55bfeb107fc0040fa3b43b1003e78c0d699c9a575f49cb6b107647ed6",
+  "voice": "Google Translate TTS"
+ },
+ "town-boutique-b1-en": {
+  "src": "assets/story-level-audio/town-boutique-b1-en.mp3",
+  "language": "en",
+  "seconds": 37.36,
+  "hash": "986627cdbf817b4415cd1279405777385a8ffb57fb9e739c3da2e1c94ea3ff6c",
+  "voice": "Google Translate TTS"
+ },
+ "town-boutique-b1-vi": {
+  "src": "assets/story-level-audio/town-boutique-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 37.41,
+  "hash": "98e0d2ec79f8e997d5b01ccd499135e2ee7bc6db6f5a9c2b4a7a3786dee73175",
+  "voice": "Google Translate TTS"
+ },
+ "town-park-b1-en": {
+  "src": "assets/story-level-audio/town-park-b1-en.mp3",
+  "language": "en",
+  "seconds": 35.89,
+  "hash": "659f743fda71940b70a548b77ae569dc4bea48438f2c229e83ed3bac1085f928",
+  "voice": "Google Translate TTS"
+ },
+ "town-park-b1-vi": {
+  "src": "assets/story-level-audio/town-park-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 35.34,
+  "hash": "1ff4ad0a3f92c7bd71f6ffd44bfff636af1fd75eeb687b7f844b5392af3a3646",
+  "voice": "Google Translate TTS"
+ },
+ "town-farm-b1-en": {
+  "src": "assets/story-level-audio/town-farm-b1-en.mp3",
+  "language": "en",
+  "seconds": 30.04,
+  "hash": "1a3aff280e2e16bf9820b1eec27a8763a0fe3e8b564df117bd54e294f2dadb0d",
+  "voice": "Google Translate TTS"
+ },
+ "town-farm-b1-vi": {
+  "src": "assets/story-level-audio/town-farm-b1-vi.mp3",
+  "language": "vi",
+  "seconds": 30.67,
+  "hash": "386493d381cac1e04637c59ed5c14202d728d2b5db7485139121d172e46db0a3",
+  "voice": "Google Translate TTS"
  }
 };

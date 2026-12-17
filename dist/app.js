@@ -7,7 +7,7 @@ import {createPhoneApp} from './phone-app.js?v=updates2';
 import {createParentReports} from './parent-reports.js';
 import {gardenTrail,readTrail} from './garden-trail.js';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
-import {createStoryWorld} from './story-world.js?v=three-pigs-stickers-20261205-r1';
+import {createStoryWorld} from './story-world.js?v=garden16';
 import {createFutureWorld} from './future-world.js?v=future-speaking-20261204-r1';
 import {createFashionWorld} from './fashion-world.js?v=term1';
 import {createLifeTown} from './life-town.js?v=life-town-sync-20261205-r1';

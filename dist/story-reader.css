@@ -11,3 +11,15 @@
 /* Keep the illustrated story spread airy and make picture words feel like a picture book. */
 .reader-inline-word-art{display:inline-block;margin:0 .12em;font-size:.82em;line-height:1;vertical-align:baseline;filter:drop-shadow(0 1px 1px #4c3b5a22)}
 @media(min-width:1001px){.reader-story-lines>p{font-size:clamp(1.15rem,1.45vw,1.5rem);line-height:1.68;margin-bottom:12px}.reader-page-vi{margin-top:14px;line-height:1.65}}
+
+.reader-clue{padding:12px;background:#fff4cd;border:2px solid #f2cf70;border-radius:16px;margin:12px 0;color:#52391e;line-height:1.5}
+.reader-clue summary{cursor:pointer;font-weight:900}
+.reader-clue p{margin:8px 0}
+.reader-clue button{background:white;padding:9px 13px;border:1px solid #ca9743;border-radius:12px;min-height:44px}
+@media(max-width:760px),(max-height:540px){
+ .story-app .storybook-reader[data-reading-mode=quiz] .reader-open-book{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .storybook-reader[data-reading-mode=quiz] :is(.reader-page-dots,.reader-illustration){display:none}
+ .storybook-reader[data-reading-mode=quiz] .reader-bottom{display:flex;justify-content:space-between}
+ .storybook-reader[data-reading-mode=quiz] .reader-bottom button{flex:1}
+ .storybook-reader[data-reading-mode=quiz] .reader-word-dock:has(>span:only-child){display:none}
+}

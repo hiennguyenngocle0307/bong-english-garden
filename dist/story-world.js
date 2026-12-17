@@ -1,5 +1,5 @@
-import {storyLevel,levelControl,missionForLevel,missionAudio,missionNarration} from './story-levels.js?v=bong-world-20261204-r1';
-import {questLevelContent} from './story-level-content.js?v=city-family-snowwhite-20261205-r2';
+import {storyLevel,levelControl,missionForLevel,missionAudio,missionNarration} from './story-levels.js?v=garden16';
+import {questLevelContent} from './story-level-content.js?v=garden16';
 import {readerProgress} from './story-reader-state.js?v=kids-levels-20261130-r1';
 import {createLiveSpeech,speechNotice} from './live-speech.js';
 import {speechFeedbackHTML} from './speech-feedback.js';
@@ -10,7 +10,7 @@ import {
   readerWords,
   readingSentences,
   readerEditions,
-} from "./story-reader.js?v=city-family-snowwhite-20261205-r2";
+} from "./story-reader.js?v=garden16";
 import { createPictureActivities } from "./story-picture-activities.js?v=opposites-150-20261201-r1";
 import {
   blockStoryAvatar,
@@ -123,7 +123,7 @@ export function createStoryWorld(ctx) {
   };
   const work = () => storyWork(state, mission.id),
     answer = () => work().turns[work().turn];
-  const activeStoryLevel = () => book?.realm === "fairy" ? "a1" : storyLevel(state.learning);
+  const activeStoryLevel = () => storyLevel(state.learning);
   const decisionsComplete = (m = mission) => !m?.branches?.length || (work().branchAnswers || []).filter(Number.isInteger).length >= m.branches.length;
   const art = (b, cls = "") => {
     const a = sceneSpec(b);
@@ -1008,7 +1008,7 @@ export function createStoryWorld(ctx) {
         task;
     layer(
       mission.title[1],
-      `<div class="story-task-layout"><aside class="story-task-scene">${mission.customWorld ? bongLocationArt(mission) : art(book)}<div class="story-npc">${mission.person ? storyLifePortrait(mission) : storyCompanionArt(npcId(mission.npc))}<span>${e(mission.npc)}</span>${mission.person ? `<small class="story-life-born">Born / Sinh: ${mission.person === "newton" ? "1642/1643" : mission.born}</small>${portraitCredit(mission)}` : ""}</div><div class="story-build-tag"><small>CÔNG TRÌNH CON SẼ XÂY</small>${pair(mission.build, "h3")}<span>3 lượt nói mới · +60 xu</span></div></aside><section class="story-task-work">${book.realm === "fairy" ? '<div class="fairy-easy-level">🌱 Mức dễ · Mẹ đọc cùng con</div>' : levelControl("story-level",storyLevel(state.learning),recording)}<nav class="story-phase-nav"><button data-action="story-task-step" data-phase="read" aria-pressed="${phase === "read" && lifeTab !== "test"}">📖 Đọc truyện</button><button data-action="story-task-step" data-phase="quiz" aria-pressed="${phase === "quiz" || (phase === "read" && lifeTab === "test")}">✦ Hỏi đáp</button><button data-action="story-task-step" data-phase="speak" aria-pressed="${phase === "speak"}" ${!w.read || w.quiz !== mission.quiz.correct || !decisionsComplete(mission) || (mission.reading && readingScore(state, mission) !== 3) ? "disabled" : ""}>🎙 Nói & xây</button><button data-action="story-open-mission-reader">Sách lật · chạm từ</button></nav>${motherGuideHTML()}${task}</section></div>`,
+      `<div class="story-task-layout"><aside class="story-task-scene">${mission.customWorld ? bongLocationArt(mission) : art(book)}<div class="story-npc">${mission.person ? storyLifePortrait(mission) : storyCompanionArt(npcId(mission.npc))}<span>${e(mission.npc)}</span>${mission.person ? `<small class="story-life-born">Born / Sinh: ${mission.person === "newton" ? "1642/1643" : mission.born}</small>${portraitCredit(mission)}` : ""}</div><div class="story-build-tag"><small>CÔNG TRÌNH CON SẼ XÂY</small>${pair(mission.build, "h3")}<span>3 lượt nói mới · +60 xu</span></div></aside><section class="story-task-work">${levelControl("story-level",storyLevel(state.learning),recording)}<nav class="story-phase-nav"><button data-action="story-task-step" data-phase="read" aria-pressed="${phase === "read" && lifeTab !== "test"}">📖 Đọc truyện</button><button data-action="story-task-step" data-phase="quiz" aria-pressed="${phase === "quiz" || (phase === "read" && lifeTab === "test")}">✦ Hỏi đáp</button><button data-action="story-task-step" data-phase="speak" aria-pressed="${phase === "speak"}" ${!w.read || w.quiz !== mission.quiz.correct || !decisionsComplete(mission) || (mission.reading && readingScore(state, mission) !== 3) ? "disabled" : ""}>🎙 Nói & xây</button><button data-action="story-open-mission-reader">Sách lật · chạm từ</button></nav>${motherGuideHTML()}${task}</section></div>`,
       "story-task-panel" +
         (mission.person && phase === "read" ? " life-reading-panel" : ""),
     );
