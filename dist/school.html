@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tủ sách EMG · Vườn Bông</title>
+<link rel="stylesheet" href="term.css">
+<link rel="stylesheet" href="school.css">
+</head>
+<body>
+<main>
+<header><a href="./#home">‹ Trang chủ</a><strong>Tủ sách EMG</strong><span>Lớp 2</span></header>
+<div id="status" role="status">Đang mở tủ sách…</div>
+<section id="setup" hidden class="card">
+ <h1>Thêm sách của Bông</h1>
+ <p>Mẹ chọn tệp <b>Bong-EMG-Tai-lieu-goc.zip</b> nguyên gói. Tài liệu được lưu riêng trên thiết bị này.</p>
+ <label class="pick">Chọn tệp ZIP<input type="file" id="pick" accept=".zip,application/zip,application/x-zip-compressed"></label>
+ <progress hidden id="bar" max="122" value="0"></progress>
+ <p><a href="term.html#weeks">Luyện 15 tuần ngay →</a></p>
+</section>
+<section id="library" hidden>
+ <div class="hero"><div><small>15 TUẦN · 122 TÀI LIỆU</small><h1 id="title"></h1><div class="switch"><button id="prev" aria-label="Tuần trước">‹</button><select aria-label="Chọn tuần" id="week"></select><button id="next" aria-label="Tuần sau">›</button></div></div>
+ <div class="art"></div></div>
+ <section id="shelf"></section>
+ <p class="tip" id="notice" hidden></p>
+ <div class="end"><a class="go" id="practice">Luyện 6 câu →</a><a href="term.html#weeks">15 bài luyện</a></div>
+</section>
+<section id="reader" hidden>
+ <div class="top"><a id="back">‹ Tủ sách</a><b id="doc"></b></div>
+ <div class="pages"><button id="left" aria-label="Trang trước">‹</button><span id="number" aria-live="polite"></span><button id="right" aria-label="Trang tiếp">›</button><button id="zoom" aria-label="Thay đổi độ phóng to">100%</button></div>
+ <div id="surface"></div>
+ <div class="end"><a id="save" hidden>Tải bản gốc</a><a id="exercise">Luyện tập →</a></div>
+ <p class="info">Bản xem nhanh hiển thị nội dung tĩnh. Để xem trọn bố cục và hiệu ứng nếu có, Mẹ tải bản gốc và mở bằng ứng dụng phù hợp.</p>
+</section>
+</main>
+<script type="module" src="school.js"></script>
+</body></html>

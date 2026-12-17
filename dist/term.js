@@ -37,6 +37,7 @@ function timetable(){
  <h1>${next?'Tuần '+next.week+' · '+next.name:'Con đã đi hết 15 tuần!'}</h1>
  <p>Nghe chuyện, ghép câu rồi thử Toán và Khoa học bằng tiếng Anh. Mỗi tuần 6 câu, khoảng 8 phút.</p>
  <a class="go" href="#${next?.id||'w15'}">${next?'Ôn tiếp':'Xem lại tuần 15'} →</a></div><div class="art"></div></section>
+ ${offline?'':'<p><a href="school.html">Tủ sách EMG · 122 tài liệu gốc →</a></p>'}
  <h2>Con chọn tuần nào?</h2>
  <div class="list">${weeks.map(w=>{
  const st=read(w.id,{}),score=Object.keys(st.ok||{}).length;
@@ -46,7 +47,7 @@ function timetable(){
 }
 function originals(p){
  if(!p.week)return '';
- return `<details><summary>Phiếu gốc trên EMG · Tuần ${p.week}</summary>
+ return `${offline?'':'<p><a href="school.html#'+p.week+'">Đọc tài liệu tuần '+p.week+' trên máy →</a></p>'}<details><summary>Phiếu gốc trên EMG · Tuần ${p.week}</summary>
  <p>Nhờ Mẹ đăng nhập trực tiếp trên EMG để xem báo bài và tài liệu in.</p>
  <div class="end">${p.folders.map((id,k)=>`<a rel="noreferrer" target="_blank" href="https://lms.emg.edu.vn/mod/folder/view.php?id=${id}">${['Anh · Tiết 1','Anh · Tiết 2','Toán','Khoa học'][k]}</a>`).join('')}</div>
  ${p.week===15?'<p>Chưa có thư mục Khoa học tuần 15. Con ôn thêm về vật liệu nhé.</p>':''}

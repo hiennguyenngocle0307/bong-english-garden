@@ -34,3 +34,11 @@ Kiểm thử tương tác bằng Python Playwright với Chromium. Chạy `pytho
 Mỗi khi cập nhật website, phát hành nội dung app cùng đợt. Chạy `bash mobile/prepare-update.sh` sau khi sửa web để tạo danh mục, ký rồi kiểm tra. Đưa cả hai tệp JSON phát hành lên cùng commit với website. Trên máy ký tin cậy, có thể cài bản sao `mobile/pre-commit` vào `.git/hooks/pre-commit` nếu chưa có hook riêng. Hook chỉ chạy khi có thay đổi dist đã chọn, cần chọn đủ các thay đổi trong dist trước. Hook là cài đặt cục bộ. Máy khác cần cấu hình riêng hoặc chạy lệnh trên. Sau khi phát hành kiểm tra bản ký và tệp thay đổi trên Pages.
 
 Nút Cập nhật có trên trang chủ và mục ứng dụng. Android 1.2 tự kiểm tra lúc khởi động hoặc khi quay lại sau 5 phút kể từ lần kiểm tra trước. Bấm Cập nhật để kiểm tra ngay. Khi đã xác thực và tải xong, bấm Mở lại để dùng bản mới. Không tải APK qua nút này. Android 1.1 dùng kiểm tra khi khởi động, cần cài đè 1.2 để có thao tác kiểm tra ngay. Các tệp trong nội dung phát hành phải tương thích danh sách đường dẫn và định dạng trong Lessons.java. Thay đổi ngoài danh mục, xóa hẳn tài nguyên gốc, sửa bridge hoặc thay đổi vượt hạn mức cần APK mới.
+
+## Tủ sách riêng từ 1.4
+
+Trang `school.html#2` mở tuần 2. Web và Android cũ sau khi cập nhật có thể nhập nguyên tệp `Bong-EMG-Tai-lieu-goc.zip` trên thiết bị. Trình đọc kiểm tra từng phần nén trước khi lưu vào IndexedDB riêng của trình duyệt. Không nén lại ZIP. Khi chuyển thiết bị hoặc xóa dữ liệu trình duyệt, cần nhập lại. Các bài tập vẫn mở được khi chưa nhập sách.
+
+Để tạo APK gia đình, đặt thêm biến SCHOOL_PACK trỏ tới ZIP gốc, dùng Python 3.11 trở lên. APK lưu học liệu trong `assets/web/private/school-01.bin` và đọc từng mục qua HTTP Range nội bộ. Không đăng APK này, bộ ảnh hoặc ZIP tài liệu lên kho công khai. Bản web chỉ cần danh mục vị trí và mã kiểm tra, tạo lại bằng `python3 mobile/school_pack.py "$SCHOOL_PACK"`. Khi đổi bộ sách cần giữ tương thích với các bản APK cũ, dùng danh mục riêng cho từng phiên bản.
+
+Bộ đọc PDF dùng pdfjs-dist 4.10.38 của Mozilla, hai bản build minified ESM từ npm đổi đuôi thành .js để WebView phục vụ đúng MIME. Giấy phép Apache 2.0 nằm ở dist/reader/LICENSE.txt. PowerPoint được xem nhanh dưới dạng chữ và ảnh tĩnh. Dùng bản gốc để xem trọn hiệu ứng. Kiểm tra danh mục bằng `node verify_school.mjs`, đặt SCHOOL_PACK để kiểm tra thêm nội dung thật trên máy riêng.
