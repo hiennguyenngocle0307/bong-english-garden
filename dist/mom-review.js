@@ -56,7 +56,7 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
       <a class="mom-back" href="#mom/${p.id}">← Học cùng Mẹ</a>${tools()}
       <div class="mom-card mr-card"><header>${sticker()}<h1>Mẹ dò từng Unit</h1></header>
       <nav class="mr-actions">${programs.map(x=>`<a class="mr-link" aria-current="${p===x?'page':'false'}" href="#mom-review/units-${x.id}">${e(x.name)}</a>`).join('')}</nav>
-      <p>Chọn một Unit để dò cả bài, hoặc chọn riêng từng Lesson.</p>
+      <a class="mr-link" href="#island-study">Dò qua tranh · Toán và đọc hiểu lớp 2 →</a><p>Chọn một Unit để dò cả bài, hoặc chọn riêng từng Lesson.</p>
       ${series.map((level,i)=>`<details class="mr-book" ${i===0?'open':''}><summary>${e(p.name)} ${e(level)}</summary>
         ${groups.filter(g=>g.series===level).map(g=>{
           const deck=groupCards(g), n=deck.filter(missedCard).length, done=deck.filter(c=>records(c).length&&!missedCard(c)).length;
@@ -150,6 +150,7 @@ export function createReview({state, save, e, root, stop, sayEn, chime, tools, s
     root().innerHTML=`<section class="mom-lesson mr-page" data-size="${state.momReading||'auto'}">
       <a class="mom-back" href="#mom/${program.id}">← Học cùng Mẹ</a>${tools()}
       <section class="mom-card mr-card"><header>${sticker()}<div><h1>Mẹ dò bài</h1><b>${group?e([program.name,group.series,group.label,group.title].filter(Boolean).join(' · ')):e(unit.title_vi)}</b></div></header>
+      ${!round?'<a class="mr-link" href="#island-study">Dò qua tranh · Toán và đọc hiểu lớp 2 →</a>':''}
       ${!round?menu():c?question(c):result()}
       </section><div class="mr-actions">${c?button('menu','Đổi lượt'):''}${directoryLink(program)}${group?.lessons.length>1?'':`<a class="mr-link" href="#mom-lesson/${unit.id}">Về bài học →</a>`}</div></section>`;
     root().querySelector('.mr-form')?.addEventListener('submit',event=>{event.preventDefault();act('check');});

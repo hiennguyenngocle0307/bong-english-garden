@@ -1,0 +1,112 @@
+/* A trip around Bông's bay */
+.bm-jump,.orbit,.is-study,.is-pop{font:800 17px/1.42 Nunito,system-ui,sans-serif;color:#382e56}
+.bm-jump,.orbit a,.is-study a{color:inherit;text-decoration:none}
+.bm-jump{display:block;margin:18px auto;padding:16px;text-align:center;border-radius:20px;background:#d4f9eb;border:2px solid #79c8c1}
+body[data-at-bay=true]{background:radial-gradient(ellipse at 6% 31%,#fff 0 4%,transparent 4.3%),radial-gradient(ellipse at 0 34%,#fff 0 9%,transparent 9.3%),radial-gradient(ellipse at 91% 59%,#fff 0 5%,transparent 5.3%),radial-gradient(ellipse at 100% 62%,#fff 0 11%,transparent 11.3%),linear-gradient(#89d6ff,#cefbff 55%,#fff2d7 92%)}
+.orbit{max-width:980px;margin:auto;text-align:center;overflow:clip}
+.orbit header,.is-study header,.o-actions,.o-ticket,.is-top,.bb-tray{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.orbit button:not(.bm-main),.orbit a,.orbit header b,.is-study header a,.is-study header small,.is-study button:not(.bm-main),.is-pop button:not(.bm-main){font:inherit;cursor:pointer;padding:10px 14px;min-height:44px;border:2px solid #e6def0;border-radius:20px;background:#fff;color:inherit}
+.orbit header strong{font-size:clamp(19px,4vw,31px);font-weight:1000;text-shadow:0 2px white}
+.orbit header b,.is-study header small{background:#ffdf72;border-color:#fff}
+.o-stage{position:relative;display:grid;place-items:center;padding:22px 0;margin:auto;max-width:740px;isolation:isolate}
+.o-stage:before,.o-stage:after{content:'';position:absolute;z-index:-1;width:100%;height:49%;border-radius:50%;border:3px dashed #fffc;transform:rotate(-15deg)}
+.o-stage:after{transform:rotate(19deg);height:38%;border-style:solid;border-width:2px}
+.o-stars{position:absolute;top:12%;left:8%;color:#ffda59;font-size:38px;text-shadow:2px 2px white,13px -13px white}
+.o-planet{position:relative;width:min(78vw,53svh,580px);aspect-ratio:1;cursor:grab;user-select:none;touch-action:none;border-radius:50%;box-shadow:0 0 0 6px white,0 0 0 13px #fff5,0 20px 32px #26759952}
+.o-planet canvas,.o-ring{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.o-ring{box-shadow:inset -16px -24px 32px #07659850,inset 11px 9px 25px #fff9;background:radial-gradient(ellipse at 26% 14%,#fffffff0,transparent 29%);pointer-events:none}
+.orbit .o-pin:not(.bm-main){position:absolute;display:grid;place-items:center;background:none;border:0;padding:0;font-weight:1000;font-size:clamp(14px,2.4vw,19px);white-space:nowrap;filter:drop-shadow(0 4px 1px #324b774a)}
+.orbit .o-pin[hidden],.is-study [hidden]{display:none!important}
+.o-pin i{width:clamp(68px,12svh,122px);aspect-ratio:1.14;background-image:url(assets/bong-bay/harbour.png);background-repeat:no-repeat;border:4px solid white;border-radius:48% 48% 33% 33%}
+.o-pin span{border-radius:18px;background:white;padding:3px 10px;margin-top:-9px;z-index:1}
+.o-pin.o-origin span{background:#493874;color:white}
+.o-pin[aria-pressed=true] span,.orbit #o-swap{background:#ffdc68}
+.o-pin[aria-pressed=true] i{border-color:#ffec82;box-shadow:0 0 0 3px #ff8862;animation:float-stop 1.1s ease-in-out infinite alternate}
+@keyframes float-stop{to{transform:translateY(-5px) rotate(3deg)}}
+.o-flying{animation:fly-in .68s both;pointer-events:none}
+@keyframes fly-in{60%{scale:1.15}to{scale:1.4;opacity:0}}
+.orbit :is(.o-left,.o-right):not(.bm-main){position:absolute;top:64%;left:1%;border-color:white;box-shadow:0 3px #6760a7;font-size:33px;line-height:1;padding:4px;width:44px;z-index:16}
+.orbit .o-right:not(.bm-main){left:auto;right:1%}
+.o-route{margin:auto;max-width:520px;border:3px solid #fff;background:#fffdf5;padding:14px;border-radius:28px;box-shadow:0 4px #d5c5c8,0 9px 20px #44699617;position:relative}
+.o-ticket label{flex:1;min-width:0;font-size:12px;letter-spacing:.09em;text-align:left;color:#736191}
+.o-ticket select{display:block;width:100%;min-height:44px;padding:6px;border:2px solid #b6e2e7;background:#eeffff;color:#383653;border-radius:14px;font:bold 16px Nunito,system-ui}
+.o-ticket{margin:7px auto 12px;align-items:end}
+.orbit #o-swap{padding:4px;width:42px;font-size:22px;border:0}
+.o-route p,.is-pop p{margin:0}
+.o-actions{justify-content:center;flex-wrap:wrap;margin:16px auto}
+.o-actions a{font-size:15px;padding:10px}
+.bb-pan{overflow:auto;overscroll-behavior-x:contain;max-width:100%;border-radius:22px;margin:auto;width:min(100%,max(85vw,720px));scrollbar-color:#8764bd #fff}
+.bb-pan .bb-scene{width:max(100%,min(90svh,860px));box-shadow:none}
+.bb-pan .bb-scene.bb-big{width:max(148%,1120px)}
+.bb-pan .bb-hit{width:11%;height:16%;min-width:40px;min-height:40px}
+.bb-hit i,.bb-pan .bb-hit span{position:absolute;top:1%;right:0;border:2px solid white;border-radius:50%;width:26px;height:26px;display:grid;place-content:center;box-shadow:0 2px 5px #563e6d88;line-height:1;font:1000 17px Nunito,system-ui}
+.bb-hit i{background:#ffe266;color:#362956;animation:float-stop 1.3s infinite alternate}
+.bb-hit:nth-child(even) i{background:#ef6387;color:white;animation-delay:-.8s}
+.bb-pan .bb-glow{z-index:1}
+.bb-pan .bb-glow:after{position:absolute}
+.bb-tray{width:min(100%,420px);background:#fff7e3;border:3px dashed #ffbc55;border-radius:22px;margin:10px auto 0;padding:2px 24px;font-size:32px}
+.bb-tray .bb-gift,.bb-tray .bb-sua{position:relative;inset:auto;width:85px;height:78px;touch-action:none;border:none;background:none;padding:0;z-index:2}
+.bb-tray .bb-gift{cursor:grab;z-index:3}
+#bb-size{font-size:16px;padding:9px 16px}
+.is-study{max-width:720px;margin:0 auto;text-align:center}
+.is-study header{margin:0 0 12px}
+.is-study header a,.is-study header small{flex-shrink:0;font-size:15px}
+.is-card,.is-pop{padding:clamp(12px,2vw,22px);border-radius:26px;background:#fffefa;border:2px solid #e9def0;box-shadow:0 6px 0 #e2d2e5,0 14px 32px #6a447715}
+.is-picture{height:clamp(138px,27svh,280px);background-size:201% 201%;border-radius:18px;aspect-ratio:1.5;margin:0 auto;max-width:100%}
+.is-grid,.is-opts,.is-lines{display:grid;gap:10px}
+.is-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.is-grid a,.is-discover b{background:#e7ddff;border-radius:19px;padding:15px 8px;box-shadow:0 3px #c1aed8;display:grid;align-content:center;font-size:18px;font-weight:950}
+.is-grid a:nth-child(3n+1){background:#c9f6e5;box-shadow:0 3px #8ccfbc}
+.is-grid a:nth-child(3n+2),.is-discover b{background:#ffe3ac;box-shadow:0 3px #edba81}
+.is-discover b{position:relative;margin:-20px auto 0;width:fit-content;padding:11px 20px}
+.is-places a{padding:5px 5px 10px;gap:6px;font-size:16px}
+.is-places .is-picture{width:100%;height:auto}
+.is-card summary{cursor:pointer;color:#655185}
+.is-card h2,.is-pop h2{font:950 clamp(19px,2.8vw,25px)/1.35 Nunito,system-ui;color:#392c52;margin:16px 0 12px}
+.is-card p{margin:10px 0}
+.is-quote,.is-passage,.is-result:not(:empty),.is-build{border-radius:16px;background:#e1f6ff;padding:13px;white-space:pre-line}
+.is-quote{font-size:20px}
+.is-passage,.is-result:not(:empty){text-align:left;font-size:19px;line-height:1.63;font-weight:700}
+.is-study .is-opts button{font-size:19px;border-color:#b9afe1;box-shadow:0 2px #b9afe1}
+.is-opts.numeric{grid-template-columns:repeat(3,1fr)}
+.is-study .numeric button{font-size:27px}
+.is-study button:disabled,.is-pop button:disabled{opacity:.5}
+.is-study .is-opts button.ok,.is-pop button:disabled{background:#cdf8d9;opacity:1;border-color:#48bd90}
+.is-study #is-tip,.is-result:not(:empty){background:#fff2ca;margin:12px auto}
+.is-study #is-voice{color:#604291;background:#f1eafa}
+.is-pop{margin:auto;width:min(94vw,490px);max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;animation:bb-open .24s ease-out;box-sizing:border-box}
+.is-pop::backdrop{background:#2413396b;backdrop-filter:blur(3px)}
+.is-pop .is-x{position:absolute;right:9px;top:9px;width:44px;padding:0;font-size:26px}
+.is-top{justify-content:flex-start;text-align:left;padding-right:36px;gap:14px}
+.is-top h2{margin:0;color:#673fa0;font-size:25px}
+.is-top small{font-size:12px}
+.is-top .bb-zoom{height:86px;width:86px}
+.is-lines{margin:14px 0}
+.is-pop .is-lines button{text-align:left;color:#39306a;background:#f4efff}
+.is-pop .is-lines button:nth-child(2){background:#e4fbfa}
+.is-pop .is-lines button:nth-child(3){background:#fff1d9}
+.is-pop small,.is-grid small{display:block;font-weight:700;color:#695b7e}
+.is-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:9px auto 0}
+.is-pop .is-chips button{font-size:16px;padding:6px 10px}
+.is-build{text-align:center;margin-bottom:12px}
+#is-feedback:not(:empty){margin-top:10px}
+@media(max-width:500px){.orbit header a,.orbit header b,.is-study header a{font-size:14px;padding:9px}.o-route{font-size:15px}.o-ticket{gap:4px}.is-grid a{font-size:16px}.o-actions a{padding:10px 7px;font-size:14px}.o-stage{padding:32px 0}.bb-pan .bb-scene{width:max(150%,min(77svh,800px))}.bb-pan .bb-scene.bb-big{width:960px}}
+@media(prefers-reduced-motion:reduce){.orbit *,.bb-hit i,.is-pop{animation:none!important}}
+
+.is-pop .is-lines button{display:grid;grid-template-columns:auto 1fr;gap:1px 9px;align-items:start;justify-items:start}
+.is-lines button small{grid-column:2}
+.is-errand{text-align:center}
+.is-errand small{margin:10px 36px 12px}
+.is-errand h2{font-size:21px}
+.is-to{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px auto}
+.is-errand .is-to button,.is-move{display:grid;justify-items:center;align-content:start;font-size:15px;padding:5px;gap:5px;position:relative;overflow-wrap:anywhere}
+.is-errand .bb-zoom{width:min(18vw,94px);height:min(18vw,94px);pointer-events:none}
+.is-move{cursor:grab;touch-action:none;user-select:none;width:fit-content;margin:14px auto;border:3px solid #f5b242;border-radius:24px;background:#fff1b2;z-index:3}
+.is-move[hidden],.is-errand [hidden]{display:none}
+.is-to button.placed{background:#c2f5d8}
+.is-to .placed .bb-zoom:last-child{width:54%;height:auto;aspect-ratio:1;position:absolute;right:-5px;top:-10px;border:3px solid #ffcf4e}
+.bb-foot #bb-errand{background:#fff5c9;font-size:16px;padding:8px 12px}
+.bb-shell .bb-foot{flex-wrap:wrap;gap:6px}
+@media(max-width:410px){.bb-foot #bb-errand,#bb-size{font-size:14px;padding:7px}.orbit :is(.o-left,.o-right):not(.bm-main){top:78%}}
+@media(max-width:350px){.o-pin i{width:68px}.orbit .o-pin:not(.bm-main){font-size:14px}}
+.bb-pan .bb-hit span.bb-earned{background:#7143a6;color:#ffeb85;border-color:white}

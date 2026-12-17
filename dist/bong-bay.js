@@ -1,40 +1,26 @@
 import {unlocked,today,guard} from './day-pass.js';
-// Each word targets the centre of an object in one quadrant of the illustrated sheet.
+import {vocabulary,speak as listen,scenes} from './bay-english.js';
+import {globe,arrived} from './bay-globe.js';
+import {wordCard,playErrands} from './bay-study.js';
 const rooms=[
- ['Đài nhạc',19,47,'balloon',[[12,32,'radio','chiếc đài'],[44,84,'mixing desk','bàn trộn âm thanh'],[69,46,'microphone','chiếc micro']]],
- ['Thư viện',50,39,'teddy',[[27,70,'cat','chú mèo đang ngủ'],[80,67,'cup','chiếc cốc'],[48,63,'book','cuốn sách màu xanh']]],
- ['Xưởng vẽ',21,82,'puzzle',[[10,72,'flowers','những bông hoa'],[72,56,'lamp','đèn bàn'],[90,76,'camera','máy ảnh']]],
- ['Nhà hát',82,46,'ball',[[9,34,'curtain','rèm sân khấu'],[58,7,'spotlight','đèn sân khấu'],[86,58,'guitar','đàn ghi-ta']]],
- ['Tiệm bánh',76,82,'gift',[[16,81,'vase','lọ hoa'],[79,49,'cake','bánh dâu'],[39,74,'bell','chuông trên quầy']]],
- ['Bến tàu',35,95,'toy-car',[[68,59,'life ring','phao cứu sinh'],[92,14,'lighthouse','ngọn hải đăng'],[69,44,'ferry','chiếc phà']]],
- ['Hội chợ',91,19,'yoyo',[[42,27,'balloon','bóng bay dâu tây'],[78,27,'Ferris wheel','vòng đu quay lớn'],[15,63,'carousel','vòng ngựa gỗ']]],
- ['Chợ nhỏ',7,56,'plant',[[6,27,'bananas','nải chuối'],[90,70,'cash register','máy tính tiền'],[26,73,'dragon fruit','quả thanh long']]]
-];
-// Each item has a small action to act out together after listening.
-const actions=[
- ['Turn on the radio.','Move the slider.','Sing into the microphone.'],
- ['Stroke the cat.','Drink from the cup.','Turn the page.'],
- ['Smell the flowers.','Switch on the lamp.','Take a photo.'],
- ['Open the curtain.','Turn on the spotlight.','Play the guitar.'],
- ['Put flowers in the vase.','Cut the cake.','Ring the bell.'],
- ['Throw the life ring.','Look at the lighthouse.','Wave to the ferry.'],
- ['Hold the balloon.','Ride the Ferris wheel.','Ride the carousel.'],
- ['Peel a banana.','Open the cash register.','Slice the dragon fruit.']
-];
+ ['Đài nhạc',19,47,'balloon'],
+ ['Thư viện',50,39,'teddy'],
+ ['Xưởng vẽ',21,82,'puzzle'],
+ ['Nhà hát',82,46,'ball'],
+ ['Tiệm bánh',76,82,'gift'],
+ ['Bến tàu',35,95,'toy-car'],
+ ['Hội chợ',91,19,'yoyo'],
+ ['Chợ nhỏ',7,56,'plant'],
+].map((row,i)=>[...row,vocabulary[i]]);
 const prizes={balloon:['balloon','bóng bay'],teddy:['teddy bear','gấu bông'],puzzle:['puzzle','miếng ghép'],ball:['ball','quả bóng'],gift:['gift','hộp quà'],'toy-car':['toy car','ô tô đồ chơi'],yoyo:['yo-yo','con quay yo-yo'],plant:['plant','chậu cây']};
 const key='bong-bay-stickers-1';
 const image=i=>'assets/life-town-stickers/'+rooms[i][3]+'.webp';
 function read(){
  try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}
 }
-function listen(en){
- if(!window.speechSynthesis)return;
- speechSynthesis.cancel();
- const line=new SpeechSynthesisUtterance(en);line.lang='en-US';line.rate=.82;speechSynthesis.speak(line);
-}
 export function bayLink(){
  const data=read(),n=rooms.filter((_,i)=>data[i]?.won).length;
- return `<a class="bb-link" href="#bay"><span><small>${unlocked()?'VÉ CỦA BÔNG · '+n+'/8 QUÀ':'SAU BUỔI HỌC'}</small><b>Vịnh Bí Mật</b> Tìm đồ vật cùng Sữa →</span></a>`;
+ return `<a class="bb-link" href="#bay"><span><small>${unlocked()?'VÉ CỦA BÔNG · '+n+'/8 QUÀ':'SAU BUỔI HỌC'}</small><b>Vịnh Bí Mật</b> Xoay quả cầu cùng Sữa →</span></a>`;
 }
 function zoom(i,index){
  const [x,y]=rooms[i][4][index];
@@ -43,7 +29,7 @@ function zoom(i,index){
 function background(i){
  return `background-image:url(assets/bong-bay/${i<4?'studios':'shops'}.png);background-position:${i%2*100}% ${i%4>1?100:0}%`;
 }
-function album(root,data){
+function album(root,data,save){
  const cards=rooms.flatMap((room,r)=>room[4].map((word,j)=>({r,j,word})).filter(x=>data[r]?.found&(1<<x.j)));
  function shuffled(array){
   const copy=array.slice();
@@ -58,12 +44,12 @@ function album(root,data){
  function show(){
   const target=round[turn];
   const choices=shuffled([target,...shuffled(cards.filter(c=>c!==target)).slice(0,2)]);
-  root.innerHTML=`<div class="bb-shell"><header><a href="#bay">‹ Bản đồ</a><h2>Túi ảnh của Bông</h2><b>${cards.length}/24</b></header>
+  root.innerHTML=`<div class="bb-shell"><header><a href="#bay">‹ Bản đồ</a><h2>Túi ảnh của Bông</h2><b>${cards.length}/${vocabulary.flat().length}</b></header>
     <div class="bb-task"><img src="assets/family-stickers/mom.webp" alt="Mẹ"><div><small>CÙNG MẸ · ${turn+1}/${round.length}</small><strong id="bb-result" role="status">Con tìm “${target.word[2]}” nhé.</strong></div><button id="bb-sound">▶ Nghe</button></div>
     <div class="bb-album">${choices.map(({r,j},idx)=>`<button data-guess="${idx}" aria-label="Hình ${idx+1}">${zoom(r,j)}<span>?</span></button>`).join('')}</div>
     <details class="bb-collection"><summary>Xem tất cả ${cards.length} hình</summary>
     <div class="bb-album">${cards.map(({r,j,word},idx)=>`<button data-replay="${idx}">${zoom(r,j)}<span>${word[2]}</span></button>`).join('')}</div></details></div>`;
-  root.querySelectorAll('[data-replay]').forEach(btn=>btn.onclick=()=>listen(cards[btn.dataset.replay].word[2]));
+  root.querySelectorAll('[data-replay]').forEach(btn=>btn.onclick=()=>{const {r,j}=cards[btn.dataset.replay];wordCard(root.querySelector(".bb-shell"),r,j,zoom,()=>{data[r].spoken=(data[r].spoken||0)|(1<<j);save()})});
   root.querySelector('#bb-sound').onclick=()=>listen(target.word[2]);
   const result=root.querySelector('#bb-result');
   root.querySelectorAll('[data-guess]').forEach(btn=>btn.onclick=()=>{
@@ -82,7 +68,7 @@ function album(root,data){
  }
  show();
 }
-export function openBay(arg,toast){
+export function openBay(arg,toast,study=false){
  const root=document.getElementById('main');
  const i=rooms.findIndex((_,n)=>String(n)===arg);
  const data=read();
@@ -91,9 +77,10 @@ export function openBay(arg,toast){
  const badge=()=>`<b>★ ${total()} / 8</b>`;
  window.scrollTo(0,0);
  const collected=rooms.some((_,idx)=>data[idx]?.found);
- if(arg==='album'&&collected)return album(root,data);
+ if(arg==='album'&&collected)return album(root,data,save);
+ if(i<0&&arg!=='map')return globe(root,rooms,data,collected,total());
  if(i<0){
-  root.innerHTML=`<div class="bb-shell"><header><a href="#home">‹ Về nhà</a><h2>Vịnh Bí Mật</h2>${badge()}</header>
+  root.innerHTML=`<div class="bb-shell"><header><a href="#bay">‹ Quả cầu</a><h2>Vịnh Bí Mật</h2>${badge()}</header>
    <div class="bb-sea"><div class="bb-map">
    <img src="assets/bong-bay/harbour.png" alt="Vịnh của Bông" draggable="false">
    ${rooms.map(([name,x,y],k)=>`<a href="#bay/${k}" style="left:${x}%;top:${y}%">${data[k]?.won?'★ ':''}${name}</a>`).join('')}
@@ -107,58 +94,56 @@ export function openBay(arg,toast){
   });
   return;
  }
+ if(!study)arrived(i);
  const [name,,,gift,words]=rooms[i],partial=data[i]??={found:0};
  const [en,vi]=prizes[gift];
  const bg=background(i);
- let active=-1,hint=false,moving=false;
+ let active=-1,hint=false,moving=false,big=false;
  const count=()=>words.filter((_,j)=>partial.found&(1<<j)).length;
  function render(){
   const k=words.findIndex((_,j)=>!(partial.found&(1<<j)));
-  const ready=k<0;
-  const prompt=ready?(partial.won?'Con đã tặng Sữa '+vi+'!':'Kéo '+vi+' đến Sữa, hoặc chạm vào quà.'):'Tìm '+words[k][3]+' trong tranh nhé!';
-  const selected=active<0?null:words[active];
-  root.innerHTML=`<div class="bb-shell"><header><a href="#bay">‹ Bản đồ</a><h2>${name}</h2>${badge()}</header>
-   <div class="bb-task"><img alt="Sữa" src="assets/family-stickers/sua.webp"><div><small>${count()} / 3 ĐỒ VẬT</small><strong>${prompt}</strong></div>
-   ${ready?'':'<button id="bb-hint">Chỉ con</button>'}</div>
-   <div class="bb-scene" style="${bg}">
-    ${words.map(([x,y,,label],j)=>`<button type="button" class="bb-hit ${hint&&k===j?'bb-glow':''}" style="left:${x}%;top:${y}%" aria-label="${label}" data-find="${j}">${partial.found&(1<<j)?'<span>✓</span>':''}</button>`).join('')}
-    ${ready&&!partial.won?`<button class="bb-gift" aria-label="Tặng Sữa"><img src="${image(i)}" alt="${vi}" draggable="false"></button><img class="bb-sua" src="assets/family-stickers/sua.webp" alt="Sữa đợi nhận quà">`:''}
-   </div>
-   <div role="status" class="bb-word">
-    ${selected?`${zoom(i,active)}<div><strong lang="en">${selected[2]}</strong><small>${selected[3]}</small></div>`:ready?`<img src="${image(i)}" alt=""><div><strong>${en}</strong><small>${vi}</small></div>`:'<b>Chạm vào đồ vật để nghe tên.</b>'}
-    ${selected||ready?'<button id="bb-listen">▶ Nghe</button>':''}
-   </div>
-   ${selected?`<button id="bb-act" lang="en">▶ ${actions[i][active]}</button>`:''}
-   ${partial.won?`<a class="bm-main" href="${total()===8?'#bay':'#bay/'+rooms.findIndex((_,idx)=>!data[idx]?.won)}">${total()===8?'Đủ 8 quà · Về bản đồ':'Đi tìm quà tiếp'} →</a>`:''}</div>`;
-  const act=root.querySelector('#bb-act');
-  if(act)act.onclick=()=>{
-   listen(actions[i][active]);
-   const hit=root.querySelector('[data-find="'+active+'"]');
-   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const spark=document.createElement('span');
-    spark.className='bb-spark';
-    spark.textContent=['♫','♥','✦','♪','🔔','🌊','★','🍃'][i];
-    hit.appendChild(spark);
-    setTimeout(()=>spark.remove(),960);
-    hit.animate([{scale:1},{scale:1.28,filter:'drop-shadow(0 0 10px gold)'},{scale:1}],{duration:650});
-   }
-  };
+  const old=root.querySelector('.bb-pan');
+  const center=old?(old.scrollLeft+old.clientWidth/2)/old.scrollWidth:.5;
+  const giftTime=!study&&count()>=3&&!partial.won;
+  const prompt=giftTime?'Kéo '+vi+' đến Sữa hoặc chạm vào quà.':k<0?'Đủ 7 hình rồi! Mình thử nói nhé.':'Tìm '+words[k][3]+' trong tranh nhé!';
+  root.innerHTML=`<div class="bb-shell"><header><a href="${study?'#island-study/explore':'#bay'}">‹ ${study?'Đổi tranh':'Quả cầu'}</a><h2>${name}</h2><b>${count()}/7 hình</b></header>
+   <div class="bb-task"><img alt="Sữa" src="assets/family-stickers/sua.webp"><div><small>${study?'CHẠM ĐỂ NGHE VÀ GHÉP CÂU':partial.won?'★ ĐÃ TẶNG SỮA':giftTime?'QUÀ CỦA SỮA':'TÌM 3 HÌNH ĐỂ NHẬN QUÀ'}</small><strong role="status">${prompt}</strong></div>
+   ${k<0||giftTime?'':'<button id="bb-hint">Chỉ con</button>'}</div>
+   <div class="bb-pan"><div class="bb-scene ${big?'bb-big':''}" style="${bg}">
+    ${words.map(([x,y,,label],j)=>`<button type="button" class="bb-hit ${hint&&k===j?'bb-glow':''}" style="left:${x}%;top:${y}%" aria-label="${label}" data-find="${j}">${partial.found&(1<<j)?'<span>'+((partial.spoken||0)&(1<<j)?'★':'✓')+'</span>':'<i>'+(j<3?'+':'?')+'</i>'}</button>`).join('')}
+   </div></div>
+   ${giftTime?`<div class="bb-tray"><button class="bb-gift" aria-label="Tặng Sữa"><img src="${image(i)}" alt="${vi}" draggable="false"></button>→ <img class="bb-sua" src="assets/family-stickers/sua.webp" alt="Sữa đợi nhận quà"></div>`:''}
+   <div class="bb-foot"><button aria-label="Sang trái">‹</button><button id="bb-errand">Nghe và đặt hình${partial.errands===3?" ✓":""}</button><button id="bb-size">${big?'Thu nhỏ −':'Phóng to +'}</button><button aria-label="Sang phải">›</button></div>
+   <a class="bm-main" href="#island-study/${study?'talk':'room'}${i}">${scenes[i][0]} · 3 câu →</a>
+   ${!study&&count()?'<a href="#bay/album" class="bb-other">Túi ảnh của Bông →</a>':''}</div>`;
+  const pan=root.querySelector('.bb-pan');
+  pan.scrollLeft=center*pan.scrollWidth-pan.clientWidth/2;
+  root.querySelector('#bb-errand').onclick=()=>playErrands(root.querySelector('.bb-shell'),i,zoom,partial,save);
+  root.querySelectorAll('.bb-foot button:not(#bb-errand)').forEach((b,n)=>{
+   if(n===1){b.onclick=()=>{big=!big;render()};return}
+   b.hidden=pan.scrollWidth<=pan.clientWidth;
+   b.onclick=()=>pan.scrollBy({left:(n-1)*pan.clientWidth*.65,behavior:'smooth'});
+  });
   const hintButton=root.querySelector('#bb-hint');
-  if(hintButton)hintButton.onclick=()=>{hint=true;render()};
-  const sound=root.querySelector('#bb-listen');
-  if(sound)sound.onclick=()=>listen(selected?selected[2]:en);
+  if(hintButton)hintButton.onclick=()=>{
+   hint=true;render();
+   root.querySelector('.bb-glow').scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  };
   const scene=root.querySelector('.bb-scene');
   scene.onclick=ev=>{
-   if(!unlocked())return guard();
+   if(!study&&!unlocked())return guard();
    const btn=ev.target.closest('[data-find]');
-   if(!btn){
-    if(!ready&&ev.target===scene){hint=true;render()}
-    return;
-   }
+   if(!btn){hintButton?.click();return}
    active=+btn.dataset.find;hint=false;
-   partial.found|=1<<active;save();listen(words[active][2]);render();
+   partial.found|=1<<active;save();render();
+   wordCard(root.querySelector('.bb-shell'),i,active,zoom,()=>{
+    partial.spoken=(partial.spoken||0)|(1<<active);save();
+    const star=root.querySelector('[data-find="'+active+'"] span');
+    star.textContent='★';
+    star.classList.add('bb-earned');
+   });
   };
-  const item=scene.querySelector('.bb-gift');
+  const item=root.querySelector('.bb-gift');
   if(!item)return;
   function give(){
    if(!unlocked())return guard();
@@ -180,7 +165,7 @@ export function openBay(arg,toast){
   };
   item.onpointerup=ev=>{
    if(origin?.pointerId!==ev.pointerId)return;
-   const rect=scene.querySelector('.bb-sua').getBoundingClientRect();
+   const rect=root.querySelector('.bb-sua').getBoundingClientRect();
    if(moving&&ev.clientX>=rect.left-18&&ev.clientX<=rect.right+18&&ev.clientY>=rect.top-18&&ev.clientY<=rect.bottom+18)give();
    origin=null;item.style.transform='';
   };
