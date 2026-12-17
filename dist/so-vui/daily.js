@@ -1,4 +1,4 @@
-import {day,update,ready,unlocked,destination} from '../day-pass.js?v=bay1';
+import {day,update,ready,unlocked,destination} from '../day-pass.js?v=term1';
 import {two,pairs} from './lessons.js';
 import {hints} from './hints.js';
 import {drawing as icon,picture,restore} from './art.js';
@@ -15,13 +15,14 @@ function home(){
  const d=day(),open=unlocked();
  book.innerHTML=`<section class="sheet">
  <div class="note"><img class="face" src="../assets/family-stickers/mom.webp" alt="Mẹ"><div><small>HÔM NAY · KHOẢNG 10 PHÚT</small>
- <h1>${open?'Con đã có vé!':ready(d)?'Chỉ còn phần nhớ hình':'Mình học rồi chơi nhé!'}</h1>
- ${open?'Bông muốn đến đâu nào?':ready(d)?'Con đã học xong. Mình nhìn số rồi tìm hình theo thứ tự nhé!':'Trước khi chơi, mình nghe 4 từ, đọc 1 câu và ôn 5 câu hỏi. Sau đó con nhớ 10 dãy số nhé.'}</div></div>
- <progress max="12" value="${Number(!!d.unit)+Number(ready(d))+d.round}"></progress>
- ${open?btn('enter','Vào thế giới chơi →'):ready(d)?btn('begin','Nhớ dãy '+(d.round+1)+'/10 →'):btn('lesson',d.unit?'Ôn 5 câu →':'Vào bài hôm nay →')}
+ <h1>${open?'Con đã có vé!':ready(d)&&!d.term?'Ôn học kỳ I cùng Mẹ':ready(d)?'Chỉ còn phần nhớ hình':'Mình học rồi chơi nhé!'}</h1>
+ ${open?'Bông muốn đến đâu nào?':ready(d)&&!d.term?'Con sửa xong một phiếu hoặc trả lời 3 câu Toán, Tiếng Việt và Tiếng Anh nhé.':ready(d)?'Con đã học xong. Mình nhìn số rồi tìm hình theo thứ tự nhé!':'Trước khi chơi, mình nghe 4 từ, đọc 1 câu và ôn 5 câu hỏi. Sau đó con ôn 3 câu học kỳ và nhớ 10 dãy số nhé.'}</div></div>
+ <progress max="13" value="${Number(!!d.term)+Number(!!d.unit)+Number(ready(d))+d.round}"></progress>
+ ${open?btn('enter','Vào thế giới chơi →'):ready(d)&&!d.term?btn('term','Ôn nhanh 3 câu →'):ready(d)?btn('begin','Nhớ dãy '+(d.round+1)+'/10 →'):btn('lesson',d.unit?'Ôn 5 câu →':'Vào bài hôm nay →')}
  <p>Con có thể nghỉ rồi học tiếp. Bài đã học vẫn còn trong vườn.</p>
  </section>`;
  on('lesson',()=>location.replace('../#today'));
+ on('term',()=>location.replace('../term.html#daily'));
  on('begin',start);on('enter',()=>{if(unlocked())location.replace(destination());else home()});
 }
 function shuffle(a){
@@ -31,7 +32,7 @@ function shuffle(a){
 }
 function start(){
  const d=day();
- if(!ready(d)||d.round===10)return home();
+ if(!ready(d)||!d.term||d.round===10)return home();
  // Keep the same prompt across refreshes. Increase the bank as well as the span.
  const bank=Array.from({length:Math.min(100,10+d.level*2)},(_,n)=>n);
  const seq=d.seq||shuffle(bank).slice(0,Math.min(10,1+Math.floor(Math.sqrt(d.level-1))));
@@ -84,6 +85,6 @@ function start(){
  if(d.seqIndex)recall();else learn();
 }
 await restore();
-if(location.hash==='#numbers'&&ready(day())&&!unlocked())start();else home()
+if(location.hash==='#numbers'&&ready(day())&&day().term&&!unlocked())start();else home()
 window.addEventListener('pageshow',e=>{if(e.persisted)home()});
 window.addEventListener('storage',e=>{if(e.key==='bong-school-day-v1')home()});

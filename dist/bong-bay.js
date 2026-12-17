@@ -11,6 +11,10 @@ const rooms=[
  ['Bến tàu',35,95,'toy-car'],
  ['Hội chợ',91,19,'yoyo'],
  ['Chợ nhỏ',7,56,'plant'],
+ ['Thủy cung',15,45,'ball'],
+ ['Mặt Trăng',42,45,'puzzle'],
+ ['Nông trại',64,45,'plant'],
+ ['Thú y',84,45,'teddy']
 ].map((row,i)=>[...row,vocabulary[i]]);
 const prizes={balloon:['balloon','bóng bay'],teddy:['teddy bear','gấu bông'],puzzle:['puzzle','miếng ghép'],ball:['ball','quả bóng'],gift:['gift','hộp quà'],'toy-car':['toy car','ô tô đồ chơi'],yoyo:['yo-yo','con quay yo-yo'],plant:['plant','chậu cây']};
 const key='bong-bay-stickers-1';
@@ -20,14 +24,14 @@ function read(){
 }
 export function bayLink(){
  const data=read(),n=rooms.filter((_,i)=>data[i]?.won).length;
- return `<a class="bb-link" href="#bay"><span><small>${unlocked()?'VÉ CỦA BÔNG · '+n+'/8 QUÀ':'SAU BUỔI HỌC'}</small><b>Vịnh Bí Mật</b> Xoay quả cầu cùng Sữa →</span></a>`;
+ return `<a class="bb-link" href="#bay"><span><small>${unlocked()?'VÉ CỦA BÔNG · '+n+'/12 QUÀ':'SAU BUỔI HỌC'}</small><b>Vịnh Bí Mật</b> Xoay quả cầu cùng Sữa →</span></a>`;
 }
 function zoom(i,index){
  const [x,y]=rooms[i][4][index];
  return `<div class="bb-zoom"><div style="${background(i)};left:${50-x*3}%;top:${50-y*2}%"></div></div>`;
 }
 function background(i){
- return `background-image:url(assets/bong-bay/${i<4?'studios':'shops'}.png);background-position:${i%2*100}% ${i%4>1?100:0}%`;
+ return `background-image:url(assets/bong-bay/${i>=8?'field.webp':i<4?'studios.png':'shops.png'});background-position:${i%2*100}% ${i%4>1?100:0}%`;
 }
 function album(root,data,save){
  const cards=rooms.flatMap((room,r)=>room[4].map((word,j)=>({r,j,word})).filter(x=>data[r]?.found&(1<<x.j)));
@@ -74,7 +78,7 @@ export function openBay(arg,toast,study=false){
  const data=read();
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch{toast('Máy chưa lưu được quà. Mẹ kiểm tra dung lượng nhé!')}};
  const total=()=>rooms.filter((_,k)=>data[k]?.won).length;
- const badge=()=>`<b>★ ${total()} / 8</b>`;
+ const badge=()=>`<b>★ ${total()} / 12</b>`;
  window.scrollTo(0,0);
  const collected=rooms.some((_,idx)=>data[idx]?.found);
  if(arg==='album'&&collected)return album(root,data,save);
@@ -83,8 +87,8 @@ export function openBay(arg,toast,study=false){
   root.innerHTML=`<div class="bb-shell"><header><a href="#bay">‹ Quả cầu</a><h2>Vịnh Bí Mật</h2>${badge()}</header>
    <div class="bb-sea"><div class="bb-map">
    <img src="assets/bong-bay/harbour.png" alt="Vịnh của Bông" draggable="false">
-   ${rooms.map(([name,x,y],k)=>`<a href="#bay/${k}" style="left:${x}%;top:${y}%">${data[k]?.won?'★ ':''}${name}</a>`).join('')}
-   </div></div><div class="bb-foot"><button aria-label="Sang trái">‹</button><b>${total()===8?'Đủ 8 quà rồi! Chạm lại để nghe từ.':'Chạm một nơi để tìm quà cho Sữa.'}</b><button aria-label="Sang phải">›</button></div>
+   ${rooms.slice(0,8).map(([name,x,y],k)=>`<a href="#bay/${k}" style="left:${x}%;top:${y}%">${data[k]?.won?'★ ':''}${name}</a>`).join('')}
+   </div></div><div class="o-actions">${rooms.slice(8).map(([name],n)=>`<a href="#bay/${n+8}">${name}</a>`).join('')}</div><div class="bb-foot"><button aria-label="Sang trái">‹</button><b>${total()===12?'Đủ 12 quà rồi! Chạm lại để nghe từ.':'Chạm một nơi để tìm quà cho Sữa.'}</b><button aria-label="Sang phải">›</button></div>
    ${collected?'<a class="bb-photos" href="#bay/album">Túi ảnh · Ôn cùng Mẹ</a>':''}<a href="#play" class="bb-other">Xem các thế giới khác →</a></div>`;
   const sea=root.querySelector('.bb-sea');
   sea.scrollLeft=(sea.scrollWidth-sea.clientWidth)*.5;

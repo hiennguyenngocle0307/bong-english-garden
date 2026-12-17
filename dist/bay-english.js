@@ -83,3 +83,44 @@ export function speak(text,lang='en-US'){
  const s=new SpeechSynthesisUtterance(text.replaceAll('|',' '));s.lang=lang;s.rate=lang==='vi-VN'?.91:.81;
  speechSynthesis.speak(s);
 }
+
+scenes.push(
+ ['Lặn cùng Bông','Can I touch the turtle?','Bạn muốn chạm vào rùa. Con nhắc bạn giữ khoảng cách.','Let’s just watch it.','Grab its shell!','Just watch nghĩa là chỉ ngắm thôi.'],
+ ['Trạm Mặt Trăng','What can you see?','Con thấy Trái Đất qua kính.','I can see Earth.','It’s time for lunch.','I can see… dùng để kể điều con nhìn thấy.'],
+ ['Nông trại','Can you help me feed the animals?','Con muốn giúp và hỏi cách làm.','Yes! What do they eat?','I like my shoes.','What do they eat? nghĩa là chúng ăn gì?'],
+ ['Bác sĩ thú y','What’s wrong with your puppy?','Cún con không chịu ăn.','He won’t eat.','I like rabbits.','Won’t eat nghĩa là không chịu ăn.']
+);
+vocabulary.push(...[
+ [
+ [22,21,'fish','cá hề','an orange fish','một con cá màu cam','Look at|the orange fish|over there.','Nhìn chú cá cam ở đằng kia.'],
+ [34,47,'turtle','rùa biển','a sea turtle','một chú rùa biển','The turtle|swims past|the coral.','Rùa bơi qua san hô.'],
+ [68,75,'chest','rương kho báu','open the chest','mở rương','Can you|open|the chest?','Bạn mở rương được không?'],
+ [54,19,'jellyfish','con sứa','a pink jellyfish','một con sứa hồng','Please stay|away from|the jellyfish.','Hãy tránh xa con sứa.'],
+ [35,77,'starfish','sao biển','a smiling starfish','sao biển tươi cười','I see|a starfish|on the sand.','Mình thấy sao biển trên cát.'],
+ [51,89,'shell','vỏ sò','a little shell','vỏ sò nhỏ','Leave|the shell|on the sand.','Để vỏ sò trên cát nhé.'],
+ [80,37,'submarine','tàu ngầm','a yellow submarine','tàu ngầm vàng','The submarine|has a|round window.','Tàu ngầm có cửa sổ tròn.']],
+ [
+ [25,14,'sun','Mặt Trời','bright sunlight','ánh nắng rực rỡ','Never look|directly at|the sun.','Đừng nhìn thẳng vào Mặt Trời.'],
+ [46,47,'telescope','kính thiên văn','through a telescope','qua kính thiên văn','Can we|see Saturn|through the telescope?','Ta nhìn thấy Sao Thổ qua kính được không?'],
+ [87,46,'rocket','tên lửa','a red rocket','tên lửa đỏ','Our rocket|is ready|to go.','Tên lửa sẵn sàng rồi.'],
+ [57,68,'robot','rô-bốt','a helpful robot','rô-bốt hữu ích','Our robot|can carry|this flag.','Rô-bốt có thể mang lá cờ này.'],
+ [54,12,'Saturn','Sao Thổ','the rings of Saturn','vành đai Sao Thổ','Can you|see the rings|around Saturn?','Bạn thấy vành đai quanh Sao Thổ không?'],
+ [74,21,'Earth','Trái Đất','our home planet','hành tinh của chúng mình','Earth|is our|home planet.','Trái Đất là nhà của chúng ta.'],
+ [70,47,'flag','lá cờ','a red flag','lá cờ đỏ','Please put|the flag|by the rocket.','Hãy đặt cờ cạnh tên lửa.']],
+ [
+ [48,48,'cow','con bò','a spotted cow','bò đốm','The cow|is near|the barn.','Bò ở gần nhà kho.'],
+ [85,69,'pig','chú heo','a little pig','chú heo nhỏ','The pig|likes to|play in mud.','Heo thích nghịch bùn.'],
+ [38,76,'duck','con vịt','a white duck','con vịt trắng','Can you|hear the duck|quack?','Bạn nghe thấy vịt kêu không?'],
+ [86,35,'tractor','máy kéo','a red tractor','máy kéo đỏ','Please stay|away from|the tractor.','Hãy tránh xa máy kéo.'],
+ [67,27,'barn','nhà kho đỏ','inside the barn','trong nhà kho','Let’s put|the basket|in the barn.','Đặt giỏ vào kho nhé.'],
+ [63,81,'basket','giỏ rau','a basket of carrots','một giỏ cà rốt','Can you|carry|this basket?','Bạn xách được giỏ này không?'],
+ [37,17,'windmill','cối xay gió','a tall windmill','cối xay gió cao','The wind|turns|the windmill.','Gió làm quay cối xay.']],
+ [
+ [53,44,'cat','mèo vàng','an orange cat','mèo màu cam','My cat|needs|a check-up.','Mèo của mình cần được khám.'],
+ [70,43,'puppy','cún con','a brown puppy','cún màu nâu','My puppy|is feeling|better today.','Hôm nay cún đã khá hơn.'],
+ [86,46,'rabbit','thỏ trắng','long ears','đôi tai dài','The rabbit|has two|long ears.','Thỏ có hai tai dài.'],
+ [17,77,'carrier','lồng vận chuyển','a pet carrier','lồng đựng thú cưng','Please put|the cat|in the carrier.','Đặt mèo vào lồng nhé.'],
+ [40,82,'bottle','lọ thuốc','a medicine bottle','một lọ thuốc','Only adults|should handle|the bottle.','Chỉ người lớn được cầm lọ thuốc.'],
+ [58,84,'stethoscope','ống nghe','a clean stethoscope','ống nghe sạch','The vet|uses|a stethoscope.','Bác sĩ thú y dùng ống nghe.'],
+ [82,82,'scale','cái cân','on the scale','trên cân','Please put|the puppy|on the scale.','Đặt cún lên cân nhé.']]
+]);

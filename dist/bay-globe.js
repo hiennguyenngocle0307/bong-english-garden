@@ -1,7 +1,7 @@
 // Orthographic sphere. Only the longitude changes while a child turns the globe.
 const TAU=Math.PI*2;
-const longitude=i=>((i>>1)*90+(i%2?22:-22))*TAU/360;
-const lat=[.46,-.27,.32,-.49,.50,-.24,.34,-.45];
+const longitude=i=>((i>>1)*60+(i%2?15:-15))*TAU/360;
+const lat=[.46,-.27,.32,-.49,.50,-.24,.34,-.45,.48,-.4,.41,-.39];
 const closeAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const stops=[[19,27,445],[50,20,407],[21,67,410],[81,26,445],[76,65,390],[36,95,645],[95,11,880],[4,52,880]];
 const stored='bong-bay-port';
@@ -67,18 +67,18 @@ export function globe(root,rooms,progress,album,total){
  try{from=Number(localStorage.getItem(stored))}catch{}
  if(!rooms[from])from=0;
  let to=rooms.findIndex((_,i)=>i!==from&&!progress[i]?.won);
- if(to<0)to=(from+1)%8;
+ if(to<0)to=(from+1)%12;
  const options=rooms.map(([name],i)=>`<option value="${i}">${name}</option>`).join('');
  root.innerHTML=`<section class="orbit">
-  <header><a href="#home">‹ Về nhà</a><strong>Vịnh Bí Mật</strong><b>★ ${total} / 8</b></header>
+  <header><a href="#home">‹ Về nhà</a><strong>Vịnh Bí Mật</strong><b>★ ${total} / 12</b></header>
   <div class="o-stage">
    <div class="o-stars" aria-hidden="true">✦</div>
    <div class="o-planet" tabindex="0" aria-label="Kéo quả địa cầu hoặc dùng phím trái phải để xoay">
     <canvas width="504" height="504"></canvas>
     <div class="o-ring"></div>
     ${rooms.map(([name],i)=>{
-     const [x,y,z]=stops[i];
-     return `<button class="o-pin" data-pin="${i}" aria-label="Đến ${name}"><i style="background-position:${x}% ${y}%;background-size:${z}% auto"></i><span>${progress[i]?.won?'★ ':''}${name}</span></button>`
+     const [x,y,z]=stops[i]||[i%2*100,i>=10?100:0,200];
+     return `<button class="o-pin" data-pin="${i}" aria-label="Đến ${name}"><i style="${i>=8?'background-image:url(assets/bong-bay/field.webp);':''}background-position:${x}% ${y}%;background-size:${z}% auto"></i><span>${progress[i]?.won?'★ ':''}${name}</span></button>`
     }).join('')}
    </div>
    <button class="o-left" aria-label="Xoay trái">‹</button><button class="o-right" aria-label="Xoay phải">›</button>
@@ -98,7 +98,7 @@ export function globe(root,rooms,progress,album,total){
   angle=closeAngle(angle);tex.paint(angle);
   pins.forEach((pin,i)=>{
    const x=longitude(i)-angle,cy=Math.cos(lat[i]),depth=cy*Math.cos(x);
-   pin.hidden=depth<.12;
+   pin.hidden=depth<.32;
    if(pin.hidden)return;
    pin.style.left=(50+Math.sin(x)*cy*44)+'%';
    pin.style.top=(50-Math.sin(lat[i])*54)+'%';
@@ -121,8 +121,8 @@ export function globe(root,rooms,progress,album,total){
  at.onchange=()=>{if(+at.value===to)to=from;from=+at.value;choose(to)};
  end.onchange=()=>choose(+end.value);
  get('#o-swap').onclick=()=>choose(from);
- get('.o-left').onclick=()=>turn(target-Math.PI/2);
- get('.o-right').onclick=()=>turn(target+Math.PI/2);
+ get('.o-left').onclick=()=>turn(target-Math.PI/3);
+ get('.o-right').onclick=()=>turn(target+Math.PI/3);
  world.onkeydown=ev=>{if(['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();turn(target+(ev.key==='ArrowLeft'?-1:1)*Math.PI/2)}};
  world.onpointerdown=ev=>{
   if(drag||busy)return;

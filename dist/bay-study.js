@@ -13,9 +13,9 @@ function choices(a,n){
 export function studyIsland(arg,toast){
  const main=document.getElementById('main'),s=get();
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{toast('Máy chưa lưu được bài. Con vẫn có thể tiếp tục.') }};
- const daily=arg==='daily',trip=/^(room|talk)[0-7]$/.test(arg);
+ const daily=arg==='daily',trip=/^(room|talk)(?:[0-9]|1[01])$/.test(arg);
  const stamp=Math.floor(Date.parse(today())/86400000);
- let place=trip?Number(arg.slice(-1)):stamp%8;
+ let place=trip?Number(arg.slice(4)):stamp%12;
  let turn=0;
  const back=daily?'#today':trip?(arg.startsWith('talk')?'#island-study/look':'#bay/')+place:'#island-study';
  const one=sel=>main.querySelector(sel);
@@ -25,12 +25,12 @@ export function studyIsland(arg,toast){
     ${daily?`<a href="${memory}">Nhớ số →</a>`:`<small>★ ${s.stars||0}</small>`}</header>${html}</article>`;
   window.scrollTo(0,0);
  };
- const image=()=>`<div class="is-picture" style="background-image:url(assets/bong-bay/${place<4?'studios':'shops'}.png);background-position:${place%2*100}% ${place%4>1?100:0}%"></div>`;
+ const image=()=>`<div class="is-picture" style="background-image:url(assets/bong-bay/${place>=8?'field.webp':place<4?'studios.png':'shops.png'});background-position:${place%2*100}% ${place%4>1?100:0}%"></div>`;
  const launch=()=>{
-  place=(stamp+(s.runs||0))%8;
+  place=(stamp+(s.runs||0))%12;
   shell('Mẹ dò cùng Bông',`<section class="is-card">
    <a class="is-discover" href="#island-study/explore">${image()}<b>Dò tiếng Anh qua tranh →</b></a><h2>Mình thử gì hôm nay?</h2>
-   <div class="is-grid"><a href="#island-study/chat">Nói theo tình huống</a><a href="#island-study/read">Đọc hiểu lớp 2</a>
+   <a class="bm-main" href="term.html">Ôn học kỳ I · 34 đề →</a><br><div class="is-grid"><a href="#island-study/chat">Nói theo tình huống</a><a href="#island-study/read">Đọc hiểu lớp 2</a>
    ${levels.map((l,i)=>`<a href="#island-study/m${i}">${l}<small>Toán · Việt / Anh</small></a>`).join('')}</div>
    <p>Chạm đáp án. Mẹ sẽ gợi ý nếu con cần.</p>
    ${s.best?`<p>Kỷ lục siêu nhanh · ${s.best.toFixed(1)} giây</p>`:''}
@@ -64,7 +64,7 @@ export function studyIsland(arg,toast){
    tip=m.hint;why=m.solution;voice=m.en;
    content=`<p lang="en" class="is-quote">${m.en}</p>${mode===2?'<small>Thử nhanh hơn lần trước, không giới hạn thời gian.</small>':''}`;
   }else{
-   const index=place+8*(daily?Math.floor(stamp/8)%2:Math.floor((s.books?.[place]||0)/2)%2);
+   const index=place>=8?place+8:place+8*(daily?Math.floor(stamp/8)%2:Math.floor((s.books?.[place]||0)/2)%2);
    const [title,passage,qs]=readings[index];
    const [ask,yes,no,other,explain]=qs[daily?Math.floor(stamp/16)%2:(s.books?.[place]||0)%2];
    heading='Đọc hiểu lớp 2';prompt=ask;correct=yes;opts=choices([yes,no,other],seed);tip=why=explain;
@@ -107,13 +107,13 @@ export function studyIsland(arg,toast){
    next.textContent=daily||trip?['Thử làm toán →','Đọc cùng Mẹ →',daily?'Đến phần nhớ số →':'Về phòng →'][turn]:'Thử câu khác →';
    next.onclick=()=>{
     if(daily||trip){if(++turn===3){location.replace(daily?memory:back);return}}
-    else if(type==='chat'||type==='read')place=(place+1)%8;
+    else if(type==='chat'||type==='read')place=(place+1)%12;
     show();
    };
    next.scrollIntoView({block:'nearest'});
   });
  }
- if(!daily&&!trip)place=(stamp+(s.runs||0))%8;
+ if(!daily&&!trip)place=(stamp+(s.runs||0))%12;
  show();
 }
 
@@ -133,7 +133,7 @@ export function wordCard(stage,i,j,zoom,complete){
   <p role="status" id="is-feedback"></p></div>
   <button class="bm-main" id="is-close">Khám phá tiếp →</button>`;
  const get=s=>dlg.querySelector(s);
- dlg.onclose=()=>{window.speechSynthesis?.cancel();dlg.remove()};
+ dlg.onclose=()=>{window.speechSynthesis?.cancel();dlg.remove();quickRecall(stage,i,j)};
 
  get('.is-x').onclick=get('#is-close').onclick=()=>dlg.close();
  dlg.querySelectorAll('[data-say]').forEach((b,k)=>b.onclick=()=>speak([noun,phrase,chunks][k]));
@@ -216,4 +216,36 @@ export function playErrands(stage,i,zoom,partial,save){
   speak(line);
  };
  draw(partial.errands===1?1:0);dlg.showModal();
+}
+errands.push(
+ [[5,2,'Put the shell in the chest.','Đặt vỏ sò vào rương.'],[6,1,'Guide the submarine near the turtle.','Lái tàu ngầm lại gần rùa.']],
+ [[6,2,'Put the flag by the rocket.','Đặt cờ cạnh tên lửa.'],[3,1,'Take the robot to the telescope.','Đưa rô-bốt tới kính thiên văn.']],
+ [[5,4,'Take the basket to the barn.','Mang giỏ vào kho.'],[0,6,'Guide the cow to the windmill.','Dắt bò tới cối xay gió.']],
+ [[0,3,'Put the cat in the carrier.','Đặt mèo vào lồng.'],[1,6,'Place the puppy on the scale.','Đặt cún lên cân.']]
+);
+
+// Only offer a short question between discoveries, never during a drag or speech task.
+function quickRecall(stage,i,j){
+ let count=0;
+ try{
+  count=Number(sessionStorage.getItem('bay-quick')||0)+1;
+  sessionStorage.setItem('bay-quick',String(count));
+ }catch{return}
+ if(count%4||!stage.isConnected||stage.querySelector('dialog[open]'))return;
+ const row=vocabulary[i][j],toEnglish=count%8===4;
+ const choices=[j,(j+2)%7,(j+4)%7],offset=Math.floor(count/4)%3;
+ const dlg=document.createElement('dialog');
+ dlg.className='is-pop';dlg.setAttribute('aria-label','Đố nhanh');
+ dlg.innerHTML=`<small>ĐỐ NHANH · ${toEnglish?'VIỆT → ANH':'ANH → VIỆT'}</small>
+  <h2>${row[toEnglish?5:4]}</h2><p>Con tìm cụm từ cùng nghĩa nhé!</p>
+  <div class="is-lines">${choices.slice(offset).concat(choices.slice(0,offset)).map(k=>`<button data-recall="${k}">${vocabulary[i][k][toEnglish?4:5]}</button>`).join('')}</div>
+  <p role="status"></p><button class="bm-main">Khám phá tiếp →</button>`;
+ dlg.querySelectorAll('[data-recall]').forEach(b=>b.onclick=()=>{
+  const k=+b.dataset.recall;
+  dlg.querySelector('[role=status]').textContent=(k===j?'★ Đúng rồi! ':'Thử lại nhé. ')+vocabulary[i][k].slice(4,6).join(' · ');
+  speak(vocabulary[i][k][4]);b.disabled=true;
+  if(k===j)dlg.querySelectorAll('[data-recall]').forEach(t=>t.disabled=true);
+ });
+ dlg.querySelector('.bm-main').onclick=()=>dlg.close();
+ dlg.onclose=()=>dlg.remove();stage.appendChild(dlg);dlg.showModal();
 }

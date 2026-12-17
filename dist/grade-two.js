@@ -91,7 +91,9 @@ export function maths(mode,seed,place){
    ['bản nhạc','songs','phòng thu','the studio'],['quyển sách','books','thư viện','the library'],
    ['bút chì','pencils','xưởng vẽ','the art room'],['vé','tickets','nhà hát','the theatre'],
    ['chiếc bánh','cakes','tiệm bánh','the bakery'],['áo phao','life jackets','bến tàu','the pier'],
-   ['bóng bay','balloons','hội chợ','the fair'],['quả xoài','mangoes','chợ','the market']
+   ['bóng bay','balloons','hội chợ','the fair'],['quả xoài','mangoes','chợ','the market'],
+   ['vé','tickets','thủy cung','the aquarium'],['lá cờ','flags','trạm vũ trụ','the space station'],
+   ['củ cà rốt','carrots','nông trại','the farm'],['khăn','towels','phòng khám thú y','the vet clinic']
   ][place];
   const x=a+17,y=b+4,m=n%2?2:5;
   const type=Math.floor(n/2)%4;
@@ -108,3 +110,13 @@ export function maths(mode,seed,place){
  const shift=(n+a)%3;
  return {q,en,key,hint,solution,options:values.slice(shift).concat(values.slice(0,shift))};
 }
+readings.push(
+ ['Kho báu dưới biển','Bông thấy một chú rùa đang bơi qua rặng san hô. Sữa muốn nhặt vỏ sò đem về. Bông chỉ cho em thấy một chú cua đang thò chân ra khỏi vỏ. Sữa nhẹ nhàng lùi lại.',[
+ ['Con gì bơi qua san hô?','Rùa','Cua','Sứa','Câu đầu kể về chú rùa.'],['Vì sao Sữa lùi lại?','Để cua được yên','Để lấy vỏ sò','Để ngủ','Vỏ sò là nhà của cua.']]],
+ ['Lá cờ nhỏ','Trong buổi triển lãm, Bông điều khiển rô-bốt đặt lá cờ cạnh tên lửa mô hình. Lần đầu cờ bị đổ. Bông gắn thêm một đế tròn rồi thử lại. Lá cờ đã đứng vững.',[
+ ['Cờ ở cạnh vật gì?','Tên lửa','Bàn học','Cây bàng','Tìm từ sau chữ cạnh.'],['Điều gì giúp cờ đứng vững?','Đế tròn','Cánh cửa','Tờ giấy','Bông gắn thêm đế tròn.']]],
+ ['Hai chị em làm vườn','Sau cơn mưa, đất ở nông trại rất mềm. Theo lời bà, Bông nhổ cà rốt còn Sữa xếp củ vào giỏ. Hai chị em cùng khiêng giỏ nặng vào kho.',[
+ ['Ai xếp cà rốt vào giỏ?','Sữa','Bà','Bông','Tìm việc của Sữa trong câu thứ hai.'],['Vì sao hai chị em cùng khiêng?','Giỏ nặng','Giỏ trống','Giỏ thủng','Câu cuối tả giỏ thế nào?']]],
+ ['Cún con đi khám','Cún nằm im và bỏ bữa sáng. Bông báo cho Mẹ. Hai mẹ con đưa cún đến bác sĩ thú y. Bác cân cún rồi dùng ống nghe để khám. Về nhà, Mẹ cho cún uống thuốc theo lời bác sĩ.',[
+ ['Ai cho cún uống thuốc?','Mẹ','Bông','Sữa','Xem câu cuối.'],['Vì sao Bông báo Mẹ?','Cún bỏ ăn','Cún chạy nhanh','Cún muốn chơi','Đọc câu đầu tiên.']]]
+);

@@ -1,7 +1,7 @@
 // Guided view of the existing 60 units. The passport remains the only game gate.
 import {day,ready,unlocked,credit,update} from './day-pass.js';
 
-import {extraDue} from './bay-study.js';
+const extraDue=()=>!day().term;
 const reviewKey='bong-revisit-v1';
 function reviews(){
  try {return JSON.parse(localStorage.getItem(reviewKey))||[]} catch {return []}
@@ -27,15 +27,15 @@ export function tenMinutes({units,state,mom,nextTopic,escapeHTML:e,completeUnit,
   const d=day(),u=unit(),step=unlocked()?4:ready(d)?3:d.unit?2:1;
   const k=left(d,u)[0]??4;
   const title=step>=3?units().find(a=>a.id===d.unit)?.title||'Bài đã học cùng Mẹ':u.title;
-  const msg=step===1?(k===4?'Nghe câu mẫu':'Học từ “'+u.words[k].en+'”'):step===2?'Làm câu '+((d.mini?.q||0)+1)+'/5':step===3&&extraDue()?'Nói, tính và đọc':step===3?'Nhớ dãy '+(d.round+1)+'/10':'Đến Vịnh Bí Mật';
+  const msg=step===1?(k===4?'Nghe câu mẫu':'Học từ “'+u.words[k].en+'”'):step===2?'Làm câu '+((d.mini?.q||0)+1)+'/5':step===3&&extraDue()?'Ôn 3 câu học kỳ I':step===3?'Nhớ dãy '+(d.round+1)+'/10':'Đến Vịnh Bí Mật';
   const due=step===1&&!d.mini?.recalled&&!d.words[u.id]&&reviews().some(r=>r.id!==u.id&&units().some(v=>v.id===r.id));
-  const to=step===4?bay:step===3?(extraDue()?'#island-study/daily':memory):'#today';
+  const to=step===4?bay:step===3?(extraDue()?'term.html#daily':memory):'#today';
   return `<section class="bm-plan">
-   <div class="bm-hello"><img src="assets/family-stickers/mom.webp" alt="Mẹ"><div><small>${step===4?'ĐÃ NHẬN VÉ':'HÔM NAY · KHOẢNG 10 PHÚT'}</small>
-   <h2>${step===4?'Con làm được rồi!':e(title)}</h2><p>${step===4?'Bông giúp Sữa tìm 8 món quà nhé.':'Mỗi lần một việc thôi. Con nghỉ lúc nào cũng được.'}</p></div></div>
+   <div class="bm-hello"><img src="assets/family-stickers/mom.webp" alt="Mẹ"><div><small>${step===4?'ĐÃ NHẬN VÉ':'HÔM NAY · KHOẢNG 12 PHÚT'}</small>
+   <h2>${step===4?'Con làm được rồi!':e(title)}</h2><p>${step===4?'Bông giúp Sữa tìm 12 món quà nhé.':'Mỗi lần một việc thôi. Con nghỉ lúc nào cũng được.'}</p></div></div>
    <ol>${row('Nghe và đọc cùng Mẹ',step>1?e(title):e(u.words.map(w=>w.en).join(' · '))+' và 1 câu mẫu · 3 phút',1,step)}
    ${row('Ôn lại 5 câu',step>2?'Đã làm xong':'Chọn nghĩa và câu đúng · 3 phút',2,step)}
-   ${row(step===3&&extraDue()?'3 câu cùng Mẹ rồi nhớ số':'Tìm hình theo số',d.round+'/10 dãy'+(step===4?'':' · khoảng 4 phút'),3,step)}</ol>
+   ${row(step===3&&extraDue()?'Ôn 3 câu rồi nhớ số':'Tìm hình theo số',d.round+'/10 dãy'+(step===4?'':' · khoảng 4 phút'),3,step)}</ol>
    <a class="bm-main" href="${to}">${due?'Ôn 1 câu hôm trước':msg} →</a></section>`;
  }
  function remind(){
@@ -119,8 +119,8 @@ export function tenMinutes({units,state,mom,nextTopic,escapeHTML:e,completeUnit,
     credit(u.id,'quiz');completeUnit(u.id,5-mini.errors.length,5);
     main().innerHTML=`<div class="bm-focus"><section class="bm-card"><small>ĐÃ XONG · ${e(u.title)}</small><h2>Bông đã hoàn thành 5 câu!</h2>
      <p>${mini.errors.length?'Lần sau mình ôn lại những câu từng nhầm nhé.':'Con nhớ đúng ngay lần đầu!'}</p>
-     ${extraDue()?'<p>Thử thêm 3 câu cùng Mẹ trước khi nhớ số nhé!</p><a class="bm-main" href="#island-study/daily">Nói, tính và đọc →</a>':'<p>Nhìn số rồi chọn hình theo thứ tự nhé!</p>'}
-     <a class="${extraDue()?'bm-later':'bm-main'}" href="${memory}">Nhớ hình cùng Mẹ →</a><a class="bm-later" href="#home">Nghỉ một lát</a></section></div>`;
+     ${extraDue()?'<p>Con ôn Toán, Tiếng Việt và Tiếng Anh trước khi nhớ số nhé!</p><a class="bm-main" href="term.html#daily">Ôn 3 câu học kỳ I →</a>':'<p>Nhìn số rồi chọn hình theo thứ tự nhé!</p>'}
+     ${extraDue()?'<a class="bm-later" href="term.html">Hoặc chọn một đề đầy đủ</a>':`<a class="bm-main" href="${memory}">Nhớ hình cùng Mẹ →</a>`}<a class="bm-later" href="#home">Nghỉ một lát</a></section></div>`;
    });
   });
  }

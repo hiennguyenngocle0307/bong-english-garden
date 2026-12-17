@@ -1,7 +1,7 @@
 import {credit,progressLink} from './day-pass.js';
 import {campus} from './family-campus.js?v=sovui1';
 import { addCurriculum } from './mom-curriculum.js?v=1';
-import { createReview, reviewGroups } from './mom-review.js?v=orbit2';
+import { createReview, reviewGroups } from './mom-review.js?v=term1';
 import { populate, suggest, companion } from './mom-path.js?v=full-units-1';
 // "Học cùng Mẹ" — bài học từng bước (5 chặng) cho Bông.
 // Chỉ chứa giao diện + logic chạy bài. Nội dung bài nằm ở mom-lessons-data.js.

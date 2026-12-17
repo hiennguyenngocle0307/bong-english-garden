@@ -3,8 +3,8 @@ import {vocabulary,scenes} from './dist/bay-english.js';
 import {errands} from './dist/bay-study.js';
 import {readings,levels,maths} from './dist/grade-two.js';
 
-assert.equal(scenes.length,8);
-assert.equal(vocabulary.length,8);
+assert.equal(scenes.length,12);
+assert.equal(vocabulary.length,12);
 for(const [i,room] of vocabulary.entries()){
  assert.equal(room.length,7);
  assert.equal(scenes[i].length,6);
@@ -20,7 +20,7 @@ for(const [i,room] of vocabulary.entries()){
   assert(line.includes(room[from][2])&&line.includes(room[to][2]),line);
  }
 }
-assert.equal(readings.length,16);
+assert.equal(readings.length,20);
 for(const [title,passage,questions] of readings){
  assert(title&&passage&&questions.length===2);
  for(const [prompt,a,b,c,hint] of questions){
@@ -31,7 +31,7 @@ for(const [title,passage,questions] of readings){
 assert.equal(levels.length,4);
 for(let n=0;n<10007;n++){
  for(let mode=0;mode<4;mode++){
-  const {q,en,key,options,hint,solution}=maths(mode,n,n%8);
+  const {q,en,key,options,hint,solution}=maths(mode,n,n%12);
   assert(q&&en&&hint&&solution&&Number.isInteger(key)&&key>=0);
   assert(options.includes(key)&&new Set(options).size===3);
   const sum=mode===3?solution.split('\n')[2]:q;
@@ -41,4 +41,4 @@ for(let n=0;n<10007;n++){
   assert(solution.includes(String(key)));
  }
 }
-console.log('PASS: 56 word cards, 16 listening missions, 32 reading questions and 40,028 generated exercises.');
+console.log('PASS: 84 word cards, 24 listening missions, 40 reading questions and 40,028 generated exercises.');

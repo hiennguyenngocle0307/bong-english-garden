@@ -18,7 +18,7 @@ credit('unit','quiz');
 credit('unit','quiz');
 assert.equal(day().coins,8);
 for(let i=0;i<10;i++){assert(!unlocked());update(d=>{d.round++;d.level++})}
-assert(unlocked());
+assert(!unlocked());update(d=>d.term=true);assert(unlocked());
 assert.equal(day().coins,28);
 update(d=>d.date='2001-01-01');
 assert(!unlocked());assert.equal(day().level,11);

@@ -55,7 +55,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    pet=n>=0&&n<4?makePet(track,block,n):null;
    if(pet)pet.animal.scale.setScalar(.45);
  }
- let guide,stuck=0;
+ let guide,stuck=0,rings=[],flares=[],ringsWon=0;
  let rescued=0,team=[],stages=[],queued='',arc=null,assist=true;
  function clearTeam(){
    for(const r of team){track.remove(r.av);r.tag.material.map.dispose();releaseAvatar(r.av)}
@@ -193,6 +193,29 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    });
    for(let n=0;n<12;n++)for(let j=0;j<2;j++)block(9-n*2,.05,finish+j*2,2,.1,2,(n+j)%2?0xffffff:0x241d48);
    sign('FINISH',0,5,finish);
+   // The ring sits above a legal jump, outside the collision mesh.
+   ringsWon=0;flares=[];
+   rings=obstacles.filter(o=>o.kind==='J'||o.kind==='W').map((o,n)=>{
+     const x=lane((n+i+1)%3), y=o.steps?2*o.steps+2.4:o.kind==='W'?7:4.3;
+     const parts=[];
+     for(let k=0;k<10;k++){
+       const a=k*Math.PI/5;
+       const bead=block(x+Math.cos(a)*1.82,y+Math.sin(a)*1.82,o.z,.35,1.16,.35,k%2?0xffcc37:0xfffbd2);
+       bead.rotation.z=a;parts.push(bead);
+     }
+     return {o,x,y,parts};
+   });
+   for(const side of [-1,1]){
+     block(-1.5+side*11.9,.19,finish/2,.3,.38,finish+18,0x50faff);
+     for(let z=12;z<finish;z+=40){
+       block(-1.5+side*12,2,z,.35,4,.35,0xffe2a9);
+       const pennant=block(-1.5+side*13.4,3.4,z,2.8,1.55,.18,side>0?0xff59a5:0x6f4cff);
+       flares.push(pennant);
+     }
+   }
+   for(const side of [-1,1])block(side*7,4,finish,1,8,1,0xffcc47);
+   block(0,8,finish,15,1,1,0xff60a0);
+
    root.innerHTML=`<div class="racetop"><button id="back">‹ ${dream?'Trở về':mission?.past?'Dòng thời gian':'Thành phố'}</button><b>${i+1}/${dream?lands.length:mission?8:courses.length} · ${title}</b><button id="pause">Tạm dừng</button></div>
      <div id="raceinfo" hidden><div id="places"></div><progress max="${finish}" value="0"></progress><div id="cue"></div></div>
      <div id="powers" hidden><button id="tilt" aria-pressed="false">📱 Nghiêng</button> <button id="lift">🪽 Trợ lực ×2</button></div>
@@ -204,7 +227,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
      <p class="route-intro">${team.length?'Cùng cả đội':'Con thử một mình'} qua ${layout.length} cửa. ${layout.includes('K')?'Ghép từ '+word+'. ':''}Về đích để mở vòng mới.</p>
      <p class="route-how">Nhớ hình, tìm hình thiếu và đánh vần để mở đường đua. Kéo nút tròn để chọn làn.</p>
      <label><input id="assist" type="checkbox" ${assist?'checked':''}> Chờ con trước chướng ngại vật</label>
-     <div class="race-actions"><button id="start">Thử trí nhớ →</button><button data-act="closet">Bạn &amp; tủ đồ</button>${!mission&&dreams?'<button id="dreams">🌈 10 đảo mới</button>':''}${!mission&&pastLab?'<button id="start-past">⏳ Về quá khứ</button>':''}${!mission&&festival?`<button id="start-festival">🏮 Đêm hội ${w.festival?.builds.length||0}/8</button>`:''}</div>
+     <p>Nhảy qua vòng vàng trong làn của con. Hai vòng tặng một trợ lực!</p><div class="race-actions"><button id="start">Thử trí nhớ →</button><button data-act="closet">Bạn &amp; tủ đồ</button>${!mission&&dreams?'<button id="dreams">🌈 10 đảo mới</button>':''}${!mission&&pastLab?'<button id="start-past">⏳ Về quá khứ</button>':''}${!mission&&festival?`<button id="start-festival">🏮 Đêm hội ${w.festival?.builds.length||0}/8</button>`:''}</div>
      <div class="pet-list">Đi cùng con ${['🐰 Thỏ','🦊 Cáo','🐼 Gấu','🐱 Mèo',w.player.userData.pet?'Thú của con':'Tắt'].map((name,n)=>`<button data-pet="${n}" aria-pressed="${n===petIndex}">${name}</button>`).join('')}</div>
      <div class="practice-links">Tập nhảy <a href="?wallhop&island=slime">Slime</a> <a href="?wallhop&island=keys">Phím chữ</a> <a href="?wallhop&island=bricks">Gạch màu</a></div></section>`;
    root.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>{
@@ -331,6 +354,14 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
      }
    }
    if(run&&!waiting)time+=dt;
+   for(const p of flares)p.rotation.y=.24*Math.sin(4*t+p.position.z);
+   for(const ring of rings){
+     const near=Math.abs(position-ring.o.z)<54;
+     for(const part of ring.parts){
+       part.visible=near&&!ring.hit;
+       if(part.visible)part.position.z=ring.o.z+.14*Math.sin(4*t+part.position.x);
+     }
+   }
    stages.forEach(s=>{
      const delta=position-s.z;
      s.animal.visible=Math.abs(delta)<55;
@@ -426,6 +457,12 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
            }else{
              if(land===2&&w.note)w.note(passed);
              if(land===3&&passed===2){toast('🐬 Cá heo đã được tự do!');sign('🐬',0,5,next.z+9)}
+             const bonus=rings.find(r=>r.o===next);
+             if(bonus&&!bonus.hit&&Math.abs(w.ply.x-bonus.x)<1.86){
+               bonus.hit=true;ringsWon++;boost=1.8;
+               if(ringsWon%2===0){charges++;$('#lift').textContent='🪽 Trợ lực ×'+charges}
+               toast(ringsWon%2===0?'★ Thêm một lượt trợ lực!':'★ Qua vòng vàng! Thêm một vòng để nhận trợ lực.');
+             }
              auto=false;$('#lift').disabled=!charges;passed++;combo++;notice='';chime();
              if(combo%3===0)boost=2.3;
            }
@@ -435,7 +472,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
      const playerEntry={name:w.playerName||'Bông',z:position};
      const order=[playerEntry,...team].sort((a,b)=>b.z-a.z||(a.time||Infinity)-(b.time||Infinity));
      rank=order.indexOf(playerEntry)+1;
-     const places=order.map((r,i)=>(i+1)+' '+r.name).join(' · ')+ '   |   '+passed+'/'+obstacles.length+' · 🪙 '+earned+(boost?' ⚡':'');
+     const places=order.map((r,i)=>(i+1)+' '+r.name).join(' · ')+ '   |   '+passed+'/'+obstacles.length+' · ◎ '+ringsWon+' · 🪙 '+earned+(boost?' ⚡':'');
      if(places!==lastRank){$('#places').textContent=places;lastRank=places}
      $('progress').value=position;
      if(position>=finish)results();

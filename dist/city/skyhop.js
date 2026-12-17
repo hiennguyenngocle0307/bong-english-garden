@@ -29,7 +29,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
  try{cleared=garden().world?.adventure?.wallHop?.cleared||0}catch{}
  if(!Number.isInteger(cleared)||cleared<0||cleared>5)cleared=0;
  let level=cleared>=5?0:cleared, alternate=cleared===5, running=true, talking=false;
- let buffered=false;
+ let buffered=false, beacons=[], sparkle=0;
  let pads, checkpoint, grounded, cling, boosting, goal, friend, question, hint, cameraY;
  const group=new THREE.Group();
  w.group.add(group);
@@ -80,6 +80,17 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
        }
      }
    }
+   beacons=pads.slice(1).map(({x,y,z,width},n)=>{
+     const b=box(x,y+1.65,z,.9,.9,.9,0xffd633);
+     b.rotation.z=Math.PI/4;
+     for(const side of [-1,1]){
+       const post=x+side*(width/2+.2);
+       box(post,y+.8,z-2.9,.17,1.65,.17,0xfff6d8);
+       box(post,y+1.7,z-2.9,.57,.57,.57,n%2?0x21edcf:0xff63b4);
+     }
+     return b;
+   });
+   sparkle=0;
    goal=pads.at(-1);
    const {y,z}=goal;
    for(const side of [-1,1])box(side*4,y+3,z,.55,6,.55,color);
@@ -116,6 +127,12 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
  function update(dt,t,camera){
    if(training)return training.update(dt,t,camera);
    if(!talking)worlds.tick(dt,cling);
+   sparkle=Math.max(0,sparkle-dt);
+   beacons.forEach((b,n)=>{
+     b.visible=n>=checkpoint||n===checkpoint-1&&sparkle>0;
+     b.position.y=pads[n+1].y+1.65+Math.sin(t*4+n)*.28+(n<checkpoint?(1-sparkle)*4:0);
+     b.rotation.y=t*3;
+   });
    const k=worlds.waiting?{}:w.keys;
    const side=Number(!!(k.a||k.arrowleft))-Number(!!(k.d||k.arrowright))-w.joy.x;
    const forward=Number(!!(k.w||k.arrowup))-Number(!!(k.s||k.arrowdown))-w.joy.y;
@@ -145,7 +162,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
          if(Math.abs(p.z-pad.z)<=3.55 && Math.abs(p.x-pad.x)<pad.width/2 && oldY>=pad.y && p.y<=pad.y){
            p.y=pad.y;p.vy=0;grounded=true;
            if(pad===next){
-             checkpoint++;
+             checkpoint++;sparkle=1;chime();
              if(pad===goal)meet();
            }
            break;
@@ -153,7 +170,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
        }
        if(p.y<here.y-3){reset();toast('Thử lại từ bệ này nhé!')}
      }
-     const message=worlds.hint||(buffered&&running?'✓ Đã nhận · Sắp nhảy!':grounded&&running?'Bệ '+(checkpoint+1)+'/'+pads.length+' · Nhấn Nhảy hoặc Space':!aligned?'Lái sang '+(p.x>next.x?'phải →':'trái ←')+' để tới tường':cling?'Bám được rồi! Nhảy lần nữa ↑':!running?'Dùng cần hoặc WASD để chạy · Space để nhảy':grounded?'Nhảy sát mép bệ · Space hoặc ↑ Nhảy':'Hướng tới bệ tiếp theo');
+     const message=worlds.hint||(sparkle>.4?'★ '+checkpoint+'/'+beacons.length+' · Đã lưu bệ!':buffered&&running?'✓ Đã nhận · Sắp nhảy!':grounded&&running?'Bệ '+(checkpoint+1)+'/'+pads.length+' · Nhấn Nhảy hoặc Space':!aligned?'Lái sang '+(p.x>next.x?'phải →':'trái ←')+' để tới tường':cling?'Bám được rồi! Nhảy lần nữa ↑':!running?'Dùng cần hoặc WASD để chạy · Space để nhảy':grounded?'Nhảy sát mép bệ · Space hoặc ↑ Nhảy':'Hướng tới bệ tiếp theo');
      if(hint.textContent!==message)hint.textContent=message;
    }
    w.player.position.set(p.x,p.y,p.z);w.player.rotation.y=0;

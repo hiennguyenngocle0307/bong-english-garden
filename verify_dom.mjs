@@ -82,7 +82,7 @@ await route('princess-world');
 assert.match(gate,/so-vui\/daily.html$/);
 const pass=await import('./dist/day-pass.js');
 pass.credit('starters-animals','guided');
-pass.update(d=>d.round=10);
+pass.update(d=>{d.round=10;d.term=true});
 await route('princess-world');assert.ok(document.body.classList.contains('world-active'));assert.equal(document.querySelectorAll('.world-portal').length,4);click('[data-action="world-rooms"]');assert.equal(document.querySelectorAll('.journey-route article').length,4);assert.equal(document.querySelectorAll('.journey-chapters button:disabled').length,6);
 await route('princess-salon/starters~makeup');assert.equal(document.body.classList.contains('world-active'),false);assert.ok(document.body.classList.contains('salon-active'));assert.equal(document.querySelectorAll('.salon-answers button').length,4);assert.ok(document.querySelector('[data-action="music-toggle"]'));const salonAnswer=document.querySelector('[data-action="salon-answer"]');click(salonAnswer);assert.equal(Object.keys(JSON.parse(localStorage.getItem('bong-garden-v1')).salon.runs.starters.answers).length,1);
 await route('practice-lab/eu-starter-u1-l1~create~paragraph~world');assert.equal(document.body.classList.contains('salon-active'),false);assert.equal(document.querySelector('.studio-back').getAttribute('href'),'#princess-world');assert.ok(document.querySelector('#lab-own-writing'));await route('everybody-worksheet/eu-ws-starter-u1');assert.equal(document.body.classList.contains('practice-lab-active'),false);assert.equal(document.querySelectorAll('.ws-unit-lesson').length,2);await route('home');assert.equal(document.body.classList.contains('world-active'),false);assert.equal(document.body.classList.contains('salon-active'),false);

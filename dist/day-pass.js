@@ -7,7 +7,7 @@ export function day(){
  return saved?.date===today()?saved:{date:today(),level:saved?.level||1,coins:saved?.coins||0,words:{},quizzes:{},round:0};
 }
 export const ready=d=>!!(d.unit&&d.quizzes[d.unit]);
-export const unlocked=()=>{const d=day();return ready(d)&&d.round===10};
+export const unlocked=()=>{const d=day();return ready(d)&&d.round===10&&d.term===true};
 export function update(change){
  const d=day();
  const earned=()=>Number(!!d.unit)*3+Number(ready(d))*5+d.round*2+Number(!!d.art)*2;
@@ -52,7 +52,7 @@ export function guard(){
 }
 export function progressLink(){
  const d=day();
- return `<div class="cp-links"><a href="so-vui/daily.html">★ ${d.round===10?'Đã mở thế giới hôm nay':!d.unit?'Học trước, chơi sau · Vào Unit':!ready(d)?'Làm bài để mở trò chơi':'Siêu trí nhớ · '+d.round+'/10 dãy'} →</a><a href="so-vui/hands.html">✍ Vẽ hai tay 00–99</a><a href="so-vui/art.html">🎨 Xưởng vẽ & chữ</a></div>`;
+ return `<div class="cp-links"><a href="so-vui/daily.html">★ ${unlocked()?'Đã mở thế giới hôm nay':!d.unit?'Học trước, chơi sau · Vào Unit':!ready(d)?'Làm bài để mở trò chơi':!d.term?'Ôn học kỳ I · 3 câu':'Siêu trí nhớ · '+d.round+'/10 dãy'} →</a><a href="so-vui/hands.html">✍ Vẽ hai tay 00–99</a><a href="so-vui/art.html">🎨 Xưởng vẽ & chữ</a></div>`;
 }
 export function studyNote(u){
  const flags=day().words[u.id]||0;
