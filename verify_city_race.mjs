@@ -5,13 +5,15 @@ import assert from 'node:assert/strict';
 const {window}=parseHTML('<html><body><section id="sky"></section></body></html>');
 let data={};
 Object.assign(globalThis,{window,document:window.document,localStorage:{getItem:k=>data[k],setItem:(k,v)=>data[k]=v},location:{pathname:'/city/'},history:{replaceState(){}}});
-const ctx=new Proxy({measureText:t=>({width:t.length*16})},{get:(obj,k)=>obj[k]||(()=>{})});
+const ctx=new Proxy({measureText:t=>({width:t.length*16}),createLinearGradient:()=>({addColorStop(){}})},{get:(obj,k)=>obj[k]||(()=>{})});
 window.HTMLCanvasElement.prototype.getContext=()=>ctx;
 vm.runInThisContext(readFileSync('dist/city/three.min.js','utf8'));
 const {race}=await import('./dist/city/race.js');
 const {makeAvatar}=await import('./dist/city/city-world.js?v=passport1');
 const group=new THREE.Group(),camera=new THREE.PerspectiveCamera(50,1.6,.1,600);
-const w={group,ply:{},player:makeAvatar({gender:'girl'}),refreshCrew(){}};
+const scene=new THREE.Scene(), sky=new THREE.Group(), fog=new THREE.Fog(0xffffff,90,260);
+scene.add(group,sky);scene.fog=fog;
+const w={group,scene,sky,ply:{},player:makeAvatar({gender:'girl'}),refreshCrew(){}};
 const $=s=>document.querySelector(s), items=s=>[...document.querySelectorAll(s)];
 let run=race(w,{sayEn(){},chime(){},stopSound(){},toast(){}});
 let t=0;
@@ -69,6 +71,10 @@ for(let i=0;i<34;i++){
  if(i<33)items('[data-level]')[i+1].click();
 }
 run.exit();
+ assert.equal(sky.visible,true);
+ assert.equal(scene.fog,fog);
+assert.equal(sky.visible,true);
+assert.equal(scene.fog,fog);
 assert.equal(group.children.length,0);
 console.log('34 gated races passed with one-tap jumps, assisted steering, retries and unlocks');
 
@@ -97,6 +103,7 @@ for(const [i,[,title,word,theme]] of (past==='dream'?lands:past?eras.map(([d,t,,
  let won=false,returned=false;
  run=race(w,{sayEn(){},stopSound(){},chime(){},toast(){},mission:{past:past===true,index:i,title,word,theme,...(past==='dream'?course(i):{}),win(){won=true},back(){returned=true}}});
  assert.equal(items('[data-level]').length,0);
+ if(past==='dream'){assert.equal(sky.visible,false);assert.notEqual(scene.fog,fog);}
  pass(i);
  let gates=0;
  for(let frame=0;frame<2400&&!$('#next');frame++){

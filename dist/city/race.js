@@ -1,10 +1,10 @@
-import {lands,decor} from './dream-routes.js';
+import {lands,decor,dreamSkies} from './dream-routes.js';
 import {tiltControl} from './tilt.js';
 import {pastScenery,eras} from './past.js?v=joy1';
 import {checkpoint,quizGate} from './checkpoint.js?v=study-world1';
 import {outfit,followers} from './crew.js?v=joy1';
 import {islandStage,driveControls,makePet} from './race-islands.js?v=lantern1';
-import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=lantern1';
+import {makeAvatar,animateAvatar,releaseAvatar,labelSprite,roundedBox,canvasTex} from './city-world.js?v=lantern1';
 
 // J hurdle, D duck, W wall, L/R/C lane, K spelling, P colour.
 export const courses=[
@@ -34,10 +34,23 @@ const lane=i=>(1-i)*4;
 export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dreams,onFinish}){
  const land=mission?.land, dream=land!=null;
  const root=document.querySelector('#sky'),saved={...w.ply},track=new THREE.Group();
+ const citySky=w.sky, cityFog=w.scene.fog;
+ const raceSky=dream ? new THREE.Mesh(new THREE.SphereGeometry(360,32,20),new THREE.MeshBasicMaterial({
+   map:canvasTex(4,256,(g,width,height)=>{
+     const gradient=g.createLinearGradient(0,0,0,height);
+     dreamSkies[land].forEach((color,index)=>gradient.addColorStop([.28,.54,.77][index],color));
+     g.fillStyle=gradient;g.fillRect(0,0,width,height);
+   }),side:THREE.BackSide,fog:false,depthWrite:false
+ })) : null;
+ if(raceSky){
+   citySky.visible=false;
+   raceSky.position.set(0,25,-75);w.scene.add(raceSky);
+   w.scene.fog=new THREE.Fog(new THREE.Color(dreamSkies[land][1]).convertSRGBToLinear(),63,151);
+ }
  const hidden=w.group.children.filter(o=>o.visible&&o!==w.player&&o!==w.sky);
  hidden.forEach(o=>o.visible=false);
  track.position.set(0,24,-75);w.group.add(track);
- const shapes=[new THREE.BoxGeometry(),new THREE.SphereGeometry(1,12,8),new THREE.CylinderGeometry(1,1,1,12)];
+ const shapes=[new THREE.BoxGeometry(),new THREE.SphereGeometry(1,24,16),new THREE.CylinderGeometry(1,1,1,24),roundedBox(1,1,1,.09,1)];
  const mats=new Map(), signs=new Map();
  function block(x,y,z,a,b,c,color,type=0){
    if(!mats.has(color))mats.set(color,new THREE.MeshStandardMaterial({color:new THREE.Color(color).convertSRGBToLinear()}));
@@ -509,12 +522,17 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    const cameraLift=climb||arc?.peak?height*.92:height*.4;
    camera.position.set(portrait?-1.5:p.x*.42,24+cameraLift+dist*.61,p.z-dist);
    camera.lookAt(portrait?-1.5:p.x*.3,25+cameraLift,p.z+6);
+   if(raceSky)raceSky.position.copy(camera.position);
  }
  function blur(){if(phase==='play')pause()}
  function exit(){
    tilt.stop();stopSound();window.removeEventListener('blur',blur);w.hop=null;w.keys={};w.player.scale.y=1;
    if(w.player.userData.pet)w.player.userData.pet.visible=true;
    Object.assign(w.ply,saved);hidden.forEach(o=>o.visible=true);
+   if(raceSky){
+     w.scene.remove(raceSky);raceSky.geometry.dispose();raceSky.material.map.dispose();raceSky.material.dispose();
+     citySky.visible=true;w.scene.fog=cityFog;
+   }
    w.group.remove(track);shapes.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());
    signs.forEach(s=>{s.material.map.dispose();s.material.dispose()});
    clearTeam();w.refreshCrew();

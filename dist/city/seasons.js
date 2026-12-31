@@ -50,7 +50,7 @@ export function seasons(w,{G,mesh,std,sky,sun,hemi,labelSprite}){
  const material=new T.PointsMaterial({color:0xffffff,size:.14});
  points.setAttribute('position',new T.BufferAttribute(xyz,3));
  const particles=new T.Points(points,material);particles.frustumCulled=false;stage.add(particles);
- const palettes=[['#41affd','#ffefe1','#fffde1'],['#4194eb','#ffccb7','#ffc37f'],['#15144c','#54479b','#ef8a91']];
+ const palettes=[['#54b3ee','#c7effb','#fff2d7'],['#5e8fdc','#f5bfd8','#ffca9a'],['#2a255f','#7766b3','#f4a4ad']];
  let time=-1,weather,vehicle,season,growth;
  const tree=new T.Group();stage.add(tree);tree.position.set(11,0,18);
  put(tree,0x985530,0,1.9,0,.65,4,.66);
@@ -61,9 +61,9 @@ export function seasons(w,{G,mesh,std,sky,sun,hemi,labelSprite}){
   if(time!==s.time){
    time=s.time;const old=w.sky;w.group.remove(old);old.geometry.dispose();old.material.map.dispose();old.material.dispose();
    w.sky=sky(palettes[time]);w.group.add(w.sky);
-   sun.intensity=[1.6,1.35,.65][time];hemi.intensity=time===2?.47:.68;
-   w.scene.fog.color.set([0xd4efff,0xffd2bd,0x323875][time]).convertSRGBToLinear();
-   w.renderer.toneMappingExposure=time===2?.76:1;
+   sun.intensity=[1.6,1.35,.83][time];hemi.intensity=time===2?.64:.73;
+   w.scene.fog.color.set([0xd4efff,0xffd2bd,0x645e9a][time]).convertSRGBToLinear();
+   w.renderer.toneMappingExposure=time===2?.92:1;
    flags.visible=time===2;bus.visible=time===0;
    market.material.map.dispose();market.material.dispose();
    market.material=labelSprite([['Honey Bakery','Picnic Café','Night Market'][time]],{size:.9}).material;

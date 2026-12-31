@@ -9,6 +9,12 @@ const key='bong-island-v1',awards=['⭐ Kiến thức','💗 Tử tế','🧠 Tr
 const seasons=['🌸 Xuân','🌻 Hạ','🍁 Thu','❄️ Đông'],times=['🌤 Sáng','🌇 Chiều','🌙 Tối'];
 export const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const two=i=>String(i).padStart(2,'0');
+const hubScenes=[
+ 'sky/isle_starters','wallhop-islands/island-1','world-tour/planet_trail',
+ 'world-tour/planet_town','world-tour/planet_fashion','world-tour/planet_salon',
+ 'world-tour/planet_bay','world-tour/planet_city','sky/isle_school',
+ 'sky/isle_mom','world-tour/planet_future','world-tour/planet_story'
+];
 function shuffle(values){
  const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
 }
@@ -42,7 +48,13 @@ export function island({due,review,gender,world,state,lessons,panel,say,chime,to
   if(!main)on('hub',home);
  }
  const letter=letters({show,q,b,on});
- function menu(list,css='labgrid'){return `<div class="${css}">${list.map(([ico,text,sub],i)=>b('tile'+i,`<span>${ico}</span><b>${text}</b><small>${sub}</small>`)).join('')}</div>`}
+ function menu(list,css='labgrid',artwork){
+  return `<div class="${css}">${list.map(([ico,text,sub],i)=>{
+   if(!artwork)return b('tile'+i,`<span>${ico}</span><b>${text}</b><small>${sub}</small>`);
+   const picture=`<div class="island-scene"><img src="../assets/${artwork[i]}.webp" alt="" loading="lazy" decoding="async"></div>`;
+   return b('tile'+i,`${picture}<div class="scene-copy"><span aria-hidden="true">${ico}</span><b>${text}</b><small>${sub}</small></div>`);
+  }).join('')}</div>`;
+ }
  const wire=list=>list.forEach((item,i)=>on('tile'+i,item[3]));
  function sync(){world.almanac=s;world.seasons.set(s);save()}
  sync();
@@ -72,7 +84,7 @@ export function island({due,review,gender,world,state,lessons,panel,say,chime,to
    ['📷','Album','Xem kỷ niệm và mời bạn',art.album]
   ];
   show('Đảo của '+esc(world.playerName),`<button data-i="story" class="birthday">${pic(s.chapter<7?chapters[s.chapter][0]:'mom')}<small>🎂 SINH NHẬT MẸ HIỀN · ${Math.min(7,s.chapter+1)}/7</small><strong>${s.chapter===7?'Mở lại bữa tiệc':chapters[s.chapter][1]} →</strong><small>${times[s.time]} · ${seasons[s.season]} · Con nghỉ lúc nào cũng được</small></button>
-   <div class="suggest">${b('suggest',suggest()[0])}</div>${menu(list)}`,true);
+   <div class="suggest">${b('suggest',suggest()[0])}</div>${menu(list,'labgrid illustrated-hub',hubScenes)}`,true);
   wire(list);on('story',story);on('suggest',suggest()[1]);
  }
  function suggest(){
@@ -136,7 +148,7 @@ export function island({due,review,gender,world,state,lessons,panel,say,chime,to
    if(i!==9)return race(i);
    choices('Cổng ánh sáng','<h3>Vật nào phản chiếu ánh sáng để con nhìn thấy mặt mình?</h3>',['🪞 Mirror','📕 Book'],0,()=>race(i),'Thử nghĩ đến lúc con chải tóc.');
   }]);
-  show('Mười đảo Wallhop','<p>Nhớ hình và ghép chữ để mở cửa. Mỗi đảo có một đường đua riêng.</p>'+menu(list));wire(list);
+  show('Mười đảo Wallhop','<p>Nhớ hình và ghép chữ để mở cửa. Mỗi đảo có một đường đua riêng.</p>'+menu(list,'labgrid illustrated-races',list.map((_,i)=>'wallhop-islands/island-'+(i+1))));wire(list);
  }
  function social(){
   const list=scenes.map(([id,title],i)=>[pic(id),title,s.visited.includes(i)?'✓ Xem lại':'Con sẽ làm gì?',()=>situation(i)]);

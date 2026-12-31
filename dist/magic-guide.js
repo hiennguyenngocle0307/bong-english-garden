@@ -23,16 +23,10 @@ const CSS = `
 .mg-fairy-box.dodge{bottom:auto;top:12px;align-items:flex-start}.mg-fairy-box.dodge .mg-bubble{margin:36px 0 0}
 .mg-fairy-box.away{opacity:0;transform:translateY(20px)}
 .mg-fairy{pointer-events:auto;flex:none;width:86px;height:100px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 8px 10px #4a2a7044);animation:mg-float 3.2s ease-in-out infinite}
-.mg-fairy svg{width:100%;height:100%;overflow:visible}
-.mg-fairy .mg-wing{transform-box:fill-box;transform-origin:100% 60%;animation:mg-wing .5s ease-in-out infinite alternate}
-.mg-fairy .mg-wing.r{transform-origin:0 60%}
-.mg-fairy .mg-wand{transform-box:view-box;transform-origin:84px 78px;animation:mg-wand 2.6s ease-in-out infinite}
-.mg-fairy-box.talking .mg-wand{animation-duration:.7s}
-.mg-fairy .mg-glint{animation:mg-glint 1.4s ease-in-out infinite}
+.mg-fairy img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.mg-fairy:focus-visible{outline:3px solid #7650ba;outline-offset:3px;border-radius:24px}
+.mg-fairy-box.talking .mg-fairy{animation-duration:1.45s}
 @keyframes mg-float{50%{transform:translateY(-9px) rotate(-2deg)}}
-@keyframes mg-wing{to{transform:scaleX(.72)}}
-@keyframes mg-wand{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(16deg)}}
-@keyframes mg-glint{50%{opacity:.25;transform:scale(.6)}}
 .mg-bubble{pointer-events:auto;position:relative;background:#fff;border-radius:22px;padding:12px 14px 10px;box-shadow:0 10px 28px #3a206044,inset 0 0 0 3px #f3e3ff;color:#43305e;font-weight:800;font-size:1.02rem;line-height:1.45;margin-bottom:46px;animation:mg-pop .35s cubic-bezier(.3,1.6,.5,1)}
 .mg-fairy-box.tl .mg-bubble,.mg-fairy-box.tr .mg-bubble{margin:40px 0 0}
 .mg-bubble[hidden]{display:none}
@@ -62,28 +56,7 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){.mg-fairy,.mg-fairy *,.mg-arrow,.mg-ring{animation:none!important}}
 `;
 
-// An original little fairy godmother: silver bun, lilac gown, glassy wings, star wand.
-const FAIRY_SVG = `<svg viewBox="0 0 120 140" aria-hidden="true">
-<defs><radialGradient id="mgw" cx=".3" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".55"/></radialGradient>
-<linearGradient id="mgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a6ff"/><stop offset="1" stop-color="#8f6ce8"/></linearGradient>
-<radialGradient id="mgs"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>
-<g class="mg-wing"><path d="M52 66C30 40 8 46 12 64c3 14 22 16 40 8z" fill="url(#mgw)" stroke="#9fd2f5" stroke-width="1.5"/><path d="M52 74C34 82 20 98 30 104c10 5 20-12 24-26z" fill="url(#mgw)" stroke="#9fd2f5" stroke-width="1.5"/></g>
-<g class="mg-wing r"><path d="M68 66C90 40 112 46 108 64c-3 14-22 16-40 8z" fill="url(#mgw)" stroke="#9fd2f5" stroke-width="1.5"/><path d="M68 74C86 82 100 98 90 104c-10 5-20-12-24-26z" fill="url(#mgw)" stroke="#9fd2f5" stroke-width="1.5"/></g>
-<path d="M44 128C46 100 50 78 60 72c10 6 14 28 16 56z" fill="url(#mgd)" stroke="#6a4fb8" stroke-width="2" stroke-linejoin="round"/>
-<path d="M44 128q16 8 32 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>
-<path d="M52 78q8 6 16 0l-2 10h-12z" fill="#fff1fb" stroke="#6a4fb8" stroke-width="1.5"/>
-<path d="M50 84q-10 6-12 16" stroke="#ffe0c8" stroke-width="6" stroke-linecap="round" fill="none"/>
-<path d="M70 84q10 0 14-6" stroke="#ffe0c8" stroke-width="6" stroke-linecap="round" fill="none"/>
-<circle cx="60" cy="52" r="18" fill="#ffe3cf" stroke="#c98d70" stroke-width="1.5"/>
-<path d="M42 50c0-16 10-22 18-22s18 6 18 22c-4-8-10-11-18-11s-14 3-18 11z" fill="#f3f1fa" stroke="#b9b3cc" stroke-width="1.5"/>
-<circle cx="60" cy="26" r="8" fill="#f3f1fa" stroke="#b9b3cc" stroke-width="1.5"/>
-<path d="M60 12l2.4 5 5.4.6-4 3.6 1.2 5.3L60 24l-5 2.5 1.2-5.3-4-3.6 5.4-.6z" fill="#ffd84a" stroke="#d9a400" stroke-width="1"/>
-<path d="M51 53q3-3 6 0M63 53q3-3 6 0" stroke="#4a3340" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-<circle cx="49" cy="59" r="3.4" fill="#ff9fb8" opacity=".7"/><circle cx="71" cy="59" r="3.4" fill="#ff9fb8" opacity=".7"/>
-<path d="M54 61q6 6 12 0" stroke="#b0405e" stroke-width="2.2" fill="#ff8fa8" stroke-linecap="round"/>
-<g class="mg-wand"><path d="M84 78L100 40" stroke="#8a5a36" stroke-width="3" stroke-linecap="round"/>
-<circle cx="101" cy="37" r="12" fill="url(#mgs)" class="mg-glint"/><path d="M101 27l3 7 7 .8-5.3 4.6 1.6 7L101 43l-6.3 3.4 1.6-7L91 34.8l7-.8z" fill="#ffe36a" stroke="#d9a400" stroke-width="1.2"/></g>
-<circle cx="20" cy="40" r="2" fill="#fff6b0" class="mg-glint"/><circle cx="106" cy="94" r="2.4" fill="#fff6b0" class="mg-glint" style="animation-delay:.6s"/></svg>`;
+const FAIRY_ART = new URL('./assets/kingdom-tour/fairy-guide.webp', import.meta.url).href;
 const ARROW_SVG = `<svg viewBox="0 0 46 54" width="46" height="54" aria-hidden="true"><path d="M15 2h16v24h12L23 52 3 26h12z" fill="#ffd84a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M19 6h4v22" stroke="#fff6c4" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
 
 let styled = false;
@@ -136,7 +109,7 @@ export function fairy() {
   if (typeof document === 'undefined' || !document.body || typeof document.createElement !== 'function' || typeof requestAnimationFrame !== 'function') return quiet;
   style();
   const box = document.createElement('div'); box.className = 'mg-fairy-box'; box.hidden = true;
-  box.innerHTML = `<button class="mg-fairy" type="button" aria-label="Bà Tiên: nghe lại hướng dẫn">${FAIRY_SVG}</button><div class="mg-bubble" role="status" aria-live="polite" hidden><b class="mg-who">✨ Bà Tiên</b><p></p><div class="mg-row"><button type="button" data-mg="voice"></button><button type="button" data-mg="close">Đã hiểu</button></div></div>`;
+  box.innerHTML = `<button class="mg-fairy" type="button" aria-label="Bà Tiên: nghe lại hướng dẫn"><img src="${FAIRY_ART}" alt="" decoding="async"></button><div class="mg-bubble" role="status" aria-live="polite" hidden><b class="mg-who">✨ Bà Tiên</b><p></p><div class="mg-row"><button type="button" data-mg="voice"></button><button type="button" data-mg="close">Đã hiểu</button></div></div>`;
   const ring = document.createElement('div'); ring.className = 'mg-ring'; ring.hidden = true;
   const arrow = document.createElement('div'); arrow.className = 'mg-arrow'; arrow.hidden = true; arrow.innerHTML = ARROW_SVG;
   document.body.append(ring, arrow, box);

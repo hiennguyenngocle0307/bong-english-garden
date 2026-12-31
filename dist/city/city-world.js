@@ -612,6 +612,9 @@ export function createWorld(canvas) {
     return g;
   }
 
+  const planter = std(0xd78771);
+  const foliage = std(0x70b979);
+  const blossoms = [0xffa4cb, 0xffdc83, 0xb8a2ea].map(color=>std(color));
   function makeHouse(unit, i, lv) {
     const G = geos(), a = (i / 20) * Math.PI * 2, x = Math.sin(a) * RING, z = Math.cos(a) * RING;
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = a + Math.PI; // door faces plaza
@@ -623,10 +626,16 @@ export function createWorld(canvas) {
     const roof = mesh(G.roof, mats.roof, 0, h + 1.6, 0, w * 0.78, 3.2, d * 0.84); g.add(roof);
     const fascia = mesh(G.wall, mats.roof, 0, h + .18, 0, w + .48, .22, d + .46);
     g.add(fascia);
+    g.add(mesh(G.wall, mats.trim, -w*.23, h+1.58, -d*.17, .68, 2.3, .82),
+      mesh(G.wall, mats.roof, -w*.23, h+2.77, -d*.17, .88, .28, 1.02));
     const sill = std(0xffe9ca, { roughness: .8 });
     for (const side of [-1, 1]) {
       g.add(mesh(G.wall, sill, side * w * .3, h * .62 - .69, d / 2 + .19, 1.58, .18, .35, false),
             mesh(G.wall, sill, side * w * .3, h * .25 - .08, d / 2 + .19, 1.58, .18, .35, false));
+      const px=side*(w/2-.63), pz=d/2+.45;
+      g.add(mesh(G.cyl,planter,px,.23,pz,.36,.45,.36,false),
+        mesh(G.sphere,foliage,px,.55,pz,.39,.28,.38,false),
+        mesh(G.sphere,blossoms[(i+(side+1)/2)%3],px,.79,pz,.19,.12,.19,false));
     }
     g.add(mesh(G.wall, mats.trim, 0, 2.92, d / 2 + .16, 1.85, .22, .42, false));
     g.add(mesh(G.box, mats.trim, 0, h + 0.05, 0, w + 0.3, 0.3, d + 0.3));
@@ -648,7 +657,7 @@ export function createWorld(canvas) {
     const house = { unit, i, g, mats, colors, deco, flag, starTag, h, d, x, z, a, restored: false, stars: -1, hit: { x, z, r: Math.max(w, d) * 0.62 } };
     g.traverse(o => { o.userData.house = house; });
     W.pickables.push(g);
-    setGrey(house, 0.74);
+    setGrey(house, 0.42);
     return house;
   }
   function setGrey(house, k) {
@@ -666,10 +675,10 @@ export function createWorld(canvas) {
     const restored = n === 4;
     if (restored && !house.restored) {
       house.restored = true; house.deco.visible = true;
-      if (animate) { let k = 0.7; const fx = { update(dt) { k = Math.max(0, k - dt * 0.6); setGrey(house, k); return k > 0; } }; W.fx.push(fx); burst(house.x, house.h + 2, house.z); }
+      if (animate) { let k = 0.42; const fx = { update(dt) { k = Math.max(0, k - dt * 0.6); setGrey(house, k); return k > 0; } }; W.fx.push(fx); burst(house.x, house.h + 2, house.z); }
       else setGrey(house, 0);
       if (W.level?.id === 'movers') addButterfly(house); if (W.level?.id === 'flyers') addSkyStar(house.i, animate);
-    } else if (!restored) setGrey(house, n ? 0.62 - n * 0.12 : 0.74);
+    } else if (!restored) setGrey(house, n ? 0.42 - n * 0.09 : 0.42);
   }
   function addButterfly(house) {
     const b = emojiSprite('🦋', 1.4); b.userData = { cx: house.x * 0.92, cz: house.z * 0.92, ph: house.i, y: house.h + 1.5 };
@@ -723,6 +732,8 @@ export function createWorld(canvas) {
     const grass = mesh(new THREE.CircleGeometry(260, 64), std(lv.grass, { roughness: 0.95 }), 0, 0, 0, 1, 1, 1, false); grass.rotation.x = -Math.PI / 2; grp.add(grass);
     const road = mesh(new THREE.RingGeometry(ROAD - 3.2, ROAD + 3.2, 96), std(lv.path, { roughness: 0.9 }), 0, 0.03, 0, 1, 1, 1, false); road.rotation.x = -Math.PI / 2; grp.add(road);
     const plaza = mesh(new THREE.CircleGeometry(15, 64), std(0xe6d6bc, { roughness: 0.85 }), 0, 0.04, 0, 1, 1, 1, false); plaza.rotation.x = -Math.PI / 2; grp.add(plaza);
+    const mosaic = mesh(new THREE.RingGeometry(13.6,14.45,96),std(0xf0c9a1),0,.052,0,1,1,1,false);
+    mosaic.rotation.x=-Math.PI/2;grp.add(mosaic);
     W.portals = [];
     const gate = portalArch('Wall Hop 3D','Đua cùng gia đình','⚡',0x32c6cc);
     gate.position.set(0,0,32);

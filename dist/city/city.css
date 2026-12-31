@@ -276,8 +276,6 @@ body:has(#hop-choice:not([hidden])) :is(.joy,#sky-jump,#sky-tip){display:none}
 #sky .racecard #start{font-size:1.15rem;font-weight:1000}
 @media(max-height:650px){.familyline{display:none}.racecard p{margin:5px 0}.routemap{margin:6px 0}}
 
-body .mg-fairy-box .mg-fairy{background:url(star-guide.svg) center/contain no-repeat;filter:drop-shadow(0 6px 6px #55327145)}
-body .mg-fairy-box .mg-fairy svg{opacity:0}
 .top-btns span svg{display:block;width:29px;height:29px;filter:drop-shadow(0 2px 0 #5d40751c)}
 .top-btns>*{background:linear-gradient(white,#fff6ef);border:2px solid white;box-shadow:0 3px 0 #d8cbe9,0 6px 15px #35265c25}
 .top-btns [data-act=closet]{background:#ffe8f6}
@@ -461,3 +459,6 @@ body:not(.outside) .top-btns [data-act=plaza]{display:none}
   background: linear-gradient(145deg,#6759c1,#3b2c85);
   border-color: #f0eaff;
 }
+
+.closet aside{background:linear-gradient(150deg,#f1f1ff,#fcecf5 67%,#e4ebff)}
+.closet canvas{border:3px solid #fff7ed;box-shadow:0 4px 0 #a99bd2,0 11px 20px #6960a333}

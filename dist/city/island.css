@@ -63,3 +63,13 @@
  .island .wallet{font-size:13px;padding:5px}
  .island .labtitle{margin-right:27px;gap:4px}
 }
+
+.island .labgrid:is(.illustrated-hub,.illustrated-races) button{padding:4px;justify-content:flex-start;align-items:stretch;overflow:hidden;background:linear-gradient(#fff,#edf2ff);border-color:#d5def5;border-radius:19px}
+.island .labgrid:is(.illustrated-hub,.illustrated-races) button:is(:hover,:focus-visible){border-color:#7766bb;box-shadow:0 3px #a6a1db}
+.island-scene{aspect-ratio:2 / 1;overflow:hidden;border-radius:13px;background:radial-gradient(ellipse at 50% 85%,#fff2de,transparent 50%),linear-gradient(145deg,#d3edff,#eae2fa)}
+.island .labgrid .island-scene img{width:100%;height:100%;object-fit:contain;margin:auto;filter:drop-shadow(0 4px 4px #45426430)}
+.island .illustrated-races .island-scene{aspect-ratio:448 / 292}
+.island .illustrated-races .island-scene img,.island .illustrated-hub [data-i="tile1"] img{object-fit:cover}
+.island .scene-copy{padding:5px 6px 8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:5px}
+.island .scene-copy span{font-size:1rem;filter:none}
+.island .scene-copy small{width:100%;color:#504867}

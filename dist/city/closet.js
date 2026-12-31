@@ -1,7 +1,7 @@
 import {addSkyFill} from '../scene-finish.js';
 import {cuts,moods,styles} from './fashion.js';
 import {crew,outfit,dress,available} from './crew.js?v=joy1';
-import {faceTex,makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=lantern1';
+import {faceTex,makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS, canvasTex, std} from './city-world.js?v=lantern1';
 
 const groups={
  top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai','Hán phục','Áo hiệp khách','Áo phi hành gia',...cuts],
@@ -78,9 +78,26 @@ export function openCloset(world,look,commit,person="bong",back){
  light.position.set(4,6,5);
  scene.add(light,new THREE.HemisphereLight(0xffffff,0xffddee,.9));
  addSkyFill(THREE, scene, .48);
- scene.background=new THREE.Color(0xdcd8ff).convertSRGBToLinear();
- const podium=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.8,.21,48),new THREE.MeshStandardMaterial({color:0xfffaff}));
- podium.position.y=.12;scene.add(podium);
+ const backdrop=canvasTex(512,512,(g,w,h)=>{
+   const glow=g.createRadialGradient(w*.46,h*.36,4,w*.46,h*.36,w*.74);
+   glow.addColorStop(0,'#fff3f8');glow.addColorStop(.38,'#d5c0fc');glow.addColorStop(1,'#9780ee');
+   g.fillStyle=glow;g.fillRect(0,0,w,h);
+ });
+ scene.background=backdrop;
+ const stage=new THREE.Group();
+ const addStage=(geometry,color,x,y,z,finish)=>{
+   const ornament=new THREE.Mesh(geometry,std(color,finish));
+   ornament.position.set(x,y,z);stage.add(ornament);return ornament;
+ };
+ addStage(new THREE.CylinderGeometry(1.72,1.82,.21,64),0xfff1ec,0,.12,0);
+ addStage(new THREE.CylinderGeometry(1.83,1.87,.12,64),0x8e77c7,0,-.045,0);
+ addStage(new THREE.CylinderGeometry(1.8,1.8,.032,64),0xe6b976,0,.029,0,{roughness:.28,metalness:.22});
+ addStage(new THREE.TorusGeometry(2.08,.048,12,64,Math.PI),0xffdf9f,0,2.5,-1.55,{roughness:.37});
+ for(const side of [-1,1]){
+   addStage(new THREE.SphereGeometry(.31,22,16),0xc2e9fa,side*2.04,2.53,-1.54,{roughness:.18});
+   addStage(new THREE.OctahedronGeometry(.22),0xffd99b,side*1.89,3.38,-1.56).rotation.z=side*.23;
+ }
+ scene.add(stage);
  const slider=dialog.querySelector('input'), ctx=dialog.querySelector('canvas').getContext('2d');
  const renderer=world.renderer,source=renderer.domElement;
  let model;
@@ -159,7 +176,9 @@ export function openCloset(world,look,commit,person="bong",back){
    ctx.drawImage(source,(source.width-size)/2,(source.height-size)/2,size,size,0,0,560,560);
  };
  dialog.onclose=()=>{
-   world.preview=null;releaseAvatar(model);podium.geometry.dispose();podium.material.dispose();dialog.remove();back?.();
+   world.preview=null;releaseAvatar(model);backdrop.dispose();
+   for(const part of stage.children){part.geometry.dispose();part.material.dispose()}
+   dialog.remove();back?.();
  };
  dialog.showModal();
 }
