@@ -169,12 +169,14 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
     }
   }
   // A lesson opened from an island keeps one clear way back to its road.
+  // sessionStorage carries the road to the school papers (another page) and the exam room.
   let road = '';
+  const keep = (v) => { road = v; try { if (v) sessionStorage.setItem('bong-sky-road', v); else sessionStorage.removeItem('bong-sky-road'); } catch {} };
   function bridge(base) {
     document.querySelector('#sky-return')?.remove();
-    if (base === 'island') { road = location.hash; return; }
-    if (skyRoutes.includes(base)) { road = ''; return; }
-    if (!road || !['lesson', 'quiz', 'shadow-unit', 'practice-lab', 'mom-lesson', 'everybody-lesson', 'coach'].includes(base)) return;
+    if (base === 'island') { keep(location.hash); return; }
+    if (skyRoutes.includes(base)) { keep(''); return; }
+    if (!road || !['lesson', 'quiz', 'shadow-unit', 'practice-lab', 'mom-lesson', 'everybody-lesson', 'coach', 'listening-result', 'reading-result', 'exam-result'].includes(base)) return;
     const a = document.createElement('a'); a.id = 'sky-return'; a.href = road; a.textContent = '🏝️ Về đảo'; document.body.appendChild(a);
   }
   const pages = { home, island, planets: planetPage, pets: petPage, streak: streakPage, plan: planPage };

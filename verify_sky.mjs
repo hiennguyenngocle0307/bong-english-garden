@@ -57,4 +57,7 @@ sky.action('sky-pet', { dataset: { id: 'bunny' } }); assert.equal(state.sky.budd
 for (const r of skyRoutes) { const h = sky.html(r, r === 'island' ? 'exam' : ''); assert.ok(h.includes('sky-dock') && !/undefined|NaN|\[object/.test(h), r); }
 assert.match(sky.html('home'), /id="phone-update"/, 'the home page keeps the update button');
 assert.ok(saves > 0);
+// The way back survives a page change and appears on school papers and in the exam room only for an island visit.
+for (const f of ['term', 'exam']) assert.match(fs.readFileSync(`dist/${f}.js`, 'utf8'), /bong-sky-road[\s\S]*Về đảo/, f + ' returns to the island');
+assert.ok(src.includes("sessionStorage.setItem('bong-sky-road'"));
 console.log(`PASS: ${islands.length} islands, ${stagesTotal} stages, ${steps} steps with real pages, ${planets.length} planets, ${pets.length} pets; chests, weekly gift, streak and import are safe.`);

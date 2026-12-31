@@ -25,8 +25,13 @@ function speak(text,lang){
  speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.81;speechSynthesis.speak(u);
 }
+function road(){
+ if(offline)return '';
+ let to='';try{to=sessionStorage.getItem('bong-sky-road')||''}catch{}
+ return /^#island\/[a-z]+(~\d+)?$/.test(to)?'<a class="road" href="./'+to+'">🏝️ Về đảo</a>':'';
+}
 function header(back,title,tag){
- return `<header><a href="${back}">‹ ${back===linkHome?'Trang chủ':'Chọn đề'}</a><strong>${esc(title)}</strong><span>${esc(tag)}</span></header>`;
+ return `${road()}<header><a href="${back}">‹ ${back===linkHome?'Trang chủ':'Chọn đề'}</a><strong>${esc(title)}</strong><span>${esc(tag)}</span></header>`;
 }
 function go(hash){if(location.hash===hash)render();else location.hash=hash}
 function timetable(){
@@ -122,7 +127,7 @@ function worksheet(p,stamp){
   <h2>${total-missed.length}/${total} câu đúng lần đầu</h2>
   <p>${missed.length?'Con đã sửa được '+missed.length+' câu. Mở từng câu để kể cho Mẹ nghe cách làm nhé.':'Con hãy nói cho Mẹ nghe một điều con vừa nhớ nhé.'}</p>
   ${p.questions.map((x,i)=>x.write?`<h3>Bài viết để Mẹ đọc</h3><p class="writing">${esc(st.a[i])}</p><p>Mẹ cùng con kiểm tra đủ ý, chữ hoa và dấu cuối câu nhé.</p>`:`<details><summary>${i+1}. ${st.miss[i]?'Đã sửa · ':''}${esc(x.prompt)}</summary>${st.miss[i]?`<p>Lần đầu con chọn “${esc(st.miss[i])}”. Con đã sửa thành “${esc(st.a[i])}”.</p>`:''}<p>${esc(x.hint)}</p><p>${esc(x.step)}</p><b>${esc(x.solution||x.key)}</b></details>`).join('')}
-  ${originals(p)}<div class="end">${p.week?'<a href="#weeks">15 tuần</a>':''}<button class="go" id="continue">${offline?'Về kho phiếu':unlocked()?'Vào thế giới chơi →':day().term?'Xem bước tiếp theo →':'Ôn hôm nay →'}</button><button id="redo">Làm lại</button></div></section>`;
+  ${originals(p)}<div class="end">${road()}${p.week?'<a href="#weeks">15 tuần</a>':''}<button class="go" id="continue">${offline?'Về kho phiếu':unlocked()?'Vào thế giới chơi →':day().term?'Xem bước tiếp theo →':'Ôn hôm nay →'}</button><button id="redo">Làm lại</button></div></section>`;
   $('#continue').onclick=()=>{if(offline)go(back);else if(unlocked())location.href=destination();else location.href=day().term?'./#today':'#daily'};
   $('#redo').onclick=()=>{
    const history=read('history-'+id,[]);

@@ -450,7 +450,7 @@ export function createExamController(ctx) {
     }
     document.body?.classList.add("exam-room-active");
     $("#main").innerHTML =
-      `<section id="exam-room" class="exam-room ${session.focusDesk ? "room-focused" : ""} ${session.practiceHub ? "listening-room" : "virtual-exam-room"} ${mode === "reading" ? "complete-reading-room" : ""}" data-view="${roomView()}" aria-label="${session.practiceHub ? "Phòng luyện nghe" : "Phòng thi"} ${c.name}"><header class="room-chrome"><div class="room-topline"><a class="room-back" href="${session.readingHub ? "#skills/" + session.level + "~" + (session.paperId || "v2") : session.practiceHub ? "#listen/" + session.level : "#exam"}">Đóng bài</a><div class="room-title"><h1>🌼 ${c.name} · ${mode === "listening" ? "Nghe" : mode === "reading" ? "Đọc & Viết" : "Nói"}</h1><span>${session.strict ? "Thi mô phỏng" : session.practiceHub ? "Góc luyện nghe" : "Luyện tập"} · ${e(c.paperLabel || "Volume 2")}</span></div><div class="room-timer">${mode === "speaking" ? "<b>Cùng mẹ trò chuyện</b>" : `<b id="exam-timer">${remainingLabel(time())}</b><span id="timer-state">${session.paused ? "Đang nghỉ" : session.strict ? "Đang thi · tự nộp khi hết giờ" : "Thời gian tham khảo"}</span>`}</div><div class="room-top-actions">${mode !== "speaking" && !session.strict ? `<button class="secondary" data-action="exam-pause">${session.paused ? "Tiếp tục" : "Tạm nghỉ"}</button>` : ""}<button class="secondary" data-action="exam-fullscreen">Toàn màn hình</button><button class="primary" data-action="exam-finish">Nộp bài</button></div></div><div class="room-navigation">${partNav()}<div class="room-view-controls" aria-label="Cách xem đề">${[
+      `<section id="exam-room" class="exam-room ${session.focusDesk ? "room-focused" : ""} ${session.practiceHub ? "listening-room" : "virtual-exam-room"} ${mode === "reading" ? "complete-reading-room" : ""}" data-view="${roomView()}" aria-label="${session.practiceHub ? "Phòng luyện nghe" : "Phòng thi"} ${c.name}"><header class="room-chrome"><div class="room-topline"><a class="room-back" href="${session.readingHub ? "#skills/" + session.level + "~" + (session.paperId || "v2") : session.practiceHub ? "#listen/" + session.level : "#exam"}">Đóng bài</a>${islandLink()}<div class="room-title"><h1>🌼 ${c.name} · ${mode === "listening" ? "Nghe" : mode === "reading" ? "Đọc & Viết" : "Nói"}</h1><span>${session.strict ? "Thi mô phỏng" : session.practiceHub ? "Góc luyện nghe" : "Luyện tập"} · ${e(c.paperLabel || "Volume 2")}</span></div><div class="room-timer">${mode === "speaking" ? "<b>Cùng mẹ trò chuyện</b>" : `<b id="exam-timer">${remainingLabel(time())}</b><span id="timer-state">${session.paused ? "Đang nghỉ" : session.strict ? "Đang thi · tự nộp khi hết giờ" : "Thời gian tham khảo"}</span>`}</div><div class="room-top-actions">${mode !== "speaking" && !session.strict ? `<button class="secondary" data-action="exam-pause">${session.paused ? "Tiếp tục" : "Tạm nghỉ"}</button>` : ""}<button class="secondary" data-action="exam-fullscreen">Toàn màn hình</button><button class="primary" data-action="exam-finish">Nộp bài</button></div></div><div class="room-navigation">${partNav()}<div class="room-view-controls" aria-label="Cách xem đề">${[
         ["test", "Trọn đề"],
         ["part", "Theo Part"],
         ["split", "Hai khung"],
@@ -1074,6 +1074,12 @@ export function createExamController(ctx) {
       $("#timer-state").textContent = session.paused
         ? "Đang nghỉ"
         : "Đang làm bài";
+  }
+  // Opened from an island road: offer the way back beside "Đóng bài". Answers are kept the same way.
+  function islandLink() {
+    let road = "";
+    try { road = sessionStorage.getItem("bong-sky-road") || ""; } catch {}
+    return /^#island\/[a-z]+(~\d+)?$/.test(road) ? `<a class="room-back room-island" href="${road}">🏝️ Về đảo</a>` : "";
   }
   function leave() {
     exitRoomFullscreen();
