@@ -7,9 +7,9 @@ import {weeks} from './week-bank.js';
 export const LEVELS = ['starters', 'movers', 'flyers'];
 const levelName = { starters: 'Starters', movers: 'Movers', flyers: 'Flyers' };
 export const islands = [
-  { id: 'starters', name: 'Đảo Mầm Xanh', tag: 'Starters · Pre A1', note: '20 chủ đề đầu tiên: nghe từ, chơi, nhại câu và tự nói.', tint: 'leaf' },
-  { id: 'movers', name: 'Đảo Phố Vui', tag: 'Movers · A1', note: '20 chủ đề quanh thị trấn: thời tiết, công việc, chuyến đi.', tint: 'sky' },
-  { id: 'flyers', name: 'Đảo Lâu Đài', tag: 'Flyers · A2', note: '20 chủ đề phiêu lưu: ngày mai, bốn mùa, vũ trụ.', tint: 'mint' },
+  { id: 'starters', name: 'Đảo Thỏ Bông', tag: 'Starters · Pre A1', note: '20 chủ đề đầu tiên: nghe từ, chơi, nhại câu và tự nói.', tint: 'leaf' },
+  { id: 'movers', name: 'Đảo Cáo Ngắm Sao', tag: 'Movers · A1', note: '20 chủ đề quanh thị trấn: thời tiết, công việc, chuyến đi.', tint: 'sky' },
+  { id: 'flyers', name: 'Hành Tinh Mèo', tag: 'Flyers · A2', note: '20 chủ đề phiêu lưu: ngày mai, bốn mùa, vũ trụ.', tint: 'mint' },
   { id: 'mom', name: 'Đảo Nhà Mình', tag: 'Học cùng Mẹ', note: 'Mẹ dạy từng bước: từ mới, mẫu câu, bài tập, tổng kết.', tint: 'rose' },
   { id: 'school', name: 'Đảo Trường Em', tag: 'Lớp 2 · EMG và học kỳ I', note: '15 tuần tiếng Anh ở trường và 34 phiếu ôn học kỳ.', tint: 'sun' },
   { id: 'everybody', name: 'Đảo Sách Vui', tag: 'Everybody Up', note: '96 bài có tranh, ghép câu và phiếu bài tập.', tint: 'mint' },

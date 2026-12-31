@@ -31,11 +31,11 @@ import { createListening } from './listening.js';
 import { createCoach } from './coach.js?v=layout-reading-20261201-r1';
 import { createPresentations, buildPresentationIndex } from './presentations.js?v=full-units-1';
 import { createShadowing } from './shadowing.js';
-import { createExamController } from './exam.js?v=sky-20261231-r2';
+import { createExamController } from './exam.js?v=sky-20261231-r3';
 import { createKidProfile } from './kid-profile.js?v=three-pigs-stickers-20261205-r1';
 import { createMomLessons } from './mom-lessons.js?v=term1';
 import { createFamilyPhotos } from './family-photos.js?v=family-stickers-20261205-r4';
-import {createSky,skyRoutes,sanitizeSky} from './sky.js?v=sky-20261231-r2';
+import {createSky,skyRoutes,sanitizeSky} from './sky.js?v=sky-20261231-r3';
 import { createFamilyTalk } from './family-talk.js?v=family-clips-20261205-r1';
 
 const $=s=>document.querySelector(s);

@@ -74,3 +74,33 @@ body.sky-on #app-music-launcher{font-size:0;width:50px;height:50px;min-width:0;p
 }
 @media(prefers-reduced-motion:reduce){.sky *{animation:none!important}}
 .exam-room .room-topline .room-island{background:linear-gradient(#ffdf62,#ffb927);border-color:#fff4c9;color:#6a3a08;font-weight:900;text-decoration:none;white-space:nowrap}
+
+/* Keep the course switch and real stage progress visible above the illustrated road. */
+.sky-course-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin: 9px auto 0;
+}
+.sky-course-picker a {
+  display: inline-grid;
+  min-height: 44px;
+  place-items: center;
+  padding: 3px 12px;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  background: #fffdf5;
+  color: #312857;
+  font-weight: 850;
+}
+.sky-course-picker [aria-current] {
+  border-color: #6a4ca9;
+  background: #ede3ff;
+}
+.sky-step-count { color: #3a3472; font-weight: 850; white-space: nowrap; }
+.sky-map-isle[src*="learning-islands/"] { pointer-events: none; }
+body.sky-on .skip:not(:focus) { clip-path: inset(50%); }
+@media (max-width: 700px) {
+  .sky-map-isle[src*="learning-islands/"] { width: 43%; opacity: 1; top: 60%; }
+}

@@ -1,11 +1,14 @@
 // Bông's sky: the home screen (floating islands), the road of steps on each island,
 // the planets for play, the pets and the study streak. Learning itself stays in the existing pages.
-import {islands, planets, pets, stagesOf} from './sky-data.js?v=sky-20261231-r1';
+import {islands, planets, pets, stagesOf, LEVELS} from './sky-data.js?v=sky-20261231-r3';
 import {day, today, ready, unlocked} from './day-pass.js?v=term1';
 import {MOM_PROGRAMS} from './mom-lessons-data.js?v=mom-20261207-r1';
 
 export const skyRoutes = ['home', 'island', 'planets', 'pets', 'streak', 'plan'];
 const art = (name, cls = '', alt = '') => `<img class="${cls}" src="assets/sky/${name}.webp" alt="${alt}" ${alt ? '' : 'aria-hidden="true"'} draggable="false">`;
+const islandArt = (id, cls = '') => LEVELS.includes(id)
+  ? `<img class="${cls}" src="assets/learning-islands/${id}.webp" alt="" aria-hidden="true" draggable="false">`
+  : art('isle_' + id, cls);
 const STEP_GEMS = 2, CHEST_GEMS = 10, WEEK_GEMS = 20, WEEK_GOAL = 5;
 const iso = (d) => d.toLocaleDateString('sv-SE');
 const shift = (date, n) => { const d = new Date(date + 'T12:00:00'); d.setDate(d.getDate() + n); return iso(d); };
@@ -67,10 +70,10 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
   }
   function stageHTML() {
     const at = islands.findIndex((i) => i.id === focus), near = (d) => islands[(at + d + islands.length) % islands.length], i = islands[at], s = summary(i.id), stage = s.stages[s.at], left = near(-1), right = near(1), step = todayStep();
-    const side = (x, cls, dir) => `<button class="sky-side ${cls}" data-action="sky-turn" data-dir="${dir}" aria-label="Sang ${e(x.name)}">${art('isle_' + x.id)}<span>${e(x.name)}<small>${e(x.tag)}</small></span></button>`;
+    const side = (x, cls, dir) => `<button class="sky-side ${cls}" data-action="sky-turn" data-dir="${dir}" aria-label="Sang ${e(x.name)}">${islandArt(x.id)}<span>${e(x.name)}<small>${e(x.tag)}</small></span></button>`;
     return `<section class="sky-stage" data-focus="${i.id}" aria-label="Các đảo học">
       ${side(left, 'left', -1)}${side(right, 'right', 1)}
-      <a class="sky-island" href="#island/${i.id}" aria-label="Vào ${e(i.name)}">${art('isle_' + i.id)}</a>
+      <a class="sky-island" href="#island/${i.id}" aria-label="Vào ${e(i.name)}">${islandArt(i.id)}</a>
       <div class="sky-buddies" aria-hidden="true"><img class="sky-bong" src="assets/family-stickers/bong.webp" alt="">${art('pet_' + buddy().id, 'sky-pet')}</div>
       <a class="sky-card" href="#island/${i.id}" aria-live="polite"><small>${e(i.tag)}</small><h1>${e(i.name)}</h1><p>${stage ? `<b>Chặng ${s.at + 1}/${s.stages.length}:</b> ${e(stage.title)}` : e(i.note)}</p><span class="sky-bar"><i style="width:${s.total ? s.done / s.total * 100 : 0}%"></i></span><em>${s.done}/${s.total} bước</em></a>
       <button class="sky-arrow left" data-action="sky-turn" data-dir="-1" aria-label="Đảo trước">←</button><button class="sky-arrow right" data-action="sky-turn" data-dir="1" aria-label="Đảo tiếp theo">→</button>
@@ -104,12 +107,17 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
     if (!stage) return frame('sky-path', '#home', '<p class="sky-empty">Đảo này đang chuẩn bị bài. Con chọn đảo khác nhé.</p>', dock('home'));
     const steps = stage.steps, n = steps.length + 1, now = steps.findIndex((x) => !x.done), here = now < 0 ? steps.length : now;
     const wide = along(ROADS.wide, n, .13, .93), tall = along(ROADS.tall, n, .1, .97), pos = (k) => `--x:${wide[k].x.toFixed(2)};--y:${wide[k].y.toFixed(2)};--mx:${tall[k].x.toFixed(2)};--my:${tall[k].y.toFixed(2)}`;
-    const node = (x, k) => `<a class="sky-node ${x.done ? 'done' : k === here ? 'now' : 'later'}" style="${pos(k)}" href="${e(x.href)}" aria-label="Bước ${k + 1}: ${e(x.label)}${x.done ? ', đã xong' : k === here ? ', làm bước này' : ''}"><span class="stars" aria-hidden="true">${[1, 2, 3].map((q) => `<i class="${x.done && q <= x.stars ? 'on' : ''}">★</i>`).join('')}</span><span class="disc" aria-hidden="true">${x.done ? '✓' : k === here ? '▶' : k + 1}</span><span class="sky-tag"><b>${e(x.icon)} ${e(x.label)}</b><small>${e(x.hint || '')}</small></span></a>`;
+    const node = (x, k) => `<a class="sky-node ${x.done ? 'done' : k === here ? 'now' : 'later'}" style="${pos(k)}" href="${e(x.href)}"${k === now ? ' aria-current="step"' : ''} aria-label="Bước ${k + 1}: ${e(x.label)}${x.done ? ', đã xong' : k === here ? ', làm bước này' : ''}"><span class="stars" aria-hidden="true">${[1, 2, 3].map((q) => `<i class="${x.done && q <= x.stars ? 'on' : ''}">★</i>`).join('')}</span><span class="disc" aria-hidden="true">${x.done ? '✓' : k === here ? '▶' : k + 1}</span><span class="sky-tag"><b>${e(x.icon)} ${e(x.label)}</b><small>${e(x.hint || '')}</small></span></a>`;
     const chest = `<button class="sky-chest ${stage.chest ? 'open' : stage.finished ? 'ready' : ''}" style="${pos(n - 1)}" data-action="sky-chest" data-island="${id}" data-stage="${e(stage.id)}" aria-label="Rương quà của chặng">${art(stage.chest ? 'chest_open' : 'chest')}<span class="sky-tag"><b>${stage.chest ? 'Đã nhận quà' : stage.finished ? 'Mở rương nào!' : 'Rương quà'}</b><small>${stage.chest ? '+' + CHEST_GEMS + ' kim cương' : stage.finished ? 'Chạm để nhận quà' : 'Xong ' + steps.length + ' bước để mở'}</small></span></button>`;
     const link = (k, cls, text) => s.stages[k] ? `<a class="sky-arrow ${cls}" href="#island/${id}~${k + 1}" aria-label="${text}: ${e(s.stages[k].title)}">${cls === 'left' ? '←' : '→'}</a>` : '';
+    const completed = steps.filter(step => step.done).length;
+    const coursePicker = LEVELS.includes(id) ? `<nav class="sky-course-picker" aria-label="Chọn chương trình tiếng Anh">
+      ${islands.filter(course => LEVELS.includes(course.id)).map(course =>
+        `<a href="#island/${course.id}"${course.id === id ? ' aria-current="page"' : ''}>${e(course.tag.split(' · ')[0])}</a>`).join('')}
+    </nav>` : '';
     return frame('sky-path tint-' + i.tint, '#home', `
-      <section class="sky-title"><a href="#home">${e(i.name)}</a><small>CHẶNG ${at + 1}/${s.stages.length}</small><h1>${e(stage.emoji)} ${e(stage.title)}</h1><p>${e(stage.sub)}</p></section>
-      <section class="sky-map" aria-label="Các bước của chặng">${art('isle_' + id, 'sky-map-isle')}${roadSVG('wide', wide, here)}${roadSVG('tall', tall, here)}${steps.map(node).join('')}${chest}
+      <section class="sky-title"><a href="#home">${e(i.name)}</a>${coursePicker}<small>CHẶNG ${at + 1}/${s.stages.length}</small><h1>${e(stage.emoji)} ${e(stage.title)}</h1><p>${e(stage.sub)} <span class="sky-step-count">· ${completed}/${steps.length} bước đã xong</span></p></section>
+      <section class="sky-map" aria-label="Các bước của chặng">${islandArt(id, 'sky-map-isle')}${roadSVG('wide', wide, here)}${roadSVG('tall', tall, here)}${steps.map(node).join('')}${chest}
       <div class="sky-here ${now < 0 || tall[here].x > 50 ? 'flip' : ''}" style="${pos(here)}" aria-hidden="true"><span>${now < 0 ? (stage.chest ? 'Xong chặng này!' : 'Mở rương nào!') : 'Bông đang ở đây!'}</span><div><img src="assets/family-stickers/bong.webp" alt="">${art('pet_' + buddy().id)}</div></div></section>
       ${link(at - 1, 'left', 'Chặng trước')}${link(at + 1, 'right', 'Chặng sau')}
       <nav class="sky-stages" aria-label="Chọn chặng">${s.stages.map((x, k) => `<a href="#island/${id}~${k + 1}" class="${k === at ? 'on' : ''} ${x.finished ? 'done' : ''}" title="${e(x.title)}" aria-label="Chặng ${k + 1}: ${e(x.title)}" ${k === at ? 'aria-current="true"' : ''}>${x.finished ? '★' : k + 1}</a>`).join('')}</nav>`,
@@ -141,7 +149,7 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
   const corners = [['school.html', '📚', 'Tủ sách EMG', '15 tuần, 122 tài liệu'], ['#island-study', '🔍', 'Mẹ dò cùng Bông', 'Tranh, toán, đọc hiểu'], ['#listen', '🎧', 'Góc luyện nghe', 'Nghe từng phần'], ['#shadow', '🎙️', 'Nhại cùng Bông', 'Luyện nói theo câu'], ['#flashcards/starters', '🗂️', 'Flashcard', 'Lật thẻ và tự kiểm tra'], ['#ppt/starters', '🎨', 'Bài giảng PPT', 'Theo từng cấp'], ['#exam', '✏️', 'Phòng thi nhỏ', 'Đề Cambridge'], ['#together', '👪', 'Học cùng nhà mình', 'Hoạt động gia đình'], ['so-vui/hands.html', '✍️', 'Vẽ hai tay 00–99', 'Trí nhớ hình số'], ['so-vui/art.html', '🖍️', 'Xưởng vẽ và chữ', 'Vẽ, tô, viết'], ['#library', '📖', 'Tủ sách của mẹ', 'Tài liệu trên Drive'], ['#progress', '🌼', 'Bông lớn mỗi ngày', 'Sổ tiến độ'], ['#phone-app', '📱', 'Ứng dụng trên máy', 'Cập nhật và học ngoại tuyến'], ['#garden', '🌷', 'Khu vườn cũ', 'Trang chủ trước đây']];
   function planPage() {
     sync();
-    const rows = islands.map((i) => ({ i, s: summary(i.id) })), row = ({ i, s }) => `<a class="sky-course" href="#island/${i.id}">${art('isle_' + i.id)}<b>${e(i.name)}</b><small>${e(i.tag)}</small><span class="sky-bar"><i style="width:${s.total ? s.done / s.total * 100 : 0}%"></i></span><em>${s.done}/${s.total} bước</em></a>`, going = rows.filter((r) => r.s.done > 0 && r.s.done < r.s.total), rest = rows.filter((r) => !going.includes(r));
+    const rows = islands.map((i) => ({ i, s: summary(i.id) })), row = ({ i, s }) => `<a class="sky-course" href="#island/${i.id}">${islandArt(i.id)}<b>${e(i.name)}</b><small>${e(i.tag)}</small><span class="sky-bar"><i style="width:${s.total ? s.done / s.total * 100 : 0}%"></i></span><em>${s.done}/${s.total} bước</em></a>`, going = rows.filter((r) => r.s.done > 0 && r.s.done < r.s.total), rest = rows.filter((r) => !going.includes(r));
     return frame('sky-plan', '#home', `<section class="sky-title light"><h1>Kế hoạch của Bông</h1><p>Mỗi ngày một chút: bài hôm nay trước, rồi đến đảo con thích.</p></section><div class="sky-panel">${plan()}${going.length ? `<h2>Đang học</h2><div class="sky-courses">${going.map(row).join('')}</div>` : ''}<h2>${going.length ? 'Đảo chờ khám phá' : 'Các đảo học'}</h2><div class="sky-courses">${rest.map(row).join('')}</div><h2>Góc luyện thêm</h2><div class="sky-corners">${corners.map(([href, icon, name, note]) => `<a href="${href}"><i aria-hidden="true">${icon}</i><span><b>${name}</b><small>${note}</small></span></a>`).join('')}</div></div>`, dock('plan'));
   }
 
