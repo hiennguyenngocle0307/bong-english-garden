@@ -116,3 +116,54 @@ body:not(.sky-on) :is(.eyebrow,.section-heading small,.meta,.breadcrumb){color:#
  body[data-page=learn] #main>.bm-jump{width:calc(50% - 6px);margin:0 12px 14px 0;padding:10px;flex-direction:column;gap:4px;text-align:center;font-size:.95rem;line-height:1.25}
 }
 }
+
+/* ---- Full-screen work rooms: calm sky, toy buttons, nothing moving, the exam paper itself untouched */
+@media screen{
+:is(.coach-studio,.practice-lab,.lesson-slides,.flash-room){background:linear-gradient(180deg,#b5e0ff,#dcefff 38%,#f1ebff)}
+:is(.studio-header,.lab-header,.flash-header,.lesson-slides>header){background:linear-gradient(165deg,#3f7fea,#58abf6);border:0;color:#fff;box-shadow:inset 0 3px 0 #ffffff59,0 5px 0 #3567b8;position:relative;z-index:2}
+:is(.studio-header,.lab-header,.flash-header,.lesson-slides>header) :is(h1,h2,span:not(.primary span),small,.eyebrow){color:#fff}
+:is(.studio-header,.lab-header,.flash-header,.lesson-slides>header) h1{text-shadow:0 2px 0 #2b5cae;font-weight:900}
+:is(.studio-header,.lab-header,.flash-header)>a:first-child::before{content:"";display:inline-block;width:32px;height:32px;margin:-8px 7px -10px -4px;background:var(--isle,url(assets/learning-islands/starters.webp)) center/contain no-repeat}
+:is(.studio-back,.flash-back,.lab-header>a:first-child,.lesson-slides>header>a:first-child,.flash-learned){border:0!important;border-radius:16px;background:linear-gradient(#fff,#eaf3ff)!important;color:#2f4f8f!important;font-weight:850;box-shadow:0 4px 0 #2c5aa6}
+:is(.studio-toolbar,.coach-studio .coach-task-tabs,.lab-stage-nav,.slides-audio){background:#ffffffb8;border:0}
+/* small tool rows: a thin edge that is never cut off */
+body:not(.sky-on) #main :is(.studio-toolbar,.studio-header,.lab-header,.room-topline,.room-audio,.room-bottom,.room-view-controls,.coach-examiner) :is(.primary,.secondary,.tab){box-shadow:inset 0 2px 0 #ffffff61,0 3px 0 #0000002e;margin-bottom:3px}
+.studio-toolbar :is(.tabs,.skill-nav){padding-block:3px;margin-block:0}
+/* step tabs */
+:is(.lab-stage-nav button,.coach-studio .coach-task,.studio-pane-nav button,.lab-create-tabs button,.flash-levels a){border:0!important;border-radius:16px!important;font-weight:800}
+:is(.lab-stage-nav button,.coach-studio .coach-task,.flash-levels a){background:linear-gradient(#fff,#eef3ff)!important;color:#46528a!important;box-shadow:inset 0 2px 0 #fff,0 4px 0 #b9c6ea!important}
+:is(.lab-stage-nav button.active,.coach-studio .coach-task.active,.flash-levels a.active){background:linear-gradient(#ffe48a,#ffc940)!important;color:#55350a!important;box-shadow:inset 0 2px 0 #fff6cf,0 4px 0 #d9982a!important}
+.coach-studio .coach-task.active :is(b,span,small){color:#55350a}
+.studio-pane-nav{background:#c9dcf6;border-radius:20px}
+.studio-pane-nav button.active{color:#3c3a86;box-shadow:0 3px 0 #a9bfe2}
+/* raised work sheets */
+:is(.coach-studio .lesson-panel,.lab-sidebar,.lab-activity,.lesson-slide-paper,.flash-card,.flash-side){border:0!important;border-radius:26px!important;box-shadow:inset 0 3px 0 #fff,0 6px 0 #b9c6ea!important}
+:is(.lab-art,.slide-illustration){border-radius:22px;box-shadow:0 5px 0 #d8c5ea}
+/* answers to press */
+:is(.flash-button,.flash-page-nav button,.lab-recall-choices button,.lab-token-bank button,.flash-quiz-choices button,.flash-mark-buttons button,.slide-quiz-options button,.quiz-option,.answer-option){border-radius:18px;font-weight:800;color:#443a7c;box-shadow:inset 0 2px 0 #fff,0 4px 0 #c9c3ee}
+:is(.flash-button,.flash-page-nav button,.lab-recall-choices button,.lab-token-bank button,.flash-quiz-choices button,.slide-quiz-options button,.quiz-option,.answer-option):active{transform:translateY(3px);box-shadow:0 1px 0 #c9c3ee}
+.flash-button:is(.active,.primary){color:#fff;box-shadow:inset 0 2px 0 #ffffff61,0 4px 0 #60468f}
+:is(.lab-activity,.coach-studio) :is(input,textarea){border-width:3px;border-radius:18px}
+:is(.studio-footer,.lab-footer,.lesson-slides>footer){background:#ffffffc9;border:0;color:#565f86}
+/* the exam room keeps its quiet: only the frame joins the sky */
+.virtual-exam-room{background:linear-gradient(180deg,#cbe6fb,#e9eefb)}
+.virtual-exam-room .room-topline{background:linear-gradient(165deg,#3566c4,#4a8ce0)}
+.ws-active #main .ws-head{padding:18px clamp(12px,2.4vw,32px) 0}
+}
+@media screen{
+.exam-room{background:linear-gradient(180deg,#cbe6fb,#e9eefb)}
+.exam-room .room-topline{background:linear-gradient(165deg,#3566c4,#4a8ce0);color:#fff}
+.exam-room .room-topline :is(h1,.room-title>span,b,strong,time,.room-title,.room-timer,.exam-timer){color:#fff}
+.exam-room .room-back{background:linear-gradient(#fff,#eaf3ff)!important;color:#2f4f8f!important;border:0;box-shadow:0 3px 0 #2c5aa6}
+:is(.studio-footer,.lab-footer,.practice-lab>footer,.lesson-slides>footer,.flash-room>footer){background:none!important}
+.lesson-slides>header :is(p,div){color:#f1f7ff}
+/* the music button is a small round toy wherever Bông is working */
+body:is(.exam-room-active,.coach-studio-active,.practice-lab-active,.lesson-slides-active,.flash-active):not(.sky-on) #app-music-launcher{font-size:0;width:46px;height:46px;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border:0;border-radius:50%;box-shadow:inset 0 2px 0 #fff,0 4px 0 #b9c6ea}
+body:is(.exam-room-active,.coach-studio-active,.practice-lab-active,.lesson-slides-active,.flash-active):not(.sky-on) #app-music-launcher>span{font-size:22px;margin:0}
+@media(max-width:700px){
+ body:not(.sky-on) #app-music-launcher{font-size:0;width:46px;height:46px;min-width:0;min-height:0;padding:0;place-items:center;border-radius:50%;right:10px;bottom:92px}
+ body:not(.sky-on) #app-music-launcher>span{font-size:22px;margin:0}
+ .studio-toolbar{flex-wrap:wrap;row-gap:4px}.studio-toolbar .skill-nav{width:auto;overflow:visible}
+ .flash-header{display:grid!important;grid-template-columns:auto auto;justify-content:space-between;padding:14px 12px 16px;gap:10px}.flash-header>:not(.flash-back):not(.flash-learned){order:3;grid-column:1/-1;text-align:center}
+}
+}
