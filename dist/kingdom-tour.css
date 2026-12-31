@@ -89,7 +89,7 @@
              radial-gradient(ellipse at 52% 44%,#3c3b88,#201b4e 78%);
 }
 .space-orbit-model { position:absolute;inset:0; }
-.space-orbit-model canvas { display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab; }
+.world-village .space-orbit-model canvas { display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;background:transparent;filter:none; }
 .space-orbit-fallback {
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   width:clamp(75px,17vw,130px);aspect-ratio:1;border-radius:50%;
