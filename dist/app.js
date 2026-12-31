@@ -1,5 +1,5 @@
 import {tenMinutes} from './ten-minutes.js?v=term1';
-import {openBay,bayLink} from './bong-bay.js?v=arc2';
+import {openBay,bayLink} from './bong-bay.js?v=world-tour1';
 import {studyIsland} from './bay-study.js';
 import {guard,credit,progressLink,studyNote,unlocked,day} from './day-pass.js?v=term1';
 import {bootGardenLayout} from "./garden-layout.js?v=kids-levels-20261130-r1";
@@ -12,11 +12,11 @@ import {createFutureWorld} from './future-world.js?v=future-speaking-20261204-r1
 import {createFashionWorld} from './fashion-world.js?v=term1';
 import {createLifeTown} from './life-town.js?v=sky-20261231-r1';
 import {worldMapHTML,worldRouteIds} from './world-hub.js?v=world-hub-island-20261205-r4';
-import {sanitizeStoryState} from './story-state.js?v=three-pigs-stickers-20261205-r1';
-import {createStoryRounds,roundsSummary} from './story-rounds.js?v=three-pigs-stickers-20261205-r1';
+import {sanitizeStoryState} from './story-state.js?v=world-tour1';
+import {createStoryRounds,roundsSummary} from './story-rounds.js?v=world-tour1';
 import {characterSVG} from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 import {coverSVG} from './story-scenes.js?v=rounds-character-stickers-20261205-r2';
-import {createPrincessWorld} from './princess-world.js?v=gates17';
+import {createPrincessWorld} from './princess-world.js?v=world-tour1';
 import {createPrincessSalon} from './princess-salon.js';
 import {sanitizeSalonState} from './salon-game-state.js';
 import {sanitizeWorldState} from './world-map.js?v=world-expansion-20261201-r1';
@@ -31,11 +31,11 @@ import { createListening } from './listening.js';
 import { createCoach } from './coach.js?v=layout-reading-20261201-r1';
 import { createPresentations, buildPresentationIndex } from './presentations.js?v=full-units-1';
 import { createShadowing } from './shadowing.js';
-import { createExamController } from './exam.js?v=sky-20261231-r3';
-import { createKidProfile } from './kid-profile.js?v=three-pigs-stickers-20261205-r1';
+import { createExamController } from './exam.js?v=world-tour1';
+import { createKidProfile } from './kid-profile.js?v=world-tour1';
 import { createMomLessons } from './mom-lessons.js?v=term1';
 import { createFamilyPhotos } from './family-photos.js?v=family-stickers-20261205-r4';
-import {createSky,skyRoutes,sanitizeSky} from './sky.js?v=sky-20261231-r3';
+import {createSky,skyRoutes,sanitizeSky} from './sky.js?v=world-tour1';
 import { createFamilyTalk } from './family-talk.js?v=family-clips-20261205-r1';
 
 const $=s=>document.querySelector(s);

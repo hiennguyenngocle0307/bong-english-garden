@@ -1,3 +1,4 @@
+import {addSkyFill, meadow} from '../scene-finish.js';
 import {kawaii,tailor} from './fashion.js';
 import {seasons} from './seasons.js';
 import {buildDistricts} from './districts.js?v=joy1';
@@ -524,6 +525,7 @@ export function createWorld(canvas) {
   const hemi = new THREE.HemisphereLight(lin(0xcfe8ff), lin(0x7a6a4a), 0.6), sun = new THREE.DirectionalLight(0xfff1d8, 1.35);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
   scene.add(hemi, sun, sun.target);
+  addSkyFill(THREE, scene);
 
   const W = { renderer, scene, camera, houses: [], citizens: [], familyFollowers: [], pickables: [], level: null, group: null, player: null, ply: { x: 0, z: 18, ry: Math.PI, vy: 0, y: 0 }, cam: { yaw: Math.PI, pitch: 0.42, dist: 15 }, fx: [], targetId: null, arrow: null, beacon: null, keys: {}, joy: { x: 0, y: 0 }, quality: 'high' };
 
@@ -555,6 +557,14 @@ export function createWorld(canvas) {
     const w = 7 + (i % 3) * 0.6, h = 5 + (i % 2) * 1.2, d = 6.2;
     g.add(mesh(G.wall, mats.wall, 0, h / 2, 0, w, h, d));
     const roof = mesh(G.roof, mats.roof, 0, h + 1.6, 0, w * 0.78, 3.2, d * 0.84); g.add(roof);
+    const fascia = mesh(G.wall, mats.roof, 0, h + .18, 0, w + .48, .22, d + .46);
+    g.add(fascia);
+    const sill = std(0xffe9ca, { roughness: .8 });
+    for (const side of [-1, 1]) {
+      g.add(mesh(G.wall, sill, side * w * .3, h * .62 - .69, d / 2 + .19, 1.58, .18, .35, false),
+            mesh(G.wall, sill, side * w * .3, h * .25 - .08, d / 2 + .19, 1.58, .18, .35, false));
+    }
+    g.add(mesh(G.wall, mats.trim, 0, 2.92, d / 2 + .16, 1.85, .22, .42, false));
     g.add(mesh(G.box, mats.trim, 0, h + 0.05, 0, w + 0.3, 0.3, d + 0.3));
     g.add(mesh(G.wall, mats.door, 0, 1.4, d / 2 + 0.05, 1.5, 2.8, 0.25), mesh(G.sphere, std(0xffd34d, { metalness: 0.7, roughness: 0.3 }), 0.5, 1.4, d / 2 + 0.22, 0.09, 0.09, 0.09, false));
     [[-w * 0.3, h * 0.62], [w * 0.3, h * 0.62], [-w * 0.3, h * 0.25 + 0.6], [w * 0.3, h * 0.25 + 0.6]].forEach(([wx, wy]) => {
@@ -678,6 +688,11 @@ export function createWorld(canvas) {
     const fl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.24, 8, 6).scale(1, 0.55, 1), std(0xffffff), 420), m4 = new THREE.Matrix4(), fc = new THREE.Color();
     for (let i = 0; i < 420; i++) { let x, z, r; do { x = (Math.random() - 0.5) * 150; z = (Math.random() - 0.5) * 150; r = Math.hypot(x, z); } while (r < 16 || Math.abs(r - ROAD) < 4.5 || Math.abs(r - RING) < 6); m4.makeTranslation(x, 0.25, z); fl.setMatrixAt(i, m4); fl.setColorAt(i, fc.setHSL([0.95, 0.13, 0.75, 0.0, 0.58][i % 5], 0.85, 0.68).convertSRGBToLinear()); }
     grp.add(fl);
+    const beds = Array.from({ length: 72 }, (_, i) => {
+      const angle = Math.PI * 2 * i / 72, radius = 11.7 + (i % 3) * .34;
+      return [Math.sin(angle) * radius, Math.cos(angle) * radius];
+    });
+    grp.add(meadow(THREE, beds, 0));
     for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * Math.PI * 2; const lx = Math.sin(a) * (ROAD - 4.6), lz = Math.cos(a) * (ROAD - 4.6); grp.add(mesh(G.cyl, std(0x4a4458, { metalness: 0.4, roughness: 0.4 }), lx, 2, lz, 0.12, 4, 0.12), mesh(G.sphere, std(0xfff3c4, { emissive: 0xffd27a, emissiveIntensity: night ? 1.6 : 0.3 }), lx, 4.2, lz, 0.45, 0.45, 0.45, false)); }
     if (night) { const n = 500, g = new THREE.BufferGeometry(), p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, e = Math.random() * 0.9 + 0.15, r = 300; p.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r], i * 3); } g.setAttribute('position', new THREE.BufferAttribute(p, 3)); grp.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.4, color: 0xffffff, fog: false }))); }
     // clouds

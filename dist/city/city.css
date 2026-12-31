@@ -441,3 +441,23 @@ body:not(.outside) .top-btns [data-act=plaza]{display:none}
 .closet [data-slot=face]{display:flex;align-items:center;gap:6px;padding:6px 10px}
 .closet [data-slot=face] img{border-radius:50%;background:#ffddbc;object-fit:contain}
 @media(max-width:640px) and (orientation:portrait){.closet main{grid-template-rows:45% 1fr}.closet aside small{display:none}.closet canvas{max-height:87%}}
+
+/* Raised game panels stay readable over the brighter 3D sets. */
+:is(.racetop b,#raceinfo,.racecard,.sky-head b,#sky-tip) {
+  background: linear-gradient(145deg,#fffdf4,#f1e9ff);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 0 #47377735,0 10px 20px #212b5936;
+}
+.act-btns button:not(.talk-btn) {
+  background: linear-gradient(155deg,#fff,#e8eeff);
+  border: 2px solid #fff;
+}
+#sky #sky-jump {
+  background: linear-gradient(145deg,#ffeb92,#ffbf35);
+  border-color: #fff4c4;
+  color: #523104;
+}
+#sky #drive button {
+  background: linear-gradient(145deg,#6759c1,#3b2c85);
+  border-color: #f0eaff;
+}

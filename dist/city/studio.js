@@ -1,4 +1,5 @@
-import {makeAvatar,releaseAvatar,animateAvatar} from './city-world.js?v=passport1';
+import {addSkyFill} from '../scene-finish.js';
+import {makeAvatar,releaseAvatar,animateAvatar} from './city-world.js?v=world-tour1';
 import {outfit,crew,followers,available} from './crew.js?v=joy1';
 import {lands} from './dream-routes.js';
 const furnishing=['🪴','🛏️','🪑','💡','🛋️','📺','🧸','🎹','🖼️','🛁','🪞','💐'];
@@ -139,6 +140,7 @@ export function studio(ctx){
    model.scale.setScalar(id==='nana'?.63:id==='sua'?.85:1);
    model.rotation.y=-model.position.x*.046;scene.add(model);animateAvatar(model,1,false);return model;
   });
+  addSkyFill(T, scene, .44);
   cam.position.set(0,4,14);cam.lookAt(0,2.7,0);
   const renderer=world.renderer,source=renderer.domElement,ratio=source.width/source.height;
   cam.top=8.2/ratio;cam.bottom=-cam.top;if(cam.top<5){cam.top=5;cam.bottom=-5;cam.right=5*ratio;cam.left=-cam.right}cam.updateProjectionMatrix();

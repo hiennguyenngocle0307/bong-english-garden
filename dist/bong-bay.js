@@ -1,7 +1,7 @@
 import {coast,party,episode,clues} from './bay-arc.js';
 import {unlocked,today,guard} from './day-pass.js';
 import {vocabulary,speak as listen,scenes} from './bay-english.js';
-import {globe,arrived} from './bay-globe.js';
+import {globe,arrived} from './bay-globe.js?v=world-tour1';
 import {wordCard,playErrands} from './bay-study.js';
 const rooms=[
  ['Đài nhạc',19,47,'balloon'],

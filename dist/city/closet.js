@@ -1,6 +1,7 @@
+import {addSkyFill} from '../scene-finish.js';
 import {cuts,moods,styles} from './fashion.js';
 import {crew,outfit,dress,available} from './crew.js?v=joy1';
-import {faceTex,makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=passport1';
+import {faceTex,makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS} from './city-world.js?v=world-tour1';
 
 const groups={
  top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai','Hán phục','Áo hiệp khách','Áo phi hành gia',...cuts],
@@ -76,6 +77,7 @@ export function openCloset(world,look,commit,person="bong",back){
  const light=new THREE.DirectionalLight(0xfff3ea,1.6);
  light.position.set(4,6,5);
  scene.add(light,new THREE.HemisphereLight(0xffffff,0xffddee,.9));
+ addSkyFill(THREE, scene, .48);
  scene.background=new THREE.Color(0xdcd8ff).convertSRGBToLinear();
  const podium=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.8,.21,48),new THREE.MeshStandardMaterial({color:0xfffaff}));
  podium.position.y=.12;scene.add(podium);

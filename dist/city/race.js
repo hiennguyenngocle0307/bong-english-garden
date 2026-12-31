@@ -4,7 +4,7 @@ import {pastScenery,eras} from './past.js?v=joy1';
 import {checkpoint,quizGate} from './checkpoint.js?v=passport1';
 import {outfit,followers} from './crew.js?v=joy1';
 import {islandStage,driveControls,makePet} from './race-islands.js?v=tower';
-import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=passport1';
+import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=world-tour1';
 
 // J hurdle, D duck, W wall, L/R/C lane, K spelling, P colour.
 export const courses=[
@@ -100,6 +100,12 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
      block(x+1,y+1,z,3.5,3,3,0xfff8fe,1);
    }
    block(-1.5,-.85,finish/2,24,1.5,finish+20,base);
+   for(const side of [-1,1]){
+     const x=-1.5+side*11.82;
+     block(x,-.42,finish/2,.34,.2,finish+20,0x664998);
+     block(x,-.15,finish/2,.27,.12,finish+20,0xffecb2);
+     for(let z=-7;z<finish+8;z+=12)block(x,.05,z,.6,.22,.8,0xffd875,1);
+   }
    for(const x of [-13,-9.5,-6,-2,2,6,10])block(x,0,finish/2,.13,.08,finish+20,0xfff6da);
    if(!dream&&!mission?.past)for(let z=30,n=0;z<finish;z+=60,n++)stages.push(islandStage(track,block,sign,z,n+i));
    if(!dream&&!mission?.past)for(let z=-4,n=0;z<=finish;z+=10,n++){

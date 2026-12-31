@@ -1,6 +1,6 @@
 import {islands} from './islands.js?v=passport1';
 import {school} from './seam-school.js?v=passport1';
-import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=passport1';
+import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=world-tour1';
 
 // Each stop has a second encounter for another trip around town.
 const stops = [
@@ -78,6 +78,14 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
          const stripe=box(x+side*.53,y-1.25-j*1.2,z-3.54,1.45,.35,.12,0xffee80);
          stripe.rotation.z=-side*.52;
        }
+     }
+   }
+   // The lights sit below the deck and never affect landing or collision.
+   for(const {x,y,z,width} of pads) {
+     const rim = Math.min(width * .39, 3.6);
+     for(const side of [-1,1]) {
+       box(x+side*rim,y-.45,z-3.48,.48,.35,.12,0xfff0ad);
+       box(x+side*rim,y-.45,z+3.48,.48,.35,.12,0xfff0ad);
      }
    }
    beacons=pads.slice(1).map(({x,y,z,width},n)=>{

@@ -5,7 +5,13 @@ import {day, today, ready, unlocked} from './day-pass.js?v=term1';
 import {MOM_PROGRAMS} from './mom-lessons-data.js?v=mom-20261207-r1';
 
 export const skyRoutes = ['home', 'island', 'planets', 'pets', 'streak', 'plan'];
-const art = (name, cls = '', alt = '') => `<img class="${cls}" src="assets/sky/${name}.webp" alt="${alt}" ${alt ? '' : 'aria-hidden="true"'} draggable="false">`;
+const tourArt = new Set([
+  ...islands.filter(i => !LEVELS.includes(i.id)).map(i => 'isle_' + i.id),
+  ...planets.map(p => 'planet_' + p.id),
+  ...pets.map(p => 'pet_' + p.id),
+  'dock_map','dock_plan','dock_planet','dock_pet','dock_parent','dock_today','flame','gem',
+]);
+const art = (name, cls = '', alt = '') => `<img class="${cls}" src="assets/${tourArt.has(name) ? 'world-tour' : 'sky'}/${name}.webp" alt="${alt}" ${alt ? '' : 'aria-hidden="true"'} draggable="false">`;
 const islandArt = (id, cls = '') => LEVELS.includes(id)
   ? `<img class="${cls}" src="assets/learning-islands/${id}.webp" alt="" aria-hidden="true" draggable="false">`
   : art('isle_' + id, cls);

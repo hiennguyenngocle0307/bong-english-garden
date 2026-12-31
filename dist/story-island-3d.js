@@ -1,3 +1,4 @@
+import {addSkyFill, meadow} from './scene-finish.js';
 // Story Island: the 3D map at the top of #rounds. The five story worlds are
 // landmarks on one island (fairy-tale woods, farm village, animal town, princess
 // castle, magic sky), and two magic doors at the shore lead to the English City
@@ -10,7 +11,7 @@ const KINDS = { woods: 'woods', farm: 'farm', animals: 'animals', castle: 'castl
 
 export async function createIsland(host, data, onPick) {
   await loadThree();
-  const C = await import('./city/city-world.js?v=city-20261205-r1');
+  const C = await import('./city/city-world.js?v=world-tour1');
   const T = window.THREE, { std, lin, mesh, geos, landmark, makeAvatar, animateAvatar, canvasTex, emojiSprite } = C;
   const G = geos();
 
@@ -26,6 +27,8 @@ export async function createIsland(host, data, onPick) {
   scene.add(new T.HemisphereLight(lin(0xffffff), lin(0xa8d89a), 0.6));
   const sun = new T.DirectionalLight(lin(0xfff0da), 1.5); sun.position.set(30, 50, 20); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 140 }); sun.shadow.bias = -0.0006; scene.add(sun);
+
+  addSkyFill(T, scene, .33);
 
   // sea + island
   const sea = mesh(new T.CircleGeometry(180, 64), new T.MeshStandardMaterial({ color: lin(0x6cc3ee), roughness: 0.35, metalness: 0.05 }), 0, -0.6, 0, 1, 1, 1, false); sea.rotation.x = -Math.PI / 2; scene.add(sea);
@@ -76,6 +79,11 @@ export async function createIsland(host, data, onPick) {
     else { [0xff7aa8, 0xffd34d, 0xffffff].forEach((c, k) => t.add(mesh(G.sphere, std(c), (k - 1) * 0.35, 0.2, (k % 2) * 0.3, 0.16, 0.16, 0.16, false))); }
     scene.add(t);
   }
+  // Bright flower beds frame the path, outside the landmark hit meshes.
+  scene.add(meadow(T, Array.from({ length: 52 }, (_, i) => {
+    const angle = i * Math.PI * 2 / 52, radius = 10.1 + (i % 3) * .25;
+    return [Math.sin(angle) * radius, Math.cos(angle) * radius];
+  }), .45));
   // the child, waving in front of the storybook
   let kid = null;
   try { kid = makeAvatar(data.look || { gender: 'girl' }); kid.scale.setScalar(0.55); kid.position.set(0, 0.45, 4.2); scene.add(kid); } catch (err) { console.warn(err); }

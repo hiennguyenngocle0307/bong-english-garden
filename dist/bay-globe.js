@@ -9,6 +9,11 @@ export function arrived(i){try{localStorage.setItem(stored,String(i))}catch{}}
 function surface(canvas){
  const n=504,size=1536,h=size/2;
  const ink=canvas.getContext('2d'),out=ink.createImageData(n,n);
+ const shading=ink.createRadialGradient(n*.31,n*.24,n*.06,n*.43,n*.39,n*.71);
+ shading.addColorStop(0,'#fff0cb65');
+ shading.addColorStop(.48,'#ffffff00');
+ shading.addColorStop(.8,'#16387b36');
+ shading.addColorStop(1,'#1f266a9c');
  const tiles=document.createElement('canvas');tiles.width=size;tiles.height=h;
  const ctx=tiles.getContext('2d');
  const blue=ctx.createLinearGradient(0,0,0,h);
@@ -37,6 +42,11 @@ function surface(canvas){
    prev=start;
    for(let j=0;j<dest.length;j++)pixels[dest[j]]=tex[rows[j]+(columns[j]+start)%size];
    ink.putImageData(out,0,0);
+   ink.save();
+   ink.globalCompositeOperation='source-atop';
+   ink.fillStyle=shading;
+   ink.fillRect(0,0,n,n);
+   ink.restore();
   },
   land(map){
    const path=new Path2D();

@@ -1,3 +1,4 @@
+import {addSkyFill, meadow} from './scene-finish.js';
 // 3D view of Bông's princess world (#princess-world).
 // princess-world.js keeps all game rules, movement and saving; this file only draws
 // the same tile map (37 × 37) in Three.js and answers "what did the child tap?".
@@ -45,7 +46,7 @@ const shade = (c, k) => { const n = hex(c); const f = v => Math.max(0, Math.min(
 
 export async function createWorld3D(host, after = null) {
   await loadThree();
-  const C = await import('./city/city-world.js?v=city-20261205-r1');
+  const C = await import('./city/city-world.js?v=world-tour1');
   const T = window.THREE, { std, lin, mesh, geos, roundedBox, labelSprite, emojiSprite, canvasTex } = C;
   const G = geos();
 
@@ -66,6 +67,7 @@ export async function createWorld3D(host, after = null) {
   Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 44, bottom: -44, near: 1, far: 220 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
   scene.add(sun, sun.target);
+  addSkyFill(T, scene, .31);
 
   let world = null, sig = '', biomeId = '', player = null, playerSig = '', followers = new Map(), pathDots = [], ring = null;
   const hitMeshes = [], spinners = [], bobbers = [], doorPads = new Map(), flutter = [], clouds = [], portals = [];
@@ -96,13 +98,6 @@ export async function createWorld3D(host, after = null) {
       const c = [0x6fbf73, 0x5fb06a, 0x82c97f];
       g.add(mesh(G.sphere, std(c[0]), 0, 3.2, 0, 1.6, 1.45, 1.6), mesh(G.sphere, std(c[1]), 0.8, 2.7, 0.3, 1.05, 0.95, 1.05), mesh(G.sphere, std(c[2]), -0.7, 3.8, -0.2, 0.95, 0.9, 0.95));
     }
-    return g;
-  }
-  function flower(x, z, c) {
-    const g = new T.Group(); g.position.set(x, 0, z);
-    g.add(mesh(G.cyl, std(0x5aa86b), 0, 0.22, 0, 0.04, 0.44, 0.04, false));
-    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; g.add(mesh(G.sphere, std(c), Math.cos(a) * 0.16, 0.48, Math.sin(a) * 0.16, 0.12, 0.08, 0.12, false)); }
-    g.add(mesh(G.sphere, std(0xffd76a), 0, 0.5, 0, 0.09, 0.09, 0.09, false));
     return g;
   }
   function buddy(colour, kind) {
@@ -254,7 +249,8 @@ export async function createWorld3D(host, after = null) {
     const g = new T.Group(); g.add(plane, outer);
     if (biome === 'beach') { const sea = new T.Mesh(new T.PlaneGeometry(600, 240), std(0x5fbcd6, { roughness: 0.18, metalness: 0.15 })); sea.rotation.x = -Math.PI / 2; sea.position.set(36, 0.03, 32 * S + 120); g.add(sea); bobbers.push({ sea }); }
     if (biome === 'forest') { [[5, 16], [20, 31]].forEach(([a, z2]) => { const len = (z2 - a + 1) * S, river = new T.Mesh(new T.PlaneGeometry(3 * S, len), std(0x6cc3d8, { roughness: 0.15, metalness: 0.1 })); river.rotation.x = -Math.PI / 2; river.position.set(6 * S, 0.05, (a + z2) / 2 * S); g.add(river); }); const br = mesh(roundedBox(4 * S, 0.4, 3 * S, 0.15), std(0xc49a6c), 6 * S, 0.3, 18 * S); g.add(br); }
-    flowers.forEach(([x, y], i) => g.add(flower(x * S, y * S, [0xff9ec0, 0xfff0c8, 0xc8a8ff, 0xffb37a][i % 4])));
+    const flowerBeds = flowers.flatMap(([x, y]) => [[x * S, y * S], [x * S + .44, y * S + .35], [x * S - .34, y * S + .26]]);
+    g.add(meadow(T, flowerBeds, 0));
     return g;
   }
 
@@ -264,6 +260,7 @@ export async function createWorld3D(host, after = null) {
     world = new T.Group(); scene.add(world);
     const b = snap.biomeInfo, biome = snap.biome;
     const skyHex = '#' + (SKY[biome] || 0xbfe3ff).toString(16).padStart(6, '0');
+    scene.background?.dispose();
     scene.background = canvasTex(4, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#6fb6ff'); g.addColorStop(0.55, skyHex); g.addColorStop(1, '#fff6e8'); c.fillStyle = g; c.fillRect(0, 0, 4, 256); });
     scene.fog = new T.Fog(lin(SKY[biome] || 0xbfe3ff), 110, 300);
     hemi.groundColor = lin(shade(hex((LAND[biome] || b).ground[0]), 0.8));

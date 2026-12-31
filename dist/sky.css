@@ -104,3 +104,64 @@ body.sky-on .skip:not(:focus) { clip-path: inset(50%); }
 @media (max-width: 700px) {
   .sky-map-isle[src*="learning-islands/"] { width: 43%; opacity: 1; top: 60%; }
 }
+
+/* The last stop extends below the SVG road. Reserve room before the stage picker. */
+.sky-path .sky-map { margin-bottom: 112px; }
+.sky-path .sky-stages {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: min(92vw, 860px);
+  margin: 0 auto 54px;
+  padding: 7px 9px 12px;
+  border: 1px solid #ffffffbd;
+  border-radius: 21px;
+  background: #fff9e9d9;
+  box-shadow: 0 5px 17px #3d47701a;
+  scroll-padding-inline: 10px;
+}
+.sky-path .sky-stages a { background: #fff; }
+.sky-path .sky-stages a:is(.on,.done) { background: #744fd0; color: #fff; }
+.sky-path .sky-stages a.done:not(.on) { background: #dfefb3; color: #355938; }
+.sky-path .sky-chest:focus-visible img { outline: 3px solid #584291; outline-offset: 5px; border-radius: 12px; }
+.sky-path .sky-arrow { top: auto; bottom: 115px; }
+.sky-road .r0 { stroke: #45327237; transform: translateY(9px); }
+.sky-road .r1 { stroke: #fffcf2; }
+.sky-road .r2 { stroke: #a68be4; }
+.sky-road .r3 { stroke: #ddcaff; }
+.sky-node .disc { background: linear-gradient(145deg,#959dc5,#7078a5); }
+.sky-node.done .disc { background: linear-gradient(145deg,#69d554,#23893e); }
+.sky-node.now .disc { background: linear-gradient(145deg,#ffdc60,#ffad1a); }
+.sky :is(.sky-card,.sky-panel,.sky-shop) {
+  border: 2px solid #fffaf0;
+  background: linear-gradient(155deg,#fffdf7,#f2f5ff);
+}
+.sky .sky-dock {
+  background: linear-gradient(180deg,#387fce,#294d9a);
+  box-shadow: 0 -2px 0 #fff5c1,0 -10px 35px #27376c29;
+}
+.sky-space::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 18% 48%,#736cef55,transparent 56%),
+              radial-gradient(ellipse at 76% 26%,#db73c04a,transparent 52%);
+}
+.sky .sky-planets a > span, .sky .sky-course {
+  border: 1px solid #fcf3ff;
+  box-shadow: 0 5px 0 #7889c333,0 10px 20px #232d5b24;
+}
+.sky .sky-planets a img { filter: drop-shadow(0 10px 10px #070e43a3); }
+.sky .sky-shop button { background: linear-gradient(160deg,#fbfdff,#eee8ff); }
+.sky-streak { background: radial-gradient(ellipse at 50% 38%,#fff0aa 2%,transparent 56%),linear-gradient(#ff992e,#ffd486 58%,#fff2ce); }
+@media (max-width: 700px) {
+  .sky-path .sky-map { min-height: 690px; margin-bottom: 102px; }
+  .sky-path .sky-stages { margin-bottom: 50px; }
+  .sky-path .sky-dock.has-main .sky-go { min-height: 50px; margin-top: -23px; margin-bottom: 28px; }
+}
+@media (max-width: 350px) {
+  .sky-path .sky-course-picker a { padding-inline: 8px; }
+  .sky-node .sky-tag { width: 120px; left: -60px; }
+  .sky .sky-dock>a:not(.sky-go), .sky .sky-dock>button { font-size: .75rem; }
+}
