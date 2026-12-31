@@ -129,3 +129,8 @@
   .space-orbit-stops i { width:28px;height:28px; }
 }
 @media(prefers-reduced-motion:reduce) { .cozy-fireflies i { animation:none; } }
+
+/* Keep the model and its touch controls full-height inside the scrolling panel. */
+#world-panel .space-adventure > * { flex-shrink: 0; }
+.space-orbit-controls { z-index: 2; }
+.space-question aside { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: #eef5ff; }
