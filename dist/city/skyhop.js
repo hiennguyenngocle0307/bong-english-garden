@@ -1,6 +1,6 @@
-import {islands} from './islands.js?v=lantern1';
-import {school} from './seam-school.js?v=lantern1';
-import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=lantern1';
+import {islands} from './islands.js?v=land1';
+import {school} from './seam-school.js?v=land1';
+import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=land1';
 
 // Each stop has a second encounter for another trip around town.
 const stops = [

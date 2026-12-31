@@ -1,6 +1,7 @@
-import {addSkyFill, meadow} from '../scene-finish.js';
+import {addSkyFill, meadow} from '../scene-finish.js?v=land1';
+import * as LAND3D from '../landscape-3d.js?v=land1';
 import {kawaii,tailor} from './fashion.js';
-import {seasons} from './seasons.js';
+import {seasons} from './seasons.js?v=land1';
 import {buildDistricts} from './districts.js?v=joy1';
 import {followers,outfit} from './crew.js?v=joy1';
 // Thành phố Tiếng Anh — 3D world (Three.js r128, global THREE).
@@ -135,12 +136,14 @@ function magicDoor(r = 1.3, colour = 0xc9a8ff) {
   g.userData.swirl = swirl; return g;
 }
 const box3 = (w, h, d, c, x, y, z, o = {}) => mesh(geos().wall, std(c, o), x, y, z, w, h, d);
-function pine(x, z, h = 4, c = 0x3f8f5a) { const G = geos(), g = new THREE.Group(); g.add(mesh(G.cyl, std(0x7a5232), 0, h * 0.12, 0, 0.22, h * 0.24, 0.22)); [0, 1, 2].forEach(i => g.add(mesh(G.cone, std(c, { roughness: 0.8 }), 0, h * (0.38 + i * 0.2), 0, h * (0.34 - i * 0.07), h * 0.36, h * (0.34 - i * 0.07)))); g.position.set(x, 0, z); return g; }
+function pine(x, z, h = 4, c = 0x3f8f5a) { const g = LAND3D.leafyTree(THREE, c, h / 5.7, 'pine'); g.position.set(x, 0, z); return g; }
 export function landmark(kind, title, sub, opt = {}) {
   const G = geos(), g = new THREE.Group(); let doorY = 1.5, doorZ = 1.6, labelY = 9, door = 1.25, col = opt.colour || 0xc9a8ff;
-  const plinth = mesh(G.cyl, std(0xf3ead8, { roughness: 0.8 }), 0, 0.1, 0, 4.6, 0.2, 4.6); g.add(plinth);
+  const plinth = mesh(G.cyl, std(0xf0d6a6, { roughness: 0.9, map: LAND3D.pavingMap(THREE, 1.5) }), 0, 0.1, 0, 4.6, 0.2, 4.6); g.add(plinth);
+  g.add(LAND3D.shrubs(THREE, [-2.6, -1.9, 1.9, 2.6, 3.4, -3.4].map(a => [Math.sin(a) * 4.1, Math.cos(a) * 4.1, .8, .15])), LAND3D.daisies(THREE, [-1.5, -1.1, 1.1, 1.5, -2.2, 2.2].map(a => [Math.sin(a) * 4.2, Math.cos(a) * 4.2, 1, .15])));
+  const cosy = (w, h, d, x, y, z, c) => g.add(mesh(LAND3D.tiledRoof(THREE), LAND3D.painted(THREE, c, { roughness: .6 }), x, y, z, w, h, d));
   if (kind === 'castle') {
-    const pink = 0xf7c6d9, roof = 0x9b6fe0;
+    const pink = 0xffb0cf, roof = 0x8a55e0;
     g.add(box3(6, 4.4, 3, pink, 0, 2.2, 0));
     for (let i = 0; i < 6; i++) g.add(box3(0.6, 0.6, 3, pink, -2.7 + i * 1.08, 4.7, 0));
     [-3.4, 3.4].forEach(x => { g.add(mesh(G.cyl, std(pink), x, 3.5, 0, 1.1, 7, 1.1)); g.add(mesh(G.cone, std(roof, { roughness: 0.4 }), x, 8.4, 0, 1.4, 2.8, 1.4)); g.add(mesh(G.cyl, std(0xffffff), x, 10.2, 0, 0.05, 1.2, 0.05, false)); const f = mesh(G.box, std(0xff5c8a, { side: THREE.DoubleSide }), x + 0.45, 10.5, 0, 0.9, 0.5, 0.04, false); g.add(f); });
@@ -158,20 +161,20 @@ export function landmark(kind, title, sub, opt = {}) {
   } else if (kind === 'city') {
     g.add(box3(2.2, 8, 2.2, 0xfff4dc, 0, 4, 0)); g.add(mesh(G.roof, std(0x5f95d6, { roughness: 0.45 }), 0, 9.1, 0, 1.9, 2.4, 1.9));
     const face = new THREE.Mesh(new THREE.CircleGeometry(0.75, 32), new THREE.MeshStandardMaterial({ map: canvasTex(128, 128, (c) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(64, 64, 62, 0, 7); c.fill(); c.strokeStyle = '#3a2a33'; c.lineWidth = 6; c.beginPath(); c.moveTo(64, 64); c.lineTo(64, 22); c.moveTo(64, 64); c.lineTo(92, 64); c.stroke(); for (let i = 0; i < 12; i++) { const a = i / 6 * Math.PI; c.fillStyle = '#3a2a33'; c.fillRect(64 + Math.cos(a) * 50 - 3, 64 + Math.sin(a) * 50 - 3, 6, 6); } }) })); face.position.set(0, 6.8, 1.12); g.add(face);
-    [[-2.9, 3.4, 0xbfe0f7], [2.9, 4.2, 0xfde3a7]].forEach(([x, h, c]) => { g.add(box3(2.4, h, 2.2, c, x, h / 2, -0.4)); for (let r = 0; r < Math.floor(h / 1.3); r++) [-0.5, 0.5].forEach(dx => g.add(box3(0.5, 0.6, 0.1, 0xcfeeff, x + dx, 1.2 + r * 1.2, 0.72, { emissive: 0x9fd4ff, emissiveIntensity: 0.2 }))); });
+    [[-2.9, 3.4, 0x8fc6f5], [2.9, 4.2, 0xffcf70]].forEach(([x, h, c]) => { g.add(box3(2.4, h, 2.2, c, x, h / 2, -0.4)); for (let r = 0; r < Math.floor(h / 1.3); r++) [-0.5, 0.5].forEach(dx => g.add(box3(0.5, 0.6, 0.1, 0xffe6a3, x + dx, 1.2 + r * 1.2, 0.72, { emissive: 0xffc04a, emissiveIntensity: 0.4 }))); });
     doorY = 1.35; doorZ = 1.15; door = 0.95; labelY = 11.2; col = 0x6f9fe0;
   } else if (kind === 'woods') {
-    g.add(box3(3, 2.4, 2.4, 0xfff0d6, 0, 1.3, -0.6)); g.add(mesh(G.roof, std(0xc9573c), 0, 3.4, -0.6, 2.4, 1.8, 2.0));
+    g.add(box3(3, 2.4, 2.4, 0xfff0d6, 0, 1.3, -0.6)); cosy(3.9, 2, 3.2, 0, 2.4, -0.6, 0xe8603f);
     [[-3, -1, 4.6], [3.1, -1.2, 5.2], [-2.2, -2.8, 3.6], [2.4, -3, 3.8]].forEach(([x, z, h]) => g.add(pine(x, z, h)));
     [[-1.6, 1.6], [1.8, 1.4]].forEach(([x, z]) => { g.add(mesh(G.cyl, std(0xfff4e0), x, 0.3, z, 0.12, 0.5, 0.12)); g.add(mesh(G.sphere, std(0xe0463e), x, 0.58, z, 0.32, 0.18, 0.32)); });
     doorY = 1.1; doorZ = 0.7; door = 0.8; labelY = 7.4; col = 0x56c278;
   } else if (kind === 'farm') {
-    g.add(box3(3.4, 2.8, 2.6, 0xd9483e, -0.6, 1.4, -0.6)); g.add(mesh(G.roof, std(0x8a3030), -0.6, 3.6, -0.6, 2.6, 1.6, 2.2));
+    g.add(box3(3.4, 2.8, 2.6, 0xd9483e, -0.6, 1.4, -0.6)); cosy(4.3, 1.9, 3.3, -0.6, 2.7, -0.6, 0xa53a35);
     g.add(mesh(G.cyl, std(0xfff4dc), 2.7, 2.2, -0.8, 0.5, 4.4, 0.5)); const blades = new THREE.Group(); blades.position.set(2.7, 4.3, -0.2); for (let i = 0; i < 4; i++) { const b = box3(0.35, 2.2, 0.06, 0xffffff, 0, 1.1, 0); const arm = new THREE.Group(); arm.rotation.z = i * Math.PI / 2; arm.add(b); blades.add(arm); } g.add(blades); g.userData.spin = blades;
     [[-2.6, 1.2], [-1.8, 1.8]].forEach(([x, z]) => g.add(mesh(G.cyl, std(0xf2d16b, { roughness: 0.9 }), x, 0.45, z, 0.55, 0.7, 0.55)));
     doorY = 0.95; doorZ = 0.75; door = 0.8; labelY = 7; col = 0xffc23d;
   } else if (kind === 'animals') {
-    g.add(mesh(G.cyl, std(0x7a5232), 0, 2, -0.6, 0.35, 4, 0.35)); [[0, 4.4, 2.8], [-1.5, 4.0, 1.8], [1.6, 4.1, 2]].forEach(([x, y, r]) => g.add(mesh(G.sphere, std(0x7dbb52, { roughness: 0.85 }), x, y, -0.6, r, 0.6, r * 0.9)));
+    g.add(mesh(G.cyl, std(0x7a5232), 0, 2, -0.6, 0.35, 4, 0.35)); [[0, 4.4, 2.8], [-1.5, 4.0, 1.8], [1.6, 4.1, 2]].forEach(([x, y, r]) => g.add(mesh(G.sphere, std(0x5fae3c, { roughness: 0.85 }), x, y, -0.6, r, 0.6, r * 0.9)));
     [[-2.6, 0.6], [2.4, 0.9]].forEach(([x, z]) => g.add(mesh(G.sphere, std(0xc9b48a, { roughness: 0.95 }), x, 0.35, z, 0.9, 0.55, 0.75)));
     [['🦁', -2.4, 1.6], ['🐭', 2.2, 1.9], ['🐢', 1.2, 0.3]].forEach(([e, x, y]) => { const sp = emojiSprite(e, 1.4); sp.position.set(x, y, 1.2); g.add(sp); });
     doorY = 1.15; doorZ = 0.9; door = 0.85; labelY = 7; col = 0xe2905a;
@@ -595,7 +598,7 @@ export function createWorld(canvas) {
 
   function sky(cols) {
     const tex = canvasTex(4, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, cols[0]); gr.addColorStop(0.55, cols[1]); gr.addColorStop(1, cols[2]); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); });
-    const m = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false }));
+    const m = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false }));
     return m;
   }
   function env(cols) {
@@ -605,48 +608,44 @@ export function createWorld(canvas) {
   }
 
   function tree(x, z, s, col) {
-    const G = geos(), g = new THREE.Group(); g.position.set(x, 0, z);
-    g.add(mesh(G.cyl, std(0x8a5a3b, { roughness: 0.9 }), 0, 1.4 * s, 0, 0.32 * s, 2.8 * s, 0.32 * s));
-    const lm = std(col, { roughness: 0.8 });
-    [[0, 3.6, 0, 1.6], [0.9, 3.1, 0.3, 1.1], [-0.8, 3.2, -0.2, 1.15], [0.1, 4.5, -0.2, 1.1]].forEach(([a, b, c, r]) => g.add(mesh(G.sphere, lm, a * s, b * s, c * s, r * s, r * s * 0.92, r * s)));
-    return g;
+    const g = LAND3D.leafyTree(THREE, col, s); g.position.set(x, 0, z); return g;
   }
 
-  const planter = std(0xd78771);
-  const foliage = std(0x70b979);
+  const planter = std(0xd78771), footing = std(0xb9aeb0, { roughness: .9 });
+  const foliage = std(0x5cb552), stonework = LAND3D.painted(THREE, 0xe6d8c6, { roughness: .9 }), boxes = LAND3D.painted(THREE, 0xffffff);
   const blossoms = [0xffa4cb, 0xffdc83, 0xb8a2ea].map(color=>std(color));
   function makeHouse(unit, i, lv) {
     const G = geos(), a = (i / 20) * Math.PI * 2, x = Math.sin(a) * RING, z = Math.cos(a) * RING;
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = a + Math.PI; // door faces plaza
     const hue = (i * 0.137 + { starters: 0.02, movers: 0.08, flyers: 0.6 }[lv.id]) % 1;
-    const wallC = new THREE.Color().setHSL(hue, 0.62, 0.8), roofC = new THREE.Color().setHSL((hue + 0.5) % 1, 0.6, 0.55), doorC = new THREE.Color().setHSL((hue + 0.25) % 1, 0.55, 0.5);
-    const mats = { wall: std(wallC.getHex()), roof: std(roofC.getHex(), { roughness: 0.5 }), door: std(doorC.getHex()), trim: std(0xffffff), win: std(0x9fc7e8, { emissive: 0xffd27a, emissiveIntensity: 0, roughness: 0.2 }) };
+    const wallC = new THREE.Color().setHSL(hue, 0.82, 0.77), roofC = new THREE.Color().setHSL((hue + 0.5) % 1, 0.6, 0.55), doorC = new THREE.Color().setHSL((hue + 0.25) % 1, 0.55, 0.5);
+    const mats = { wall: std(wallC.getHex()), roof: std(roofC.getHex(), { roughness: 0.5 }), door: std(doorC.getHex()), trim: std(0xfffaf0), frame: LAND3D.painted(THREE, 0xfffaf0), tile: LAND3D.painted(THREE, roofC.getHex(), { roughness: 0.6 }), plank: LAND3D.painted(THREE, doorC.getHex()), win: std(0xffdf9c, { emissive: 0xffc45a, emissiveIntensity: 0.05, roughness: 0.2 }) };
     const w = 7 + (i % 3) * 0.6, h = 5 + (i % 2) * 1.2, d = 6.2;
     g.add(mesh(G.wall, mats.wall, 0, h / 2, 0, w, h, d));
-    const roof = mesh(G.roof, mats.roof, 0, h + 1.6, 0, w * 0.78, 3.2, d * 0.84); g.add(roof);
-    const fascia = mesh(G.wall, mats.roof, 0, h + .18, 0, w + .48, .22, d + .46);
-    g.add(fascia);
+    // clay-tile gable roof with a little attic window, on a stone footing
+    const rw = w + 1.4, rd = d + 1.2, rh = 3.5;
+    g.add(mesh(LAND3D.tiledRoof(THREE), mats.tile, 0, h - .12, 0, rw, rh, rd),
+      mesh(LAND3D.gable(THREE), mats.wall, 0, h - .12, 0, rw, rh, rd),
+      mesh(LAND3D.archFrame(THREE), mats.frame, 0, h + 1.05, rd * .44, .95, .85, 1, false),
+      mesh(LAND3D.archPane(THREE), mats.win, 0, h + 1.05, rd * .44, .95, .85, 1, false),
+      mesh(G.wall, footing, 0, .3, 0, w + .34, .6, d + .34));
     g.add(mesh(G.wall, mats.trim, -w*.23, h+1.58, -d*.17, .68, 2.3, .82),
       mesh(G.wall, mats.roof, -w*.23, h+2.77, -d*.17, .88, .28, 1.02));
-    const sill = std(0xffe9ca, { roughness: .8 });
     for (const side of [-1, 1]) {
-      g.add(mesh(G.wall, sill, side * w * .3, h * .62 - .69, d / 2 + .19, 1.58, .18, .35, false),
-            mesh(G.wall, sill, side * w * .3, h * .25 - .08, d / 2 + .19, 1.58, .18, .35, false));
       const px=side*(w/2-.63), pz=d/2+.45;
       g.add(mesh(G.cyl,planter,px,.23,pz,.36,.45,.36,false),
         mesh(G.sphere,foliage,px,.55,pz,.39,.28,.38,false),
         mesh(G.sphere,blossoms[(i+(side+1)/2)%3],px,.79,pz,.19,.12,.19,false));
     }
-    g.add(mesh(G.wall, mats.trim, 0, 2.92, d / 2 + .16, 1.85, .22, .42, false));
     g.add(mesh(G.box, mats.trim, 0, h + 0.05, 0, w + 0.3, 0.3, d + 0.3));
-    g.add(mesh(G.wall, mats.door, 0, 1.4, d / 2 + 0.05, 1.5, 2.8, 0.25), mesh(G.sphere, std(0xffd34d, { metalness: 0.7, roughness: 0.3 }), 0.5, 1.4, d / 2 + 0.22, 0.09, 0.09, 0.09, false));
+    g.add(mesh(LAND3D.archDoor(THREE), mats.plank, 0, .1, d / 2 + .04, 1.5, 1.5, 1), mesh(LAND3D.stoneArch(THREE), stonework, 0, .1, d / 2 + .02, 1.55, 1.52, 1.4, false), mesh(G.sphere, std(0xffd34d, { metalness: 0.7, roughness: 0.3 }), 0.5, 1.4, d / 2 + 0.22, 0.09, 0.09, 0.09, false));
     [[-w * 0.3, h * 0.62], [w * 0.3, h * 0.62], [-w * 0.3, h * 0.25 + 0.6], [w * 0.3, h * 0.25 + 0.6]].forEach(([wx, wy]) => {
-      g.add(mesh(G.box, mats.trim, wx, wy, d / 2 + 0.04, 1.35, 1.35, 0.12), mesh(G.box, mats.win, wx, wy, d / 2 + 0.1, 1.1, 1.1, 0.1, false));
+      g.add(mesh(LAND3D.archFrame(THREE), mats.frame, wx, wy, d / 2 + 0.02, 1.3, 1.2, 1, false), mesh(LAND3D.archPane(THREE), mats.win, wx, wy, d / 2 + 0.02, 1.3, 1.2, 1, false));
     });
     g.add(mesh(G.box, std(0xe7e2d8), 0, 0.12, d / 2 + 1.2, 2.4, 0.24, 2.2));
     // flower boxes + flag (shown when restored)
     const deco = new THREE.Group(); deco.visible = false; g.add(deco);
-    [-w * 0.3, w * 0.3].forEach(fx => { deco.add(mesh(G.box, std(0x9a6a43), fx, h * 0.25 + -0.2, d / 2 + 0.45, 1.5, 0.32, 0.45)); for (let k = 0; k < 4; k++) deco.add(mesh(G.sphere, std([0xff6f91, 0xffd34d, 0xffffff, 0xa07bff][k]), fx - 0.55 + k * 0.37, h * 0.25 + 0.08, d / 2 + 0.5, 0.17, 0.17, 0.17, false)); });
+    [-w * 0.3, w * 0.3].forEach(fx => { for (const fy of [h * .62 - .72, h * .25 - .12]) deco.add(mesh(LAND3D.flowerBox(THREE), boxes, fx, fy, d / 2 + .42, 1.6, 1.5, 1.4, false)); });
     deco.add(mesh(G.cyl, std(0xffffff), w * 0.42, h + 2.2, 0, 0.06, 3.2, 0.06));
     const flag = mesh(G.box, std(new THREE.Color(lv.accent).getHex()), w * 0.42 + 0.55, h + 3.4, 0, 1.1, 0.7, 0.05); deco.add(flag);
     // emoji sign + label
@@ -671,7 +670,7 @@ export function createWorld(canvas) {
     house.g.remove(house.starTag);
     house.starTag = labelSprite(['★'.repeat(n) + '☆'.repeat(4 - n)], { size: 0.8, color: '#e0a100' });
     house.starTag.position.set(0, house.h + 2.9, house.d / 2 + 0.6); house.g.add(house.starTag);
-    house.mats.win.emissiveIntensity = n ? 0.9 : 0;
+    house.mats.win.emissiveIntensity = n ? 0.7 : 0.05;
     const restored = n === 4;
     if (restored && !house.restored) {
       house.restored = true; house.deco.visible = true;
@@ -720,6 +719,30 @@ export function createWorld(canvas) {
     return c;
   }
 
+  // Rocks, shrubs and daisies on the lawns, pastel towers behind the houses, islets in the sky.
+  W.towers = [];
+  const facade = () => canvasTex(128, 256, (g) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 256); for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) { const x = 12 + c * 38, y = 14 + r * 41; g.fillStyle = '#fff7e2'; g.beginPath(); g.roundRect(x - 4, y - 4, 34, 36, 13); g.fill(); g.fillStyle = (r * 5 + c * 3) % 4 ? '#ffd776' : '#8fd0ee'; g.beginPath(); g.roundRect(x, y, 26, 28, 10); g.fill(); } });
+  function scenery(grp, night) {
+    const G = geos(), stone = [], shrub = [], daisy = [], pick = i => { const v = Math.sin(i * 91.7 + 4.1) * 43758.5; return v - Math.floor(v); };
+    // keep the ring road, the four paths and the doorsteps clear
+    const free = (x, z) => { const r = Math.hypot(x, z); return r > 17 && Math.abs(r - ROAD) > 5 && !(r > 36 && r < 50) && r < 102 && Math.min(Math.abs(x), Math.abs(z)) > 3.4 && Math.hypot(x - 43, z - 96) > 34; };
+    for (let i = 0; i < 520; i++) { const a = pick(i) * Math.PI * 2, r = 17 + pick(i + 700) * 84, x = Math.sin(a) * r, z = Math.cos(a) * r; if (!free(x, z)) continue; (i % 9 === 0 ? stone : i % 4 === 0 ? shrub : daisy).push([x, z, i % 9 === 0 ? .4 + pick(i + 50) * .7 : i % 4 === 0 ? 1 + pick(i + 50) * .8 : 1.1 + pick(i + 50) * .7]); }
+    // hedges between neighbouring houses
+    for (let i = 0; i < 20; i++) { const a = (i + .5) / 20 * Math.PI * 2; for (const s of [-1, 1]) shrub.push([Math.sin(a + s * .03) * (RING - 2.4), Math.cos(a + s * .03) * (RING - 2.4), 1.25]); }
+    grp.add(LAND3D.stones(THREE, stone), LAND3D.shrubs(THREE, shrub), LAND3D.daisies(THREE, daisy));
+    W.towers = []; const face = facade(), tints = [0xff9eb8, 0x8fb8f7, 0xffd07a, 0xb79cf2, 0x7fd6c2, 0xff9f7a], caps = [0x7c5fd3, 0xff6f91, 0x3fa9d8];
+    for (let i = 0; i < 24; i++) {
+      const a = (Math.floor(i / 3) + .5) * Math.PI / 4 + (i % 3 - 1) * .13, r = 84 + (i % 3 === 1 ? 7 : 0), x = Math.sin(a) * r, z = Math.cos(a) * r, h = 12 + (i * 7 % 13), t = new THREE.Group();
+      if (Math.hypot(x - 43, z - 96) < 36) continue;
+      const wall = std(tints[i % 6], { map: face, roughness: .55, emissive: 0xffffff, emissiveMap: face, emissiveIntensity: night ? .4 : .1 }), cap = std(caps[i % 3], { roughness: .4 });
+      t.position.set(x, 0, z); t.rotation.y = a + Math.PI;
+      if (i % 3 === 1) t.add(mesh(G.cyl, wall, 0, h / 2, 0, 3.6, h, 3.6, false), mesh(G.cyl, std(0xfff6e6), 0, h, 0, 4.3, .7, 4.3, false), mesh(G.sphere, cap, 0, h + .3, 0, 3.7, 3, 3.7, false), mesh(G.sphere, std(0xffd34d, { emissive: 0xffc21a, emissiveIntensity: .5 }), 0, h + 3.8, 0, .55, .55, .55, false));
+      else t.add(mesh(G.box, wall, 0, h / 2, 0, 6.6, h, 6, false), mesh(G.wall, std(0xfff6e6), 0, h - .1, 0, 7.1, .5, 6.5, false), mesh(LAND3D.tiledRoof(THREE), LAND3D.painted(THREE, caps[i % 3], { roughness: .6 }), 0, h - .1, 0, 8, 4, 7.2, false), mesh(LAND3D.gable(THREE), std(tints[i % 6]), 0, h - .1, 0, 8, 4, 7.2, false));
+      grp.add(t); W.towers.push({ x, z, r: 5.4 });
+    }
+    grp.add(LAND3D.isletRing(THREE, { radius: 138, height: 40, count: 7, scale: 2.3 }));
+  }
+
   W.build = function (lv, units, state, profileLook) {
     if (W.group) { scene.remove(W.group); W.group.traverse(o => { if (o.geometry && !Object.values(GEO).includes(o.geometry)) o.geometry.dispose(); }); }
     W.level = lv; W.houses = []; W.citizens = []; W.familyFollowers = []; W.pickables = []; W.fx = []; W.targetId = null;
@@ -727,11 +750,11 @@ export function createWorld(canvas) {
     scene.background = null; W.sky = sky(lv.sky); grp.add(W.sky); scene.fog = new THREE.Fog(lin(lv.fog), 90, 260);
     scene.environment = null; void env;
     const night = lv.id === 'flyers';
-    hemi.intensity = night ? 0.55 : 0.6; sun.intensity = night ? 1.1 : 1.7; sun.color.set(night ? 0xffc9a8 : 0xfff1d8); renderer.toneMappingExposure = night ? 1.05 : 1.0;
+    hemi.intensity = night ? 0.55 : 0.6; sun.intensity = night ? 1.1 : 1.45; sun.color.set(night ? 0xffc9a8 : 0xfff1d8); renderer.toneMappingExposure = night ? 1.05 : .95;
     const G = geos();
-    const grass = mesh(new THREE.CircleGeometry(260, 64), std(lv.grass, { roughness: 0.95 }), 0, 0, 0, 1, 1, 1, false); grass.rotation.x = -Math.PI / 2; grp.add(grass);
-    const road = mesh(new THREE.RingGeometry(ROAD - 3.2, ROAD + 3.2, 96), std(lv.path, { roughness: 0.9 }), 0, 0.03, 0, 1, 1, 1, false); road.rotation.x = -Math.PI / 2; grp.add(road);
-    const plaza = mesh(new THREE.CircleGeometry(15, 64), std(0xe6d6bc, { roughness: 0.85 }), 0, 0.04, 0, 1, 1, 1, false); plaza.rotation.x = -Math.PI / 2; grp.add(plaza);
+    const grass = mesh(new THREE.CircleGeometry(260, 64), std(lv.grass, { roughness: 0.95, map: LAND3D.grassMap(THREE, 46) }), 0, 0, 0, 1, 1, 1, false); grass.rotation.x = -Math.PI / 2; grp.add(grass);
+    const road = mesh(new THREE.RingGeometry(ROAD - 3.2, ROAD + 3.2, 96), std(lv.path, { roughness: 0.9, map: LAND3D.pavingMap(THREE, 9) }), 0, 0.03, 0, 1, 1, 1, false); road.rotation.x = -Math.PI / 2; grp.add(road);
+    const plaza = mesh(new THREE.CircleGeometry(15, 64), std(0xf0dcba, { roughness: 0.85, map: LAND3D.pavingMap(THREE, 4) }), 0, 0.04, 0, 1, 1, 1, false); plaza.rotation.x = -Math.PI / 2; grp.add(plaza);
     const mosaic = mesh(new THREE.RingGeometry(13.6,14.45,96),std(0xf0c9a1),0,.052,0,1,1,1,false);
     mosaic.rotation.x=-Math.PI/2;grp.add(mosaic);
     W.portals = [];
@@ -744,7 +767,7 @@ export function createWorld(canvas) {
       const pa = landmark(kind, t, sub); pa.position.set(x, 0, z); pa.rotation.y = Math.PI + (x < 0 ? -0.5 : 0.5); pa.scale.setScalar(kind === 'castle' ? 0.62 : 0.8); grp.add(pa);
       pa.traverse(o => { o.userData.portal = '../' + href; }); W.pickables.push(pa); W.portals.push(pa);
     });
-    for (let k = 0; k < 4; k++) { const p = mesh(G.box, std(lv.path, { roughness: 0.9 }), 0, 0.035, 0, 4, 0.02, ROAD - 14, false); const a = k * Math.PI / 2; p.position.set(Math.sin(a) * (ROAD / 2 + 7), 0.035, Math.cos(a) * (ROAD / 2 + 7)); p.rotation.y = a; grp.add(p); }
+    for (let k = 0; k < 4; k++) { const p = mesh(G.box, std(lv.path, { roughness: 0.9, map: LAND3D.pavingMap(THREE, .5, 2.6) }), 0, 0.035, 0, 4, 0.02, ROAD - 14, false); const a = k * Math.PI / 2; p.position.set(Math.sin(a) * (ROAD / 2 + 7), 0.035, Math.cos(a) * (ROAD / 2 + 7)); p.rotation.y = a; grp.add(p); }
     // fountain
     const stone = std(0xe8e2d6, { roughness: 0.5 }), water = std(0x6cc6f0, { roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.85 });
     grp.add(mesh(G.cyl, stone, 0, 0.45, 0, 4.2, 0.9, 4.2), mesh(G.cyl, water, 0, 0.82, 0, 3.8, 0.1, 3.8, false), mesh(G.cyl, stone, 0, 1.8, 0, 0.5, 2.6, 0.5), mesh(G.cyl, stone, 0, 3.1, 0, 1.6, 0.3, 1.6), mesh(G.cyl, water, 0, 3.3, 0, 1.4, 0.1, 1.4, false));
@@ -756,13 +779,14 @@ export function createWorld(canvas) {
     // houses
     units.forEach((u, i) => { const h = makeHouse(u, i, lv); grp.add(h.g); W.houses.push(h); });
     // trees, flowers, lamps
-    const leafCols = lv.id === 'starters' ? [0x6fbf5a, 0xffb7d0, 0x8fd16a] : lv.id === 'movers' ? [0x7cc04f, 0xf2a541, 0xb6d957] : [0x4f9f78, 0x8c7ae0, 0x5fbf9a];
+    const leafCols = lv.id === 'starters' ? [0x4fae3f, 0xff9cc2, 0x6fc24a] : lv.id === 'movers' ? [0x5fb03c, 0xf59a35, 0x9fcf46] : [0x4f9f78, 0x8c7ae0, 0x5fbf9a];
     for (let i = 0; i < 20; i++) { const a = (i + 0.5) / 20 * Math.PI * 2; grp.add(tree(Math.sin(a) * (RING + 1), Math.cos(a) * (RING + 1), 1 + (i % 3) * 0.12, leafCols[i % 3])); }
     for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2 + 0.1, r = RING + 16 + (i % 4) * 6; grp.add(tree(Math.sin(a) * r, Math.cos(a) * r, 1.3 + (i % 3) * 0.25, leafCols[(i + 1) % 3])); }
     for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + Math.PI / 8; grp.add(tree(Math.sin(a) * 19, Math.cos(a) * 19, 0.8, leafCols[i % 3])); }
     const fl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.24, 8, 6).scale(1, 0.55, 1), std(0xffffff), 420), m4 = new THREE.Matrix4(), fc = new THREE.Color();
     for (let i = 0; i < 420; i++) { let x, z, r; do { x = (Math.random() - 0.5) * 150; z = (Math.random() - 0.5) * 150; r = Math.hypot(x, z); } while (r < 16 || Math.abs(r - ROAD) < 4.5 || Math.abs(r - RING) < 6); m4.makeTranslation(x, 0.25, z); fl.setMatrixAt(i, m4); fl.setColorAt(i, fc.setHSL([0.95, 0.13, 0.75, 0.0, 0.58][i % 5], 0.85, 0.68).convertSRGBToLinear()); }
     grp.add(fl);
+    scenery(grp, night);
     const beds = Array.from({ length: 72 }, (_, i) => {
       const angle = Math.PI * 2 * i / 72, radius = 11.7 + (i % 3) * .34;
       return [Math.sin(angle) * radius, Math.cos(angle) * radius];
@@ -843,6 +867,7 @@ export function createWorld(canvas) {
 
   function collide(nx, nz) {
     for (const h of W.houses) { const dx = nx - h.x, dz = nz - h.z, d = Math.hypot(dx, dz), r = h.hit.r + 0.8; if (d < r) { nx = h.x + dx / d * r; nz = h.z + dz / d * r; } }
+    for (const o of W.towers) { const dx = nx - o.x, dz = nz - o.z, d = Math.hypot(dx, dz); if (d && d < o.r) { nx = o.x + dx / d * o.r; nz = o.z + dz / d * o.r; } }
     const fd = Math.hypot(nx, nz); if (fd < 5.2) { nx = nx / fd * 5.2; nz = nz / fd * 5.2; }
     const od = Math.hypot(nx, nz - OWL_Z); if (od < 2.4) { nx = nx / od * 2.4; nz = OWL_Z + (nz - OWL_Z) / od * 2.4; }
     const R = Math.hypot(nx, nz); if (R > 209) { nx *= 209 / R; nz *= 209 / R; }

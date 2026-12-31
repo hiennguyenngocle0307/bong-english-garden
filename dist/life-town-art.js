@@ -117,19 +117,11 @@ for (const [id, file] of Object.entries(townSceneFiles)) {
 
 export function sceneSVG(id) { return (scenes[id] || scenes.home)(); }
 
-function houseSVG(loc) {
-  return `<svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="104" rx="52" ry="6" fill="#0001"/><rect x="18" y="46" width="84" height="58" rx="6" fill="${loc.wall}" stroke="#0001" stroke-width="2"/><path d="M6 52L60 8L114 52Z" fill="${loc.roof}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="50" y="72" width="20" height="32" rx="4" fill="${loc.roof}" opacity=".8"/><rect x="26" y="62" width="18" height="16" rx="3" fill="#bfe8ff"/><rect x="76" y="62" width="18" height="16" rx="3" fill="#bfe8ff"/><text x="60" y="44" font-size="22" text-anchor="middle">${loc.emoji}</text></svg>`;
-}
-
+// The town map: one 3D landscape with eight 3D buildings on top (tools/sky-art/land.js, same positions as loc.map).
 export function mapHTML(locations, unlocked, current, esc) {
-  const ground = `<svg class="ltown-map-bg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mgrass" x2="0" y2="1"><stop stop-color="#bff0b0"/><stop offset="1" stop-color="#93d98a"/></linearGradient></defs><rect width="1600" height="900" fill="url(#mgrass)"/>
-    <path d="M1600 760Q1300 700 1150 820T700 900H1600Z" fill="#8fd3f5"/><path d="M0 430Q400 380 800 440T1600 420" stroke="#f3e2c4" stroke-width="70" fill="none" stroke-linecap="round"/><path d="M0 430Q400 380 800 440T1600 420" stroke="#fff" stroke-width="6" stroke-dasharray="30 26" fill="none"/>
-    <path d="M760 0Q720 300 820 440T760 900" stroke="#f3e2c4" stroke-width="60" fill="none"/><path d="M300 420Q330 560 260 720" stroke="#f3e2c4" stroke-width="46" fill="none"/><path d="M1200 430Q1180 560 1260 700" stroke="#f3e2c4" stroke-width="46" fill="none"/>
-    ${[[120, 120], [620, 120], [1040, 130], [1420, 520], [560, 780], [980, 600], [200, 520], [1500, 860]].map(([x, y]) => `<circle cx="${x}" cy="${y + 30}" r="10" fill="#0001"/><rect x="${x - 7}" y="${y}" width="14" height="34" fill="#9a6b45"/><circle cx="${x}" cy="${y - 10}" r="34" fill="#5cbf6f"/>`).join("")}
-    ${[[420, 250], [940, 300], [1300, 600], [120, 820], [640, 640]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#ff8fa3"/><circle cx="${x + 22}" cy="${y + 8}" r="9" fill="#ffd36e"/><circle cx="${x + 8}" cy="${y + 24}" r="9" fill="#fff"/>`).join("")}</svg>`;
   const buildings = locations.map((loc) => {
     const open = unlocked(loc);
-    return `<button class="ltown-building ${open ? "" : "locked"} ${current === loc.id ? "here" : ""}" style="left:${loc.map.x}%;top:${loc.map.y}%" data-action="ltown-go" data-loc="${loc.id}" aria-label="${esc(loc.en)}${open ? "" : ", chưa mở"}">${houseSVG(loc)}<b>${esc(loc.en)}</b><small>${open ? esc(loc.vi) : `🔒 Chương ${loc.chapter + 1}`}</small></button>`;
+    return `<button class="ltown-building ${open ? "" : "locked"} ${current === loc.id ? "here" : ""}" style="left:${loc.map.x}%;top:${loc.map.y}%" data-action="ltown-go" data-loc="${loc.id}" aria-label="${esc(loc.en)}${open ? "" : ", chưa mở"}"><img src="assets/sky/town_${loc.id}.webp?v=land1" alt="" draggable="false"><b>${esc(loc.en)}</b><small>${open ? esc(loc.vi) : `🔒 Chương ${loc.chapter + 1}`}</small></button>`;
   }).join("");
-  return `<div class="ltown-map">${ground}${buildings}</div>`;
+  return `<div class="ltown-map"><img class="ltown-map-bg" src="assets/sky/land_town.webp?v=land1" alt="" draggable="false">${buildings}</div>`;
 }

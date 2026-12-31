@@ -11,8 +11,8 @@ import {worldSize,worldRooms,worldBiomes,roomsForBiome,worldWater,worldSpawn,wal
 import {worldIcon} from './world-icons.js?v=world-expansion-20261201-r1';
 import {block,tint,drawBlockPrincess} from './world-graphics.js';
 import {createWorldNightCamp} from './world-night-camp.js?v=kingdom-tour1';
-import {createWorldSpace} from './world-space.js?v=kingdom-tour1';
-import {createWorld3D,canUse3D} from './world-3d.js?v=kingdom-tour1';
+import {createWorldSpace} from './world-space.js?v=land1';
+import {createWorld3D,canUse3D} from './world-3d.js?v=land1';
 import {readProfile} from './kid-profile.js';
 import {fairy,portalGo,callKid} from './magic-guide.js?v=magic-20261205-r1';
 

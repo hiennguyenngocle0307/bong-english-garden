@@ -4,7 +4,7 @@ import {pastScenery,eras} from './past.js?v=joy1';
 import {checkpoint,quizGate} from './checkpoint.js?v=study-world1';
 import {outfit,followers} from './crew.js?v=joy1';
 import {islandStage,driveControls,makePet} from './race-islands.js?v=lantern1';
-import {makeAvatar,animateAvatar,releaseAvatar,labelSprite,roundedBox,canvasTex} from './city-world.js?v=lantern1';
+import {makeAvatar,animateAvatar,releaseAvatar,labelSprite,roundedBox,canvasTex} from './city-world.js?v=land1';
 
 // J hurdle, D duck, W wall, L/R/C lane, K spelling, P colour.
 export const courses=[

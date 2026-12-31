@@ -61,9 +61,9 @@ export function seasons(w,{G,mesh,std,sky,sun,hemi,labelSprite}){
   if(time!==s.time){
    time=s.time;const old=w.sky;w.group.remove(old);old.geometry.dispose();old.material.map.dispose();old.material.dispose();
    w.sky=sky(palettes[time]);w.group.add(w.sky);
-   sun.intensity=[1.6,1.35,.83][time];hemi.intensity=time===2?.64:.73;
+   sun.intensity=[1.4,1.25,.83][time];hemi.intensity=time===2?.64:.6;
    w.scene.fog.color.set([0xd4efff,0xffd2bd,0x645e9a][time]).convertSRGBToLinear();
-   w.renderer.toneMappingExposure=time===2?.92:1;
+   w.renderer.toneMappingExposure=time===2?.92:.95;
    flags.visible=time===2;bus.visible=time===0;
    market.material.map.dispose();market.material.dispose();
    market.material=labelSprite([['Honey Bakery','Picnic Café','Night Market'][time]],{size:.9}).material;

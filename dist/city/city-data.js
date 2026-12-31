@@ -6,7 +6,7 @@ export const LEVELS = [
   {
     id: 'starters', name: 'Starters', cefr: 'Pre A1', emoji: '🌱',
     place: 'Làng Mầm Xanh', placeEn: 'Sprout Village', unlockAt: 0,
-    sky: ['#5fb4f2', '#bfe6ff', '#fff3c9'], fog: 0xd8efff, grass: 0x7cc46a, path: 0xf1e3c6, accent: '#3fa45b',
+    sky: ['#5fb4f2', '#bfe6ff', '#fff3c9'], fog: 0xd8efff, grass: 0x5fb93c, path: 0xf1e3c6, accent: '#3fa45b',
     intro: [
       ['Ollie', 'Hello! I am Ollie the Owl. Welcome to Sprout Village!', 'Chào con! Ta là cú Ollie. Chào mừng con đến Làng Mầm Xanh!'],
       ['Ollie', 'Oh no! The grey fog took all our colours.', 'Ôi không! Màn sương xám đã lấy mất màu sắc của làng.'],
@@ -19,7 +19,7 @@ export const LEVELS = [
   {
     id: 'movers', name: 'Movers', cefr: 'A1', emoji: '🦋',
     place: 'Thị trấn Cánh Bướm', placeEn: 'Butterfly Town', unlockAt: 10,
-    sky: ['#4aa3e8', '#ffd9a6', '#ffe9c7'], fog: 0xffead2, grass: 0x95c95a, path: 0xf3d7b0, accent: '#e2843a',
+    sky: ['#4aa3e8', '#ffd9a6', '#ffe9c7'], fog: 0xffead2, grass: 0x80bd3a, path: 0xf3d7b0, accent: '#e2843a',
     intro: [
       ['Ollie', 'Welcome to Butterfly Town!', 'Chào mừng con đến Thị trấn Cánh Bướm!'],
       ['Ollie', 'The rainbow butterflies are lost. The town is sad.', 'Những chú bướm cầu vồng bị lạc mất. Thị trấn buồn lắm.'],

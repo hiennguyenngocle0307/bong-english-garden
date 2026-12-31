@@ -1,5 +1,6 @@
 import {addKingdomScenery} from './kingdom-scenery-3d.js';
-import {addSkyFill, meadow} from './scene-finish.js';
+import {addSkyFill, meadow} from './scene-finish.js?v=land1';
+import * as LAND3D from './landscape-3d.js?v=land1';
 // 3D view of Bông's princess world (#princess-world).
 // princess-world.js keeps all game rules, movement and saving; this file only draws
 // the same tile map (37 × 37) in Three.js and answers "what did the child tap?".
@@ -31,12 +32,12 @@ export function canUse3D() {
 const SKY = { city: 0xbfe3ff, country: 0xc9ecff, forest: 0xbfe6d6, zoo: 0xd5efff, park: 0xd8ecff, fashion: 0xffe1f0, beach: 0xa9e2f5 };
 // Richer colours than the flat map: 3D lighting needs more saturation to look sunny.
 const LAND = {
-  city: { ground: ['#a6d98f', '#9dd286'], road: ['#efe3d3', '#e7dac8'] },
-  country: { ground: ['#b3dc7f', '#a9d576'], road: ['#ead2a4', '#e2c896'] },
-  forest: { ground: ['#86c47e', '#7dbb76'], road: ['#d9c194', '#d0b788'] },
-  zoo: { ground: ['#bcd982', '#b2d179'], road: ['#ead8b4', '#e2cfa8'] },
-  park: { ground: ['#98d6a2', '#8fce99'], road: ['#f6d2de', '#efc6d4'] },
-  fashion: { ground: ['#b6e0a4', '#acd99a'], road: ['#ffd9e8', '#f8cddf'] },
+  city: { ground: ['#8ed070', '#84c866'], road: ['#efe3d3', '#e7dac8'] },
+  country: { ground: ['#a4d666', '#99ce5c'], road: ['#ead2a4', '#e2c896'] },
+  forest: { ground: ['#6fb866', '#66ae5e'], road: ['#d9c194', '#d0b788'] },
+  zoo: { ground: ['#acd268', '#a1c95f'], road: ['#ead8b4', '#e2cfa8'] },
+  park: { ground: ['#7fce8a', '#75c580'], road: ['#f6d2de', '#efc6d4'] },
+  fashion: { ground: ['#9bd884', '#90d07a'], road: ['#ffd9e8', '#f8cddf'] },
   beach: { ground: ['#f4e2b6', '#efdaa9'], road: ['#fff0d2', '#f8e6c2'] },
 };
 // Each street gets four different house colours so the town looks alive.
@@ -47,7 +48,7 @@ const shade = (c, k) => { const n = hex(c); const f = v => Math.max(0, Math.min(
 
 export async function createWorld3D(host, after = null) {
   await loadThree();
-  const C = await import('./city/city-world.js?v=lantern1');
+  const C = await import('./city/city-world.js?v=land1');
   const T = window.THREE, { std, lin, mesh, geos, roundedBox, labelSprite, emojiSprite, canvasTex } = C;
   const G = geos();
 
@@ -62,13 +63,13 @@ export async function createWorld3D(host, after = null) {
 
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(38, 1, 0.5, 700);
-  const hemi = new T.HemisphereLight(lin(0xffffff), lin(0xb7d6a8), 0.5); scene.add(hemi);
-  const sun = new T.DirectionalLight(lin(0xfff0da), 1.45);
+  const hemi = new T.HemisphereLight(lin(0xffffff), lin(0xb7d6a8), 0.42); scene.add(hemi);
+  const sun = new T.DirectionalLight(lin(0xfff0da), 1.16);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 44, bottom: -44, near: 1, far: 220 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
   scene.add(sun, sun.target);
-  addSkyFill(T, scene, .31);
+  addSkyFill(T, scene, .27);
 
   let world = null, sig = '', biomeId = '', player = null, playerSig = '', followers = new Map(), pathDots = [], ring = null;
   const hitMeshes = [], spinners = [], bobbers = [], doorPads = new Map(), flutter = [], clouds = [], portals = [];
@@ -92,13 +93,7 @@ export async function createWorld3D(host, after = null) {
       for (let i = 0; i < 6; i++) { const leaf = mesh(G.sphere, std(i % 2 ? 0x64ae76 : 0x79bf85), 0, 5.6, 0, 1.9, 0.18, 0.55); leaf.rotation.y = i * Math.PI / 3; leaf.rotation.z = -0.35; leaf.position.x = Math.cos(i * Math.PI / 3) * 1.1; leaf.position.z = -Math.sin(i * Math.PI / 3) * 1.1; g.add(leaf); }
       return g;
     }
-    g.add(mesh(G.cyl, std(0x8a6446), 0, 1.0, 0, 0.32, 2.0, 0.32));
-    if (kind === 'pine') {
-      [[1.7, 2.2, 2.2], [1.3, 2.0, 3.6], [0.85, 1.7, 4.8]].forEach(([r, h, y], i) => g.add(mesh(G.cone, std(i % 2 ? 0x4f9a6a : 0x5aa877), 0, y, 0, r, h, r)));
-    } else {
-      const c = [0x6fbf73, 0x5fb06a, 0x82c97f];
-      g.add(mesh(G.sphere, std(c[0]), 0, 3.2, 0, 1.6, 1.45, 1.6), mesh(G.sphere, std(c[1]), 0.8, 2.7, 0.3, 1.05, 0.95, 1.05), mesh(G.sphere, std(c[2]), -0.7, 3.8, -0.2, 0.95, 0.9, 0.95));
-    }
+    g.add(LAND3D.leafyTree(T, kind === 'pine' ? 0x3f9a5c : [0x58b548, 0x6cc552, 0x49a64c][Math.abs(Math.round(x * 3 + z)) % 3], .92, kind));
     return g;
   }
   function buddy(colour, kind) {
@@ -126,15 +121,18 @@ export async function createWorld3D(host, after = null) {
   function house(r, colour, roof, out) {
     const cx = (r.x + (r.w - 1) / 2) * S, cz = (r.y + (r.h - 1) / 2) * S, Wd = r.w * S - 0.8, D = r.h * S - 0.8;
     const g = new T.Group(); g.position.set(cx, 0, cz); out.add(g);
-    g.add(box(Wd + 0.8, 0.25, D + 0.8, 0xf7eee9, 0, 0.12, 0));
-    g.add(mesh(roundedBox(Wd, 4.0, D, 0.28), std(colour), 0, 2.25, 0));
-    const rf = mesh(G.roof, std(roof, { roughness: 0.55 }), 0, 4.25 + 1.25, 0, (Wd + 1.0) / Math.SQRT2, 2.5, (D + 1.0) / Math.SQRT2); g.add(rf);
-    const fz = D / 2 + 0.06;
-    g.add(box(1.5, 2.4, 0.14, 0x72587d, 0, 1.45, fz), box(1.15, 2.05, 0.16, 0xfff1d3, 0, 1.4, fz + 0.02));
-    g.add(mesh(G.sphere, std(0xceac6a, { metalness: 0.6 }), 0.36, 1.35, fz + 0.12, 0.08, 0.08, 0.08, false));
-    [-2.25, 2.25].forEach(x => { g.add(box(1.25, 1.2, 0.12, 0xffffff, x, 2.7, fz), box(1.0, 0.95, 0.14, 0xcfeeff, x, 2.7, fz + 0.02, { emissive: 0x9fd4ff, emissiveIntensity: 0.18 })); g.add(box(1.4, 0.3, 0.35, shade(roof, 0.9), x, 2.0, fz + 0.15)); [-0.4, 0, 0.4].forEach((dx, i) => g.add(mesh(G.sphere, std([0xff7aa8, 0xffd36a, 0xb89bff][i]), x + dx, 2.25, fz + 0.18, 0.16, 0.14, 0.16, false))); });
+    const wall = std(colour), frame = LAND3D.painted(T, 0xfffaf0), glass = std(0xffdf9a, { emissive: 0xffb84a, emissiveIntensity: .45, roughness: .25 }), fz = D / 2, rw = Wd + 1.3, rd = D + 1.1;
+    g.add(box(Wd + 0.8, 0.25, D + 0.8, 0xf7eee9, 0, 0.12, 0), mesh(roundedBox(Wd + .3, .7, D + .3, .14), std(0xb9aeb0, { roughness: .9 }), 0, .5, 0));
+    g.add(mesh(roundedBox(Wd, 4.0, D, 0.28), wall, 0, 2.25, 0));
+    // clay-tile gable roof, attic window and chimney
+    g.add(mesh(LAND3D.tiledRoof(T), LAND3D.painted(T, roof, { roughness: .6 }), 0, 4.05, 0, rw, 3.1, rd), mesh(LAND3D.gable(T), wall, 0, 4.05, 0, rw, 3.1, rd));
+    g.add(mesh(LAND3D.archFrame(T), frame, 0, 5.05, rd * .44, .85, .75, 1, false), mesh(LAND3D.archPane(T), glass, 0, 5.05, rd * .44, .85, .75, 1, false));
+    g.add(box(.7, 1.9, .7, colour, -Wd * .24, 6.1, -D * .15), box(.95, .28, .95, 0xfffaf0, -Wd * .24, 7.1, -D * .15));
+    g.add(mesh(LAND3D.archDoor(T), LAND3D.painted(T, 0x9a6238), 0, .25, fz, 1.35, 1.35, 1), mesh(LAND3D.stoneArch(T), LAND3D.painted(T, 0xe6d8c6, { roughness: .9 }), 0, .25, fz, 1.4, 1.38, 1.3, false));
+    g.add(mesh(G.sphere, std(0xffd34d, { metalness: 0.5 }), 0.42, 1.35, fz + 0.2, 0.09, 0.09, 0.09, false));
+    [-2.25, 2.25].forEach(x => g.add(mesh(LAND3D.archFrame(T), frame, x, 2.65, fz, 1.2, 1.15, 1, false), mesh(LAND3D.archPane(T), glass, x, 2.65, fz, 1.2, 1.15, 1, false), mesh(LAND3D.flowerBox(T), LAND3D.painted(T, 0xffffff), x, 1.8, fz + .38, 1.5, 1.4, 1.3, false)));
     // striped awning over the door
-    for (let i = 0; i < 5; i++) { const a = box(0.52, 0.12, 1.0, i % 2 ? 0xffffff : roof, -1.04 + i * 0.52, 3.15, fz + 0.45); a.rotation.x = 0.35; g.add(a); }
+    for (let i = 0; i < 5; i++) { const a = box(0.52, 0.12, 1.0, i % 2 ? 0xffffff : roof, -1.04 + i * 0.52, 3.15, fz + 0.5); a.rotation.x = 0.35; g.add(a); }
     return g;
   }
   function stall(r, colour, roof, out) {
@@ -246,13 +244,12 @@ export async function createWorld3D(host, after = null) {
   // ---------- ground ----------
   function ground(b0, rooms, biome, flowers) {
     const b = LAND[biome] || b0;
-    const N = worldSize.width, P = 16, roadAt = (x, y) => Math.abs(x - worldSpawn.x) < 2 || rooms.some(r => Math.abs(y - r.door.y) < 1 && x >= Math.min(r.door.x, worldSpawn.x) && x <= Math.max(r.door.x, worldSpawn.x));
+    const N = worldSize.width, P = 32, roadAt = (x, y) => Math.abs(x - worldSpawn.x) < 2 || rooms.some(r => Math.abs(y - r.door.y) < 1 && x >= Math.min(r.door.x, worldSpawn.x) && x <= Math.max(r.door.x, worldSpawn.x));
     const tex = canvasTex(N * P, N * P, (g) => {
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
         const water = worldWater(x, y, biome), road = !water && roadAt(x, y);
-        g.fillStyle = water ? '#7cc8da' : road ? b.road[(x + y) % 2] : b.ground[(Math.floor(x / 3) + Math.floor(y / 3)) % 2];
+        g.fillStyle = water ? '#7cc8da' : road ? b.road[(x + y) % 2] : '#' + shade(b.ground[(Math.floor(x / 3) + Math.floor(y / 3)) % 2], biome === 'beach' ? 1 : .9).toString(16).padStart(6, '0');
         g.fillRect(x * P, y * P, P, P);
-        if (!water && !road) { g.fillStyle = 'rgba(70,120,60,0.07)'; for (let i = 0; i < 3; i++) g.fillRect(x * P + ((x * 7 + y * 3 + i * 5) % 13), y * P + ((x * 5 + y * 11 + i * 7) % 13), 2, 3); }
         if (road) {
           g.strokeStyle = 'rgba(143,108,88,0.15)';
           g.lineWidth = .5; g.strokeRect(x * P + .5, y * P + .5, P - 1, P - 1);
@@ -261,10 +258,15 @@ export async function createWorld3D(host, after = null) {
         }
       }
     });
-    tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearMipmapLinearFilter;
+    // paint grass blades and paving stones over the coloured tiles
+    { const g = tex.image.getContext('2d'), grassy = LAND3D.grassMap(T, 100).image, paved = LAND3D.pavingMap(T, 1).image;
+      g.globalCompositeOperation = 'multiply';
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { if (worldWater(x, y, biome)) continue; const road = roadAt(x, y), k = 512 / 9; if (road) g.drawImage(paved, (x % 4) * 128, (y % 4) * 128, 128, 128, x * P, y * P, P, P); else if (biome !== 'beach') g.drawImage(grassy, (x % 9) * k, (y % 9) * k, k, k, x * P, y * P, P, P); }
+      g.globalCompositeOperation = 'source-over'; }
+    tex.needsUpdate = true; tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearMipmapLinearFilter;
     const plane = new T.Mesh(new T.PlaneGeometry(N * S, N * S), new T.MeshStandardMaterial({ map: tex, roughness: 0.95 }));
     plane.rotation.x = -Math.PI / 2; plane.position.set((N - 1) * S / 2, 0, (N - 1) * S / 2); plane.receiveShadow = true; plane.userData.ground = true;
-    const outer = new T.Mesh(new T.PlaneGeometry(600, 600), std(shade(hex(b.ground[1]), 0.93), { roughness: 1 }));
+    const outer = new T.Mesh(new T.PlaneGeometry(600, 600), std(shade(hex(b.ground[1]), biome === 'beach' ? 1 : .9), { roughness: 1, map: biome === 'beach' ? null : LAND3D.grassMap(T, 58) }));
     outer.rotation.x = -Math.PI / 2; outer.position.set((N - 1) * S / 2, -0.05, (N - 1) * S / 2); outer.receiveShadow = true; outer.userData.ground = true;
     const g = new T.Group(); g.add(plane, outer);
     if (biome === 'beach') { const sea = new T.Mesh(new T.PlaneGeometry(600, 240), std(0x5fbcd6, { roughness: 0.18, metalness: 0.15 })); sea.rotation.x = -Math.PI / 2; sea.position.set(36, 0.03, 32 * S + 120); g.add(sea); bobbers.push({ sea }); }
@@ -304,7 +306,7 @@ export async function createWorld3D(host, after = null) {
     // scenery around the map edge so it never looks empty
     for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, rad = 50 + (i % 3) * 7; world.add(tree(36 + Math.cos(a) * rad, 36 + Math.sin(a) * rad, biome === 'beach' ? 'palm' : i % 2 ? 'pine' : 'round', 1.3)); }
     // plaza at the meeting point, lamps and benches along the main road
-    world.add(mesh(G.cyl, std(0xf3ead8, { roughness: 0.9 }), worldSpawn.x * S, 0.04, (worldSpawn.y - 1) * S, 4.2, 0.08, 4.2, false));
+    world.add(mesh(G.cyl, std(0xf6e2c0, { roughness: 0.9, map: LAND3D.pavingMap(T, 1.5) }), worldSpawn.x * S, 0.04, (worldSpawn.y - 1) * S, 4.2, 0.08, 4.2, false));
     [[16, 8], [20, 13], [16, 24], [20, 28]].forEach(([x, y]) => { world.add(mesh(G.cyl, std(0x6f7c86), x * S, 1.6, y * S, 0.1, 3.2, 0.1)); world.add(mesh(G.sphere, std(0xfff4c8, { emissive: 0xffe9a0, emissiveIntensity: 0.5 }), x * S, 3.3, y * S, 0.35, 0.35, 0.35)); });
     [[15.6, 15, 0], [20.4, 21, Math.PI]].forEach(([x, y, r]) => { const bench = new T.Group(); bench.position.set(x * S, 0, y * S); bench.rotation.y = r + Math.PI / 2; bench.add(box(2.2, 0.15, 0.6, 0xc49a6c, 0, 0.6, 0), box(2.2, 0.6, 0.12, 0xc49a6c, 0, 0.95, -0.28), box(0.12, 0.6, 0.5, 0x6f7c86, -0.9, 0.3, 0), box(0.12, 0.6, 0.5, 0x6f7c86, 0.9, 0.3, 0)); world.add(bench); });
     const bushes = [[3, 7], [33, 8], [4, 27], [33, 26], [10, 30], [26, 31], [12, 6], [25, 6]];
@@ -325,6 +327,13 @@ export async function createWorld3D(host, after = null) {
     }
     for (let i = 0; i < 6; i++) { const b = emojiSprite('🦋', 0.9); b.userData.base = { x: 10 + (i * 11) % 50, z: 12 + (i * 17) % 48, r: 2 + i % 3, ph: i * 1.3 }; world.add(b); flutter.push(b); }
     for (const [x, y] of [[4, 14], [31, 6], [33, 30], [6, 31], [27, 33]]) if (!worldWater(x, y, biome)) world.add(mesh(G.sphere, std(0xb9b0a2, { roughness: 0.9 }), x * S, 0.35, y * S, 0.9, 0.55, 0.75));
+    // rocks, shrubs and daisies on free lawn, islets drifting far away
+    { const rock = [], bush = [], daisy = [], pick = k => { const v = Math.sin(k * 91.7 + 4.1) * 43758.5; return v - Math.floor(v); };
+      for (let i = 0; i < 680; i++) { const x = pick(i) * 58 - 11, y = pick(i + 700) * 58 - 11, inside = x > -1 && y > -1 && x < 37 && y < 37;
+        if (Math.abs(x - worldSpawn.x) < 3 || Math.hypot(x - worldSpawn.x, y - worldSpawn.y) < 4 || (inside && worldWater(Math.round(x), Math.round(y), biome)) || (biome === 'beach' && y > 30) || snap.rooms.some(({ room: r }) => (x > r.x - 1.6 && x < r.x + r.w + .6 && y > r.y - 1.6 && y < r.y + r.h + 2) || (Math.abs(y - r.door.y) < 1.4 && x > Math.min(r.door.x, worldSpawn.x) && x < Math.max(r.door.x, worldSpawn.x)))) continue;
+        if (snap.discoveries.some(d => Math.hypot(d.x - x, d.y - y) < 1.6)) continue;
+        (i % 11 === 0 ? rock : i % 5 === 0 ? bush : daisy).push([x * S, y * S, i % 11 === 0 ? .3 + pick(i + 9) * .5 : i % 5 === 0 ? .8 + pick(i + 9) * .6 : .9 + pick(i + 9) * .5]); }
+      world.add(LAND3D.stones(T, rock), LAND3D.shrubs(T, bush, biome === 'beach' ? [0x7cc36a, 0xffb3c8] : undefined), LAND3D.daisies(T, daisy), LAND3D.isletRing(T, { radius: 96, height: 14, count: 7, scale: 1.9, x: 36, z: 36 })); }
     // portals that link to the other worlds
     [[13, 18, 'city/', 'city', '🏙️ Thành phố Tiếng Anh', 'Chạm cửa phép để đi'], [23, 18, '#rounds', 'storybook', '📚 Đảo truyện tranh', 'Chạm cửa phép để đọc']].forEach(([x, y, href, kind, t, sub]) => {
       const pa = C.landmark(kind, t, sub); pa.position.set(x * S, 0, y * S); pa.rotation.y = Math.PI / 4; pa.scale.setScalar(kind === 'city' ? 0.6 : 0.7); world.add(pa);

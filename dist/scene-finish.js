@@ -25,5 +25,6 @@ export function meadow(three, points, height) {
       plants.setColorAt(at, color.setHex(colors[stem ? 4 : i % 4]).convertSRGBToLinear());
     }
   });
+  plants.frustumCulled = false; // the batch covers a wide area, its first plant does not
   return plants;
 }

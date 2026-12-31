@@ -1,43 +1,44 @@
-import {addSkyFill, meadow} from './scene-finish.js';
+import {addSkyFill, meadow} from './scene-finish.js?v=land1';
+import * as LAND3D from './landscape-3d.js?v=land1';
 // Story Island: the 3D map at the top of #rounds. The five story worlds are
 // landmarks on one island (fairy-tale woods, farm village, animal town, princess
 // castle, magic sky), and two magic doors at the shore lead to the English City
 // and the Princess Kingdom, so the three places read as one world.
 // createIsland(host, { worlds, look }, onPick) → { dispose }.
 // onPick({ kind: 'world', id }) or onPick({ kind: 'link', href }).
-import { loadThree } from './world-3d.js?v=lantern1';
+import { loadThree } from './world-3d.js?v=land1';
 
 const KINDS = { woods: 'woods', farm: 'farm', animals: 'animals', castle: 'castle', sky: 'sky' };
 
 export async function createIsland(host, data, onPick) {
   await loadThree();
-  const C = await import('./city/city-world.js?v=lantern1');
+  const C = await import('./city/city-world.js?v=land1');
   const T = window.THREE, { std, lin, mesh, geos, landmark, makeAvatar, animateAvatar, canvasTex, emojiSprite } = C;
   const G = geos();
 
   const canvas = document.createElement('canvas'); canvas.className = 'rc-island-canvas'; host.prepend(canvas);
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene();
-  scene.background = canvasTex(4, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#7cc8ff'); g.addColorStop(0.7, '#dff3ff'); g.addColorStop(1, '#fff4e0'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
-  scene.fog = new T.Fog(lin(0xdff3ff), 90, 190);
+  scene.background = canvasTex(4, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#4fb0f5'); g.addColorStop(0.7, '#bfe6ff'); g.addColorStop(1, '#fff4e0'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+  scene.fog = new T.Fog(lin(0xc3e8ff), 100, 230);
   const camera = new T.PerspectiveCamera(36, 1, 0.5, 400);
-  scene.add(new T.HemisphereLight(lin(0xffffff), lin(0xa8d89a), 0.6));
-  const sun = new T.DirectionalLight(lin(0xfff0da), 1.5); sun.position.set(30, 50, 20); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  scene.add(new T.HemisphereLight(lin(0xffffff), lin(0xa8d89a), 0.45));
+  const sun = new T.DirectionalLight(lin(0xfff0da), 1.12); sun.position.set(30, 50, 20); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 140 }); sun.shadow.bias = -0.0006; scene.add(sun);
 
   addSkyFill(T, scene, .33);
 
   // sea + island
-  const sea = mesh(new T.CircleGeometry(180, 64), new T.MeshStandardMaterial({ color: lin(0x6cc3ee), roughness: 0.35, metalness: 0.05 }), 0, -0.6, 0, 1, 1, 1, false); sea.rotation.x = -Math.PI / 2; scene.add(sea);
+  const sea = mesh(new T.CircleGeometry(180, 64), new T.MeshStandardMaterial({ color: lin(0x37a9e6), roughness: 0.3, metalness: 0.05 }), 0, -0.6, 0, 1, 1, 1, false); sea.rotation.x = -Math.PI / 2; scene.add(sea);
   const waves = []; for (let i = 0; i < 3; i++) { const w = mesh(new T.RingGeometry(26 + i * 6, 26.5 + i * 6, 80), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 }), 0, -0.55, 0, 1, 1, 1, false); w.rotation.x = -Math.PI / 2; scene.add(w); waves.push(w); }
   const round = new T.CylinderGeometry(1, 1, 1, 72);
   scene.add(mesh(round, std(0xf3dca8, { roughness: 0.95 }), 0, -0.4, 0, 25, 0.9, 25, false));
-  const grass = mesh(round, std(0x8fd47a, { roughness: 0.9 }), 0, 0, 0, 23, 0.9, 23); grass.castShadow = false; scene.add(grass);
-  const path = mesh(new T.RingGeometry(11.2, 13.4, 80), std(0xf1e2c2, { roughness: 0.95 }), 0, 0.47, 0, 1, 1, 1, false); path.rotation.x = -Math.PI / 2; scene.add(path);
-  for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + 0.2; const sp = mesh(G.box, std(0xf1e2c2, { roughness: 0.95 }), Math.sin(a) * 6, 0.46, Math.cos(a) * 6, 1.6, 0.02, 9, false); sp.rotation.y = a; scene.add(sp); }
+  const grass = mesh(round, std(0x74c94f, { roughness: 0.9, map: LAND3D.grassMap(T, 5) }), 0, 0, 0, 23, 0.9, 23); grass.castShadow = false; scene.add(grass);
+  const path = mesh(new T.RingGeometry(11.2, 13.4, 80), std(0xf6dfb2, { roughness: 0.95, map: LAND3D.pavingMap(T, 4) }), 0, 0.47, 0, 1, 1, 1, false); path.rotation.x = -Math.PI / 2; scene.add(path);
+  for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + 0.2; const sp = mesh(G.box, std(0xf6dfb2, { roughness: 0.95, map: LAND3D.pavingMap(T, 1) }), Math.sin(a) * 6, 0.46, Math.cos(a) * 6, 1.6, 0.02, 9, false); sp.rotation.y = a; scene.add(sp); }
 
   const pick = [], spin = [], doors = [];
   // a column of light over the world where the next story waits
@@ -73,12 +74,14 @@ export async function createIsland(host, data, onPick) {
   for (let i = 0; i < 26; i++) {
     const a = rnd(i, 1) * Math.PI * 2, r = 8 + rnd(i, 2) * 13; const x = Math.sin(a) * r, z = Math.cos(a) * r;
     if (Math.abs(r - 12.3) < 1.8 || r > 21.5) continue;
-    const t = new T.Group(); t.position.set(x, 0.45, z);
-    if (i % 3 === 0) { t.add(mesh(G.cyl, std(0x7a5232), 0, 0.5, 0, 0.18, 1, 0.18)); t.add(mesh(G.cone, std(0x3f8f5a, { roughness: 0.8 }), 0, 1.8, 0, 0.9, 1.9, 0.9)); }
-    else if (i % 3 === 1) { t.add(mesh(G.cyl, std(0x8a5a36), 0, 0.6, 0, 0.18, 1.2, 0.18)); t.add(mesh(G.sphere, std(i % 2 ? 0x5fb35a : 0xffb7cf, { roughness: 0.8 }), 0, 1.7, 0, 0.95, 0.85, 0.95)); }
-    else { [0xff7aa8, 0xffd34d, 0xffffff].forEach((c, k) => t.add(mesh(G.sphere, std(c), (k - 1) * 0.35, 0.2, (k % 2) * 0.3, 0.16, 0.16, 0.16, false))); }
+    if (i % 3 === 2) continue;
+    const t = LAND3D.leafyTree(T, i % 3 ? (i % 2 ? 0x55b549 : 0xff9cc4) : 0x3f9a5c, .48 + rnd(i, 3) * .14, i % 3 ? 'round' : 'pine'); t.position.set(x, 0.45, z);
     scene.add(t);
   }
+  // Mossy rocks hold up the shore, shrubs and daisies fill the lawn, islets drift behind.
+  const edge = Array.from({ length: 64 }, (_, i) => { const a = i / 64 * Math.PI * 2; return [Math.sin(a) * (23 + rnd(i, 4) * .5), Math.cos(a) * (23 + rnd(i, 4) * .5), .75 + rnd(i, 5) * .7, -.25]; });
+  const lawn = (n, r0, k, h = .42) => Array.from({ length: n }, (_, i) => { const a = rnd(i, k) * Math.PI * 2, r = r0 + rnd(i, k + 1) * 14; return [Math.sin(a) * r, Math.cos(a) * r, .55 + rnd(i, k + 2) * .45, h]; }).filter(([x, z]) => { const r = Math.hypot(x, z); return r < 22 && (r < 10.6 || r > 14) && r > 4.5; });
+  scene.add(LAND3D.stones(T, edge), LAND3D.shrubs(T, [...lawn(70, 7, 6), ...edge.filter((_, i) => i % 2).map(([x, z]) => [x * .965, z * .965, .8, .35])]), LAND3D.daisies(T, lawn(150, 5, 9)), LAND3D.isletRing(T, { radius: 45, height: .3, count: 6, scale: 1.05 }));
   // Bright flower beds frame the path, outside the landmark hit meshes.
   scene.add(meadow(T, Array.from({ length: 52 }, (_, i) => {
     const angle = i * Math.PI * 2 / 52, radius = 10.1 + (i % 3) * .25;

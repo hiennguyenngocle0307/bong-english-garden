@@ -1,4 +1,4 @@
-import {loadThree} from './world-3d.js?v=kingdom-tour1';
+import {loadThree} from './world-3d.js?v=land1';
 
 // Illustrated, deliberately compressed distances. The lessons supply the real facts.
 const objects = [

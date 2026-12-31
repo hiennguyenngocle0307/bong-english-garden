@@ -1,4 +1,4 @@
-import {mountOrbit} from './world-orbit-3d.js';
+import {mountOrbit} from './world-orbit-3d.js?v=land1';
 import {spaceStops,spaceQuestions} from './world-space-data.js';
 import {spaceLessonTotal,sanitizeSpaceTrip,answerSpaceQuestion,currentSpaceQuestion} from './world-space-state.js';
 

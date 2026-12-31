@@ -1,19 +1,22 @@
-<!doctype html><meta charset="utf-8"><body style="margin:0;background:#7ec8f2"><script src="/city/three.min.js"></script><script src="/kit.js"></script><script src="/scenes.js"></script><script>
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#7ec8f2"><script src="/city/three.min.js"></script><script src="/kit.js"></script><script src="/scenes.js"></script><script src="/land.js"></script><script>
 let R;
 window.names = () => Object.keys(S);
 window.shoot = (name, samples = 110) => {
   seed = 7 + [...name].reduce((a, c) => a * 31 + c.charCodeAt(0), 1) % 99991;
-  const o = shot(name), [W, H] = o.size;
+  const o = window.shot(name), [W, H] = o.size;
   if (!R) { R = new T.WebGLRenderer({ alpha: true, antialias: false, preserveDrawingBuffer: true, premultipliedAlpha: false }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.setPixelRatio(1); R.setClearColor(0, 0); }
   R.setSize(W, H, false);
-  const sc = new T.Scene(), obj = S[name](); sc.add(obj); obj.updateMatrixWorld(true);
+  // landscapes use one fixed camera; P(x%, y%) finds the ground under a point of the picture, so art and tap spots agree
+  let land = null, P = null;
+  if (o.land) { land = new T.PerspectiveCamera(30, W / H, .1, 500); land.position.set(0, Math.sin(o.pitch) * o.dist, Math.cos(o.pitch) * o.dist); land.lookAt(0, 0, 0); land.updateMatrixWorld(); land.updateProjectionMatrix(); P = (x, y) => { const v = new T.Vector3(x / 50 - 1, 1 - y / 50, .5).unproject(land).sub(land.position), k = -land.position.y / v.y; return [land.position.x + v.x * k, land.position.z + v.z * k]; }; }
+  const sc = new T.Scene(), obj = S[name](P); sc.add(obj); obj.updateMatrixWorld(true);
   // tight framing from real vertices
   const dir = new T.Vector3(Math.sin(o.yaw) * Math.cos(o.pitch), Math.sin(o.pitch), Math.cos(o.yaw) * Math.cos(o.pitch));
-  const b = new T.Box3().setFromObject(obj), c = b.getCenter(new T.Vector3()), rad = b.getSize(new T.Vector3()).length() / 2;
-  const cam = new T.PerspectiveCamera(20, W / H, .1, 500); let d = rad / Math.sin(10 * PI / 180);
+  const b = land ? new T.Box3(new T.Vector3(-o.dist * .45, 0, -o.dist * .42), new T.Vector3(o.dist * .45, 1, o.dist * .3)) : new T.Box3().setFromObject(obj), c = b.getCenter(new T.Vector3()), rad = b.getSize(new T.Vector3()).length() / 2;
+  const cam = land || new T.PerspectiveCamera(20, W / H, .1, 500); let d = rad / Math.sin(10 * PI / 180);
   const fit = () => { cam.position.copy(c).addScaledVector(dir, d); cam.lookAt(c); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9; const v = new T.Vector3(); obj.traverse((m) => { if (!m.isMesh) return; const p = m.geometry.attributes.position, st = Math.max(1, p.count / 400 | 0); for (let i = 0; i < p.count; i += st) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } }); return [x0, x1, y0, y1]; };
-  for (let k = 0; k < 7; k++) { const [x0, x1, y0, y1] = fit(); const right = new T.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new T.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), hh = Math.tan(10 * PI / 180) * d; c.addScaledVector(right, (x0 + x1) / 2 * hh * cam.aspect).addScaledVector(up, (y0 + y1) / 2 * hh); d *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) / .95; } fit();
-  const L = () => { const l = new T.DirectionalLight(0xffffff, 1); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); const s = l.shadow.camera; s.left = s.bottom = -rad; s.right = s.top = rad; s.near = .1; s.far = rad * 6; l.shadow.bias = -.0006; l.shadow.normalBias = rad * .004; sc.add(l, l.target); return l; };
+  if (!land) { for (let k = 0; k < 7; k++) { const [x0, x1, y0, y1] = fit(); const right = new T.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new T.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), hh = Math.tan(10 * PI / 180) * d; c.addScaledVector(right, (x0 + x1) / 2 * hh * cam.aspect).addScaledVector(up, (y0 + y1) / 2 * hh); d *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) / .95; } fit(); }
+  const L = () => { const l = new T.DirectionalLight(0xffffff, 1); l.castShadow = true; l.shadow.mapSize.set(land ? 4096 : 2048, land ? 4096 : 2048); const s = l.shadow.camera; s.left = s.bottom = -rad; s.right = s.top = rad; s.near = .1; s.far = rad * 6; l.shadow.bias = -.0006; l.shadow.normalBias = rad * .004; sc.add(l, l.target); return l; };
   const sun = L(), sky = L(), mid = b.getCenter(new T.Vector3()); const amb = new T.AmbientLight(0xffffff, .2); sc.add(amb);
   sun.color = col('#fff0d4'); sky.color = col('#e3f0ff');
   const put = (l, v) => { l.target.position.copy(mid); l.position.copy(mid).addScaledVector(v, rad * 2.5); };

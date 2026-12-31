@@ -2,7 +2,7 @@ import {numberLab} from './mnemonics.js';
 import {people,eras} from './past.js';
 import {sum,labs,challenges} from './lessons-lab.js';
 import {crew,followers,available,chooseParty,invite,friend} from './crew.js?v=joy1';
-import {cleanName,saveProfile} from './city-data.js?v=joy1';
+import {cleanName,saveProfile} from './city-data.js?v=land1';
 
 const avatar=id=>`<img class="block-person" src="cards/block-${id}.webp" alt="">`;
 const store='city-academy-v1';

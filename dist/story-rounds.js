@@ -6,7 +6,7 @@ import { storyRounds, roundWorlds, levelNames } from './story-rounds-data.js?v=w
 import { characterSVG } from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 import { sceneSVG, pictureHTML, iconSVG } from './story-scenes.js?v=world-tour1';
 import { fairy, sparkleBurst, portalGo, magicSound, callKid } from './magic-guide.js?v=magic-20261205-r1';
-import { canUse3D } from './world-3d.js?v=lantern1';
+import { canUse3D } from './world-3d.js?v=land1';
 
 const KEY = 'bong-rounds-v1';
 const illustratedRounds = new Set(['three-pigs','goldilocks','red-hood','gingerbread','lion-mouse','tortoise-hare','beanstalk','ugly-duckling','cinderella','elves-shoemaker','snow-white','princess-pea']);
@@ -279,7 +279,7 @@ export function createStoryRounds({ escapeHTML: e, toast }) {
     try { const city = JSON.parse(localStorage.getItem('bong-city-v1') || '{}').look || {}, prof = JSON.parse(localStorage.getItem('bong-garden-profile') || '{}'); const n = (v, m, d) => Number.isInteger(v) && v >= 0 && v <= m ? v : d; look = { skin: n(city.skin, 5, 0), hair: n(city.hair, 7, 0), shirt: n(city.shirt, 7, prof.gender === 'boy' ? 1 : 0), hat: typeof city.hat === 'string' ? city.hat : 'none', pet: 'none', gender: prof.gender === 'boy' ? 'boy' : 'girl' }; } catch {}
     host.classList.add('loading');
     const nx = storyRounds.find((r, i) => unlocked(i) && !(state.done[r.id]?.correct >= 3));
-    import('./story-island-3d.js?v=lantern1').then(m => m.createIsland(host, { worlds, look, highlight: nx?.world }, pickIsland)).then(v => {
+    import('./story-island-3d.js?v=land1').then(m => m.createIsland(host, { worlds, look, highlight: nx?.world }, pickIsland)).then(v => {
       if (gen !== islandGen || !host.isConnected) { v.dispose(); return; }
       island = v; host.classList.remove('loading'); host.classList.add('ready'); window.__island = v;
     }).catch(err => { console.warn('Story island 3D unavailable', err); host.classList.remove('loading'); host.classList.add('flat'); });

@@ -1,7 +1,7 @@
-import {addSkyFill} from '../scene-finish.js';
+import {addSkyFill} from '../scene-finish.js?v=land1';
 import {cuts,moods,styles} from './fashion.js';
 import {crew,outfit,dress,available} from './crew.js?v=joy1';
-import {faceTex,makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS, canvasTex, std} from './city-world.js?v=lantern1';
+import {faceTex,makeAvatar, animateAvatar, releaseAvatar, HAIRS, SHIRTS, canvasTex, std} from './city-world.js?v=land1';
 
 const groups={
  top:['Áo','Áo tim','Hoodie','Áo khoác','Cổ nơ','Ghi lê quả trám','Số 10','Số 7','Vest cà vạt','Đầm ngọc trai','Hán phục','Áo hiệp khách','Áo phi hành gia',...cuts],
