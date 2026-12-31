@@ -3,7 +3,7 @@ import {island} from './island.js?v=lantern1';
 import {academy} from './academy.js?v=joy1';
 import {explorer} from './explore.js?v=joy1';
 import {decorateCity} from "./city-icons.js";
-import {race} from './race.js?v=lantern1';
+import {race} from './race.js?v=study-world1';
 import {openCloset} from './closet.js?v=lantern1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
 import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=passport1';

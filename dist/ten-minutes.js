@@ -17,12 +17,20 @@ export function chooseUnit(units,d,studied,next){
 }
 const memory='so-vui/daily.html#numbers';
 const bay='#bay';
+const wordArt=new Set(['bear','cat','dog','frog']);
+function vocabularyArt(item,e){
+ const image=wordArt.has(item.en)
+  ? `<img width="208" height="208" src="assets/study-world/${item.en}.webp" alt="">`
+  : `<span>${e(item.emoji)}</span>`;
+ return `<div class="bm-art" aria-hidden="true">${image}</div>`;
+}
+
 export function tenMinutes({units,state,mom,nextTopic,escapeHTML:e,completeUnit,play,stopAudio,toast}){
  const main=()=>document.getElementById('main');
  const studied=id=>state.completed.includes(id)||mom.studied(id);
  function unit(){return chooseUnit(units(),day(),studied,nextTopic())}
  const left=(d,u)=>[0,1,2,3,4].filter(i=>!((d.words[u.id]||0)&(1<<i)));
- const row=(label,detail,n,step)=>`<li class="${n===step?'now':''}"><i>${n<step?'✓':n}</i><div><b>${label}</b><small>${detail}</small></div></li>`;
+ const row=(label,detail,n,step)=>`<li class="${n===step?'now':n<step?'done':''}"${n===step?' aria-current="step"':''}><i>${n<step?'✓':n}</i><div><b>${label}</b><small>${detail}</small></div></li>`;
  function plan(){
   const d=day(),u=unit(),step=unlocked()?4:ready(d)?3:d.unit?2:1;
   const k=left(d,u)[0]??4;
@@ -30,7 +38,8 @@ export function tenMinutes({units,state,mom,nextTopic,escapeHTML:e,completeUnit,
   const msg=step===1?(k===4?'Nghe câu mẫu':'Học từ “'+u.words[k].en+'”'):step===2?'Làm câu '+((d.mini?.q||0)+1)+'/5':step===3&&extraDue()?'Ôn 3 câu học kỳ I':step===3?'Nhớ dãy '+(d.round+1)+'/10':'Đến Vịnh Bí Mật';
   const due=step===1&&!d.mini?.recalled&&!d.words[u.id]&&reviews().some(r=>r.id!==u.id&&units().some(v=>v.id===r.id));
   const to=step===4?bay:step===3?(extraDue()?'term.html#daily':memory):'#today';
-  return `<section class="bm-plan">
+  return `<section class="bm-plan study-plan">
+   <div class="study-plan-scene" aria-hidden="true"></div>
    <div class="bm-hello"><img src="assets/family-stickers/mom.webp" alt="Mẹ"><div><small>${step===4?'ĐÃ NHẬN VÉ':'HÔM NAY · KHOẢNG 12 PHÚT'}</small>
    <h2>${step===4?'Con làm được rồi!':e(title)}</h2><p>${step===4?'Bông giúp Sữa tìm 12 món quà nhé.':'Mỗi lần một việc thôi. Con nghỉ lúc nào cũng được.'}</p></div></div>
    <ol>${row('Nghe và đọc cùng Mẹ',step>1?e(title):e(u.words.map(w=>w.en).join(' · '))+' và 1 câu mẫu · 3 phút',1,step)}
@@ -53,7 +62,7 @@ export function tenMinutes({units,state,mom,nextTopic,escapeHTML:e,completeUnit,
   stopAudio();
   const d=day(),u=unit(),flags=d.words[u.id]||0;
   if(ready(d)){
-   main().innerHTML=`<div class="bm-focus"><a href="#home">‹ Trang chủ</a>${plan()}</div>`;
+   main().innerHTML=`<div class="bm-focus study-focus"><a href="#home">‹ Trang chủ</a>${plan()}</div>`;
    return;
   }
   const mini=d.mini?.id===u.id?d.mini:{id:u.id,q:0,errors:[],recalled:false};
@@ -71,12 +80,12 @@ export function tenMinutes({units,state,mom,nextTopic,escapeHTML:e,completeUnit,
   const correct=i===4?source.answer:i;
   const offset=(units().indexOf(source)+i*2+1)%answers.length;
   const order=answers.map((_,j)=>(j+offset)%answers.length);
-  main().innerHTML=`<article class="bm-focus">
+  main().innerHTML=`<article class="bm-focus study-focus">
    <header><a href="#home">‹ Nghỉ một lát</a><b>${e(source.title)}</b></header>
-   <progress max="10" value="${value}"></progress>
+   <progress max="10" value="${value}" aria-label="Tiến độ bài hôm nay"></progress>
    <section class="bm-card" aria-live="polite"><small>${heading}</small>
    <h2>${e(prompt)}</h2>
-   ${!test?`<div class="bm-art">${e(item.emoji)}</div><strong lang="en">${e(item.en)}</strong><p>${e(item.vi)}</p>`:''}
+   ${!test?`${vocabularyArt(item,e)}<strong lang="en">${e(item.en)}</strong><p>${e(item.vi)}</p>`:''}
    ${test&&i===4?'':'<button id="bm-say" class="bm-listen">▶ Nghe mẫu</button>'}
    ${test?`<div class="bm-answers">${order.map(j=>`<button data-pick="${j}">${e(answers[j])}</button>`).join('')}</div>`:''}
    <p id="bm-hint" role="status"></p>
@@ -117,7 +126,7 @@ export function tenMinutes({units,state,mom,nextTopic,escapeHTML:e,completeUnit,
     if(i<4){mini.q++;save();paint();return}
     if(ready(day()))return paint();
     credit(u.id,'quiz');completeUnit(u.id,5-mini.errors.length,5);
-    main().innerHTML=`<div class="bm-focus"><section class="bm-card"><small>ĐÃ XONG · ${e(u.title)}</small><h2>Bông đã hoàn thành 5 câu!</h2>
+    main().innerHTML=`<div class="bm-focus study-focus"><section class="bm-card"><div class="study-complete-art" aria-hidden="true"></div><small>ĐÃ XONG · ${e(u.title)}</small><h2>Bông đã hoàn thành 5 câu!</h2>
      <p>${mini.errors.length?'Lần sau mình ôn lại những câu từng nhầm nhé.':'Con nhớ đúng ngay lần đầu!'}</p>
      ${extraDue()?'<p>Con ôn Toán, Tiếng Việt và Tiếng Anh trước khi nhớ số nhé!</p><a class="bm-main" href="term.html#daily">Ôn 3 câu học kỳ I →</a>':'<p>Nhìn số rồi chọn hình theo thứ tự nhé!</p>'}
      ${extraDue()?'<a class="bm-later" href="term.html">Hoặc chọn một đề đầy đủ</a>':`<a class="bm-main" href="${memory}">Nhớ hình cùng Mẹ →</a>`}<a class="bm-later" href="#home">Nghỉ một lát</a></section></div>`;

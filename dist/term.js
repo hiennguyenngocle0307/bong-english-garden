@@ -38,10 +38,10 @@ function timetable(){
  const next=weeks.find(w=>!read(w.id,{}).finished);
  const count=weeks.filter(w=>read(w.id,{}).finished).length;
  el.innerHTML=header('#list-e','Hành trình 15 tuần',count+'/15')+
- `<section class="hero"><div><small>TIẾNG ANH LỚP 2 · EMG</small>
+ `<section class="hero study-term-hero"><div><small>TIẾNG ANH LỚP 2 · EMG</small>
  <h1>${next?'Tuần '+next.week+' · '+next.name:'Con đã đi hết 15 tuần!'}</h1>
  <p>Nghe chuyện, ghép câu rồi thử Toán và Khoa học bằng tiếng Anh. Mỗi tuần 6 câu, khoảng 8 phút.</p>
- <a class="go" href="#${next?.id||'w15'}">${next?'Ôn tiếp':'Xem lại tuần 15'} →</a></div><div class="art"></div></section>
+ <a class="go" href="#${next?.id||'w15'}">${next?'Ôn tiếp':'Xem lại tuần 15'} →</a></div><div class="art" aria-hidden="true"></div></section>
  ${offline?'':'<p><a href="school.html">Tủ sách EMG · 122 tài liệu gốc →</a></p>'}
  <h2>Con chọn tuần nào?</h2>
  <div class="list">${weeks.map(w=>{
@@ -68,8 +68,8 @@ function menu(s){
  }).join('');
  const done=day().term===true;
  el.innerHTML=`${header(linkHome,'Phiếu ôn học kỳ I','Lớp 2')}
- <section class="hero"><div><small>CHÂN TRỜI SÁNG TẠO · LỚP 2</small><h1>Hôm nay Bông ôn gì?</h1><p>${done?'Con đã ôn đủ hôm nay. Mình có thể luyện thêm.':'Hoàn thành 3 câu hoặc sửa xong một phiếu để ghi nhận lượt ôn hôm nay.'}</p>
- <a class="go" href="${done&&!offline?'./#today':'#daily'}">${done&&!offline?'Xem vé hôm nay':'Ôn nhanh 3 môn'} →</a></div><div class="art"></div></section>
+ <section class="hero study-term-hero"><div><small>CHÂN TRỜI SÁNG TẠO · LỚP 2</small><h1>Hôm nay Bông ôn gì?</h1><p>${done?'Con đã ôn đủ hôm nay. Mình có thể luyện thêm.':'Hoàn thành 3 câu hoặc sửa xong một phiếu để ghi nhận lượt ôn hôm nay.'}</p>
+ <a class="go" href="${done&&!offline?'./#today':'#daily'}">${done&&!offline?'Xem vé hôm nay':'Ôn nhanh 3 môn'} →</a></div><div class="art" aria-hidden="true"></div></section>
  <p><a href="#weeks">Tiếng Anh EMG · 15 tuần →</a></p><nav>${Object.entries(subjects).map(([k,v])=>`<a class="${k===s?'active':''}" href="#list-${k}">${v}</a>`).join('')}</nav>
  <section class="list">${rows}</section>
  <details><summary>Mẹ thêm phiếu hoặc tải đề mẫu</summary><p>Chọn một tệp JSON theo mẫu. Mỗi lần thêm tạo một phiếu mới trên máy này, không ghi đè bài cũ.</p><button id="sample">Tải mẫu</button> <label>Thêm đề <input type="file" accept=".json,application/json" id="file"></label><p id="note" role="status"></p></details>
@@ -149,8 +149,10 @@ function worksheet(p,stamp){
   const hints=st.hints[i]||0;
   const steps=[x.hint,x.step,x.write?'Đọc to đoạn văn và nhờ Mẹ góp ý.':'Cách làm · '+(x.solution||x.key)+' · Con thử tự nhập lại nhé!'];
   el.innerHTML=`${header(back,p.title,(i+1)+' / '+n)}
-   <section class="card"><progress max="${n}" value="${Object.keys(exam?st.a:st.ok).length}"></progress>
-    <div class="num">${p.questions.map((_,j)=>`<button data-j="${j}" class="${i===j?'here':st.ok[j]?'right':st.miss[j]?'wrong':st.a[j]?'filled':''}">${j+1}</button>`).join('')}</div>
+   <section class="card study-ticket">
+    <div class="study-ticket-scene" aria-hidden="true"></div>
+    <progress max="${n}" value="${Object.keys(exam?st.a:st.ok).length}" aria-label="Tiến độ làm bài"></progress>
+    <div class="num">${p.questions.map((_,j)=>`<button data-j="${j}" aria-label="Câu ${j+1}${st.ok[j] ? ' · Đã đúng' : ''}"${i===j ? ' aria-current="step"' : ''} class="${i===j?'here':st.ok[j]?'right':st.miss[j]?'wrong':st.a[j]?'filled':''}">${j+1}</button>`).join('')}</div>
     <small>${exam?'THI THỬ':st.marked?'CHỮA BÀI':'LUYỆN CÙNG MẸ'} · CÂU ${i+1}</small>
     ${p.text&&!x.write&&!x.dict?`<div class="reading">${esc(p.text)} <button id="read">▶ Nghe</button></div>`:''}
     <h2>${esc(x.prompt)}</h2>

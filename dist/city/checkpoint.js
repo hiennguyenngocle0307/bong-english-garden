@@ -30,7 +30,9 @@ export const themes=[
  '☄️comet 🔭telescope ⭐star 🪐planet 🌍earth',
  '🌲forest 🍄mushroom 🦌deer 🦔hedgehog 🐿️squirrel',
  '🔬science 🧪tube 🧲magnet 🧬dna 💡light',
- '🤝together 💌letter 🎂cake 🎵music 🎈balloon'
+ '🤝together 💌letter 🎂cake 🎵music 🎈balloon',
+ '💡lamp 🏮lantern 🌉bridge 🌙moon 🪨stone',
+ '🐢turtle 🦉owl 🍵tea 🏞️river 🧺basket'
 ];
 function shuffle(items){
  const a=[...items];

@@ -32,7 +32,7 @@ assert.equal(convert('ô')[0].image,convert('Ố')[0].image);
 assert.notEqual(convert('Đ')[0].image,convert('D')[0].image);
 assert.equal(sets.length,50);
 assert.equal(new Set(sets.map(s=>s[0])).size,50);
-assert.equal(courses.length,32);
+assert.equal(courses.length,34);
 assert.equal(themes.length,courses.length);
 for(const [title,road,word] of courses.slice(22))assert.equal(road.split('K').length-1,word.length,title);
 const s=loadState();

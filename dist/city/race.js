@@ -1,7 +1,7 @@
 import {lands,decor} from './dream-routes.js';
 import {tiltControl} from './tilt.js';
 import {pastScenery,eras} from './past.js?v=joy1';
-import {checkpoint,quizGate} from './checkpoint.js?v=passport1';
+import {checkpoint,quizGate} from './checkpoint.js?v=study-world1';
 import {outfit,followers} from './crew.js?v=joy1';
 import {islandStage,driveControls,makePet} from './race-islands.js?v=lantern1';
 import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=lantern1';
@@ -80,7 +80,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
  function load(i){
    tilt.stop();climb=null;charges=2;auto=false;doors=0;stopSound();track.clear();choosePet(petIndex);level=i;phase='ready';queued='';arc=null;stages=[];rescued=0;
    const [title,path,word]=mission?[mission.title,'',mission.word]:courses[i],zone=mission?i%4:Math.min(worlds.length-1,Math.floor(i/3));
-   const memoryLevel=mission?Math.min(21,i*3):Math.min(31,level);
+   const memoryLevel=mission?Math.min(21,i*3):level;
    const route=mission?((mission.road||'JW')+[...word].map((_,k)=>'K'+(k<i?['J','W','D','P'][k%4]:'')).join('')+'W'):path+(i===0?'JJW':i<3?'JLWJ':'JWDCW');
    const routeParts=[...route];
    const gates=mission?(i<4?1:2):i<12?1:i<18?2:3;
@@ -335,7 +335,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    phase='quiz';stopSound();
    for(const id of ['powers','raceinfo','drive','pause'])$('#'+id).hidden=true;
    root.insertAdjacentHTML('beforeend','<section class="racecard gate"></section>');
-   quizGate($('.gate'),mission?level*3:Math.min(31,level),++doors,sayEn,()=>{
+   quizGate($('.gate'),mission?level*3:level,++doors,sayEn,()=>{
      o.door.visible=false;$('.gate').remove();chime();
      for(const id of ['powers','raceinfo','drive','pause'])$('#'+id).hidden=false;
      phase='play';notice='';

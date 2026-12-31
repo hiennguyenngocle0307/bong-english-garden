@@ -1,4 +1,4 @@
-import {tenMinutes} from './ten-minutes.js?v=term1';
+import {tenMinutes} from './ten-minutes.js?v=study-world1';
 import {openBay,bayLink} from './bong-bay.js?v=world-tour1';
 import {studyIsland} from './bay-study.js';
 import {guard,credit,progressLink,studyNote,unlocked,day} from './day-pass.js?v=term1';
