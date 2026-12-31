@@ -21,3 +21,6 @@ summary{font-weight:850;cursor:pointer}li{margin-bottom:9px}
 .art select{width:100%;font-size:1rem}
 #gallery img{width:100%;border-radius:14px}
 @media(max-width:480px){.step{padding:12px}.step a,.step button{width:100%;text-align:center}nav a{padding:4px;font-size:.85rem}.tray{gap:7px}}
+.note .fairy{width:clamp(130px,26vw,210px);height:auto;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain}
+.rest-first{display:block;margin:14px auto 0;padding:12px 20px;min-height:48px;border:2px solid #cdb9f5;border-radius:16px;background:#fff;color:#6a3fc0;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:560px){.note:has(.fairy){flex-direction:column;text-align:center}}

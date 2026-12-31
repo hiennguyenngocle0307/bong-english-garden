@@ -17,7 +17,7 @@ body[data-at-bay=true]{background:radial-gradient(ellipse at 6% 31%,#fff 0 4%,tr
 .o-ring{box-shadow:inset -16px -24px 32px #07659850,inset 11px 9px 25px #fff9;background:radial-gradient(ellipse at 26% 14%,#fffffff0,transparent 29%);pointer-events:none}
 .orbit .o-pin:not(.bm-main){position:absolute;display:grid;place-items:center;background:none;border:0;padding:0;font-weight:1000;font-size:clamp(14px,2.4vw,19px);white-space:nowrap;filter:drop-shadow(0 4px 1px #324b774a)}
 .orbit .o-pin[hidden],.is-study [hidden]{display:none!important}
-.o-pin i{width:clamp(68px,12svh,122px);aspect-ratio:1.14;background-image:url(assets/bong-bay/harbour-3d.webp);background-repeat:no-repeat;border:4px solid white;border-radius:48% 48% 33% 33%}
+.o-pin i{width:clamp(68px,12svh,122px);aspect-ratio:1.14;background-image:url(assets/bong-bay/harbour.png);background-repeat:no-repeat;border:4px solid white;border-radius:48% 48% 33% 33%}
 .o-pin span{border-radius:18px;background:white;padding:3px 10px;margin-top:-9px;z-index:1}
 .o-pin.o-origin span{background:#493874;color:white}
 .o-pin[aria-pressed=true] span,.orbit #o-swap{background:#ffdc68}

@@ -1,4 +1,4 @@
-import {day,ready,unlocked,today} from './day-pass.js';
+import {day,ready,unlocked,today} from './day-pass.js?v=brush1';
 import {scenes,speak,vocabulary} from './bay-english.js';
 import {levels,maths,readings} from './grade-two.js';
 const key='bong-study-island-1';

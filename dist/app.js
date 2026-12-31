@@ -1,16 +1,17 @@
-import {tenMinutes} from './ten-minutes.js?v=study-world1';
-import {openBay,bayLink} from './bong-bay.js?v=bay3d';
-import {studyIsland} from './bay-study.js';
-import {guard,credit,progressLink,studyNote,unlocked,day} from './day-pass.js?v=term1';
+import {tenMinutes} from './ten-minutes.js?v=brush1';
+import {openBay,bayLink} from './bong-bay.js?v=brush1';
+import {studyIsland} from './bay-study.js?v=brush1';
+import {guard,credit,progressLink,studyNote,unlocked,playing,day} from './day-pass.js?v=brush1';
+import {remind as momRemind} from './mom-fairy.js?v=brush1';
 import {bootGardenLayout} from "./garden-layout.js?v=kids-levels-20261130-r1";
 import {createPhoneApp} from './phone-app.js?v=updates2';
 import {createParentReports} from './parent-reports.js';
-import {gardenTrail,readTrail} from './garden-trail.js?v=land1';
+import {gardenTrail,readTrail} from './garden-trail.js?v=brush1';
 import {createAppMusic,sanitizeAppMusic} from './app-music.js?v=kids-levels-20261130-r1';
-import {createStoryWorld} from './story-world.js?v=sky-20261231-r1';
+import {createStoryWorld} from './story-world.js?v=brush1';
 import {createFutureWorld} from './future-world.js?v=future-speaking-20261204-r1';
-import {createFashionWorld} from './fashion-world.js?v=term1';
-import {createLifeTown} from './life-town.js?v=land1';
+import {createFashionWorld} from './fashion-world.js?v=brush1';
+import {createLifeTown} from './life-town.js?v=brush1';
 import {worldMapHTML,worldRouteIds} from './world-hub.js?v=world-hub-island-20261205-r4';
 import {sanitizeStoryState} from './story-state.js?v=world-tour1';
 import {createStoryRounds,roundsSummary} from './story-rounds.js?v=land1';
@@ -33,9 +34,9 @@ import { createPresentations, buildPresentationIndex } from './presentations.js?
 import { createShadowing } from './shadowing.js';
 import { createExamController } from './exam.js?v=world-tour1';
 import { createKidProfile } from './kid-profile.js?v=world-tour1';
-import { createMomLessons } from './mom-lessons.js?v=term1';
+import { createMomLessons } from './mom-lessons.js?v=brush1';
 import { createFamilyPhotos } from './family-photos.js?v=family-stickers-20261205-r4';
-import {createSky,skyRoutes,sanitizeSky} from './sky.js?v=lantern1';
+import {createSky,skyRoutes,sanitizeSky} from './sky.js?v=brush1';
 import { createFamilyTalk } from './family-talk.js?v=family-clips-20261205-r1';
 
 const $=s=>document.querySelector(s);
@@ -124,7 +125,7 @@ function garden(){
 function worldEntry(){return `<section class="world-entry"><div class="world-entry-art" role="img" aria-label="Công chúa anime trong tiệm xinh"></div><div class="world-entry-copy"><span>ĐI DẠO · HỎI ĐÁP · LUYỆN NÓI</span><h2>Vương quốc nhỏ của công chúa Bông</h2><p>Thành phố, nông thôn, rừng, sở thú và công viên: 20 địa điểm để Bông gặp bạn mới. Nhận nhiệm vụ, chọn đường khám phá và tìm bạn đồng hành. Mỗi lần Bông giúp dân làng, thị trấn có thêm công trình và đồ vật; tìm đủ vật liệu để mở cổng qua 5 chặng. Con nhận xu để mua đồ công chúa, thu giọng nói tới 90 giây và nghe nhạc MP3 không lời ngay trong web. Mở thêm Storyverse: xây lâu đài, nghe truyện song ngữ và khám phá khủng long, biển, vũ trụ, Băng Hà cùng Doraemon.</p><a class="primary story-entry-link" href="#story-world">✦ Mở thế giới cổ tích & Doraemon</a> <a class="secondary" href="#trail">Chơi đường đua vườn hoa</a> <a class="secondary" href="#princess-world">Vào thế giới của Bông</a> <a class="primary future-entry-link" href="#future-world">🚀 Thế Giới Tương Lai · Luyện nói</a></div></section>`}
 function hubMap(compact=false){const town=state.lifeTown||{},chapter=Number(town.chapter)||0,stars=Number(state.fashionWorld?.stars)||0;return worldMapHTML({escapeHTML:e,compact,here:state.worldHubLast||'life-town',familyPhotos,badges:{'life-town':chapter>=9?'🎉 Hoàn thành':`📖 Chương ${chapter+1}/9`,...(stars?{'fashion-world':`⭐ ${stars}`}:{})}})}
 function townEntry(){return `<section class="ltown-entry"><div class="ltown-entry-art" aria-hidden="true">🏡🧸🛒</div><div><span>THỊ TRẤN · NHẬP VAI · ENGLISH</span><h2>Bông's Life Town · Sunny Hill</h2><p>8 địa điểm để khám phá: nhà của Bông, tiệm bánh, chợ, trường học, công viên, phòng khám, tiệm tóc và nông trại. Kéo thả nhân vật và đồ vật, mua sắm bằng xu, thay đồ, làm tóc và đi theo 9 chương truyện với nhiệm vụ tiếng Anh.</p><a class="primary" href="#life-town">🏡 Vào thị trấn của Bông</a></div></section>`}
-function fashionEntry(){return `<section class="fashion-entry"><div class="fashion-entry-art" aria-hidden="true">🌏✨👗</div><div><span>THỜI TRANG · VĂN HÓA · ENGLISH</span><h2>World Fashion & Makeup Studio</h2><p>Khám phá bản đồ thế giới, học tên đồ mặc bằng tiếng Anh và tự phối trang phục. Mỗi câu trả lời đúng mở thêm món đồ mới.</p><a class="primary" href="#fashion-world">🌍 Bắt đầu chuyến đi thời trang</a></div></section>`}
+function fashionEntry(){return `<section class="fashion-entry"><div class="fashion-entry-art" aria-hidden="true">🌏✨👗</div><div><span>THỜI TRANG · VĂN HÓA · ENGLISH</span><h2>World Fashion & Face Paint Studio</h2><p>Khám phá bản đồ thế giới, học tên đồ mặc bằng tiếng Anh và tự phối trang phục. Mỗi câu trả lời đúng mở thêm món đồ mới.</p><a class="primary" href="#fashion-world">🌍 Bắt đầu chuyến đi thời trang</a></div></section>`}
 function memoryReview(level){const due=duePracticeLessons(everybodyContent,content,state.practiceLab||{}).filter(l=>!level||l.level===level);return due.length?`<section class="lab-daily-entry"><div><span>ÔN LẠI QUA CÁC NGÀY</span><h2>Những từ đến lượt Bông nhớ lại</h2><p>${due.reduce((sum,l)=>sum+l.dueWords,0)} từ đã học đang đến lượt ôn. Mình bắt đầu bằng một bài nhỏ nhé.</p></div><div>${due.slice(0,3).map(l=>`<a href="#practice-lab/${l.id}"><b>${e(l.title_vi)}</b><small>${l.dueWords} từ cần ôn · ${e(l.courseLabel)}</small></a>`).join('')}</div></section>`:''}
 function levelTabs(active,base){return `<div class="tabs">${['starters','movers','flyers'].map(l=>`<a class="tab ${active===l?'active':''}" href="#${base}/${l}">${names[l]}</a>`).join('')}</div>`}
 function bookLearning(){return `<section class="book-learning"><div class="section-heading"><div><h2>Movers · Học từ trang sách</h2><p>20 bài theo Cambridge Sample Papers Volume 1–2. Mỗi bài có trang nguồn, từ mới, câu mẫu, luyện nghe và viết.</p></div></div><div class="unit-grid">${(bookLessons?.units||[]).map((u,i)=>`<a class="unit-card book-unit-card" href="#ppt-view/bong-ppt-${e(u.id)}"><span class="unit-emoji">📖</span><span class="meta">Bài ${i+1} · Volume ${u.sourcePaper==='v1'?1:2}</span><h3>${e(u.title)}</h3><p>PDF ${u.sourcePages.join(', ')} · PPT · nghe · viết & nói</p><span class="tag">Biên soạn cho Bông từ sách</span></a>`).join('')}</div></section>`}
@@ -196,9 +197,9 @@ window.addEventListener('pageshow',event=>{
 });
 function recheckPass(){
  const base=location.hash.slice(1).split('/')[0];
- if(!document.hidden&&(base==='play'||base==='bay'||worldRouteIds.includes(base))&&!unlocked())guard();
+ if(!document.hidden&&(base==='play'||base==='bay'||worldRouteIds.includes(base))&&!playing())momRemind();
 }
 window.addEventListener('pageshow',recheckPass);
 document.addEventListener('visibilitychange',recheckPass);
-if(typeof window.setInterval==='function')window.setInterval(recheckPass,60000);
+if(typeof window.setInterval==='function')window.setInterval(recheckPass,20000);
 try{[content,catalog,audioManifest,generatedPresentations,listeningContent,bookLessons,skillsGuide,interactiveContent,everybodyContent,inlineFields,sceneContent,matchingContent,colourContent,audioSections,examMaps,interviewContent,worksheetContent,salonContent,flashcardExamples]=await Promise.all(['content.json','catalog.json','audio-manifest.json','generated-presentations.json','listening-content.json','movers-book-lessons.json','skills-guide.json','interactive-practice.json','everybody-lessons.json','inline-exam-fields.json','speaking-scene.json','listening-matching.json','listening-colours.json','audio-sections.json','exam-maps.json','speaking-interview.json','everybody-worksheets.json','salon-questions.json','flashcard-examples.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error(url);return r.json()}));mom.configure(content.units,everybodyContent.lessons,bookLessons.units,buildPresentationIndex(catalog,generatedPresentations));bootGardenLayout();try{kid.boot()}catch(err){console.warn(err)}phoneApp.boot();gameMusic.boot();catalog=catalog.map(f=>/starters.*movers.*flyers|sample.papers|handbook/i.test(f.title)?{...f,level:'shared'}:f);route()}catch(err){$('#main').innerHTML='<div class="empty"><h2>Khu vườn đang mở cửa</h2><p>Tài liệu chưa tải xong. Mẹ kiểm tra mạng và tải lại trang nhé.</p><button class="primary" data-action="reload">Tải lại trang</button></div>';document.querySelector('[data-action="reload"]').onclick=()=>location.reload();console.error('Content load failed:',err)}

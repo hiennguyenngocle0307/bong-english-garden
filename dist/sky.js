@@ -1,7 +1,8 @@
 // Bông's sky: the home screen (floating islands), the road of steps on each island,
 // the planets for play, the pets and the study streak. Learning itself stays in the existing pages.
-import {islands, planets, pets, stagesOf, LEVELS} from './sky-data.js?v=lantern1';
-import {day, today, ready, unlocked} from './day-pass.js?v=term1';
+import {islands, planets, pets, stagesOf, LEVELS} from './sky-data.js?v=brush1';
+import {day, today, ready, unlocked} from './day-pass.js?v=brush1';
+import {fairyArt, nextTask} from './mom-fairy.js?v=brush1';
 import {lanternTitle, lanternScenes, lanternKey} from './lantern-story.js';
 import {MOM_PROGRAMS} from './mom-lessons-data.js?v=mom-20261207-r1';
 
@@ -137,8 +138,8 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
   function planetPage() {
     sync();
     const open = unlocked(), step = todayStep();
-    return frame('sky-space', '#home', `<section class="sky-title light"><h1>Hành tinh vui chơi</h1><p>${open ? 'Con học xong rồi. Mình bay đến hành tinh nào đây?' : `Con đã xong ${step}/3 việc hôm nay. Xong cả 3 là các hành tinh mở cửa.`}</p>${open ? '' : '<button class="sky-key" data-action="sky-today">Xem bài hôm nay →</button>'}</section>
-      <section class="sky-planets ${open ? '' : 'locked'}">${planets.map((p, i) => `<a href="${p.href}" class="p${i}" data-planet="${p.id}">${art('planet_' + p.id)}<span><b>${open ? '' : '<i aria-hidden="true">🔒</i> '}${e(p.name)}</b><small lang="en">${e(p.en)}</small><small>${e(p.note)}</small></span>${state.worldHubLast && state.worldHubLast === p.route ? '<em>Lần trước con ở đây</em>' : ''}</a>`).join('')}</section>
+    return frame('sky-space', '#home', `<section class="sky-title light"><h1>Hành tinh vui chơi</h1></section><section class="mom-says"><img src="${fairyArt}" alt="Mẹ tiên"><div>${open ? '<b>Mẹ tự hào về Bông!</b>Con học xong rồi. Mình bay đến hành tinh nào đây?' : `<b>Bông ơi, học trước chơi sau nhé!</b>Con đã xong ${step}/3 việc hôm nay. Tiếp theo, con ${nextTask()}. Khi mệt, con vẫn được chơi 10 phút.<button class="sky-key" data-action="sky-today">Học cùng Mẹ trước →</button>`}</div></section>
+      <section class="sky-planets">${planets.map((p, i) => `<a href="${p.href}" class="p${i}" data-planet="${p.id}">${art('planet_' + p.id)}<span><b>${e(p.name)}</b><small lang="en">${e(p.en)}</small><small>${e(p.note)}</small></span>${state.worldHubLast && state.worldHubLast === p.route ? '<em>Lần trước con ở đây</em>' : ''}</a>`).join('')}</section>
       ${art('ship', 'sky-ship')}${art('ufo', 'sky-ufo')}`, dock('planets'));
   }
   function lanternPage(arg = '') {

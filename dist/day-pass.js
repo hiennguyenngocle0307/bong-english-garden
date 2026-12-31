@@ -8,6 +8,12 @@ export function day(){
 }
 export const ready=d=>!!(d.unit&&d.quizzes[d.unit]);
 export const unlocked=()=>{const d=day();return ready(d)&&d.round===10&&d.term===true};
+// Study comes first, but a tired child may still rest with a game. Each break is short; then Mum's fairy invites her back.
+export const BREAK_MINUTES=10;
+export const playing=()=>unlocked()||(day().breakUntil||0)>Date.now();
+export function takeBreak(){
+ return update(d=>{d.breakUntil=Date.now()+BREAK_MINUTES*60000;d.breaks=(d.breaks||0)+1});
+}
 export function update(change){
  const d=day();
  const earned=()=>Number(!!d.unit)*3+Number(ready(d))*5+d.round*2+Number(!!d.art)*2;
@@ -45,14 +51,14 @@ export function destination(){
  return new URL('#bay',site).href;
 }
 export function guard(){
- if(unlocked())return true;
+ if(playing())return true;
  rememberGame();
  location.replace(new URL('so-vui/daily.html',import.meta.url).href);
  return false;
 }
 export function progressLink(){
  const d=day();
- return `<div class="cp-links"><a href="so-vui/daily.html">★ ${unlocked()?'Đã mở thế giới hôm nay':!d.unit?'Học trước, chơi sau · Vào Unit':!ready(d)?'Làm bài để mở trò chơi':!d.term?'Ôn học kỳ I · 3 câu':'Siêu trí nhớ · '+d.round+'/10 dãy'} →</a><a href="so-vui/hands.html">✍ Vẽ hai tay 00–99</a><a href="so-vui/art.html">🎨 Xưởng vẽ & chữ</a></div>`;
+ return `<div class="cp-links"><a href="so-vui/daily.html">★ ${unlocked()?'Đã mở thế giới hôm nay':!d.unit?'Học trước, chơi sau · Vào Unit':!ready(d)?'Làm bài để chơi cả ngày':!d.term?'Ôn học kỳ I · 3 câu':'Siêu trí nhớ · '+d.round+'/10 dãy'} →</a><a href="so-vui/hands.html">✍ Vẽ hai tay 00–99</a><a href="so-vui/art.html">🎨 Xưởng vẽ & chữ</a></div>`;
 }
 export function studyNote(u){
  const flags=day().words[u.id]||0;

@@ -1,5 +1,5 @@
 import {convert} from './art-room.js';
-import {day,update} from '../day-pass.js';
+import {day,update} from '../day-pass.js?v=brush1';
 const $=s=>document.querySelector(s);
 const galleryKey='bong-paintings-v1';
 let gallery=[];

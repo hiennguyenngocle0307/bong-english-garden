@@ -1,6 +1,6 @@
 import {doll,closet} from './bay-closet.js';
 import {speak,scenes} from './bay-english.js';
-import {guard} from './day-pass.js';
+import {guard} from './day-pass.js?v=brush1';
 
 const districts=['Phố Giai Điệu','Bến Bánh Ngọt','Vịnh Cầu Vồng','Đồi Sao Băng'];
 const souvenir=['balloon','gift','teddy','puzzle'];

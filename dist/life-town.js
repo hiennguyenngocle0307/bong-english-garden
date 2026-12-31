@@ -1,6 +1,6 @@
 import { townItems, townItemByRef, townCharacters, townCharacterById, townLocations, townLocationById, townChapters, shopCategories, palettes, hairNames, bottomNames, boardLessons, extraWear, sayChecks, townStories, giftPool } from "./life-town-data.js?v=life-town-sync-20261205-r1";
-import { charSVG, sceneSVG, mapHTML } from "./life-town-art.js?v=land1";
-import { createPlay, sanitizePlay } from "./life-town-play.js?v=land1";
+import { charSVG, sceneSVG, mapHTML } from "./life-town-art.js?v=brush1";
+import { createPlay, sanitizePlay } from "./life-town-play.js?v=brush1";
 const townStoryById = Object.fromEntries(townStories.map((tale) => [tale.id, tale]));
 const allTasks = () => [...townChapters.flatMap((c) => c.tasks), ...townStories.flatMap((t) => t.tasks)];
 const SECRET_TOTAL = townLocations.reduce((n, l) => n + (l.secrets || []).length, 0);

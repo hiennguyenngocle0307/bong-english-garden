@@ -1,4 +1,4 @@
-import {credit,progressLink} from './day-pass.js';
+import {credit,progressLink} from './day-pass.js?v=brush1';
 import {campus} from './family-campus.js?v=sovui1';
 import { addCurriculum } from './mom-curriculum.js?v=1';
 import { createReview, reviewGroups } from './mom-review.js?v=term1';

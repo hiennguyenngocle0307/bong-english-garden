@@ -1,5 +1,5 @@
-// Guided view of the existing 60 units. The passport remains the only game gate.
-import {day,ready,unlocked,credit,update} from './day-pass.js';
+// Guided view of the existing 60 units. The passport opens games for the whole day; short breaks are in day-pass.js.
+import {day,ready,unlocked,credit,update} from './day-pass.js?v=brush1';
 
 const extraDue=()=>!day().term;
 const reviewKey='bong-revisit-v1';
@@ -40,7 +40,7 @@ export function tenMinutes({units,state,mom,nextTopic,escapeHTML:e,completeUnit,
   const to=step===4?bay:step===3?(extraDue()?'term.html#daily':memory):'#today';
   return `<section class="bm-plan study-plan">
    <div class="study-plan-scene" aria-hidden="true"></div>
-   <div class="bm-hello"><img src="assets/family-stickers/mom.webp" alt="Mẹ"><div><small>${step===4?'ĐÃ NHẬN VÉ':'HÔM NAY · KHOẢNG 12 PHÚT'}</small>
+   <div class="bm-hello"><img class="bm-fairy" src="assets/sky/mom_fairy.webp?v=brush1" alt="Mẹ tiên"><div><small>${step===4?'ĐÃ NHẬN VÉ':'HÔM NAY · KHOẢNG 12 PHÚT'}</small>
    <h2>${step===4?'Con làm được rồi!':e(title)}</h2><p>${step===4?'Bông giúp Sữa tìm 12 món quà nhé.':'Mỗi lần một việc thôi. Con nghỉ lúc nào cũng được.'}</p></div></div>
    <ol>${row('Nghe và đọc cùng Mẹ',step>1?e(title):e(u.words.map(w=>w.en).join(' · '))+' và 1 câu mẫu · 3 phút',1,step)}
    ${row('Ôn lại 5 câu',step>2?'Đã làm xong':'Chọn nghĩa và câu đúng · 3 phút',2,step)}

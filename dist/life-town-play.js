@@ -4,7 +4,7 @@
 import { townItemByRef, townCharacterById, townLocationById, townLocations } from "./life-town-data.js?v=life-town-sync-20261205-r1";
 import { blenderRecipes, ovenRecipes, wishFoods, wishDrinks, wishToys, wishKinds, helperBadges, townJobs, jobLevels, visitorNames, cafeMenu, shopShelf, schoolThings, doctorCases, doctorTools, hairLength, stylistWear, farmRequests, hideSpots, hiders, tvChannels, townPuzzles, gumballPrizes, fountainWishes, pianoKeys } from "./life-town-play-data.js?v=life-town-sync-20261205-r1";
 import { propParts, skeletonSVG, itemArt } from "./life-town-props.js?v=life-town-sync-20261205-r1";
-import { charSVG } from "./life-town-art.js?v=land1";
+import { charSVG } from "./life-town-art.js?v=brush1";
 
 const jobById = Object.fromEntries(townJobs.map((j) => [j.id, j]));
 const puzzleById = Object.fromEntries(townPuzzles.map((z) => [z.id, z]));

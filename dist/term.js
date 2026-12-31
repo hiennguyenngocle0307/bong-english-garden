@@ -1,5 +1,5 @@
 import {subjects,papers} from './term-bank.js';
-import {day,today,update,unlocked,destination} from './day-pass.js';
+import {day,today,update,unlocked,destination} from './day-pass.js?v=brush1';
 import {weeks} from './week-bank.js';
 const offline=false;
 const el=document.getElementById('sheet'),$=q=>el.querySelector(q);

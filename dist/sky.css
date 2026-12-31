@@ -148,7 +148,7 @@ body.sky-on .skip:not(:focus) { clip-path: inset(50%); }
   background: radial-gradient(ellipse at 18% 48%,#736cef55,transparent 56%),
               radial-gradient(ellipse at 76% 26%,#db73c04a,transparent 52%);
 }
-.sky .sky-planets a > span, .sky .sky-course {
+.sky .sky-course {
   border: 1px solid #fcf3ff;
   box-shadow: 0 5px 0 #7889c333,0 10px 20px #232d5b24;
 }
@@ -236,3 +236,4 @@ body.sky-on .skip:not(:focus) { clip-path: inset(50%); }
   padding: 7px 12px;
   font-size: .9rem;
 }
+@media (max-width: 700px) { .mom-says .sky-key { padding: 8px 12px!important; font-size: .95rem; white-space: nowrap; } }

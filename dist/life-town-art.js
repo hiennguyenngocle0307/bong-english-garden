@@ -121,7 +121,7 @@ export function sceneSVG(id) { return (scenes[id] || scenes.home)(); }
 export function mapHTML(locations, unlocked, current, esc) {
   const buildings = locations.map((loc) => {
     const open = unlocked(loc);
-    return `<button class="ltown-building ${open ? "" : "locked"} ${current === loc.id ? "here" : ""}" style="left:${loc.map.x}%;top:${loc.map.y}%" data-action="ltown-go" data-loc="${loc.id}" aria-label="${esc(loc.en)}${open ? "" : ", chưa mở"}"><img src="assets/sky/town_${loc.id}.webp?v=land1" alt="" draggable="false"><b>${esc(loc.en)}</b><small>${open ? esc(loc.vi) : `🔒 Chương ${loc.chapter + 1}`}</small></button>`;
+    return `<button class="ltown-building ${open ? "" : "locked"} ${current === loc.id ? "here" : ""}" style="left:${loc.map.x}%;top:${loc.map.y}%" data-action="ltown-go" data-loc="${loc.id}" aria-label="${esc(loc.en)}${open ? "" : ", chưa mở"}"><img src="assets/sky/town_${loc.id}.webp?v=brush1" alt="" draggable="false"><b>${esc(loc.en)}</b><small>${open ? esc(loc.vi) : `🔒 Chương ${loc.chapter + 1}`}</small></button>`;
   }).join("");
-  return `<div class="ltown-map"><img class="ltown-map-bg" src="assets/sky/land_town.webp?v=land1" alt="" draggable="false">${buildings}</div>`;
+  return `<div class="ltown-map"><img class="ltown-map-bg" src="assets/sky/land_town.webp?v=brush1" alt="" draggable="false">${buildings}</div>`;
 }

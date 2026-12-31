@@ -1,7 +1,10 @@
-import {guard} from '../day-pass.js';
+import {guard,playing} from '../day-pass.js?v=brush1';
+import {remind} from '../mom-fairy.js?v=brush1';
 if(guard()){
- window.addEventListener('pageshow',guard);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)guard()});
- setInterval(()=>{if(!document.hidden)guard()},60000);
- import('./city-app.js?v=land1');
+ // Time is up or a new day began: the fairy asks, the game stays exactly where it is.
+ const check=()=>{if(!document.hidden&&!playing())remind()};
+ window.addEventListener('pageshow',check);
+ document.addEventListener('visibilitychange',check);
+ setInterval(check,20000);
+ import('./city-app.js?v=brush1');
 }

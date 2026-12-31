@@ -1,5 +1,5 @@
 import {skyCompanion} from '../pet-catalog.js';
-import {island} from './island.js?v=land1';
+import {island} from './island.js?v=brush1';
 import {academy} from './academy.js?v=land1';
 import {explorer} from './explore.js?v=joy1';
 import {decorateCity} from "./city-icons.js";

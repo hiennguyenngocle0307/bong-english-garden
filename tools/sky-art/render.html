@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><body style="margin:0;background:#7ec8f2"><script src="/city/three.min.js"></script><script src="/kit.js"></script><script src="/scenes.js"></script><script src="/land.js"></script><script src="/bay.js"></script><script>
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#7ec8f2"><script src="/city/three.min.js"></script><script src="/kit.js"></script><script src="/scenes.js"></script><script src="/land.js"></script><script src="/bay.js"></script><script src="/craft.js"></script><script>
 let R;
 window.names = () => Object.keys(S);
 window.shoot = (name, samples = 110) => {
@@ -9,7 +9,7 @@ window.shoot = (name, samples = 110) => {
   // landscapes use one fixed camera; P(x%, y%) finds the ground under a point of the picture, so art and tap spots agree
   let land = null, P = null;
   if (o.land) { land = new T.PerspectiveCamera(30, W / H, .1, 500); land.position.set(0, Math.sin(o.pitch) * o.dist, Math.cos(o.pitch) * o.dist); if (o.look) land.position.y += o.look; land.lookAt(0, o.look || 0, 0); land.updateMatrixWorld(); land.updateProjectionMatrix(); P = (x, y) => { const v = new T.Vector3(x / 50 - 1, 1 - y / 50, .5).unproject(land).sub(land.position), k = -land.position.y / v.y; return [land.position.x + v.x * k, land.position.z + v.z * k]; }; }
-  const sc = new T.Scene(), obj = S[name](P); sc.add(obj); obj.updateMatrixWorld(true);
+  const sc = new T.Scene(), obj = S[name](P); sc.add(obj); obj.updateMatrixWorld(true); if (o.craft) window.craft(sc, obj, { cam: land, P, blades: o.craft, leaf: land ? .085 : .075 });
   // tight framing from real vertices
   const dir = new T.Vector3(Math.sin(o.yaw) * Math.cos(o.pitch), Math.sin(o.pitch), Math.cos(o.yaw) * Math.cos(o.pitch));
   const b = land ? new T.Box3(new T.Vector3(-o.dist * .45, 0, -o.dist * .42), new T.Vector3(o.dist * .45, 1, o.dist * .3)) : new T.Box3().setFromObject(obj), c = b.getCenter(new T.Vector3()), rad = b.getSize(new T.Vector3()).length() / 2;

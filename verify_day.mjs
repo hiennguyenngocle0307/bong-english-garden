@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {day,credit,ready,unlocked,update} from './dist/day-pass.js';
+import {day,credit,ready,unlocked,update,playing,takeBreak,BREAK_MINUTES} from './dist/day-pass.js';
 import {convert} from './dist/so-vui/art-room.js';
 import {sets} from './dist/city/closet.js';
 import {courses} from './dist/city/race.js';
@@ -8,6 +8,11 @@ import {loadState,saveState} from './dist/city/city-data.js';
 const db=new Map();
 globalThis.localStorage={getItem:k=>db.get(k),setItem:(k,v)=>db.set(k,v)};
 assert(!unlocked());
+// A short break opens the games without counting as study, and it runs out.
+assert(!playing());const coinsBefore=day().coins;takeBreak();
+assert(playing());assert(!unlocked());assert.equal(day().coins,coinsBefore);assert.equal(day().breaks,1);
+assert(day().breakUntil<=Date.now()+BREAK_MINUTES*60000);
+update(d=>{d.breakUntil=Date.now()-1});assert(!playing());
 credit('other','quiz');
 for(let i=0;i<4;i++)credit('unit',i);
 assert(!day().unit);

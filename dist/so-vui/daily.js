@@ -1,4 +1,4 @@
-import {day,update,ready,unlocked,destination} from '../day-pass.js?v=term1';
+import {day,update,ready,unlocked,destination,takeBreak,BREAK_MINUTES} from '../day-pass.js?v=brush1';
 import {two,pairs} from './lessons.js';
 import {hints} from './hints.js';
 import {drawing as icon,picture,restore} from './art.js';
@@ -14,15 +14,17 @@ function guide(seq){
 function home(){
  const d=day(),open=unlocked();
  book.innerHTML=`<section class="sheet">
- <div class="note"><img class="face" src="../assets/family-stickers/mom.webp" alt="Mẹ"><div><small>HÔM NAY · KHOẢNG 10 PHÚT</small>
- <h1>${open?'Con đã có vé!':ready(d)&&!d.term?'Ôn học kỳ I cùng Mẹ':ready(d)?'Chỉ còn phần nhớ hình':'Mình học rồi chơi nhé!'}</h1>
+ <div class="note"><img class="face fairy" src="../assets/sky/mom_fairy.webp?v=brush1" alt="Mẹ tiên"><div><small>HÔM NAY · KHOẢNG 10 PHÚT</small>
+ <h1>${open?'Con đã có vé!':ready(d)&&!d.term?'Ôn học kỳ I cùng Mẹ':ready(d)?'Chỉ còn phần nhớ hình':'Bông ơi, học trước chơi sau nhé!'}</h1>
  ${open?'Bông muốn đến đâu nào?':ready(d)&&!d.term?'Con sửa xong một phiếu hoặc trả lời 3 câu Toán, Tiếng Việt và Tiếng Anh nhé.':ready(d)?'Con đã học xong. Mình nhìn số rồi tìm hình theo thứ tự nhé!':'Trước khi chơi, mình nghe 4 từ, đọc 1 câu và ôn 5 câu hỏi. Sau đó con ôn 3 câu học kỳ và nhớ 10 dãy số nhé.'}</div></div>
  <progress max="13" value="${Number(!!d.term)+Number(!!d.unit)+Number(ready(d))+d.round}"></progress>
  ${open?btn('enter','Vào thế giới chơi →'):ready(d)&&!d.term?btn('term','Ôn nhanh 3 câu →'):ready(d)?btn('begin','Nhớ dãy '+(d.round+1)+'/10 →'):btn('lesson',d.unit?'Ôn 5 câu →':'Vào bài hôm nay →')}
- <p>Con có thể nghỉ rồi học tiếp. Bài đã học vẫn còn trong vườn.</p>
+ <p>${open?'Mẹ tự hào về con! Hôm nay con được chơi thoải mái.':'Học xong, con được chơi cả ngày. Bài đã học vẫn còn trong vườn.'}</p>
+ ${open?'':`<button id="rest-first" class="rest-first">Con hơi mệt, cho con chơi ${BREAK_MINUTES} phút</button><p id="rest-note" role="status"></p>`}
  </section>`;
  on('lesson',()=>location.replace('../#today'));
  on('term',()=>location.replace('../term.html#daily'));
+ on('rest-first',()=>{try{takeBreak();location.replace(destination())}catch(error){document.getElementById('rest-note').textContent=error.message}});
  on('begin',start);on('enter',()=>{if(unlocked())location.replace(destination());else home()});
 }
 function shuffle(a){

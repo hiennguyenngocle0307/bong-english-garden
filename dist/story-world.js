@@ -1,4 +1,4 @@
-import {storyLevel,levelControl,missionForLevel,missionAudio,missionNarration} from './story-levels.js?v=garden16';
+import {storyLevel,levelControl,missionForLevel,spokenModel,missionAudio,missionNarration} from './story-levels.js?v=brush1';
 import {questLevelContent} from './story-level-content.js?v=garden16';
 import {readerProgress} from './story-reader-state.js?v=kids-levels-20261130-r1';
 import {createLiveSpeech,speechNotice} from './live-speech.js';
@@ -10,7 +10,7 @@ import {
   readerWords,
   readingSentences,
   readerEditions,
-} from "./story-reader.js?v=garden16";
+} from "./story-reader.js?v=brush1";
 import { createPictureActivities } from "./story-picture-activities.js?v=opposites-150-20261201-r1";
 import {
   blockStoryAvatar,
@@ -1023,7 +1023,7 @@ export function createStoryWorld(ctx) {
     if (phase === "speak" && r.clip && !recording) loadClip();
   }
   function turnScript(r,index){
-    const base=storyMission(mission.id),models=[base.turns[index].model[0],...['a1','b1'].map(l=>questLevelContent[l]?.[mission.id]?.turns[index]?.model[0])];
+    const base=storyMission(mission.id),models=[base.turns[index].model[0],...['a1','b1'].map(l=>questLevelContent[l]?.[mission.id]?.turns[index]?.model[0]),spokenModel(questLevelContent.b1?.[mission.id]?.turns,index)?.[0]];
     return !r.text||models.includes(r.text)?mission.turns[index].model[0]:r.text;
   }
   function freeSpeechHTML(r,recording){

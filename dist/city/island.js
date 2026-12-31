@@ -1,4 +1,4 @@
-import {day} from '../day-pass.js';
+import {day} from '../day-pass.js?v=brush1';
 import {book,scenes,chapters} from './island-lessons.js';
 import {lands,course} from './dream-routes.js';
 import {crew,available,followers} from './crew.js?v=joy1';

@@ -1,5 +1,5 @@
-import {missionAudio} from './story-levels.js?v=kids-levels-20261130-r1';
-import { readerWords, readingSentences } from "./story-reader.js?v=kids-levels-20261130-r1";
+import {missionAudio} from './story-levels.js?v=brush1';
+import { readerWords, readingSentences } from "./story-reader.js?v=brush1";
 import { lifePortraits } from "./life-portraits.js?v=kids-levels-20261130-r1";
 import { storyAudio } from "./story-audio.js?v=kids-levels-20261130-r1";
 import { readingScore } from "./story-learning.js?v=opposites-150-20261201-r1";

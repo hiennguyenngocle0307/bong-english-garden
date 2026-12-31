@@ -7,9 +7,9 @@ import {weeks} from './week-bank.js';
 export const LEVELS = ['starters', 'movers', 'flyers'];
 const levelName = { starters: 'Starters', movers: 'Movers', flyers: 'Flyers' };
 export const islands = [
-  { id: 'starters', name: 'Đảo Thỏ Bông', tag: 'Starters · Pre A1', note: '20 chủ đề đầu tiên: nghe từ, chơi, nhại câu và tự nói.', tint: 'leaf' },
-  { id: 'movers', name: 'Đảo Cáo Ngắm Sao', tag: 'Movers · A1', note: '20 chủ đề quanh thị trấn: thời tiết, công việc, chuyến đi.', tint: 'sky' },
-  { id: 'flyers', name: 'Hành Tinh Mèo', tag: 'Flyers · A2', note: '20 chủ đề phiêu lưu: ngày mai, bốn mùa, vũ trụ.', tint: 'mint' },
+  { id: 'starters', name: 'Đảo Thỏ Bông', tag: 'Starters · Pre A1 · 7–8 tuổi', note: 'Vừa sức Bông lúc này. 20 chủ đề đầu tiên: nghe từ, chơi, nhại câu và tự nói.', tint: 'leaf' },
+  { id: 'movers', name: 'Đảo Cáo Ngắm Sao', tag: 'Movers · A1 · 9–10 tuổi', note: '20 chủ đề quanh thị trấn: thời tiết, công việc, chuyến đi.', tint: 'sky' },
+  { id: 'flyers', name: 'Hành Tinh Mèo', tag: 'Flyers · A2 · 11–12 tuổi', note: '20 chủ đề phiêu lưu: ngày mai, bốn mùa, vũ trụ.', tint: 'mint' },
   { id: 'mom', name: 'Đảo Nhà Mình', tag: 'Học cùng Mẹ', note: 'Mẹ dạy từng bước: từ mới, mẫu câu, bài tập, tổng kết.', tint: 'rose' },
   { id: 'school', name: 'Đảo Trường Em', tag: 'Lớp 2 · EMG và học kỳ I', note: '15 tuần tiếng Anh ở trường và 34 phiếu ôn học kỳ.', tint: 'sun' },
   { id: 'everybody', name: 'Đảo Sách Vui', tag: 'Everybody Up', note: '96 bài có tranh, ghép câu và phiếu bài tập.', tint: 'mint' },
@@ -23,7 +23,7 @@ export const planets = [
   { id: 'story', href: '#story-world', route: 'story-world', name: 'Cổ tích và Doraemon', en: 'Storyverse', note: 'Xây lâu đài, nghe truyện' },
   { id: 'rounds', href: '#rounds', route: 'rounds', name: 'Đảo truyện tranh', en: 'Story Island', note: '12 truyện, 5 câu hỏi mỗi vòng' },
   { id: 'fashion', href: '#fashion-world', route: 'fashion-world', name: 'Thời trang thế giới', en: 'World Fashion', note: 'Trang phục các nước' },
-  { id: 'salon', href: '#princess-salon', route: 'princess-salon', name: 'Tiệm làm đẹp', en: 'Royal Beauty Salon', note: 'Trang điểm và trả lời' },
+  { id: 'salon', href: '#princess-salon', route: 'princess-salon', name: 'Tiệm làm đẹp', en: 'Royal Beauty Salon', note: 'Hóa trang công chúa và trả lời' },
   { id: 'trail', href: '#trail', route: 'trail', name: 'Đường đua vườn hoa', en: 'Flower Race', note: '8 trạm câu hỏi nhanh' },
   { id: 'future', href: '#future-world', route: 'future-world', name: 'Thế giới tương lai', en: 'Future City', note: 'Phiêu lưu luyện nói' },
 ];
