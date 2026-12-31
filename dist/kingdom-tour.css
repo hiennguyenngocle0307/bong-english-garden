@@ -1,0 +1,131 @@
+.world-3d-mode .world-biomes button .world-region-thumb {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex: 0 0 30px;
+  filter: drop-shadow(0 2px 2px #332b5952);
+}
+.world-3d-mode .world-biomes button:disabled .world-region-thumb { filter: saturate(.55); }
+.world-3d-mode .world-biomes button[aria-pressed=true] {
+  background: linear-gradient(#fff9eb,#e4d6fb);
+  border-color: #9b80c7;
+  box-shadow: inset 0 1px #fff,0 2px #beabd9;
+}
+.world-3d-mode > .world-adventure-bar button { box-shadow: 0 2px 0 #d6ccef83; }
+#world-panel .cozy-night-panel,#world-panel .space-adventure {
+  background: radial-gradient(ellipse at 9% 10%,#eef3ff,transparent 63%),linear-gradient(#fffdfb,#f0eaff);
+}
+#world-panel :is(.cozy-question,.space-question,.space-story-card) {
+  background: linear-gradient(155deg,#fffefa,#faf7ff);
+  box-shadow: 0 4px 0 #e0d4f181;
+}
+.cozy-camp-scene .cozy-art-frame {
+  position: relative;
+  width: 100%;
+  margin: 8px auto 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #303062;
+  box-shadow: 0 4px 10px #32205a42;
+}
+.cozy-art-frame .cozy-camp-art {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  display: block;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.cozy-fireflies { position:absolute;inset:0;pointer-events:none; }
+.cozy-fireflies i {
+  position:absolute;
+  top:var(--fly-y);
+  left:var(--fly-x);
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#fff5b1;
+  box-shadow:0 0 7px 2px #ffe183b0;
+  animation:kingdom-firefly 4.5s var(--fly-delay) ease-in-out infinite;
+}
+@keyframes kingdom-firefly { 50% { opacity:.28; transform:translate(7px,-8px); } }
+.world-team-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 66%,#fff6da,#e4d9f7);
+}
+.world-team-portrait img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px #6650854a);
+}
+.world-team-portrait i {
+  position:absolute;right:0;bottom:0;font-style:normal;
+  background:#fff3c4;border-radius:50%;padding:3px 5px;
+}
+.world-team-card.undiscovered .world-team-portrait img { filter: grayscale(.65) opacity(.72); }
+.world-team-faces .world-team-portrait { width: 37px; height: 37px; border-radius: 10px; }
+.world-team-faces .world-team-portrait i { display:none; }
+
+.space-map-wrap { overflow:hidden; }
+.space-orbit-stage {
+  position:relative;
+  height:clamp(164px,30vw,280px);
+  min-width:0;
+  overflow:hidden;
+  border-radius:18px;
+  background:radial-gradient(circle at 20% 66%,#fff1ad 0 1px,transparent 2.5px) 0 0/89px 67px,
+             radial-gradient(circle at 54% 51%,#b4cfff 0 1px,transparent 2px) 0 0/57px 54px,
+             radial-gradient(ellipse at 52% 44%,#3c3b88,#201b4e 78%);
+}
+.space-orbit-model { position:absolute;inset:0; }
+.space-orbit-model canvas { display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab; }
+.space-orbit-fallback {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:clamp(75px,17vw,130px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 31% 25%,#fff4bf,var(--orb) 45%,#29235e 95%);
+  box-shadow:0 0 24px #f7d6855e;
+}
+.space-orbit-stage:has(canvas) .space-orbit-fallback { visibility:hidden; }
+.space-orbit-controls { position:absolute;inset:auto 10px 10px;display:flex;justify-content:space-between;pointer-events:none; }
+.space-orbit-controls[hidden] { display:none; }
+.space-orbit-controls button { min-width:44px;min-height:44px;pointer-events:auto; }
+.space-orbit-stops {
+  display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;
+  padding:8px 0 2px;
+}
+.space-orbit-stops .orbit-stop {
+  display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
+  border:1px solid transparent;border-radius:11px;padding:5px 2px;text-align:center;line-height:1.18;
+  color:#4e4072;background:transparent;
+}
+.space-orbit-stops .orbit-stop.current { background:#fff9e7;border-color:#c6afe7; }
+.space-orbit-stops .orbit-stop.complete { background:#f0e7ff; }
+.space-orbit-stops .orbit-stop.locked i { filter:saturate(.67); }
+.space-orbit-stops i {
+  display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-style:normal;
+  background:radial-gradient(circle at 28% 16%,#fff9df,var(--orb) 65%,#64569f);
+  box-shadow:0 3px 4px #3d306d47;
+}
+.space-orbit-stops small { font-size:.74rem;overflow-wrap:anywhere; }
+@media(max-width:850px) {
+  .cozy-camp-scene .cozy-art-frame { grid-column:1;grid-row:1/4;align-self:start; }
+  .space-orbit-stops { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:560px) {
+  .cozy-camp-scene .cozy-art-frame { grid-column:auto;grid-row:auto; }
+  #world-panel .cozy-camp-scene { display:block; }
+  .cozy-art-frame .cozy-camp-art { aspect-ratio:1.8; }
+  .space-orbit-stops i { width:28px;height:28px; }
+}
+@media(prefers-reduced-motion:reduce) { .cozy-fireflies i { animation:none; } }

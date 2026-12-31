@@ -1,3 +1,4 @@
+import {addKingdomScenery} from './kingdom-scenery-3d.js';
 import {addSkyFill, meadow} from './scene-finish.js';
 // 3D view of Bông's princess world (#princess-world).
 // princess-world.js keeps all game rules, movement and saving; this file only draws
@@ -106,6 +107,12 @@ export async function createWorld3D(host, after = null) {
     inner.add(mesh(G.sphere, body, 0, 0.75, 0, 0.62, 0.7, 0.55), mesh(G.sphere, light, 0, 0.7, 0.32, 0.38, 0.45, 0.25, false));
     inner.add(mesh(G.sphere, body, 0, 1.75, 0, 0.62, 0.56, 0.56));
     const eye = std(0x2b2233); [-0.22, 0.22].forEach(x => inner.add(mesh(G.sphere, eye, x, 1.8, 0.5, 0.08, 0.1, 0.05, false)));
+    for(const side of [-1,1]){
+      inner.add(mesh(G.sphere,std(0xffffff),side*.24,1.835,.545,.026,.032,.022,false),
+        mesh(G.sphere,std(0xf9adb8),side*.34,1.66,.455,.1,.058,.044,false),
+        mesh(G.sphere,body,side*.31,.19,.36,.24,.19,.3,false),
+        mesh(G.sphere,light,side*.52,.75,.15,.16,.27,.18,false));
+    }
     inner.add(mesh(G.sphere, std(0xff8aa5), 0, 1.62, 0.54, 0.07, 0.05, 0.04, false));
     if (kind === 'bunny') [-0.25, 0.25].forEach(x => { const e = mesh(G.sphere, body, x, 2.55, -0.05, 0.14, 0.55, 0.12); e.rotation.z = x * 0.5; inner.add(e); });
     else if (kind === 'cat') [-0.32, 0.32].forEach(x => { const e = mesh(G.cone, body, x, 2.3, 0, 0.2, 0.42, 0.16); e.rotation.z = -x * 0.6; inner.add(e); });
@@ -213,8 +220,16 @@ export async function createWorld3D(host, after = null) {
     const cx = (r.x + (r.w - 1) / 2) * S, cz = (r.y + (r.h - 1) / 2) * S, Wd = r.w * S - 0.8, D = r.h * S - 0.8;
     const g = new T.Group(); g.position.set(cx, 0, cz); out.add(g);
     const open = status === 'available';
-    g.add(box(Wd + 0.6, 0.14, D + 0.6, open ? 0xf1e2c6 : 0xe3ddd3, 0, 0.07, 0));
-    const edges = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(Wd, 4, D)), new T.LineBasicMaterial({ color: lin(open ? 0x6f9fe0 : 0xa7b2bd), transparent: true, opacity: 0.85 }));
+    g.add(box(Wd + .7,.2,D + .7,open ? 0xeacfac : 0xdcd2df,0,.09,0),
+      box(Wd + .36,.12,D + .36,0xfff0d6,0,.22,0));
+    for(const side of [-1,1]) {
+      const x=side*(Wd/2-.67),z=D/2-.78;
+      g.add(box(.86,.37,.63,0xc194ab,x,.46,z),
+        mesh(G.sphere,std(side < 0 ? 0xf4a6ba : 0x92cda6),x,.74,z,.42,.3,.34,false));
+    }
+    const wireBox = new T.BoxGeometry(Wd, 4, D);
+    const edges = new T.LineSegments(new T.EdgesGeometry(wireBox), new T.LineBasicMaterial({ color: lin(open ? 0x6f9fe0 : 0xa7b2bd), transparent: true, opacity: 0.31 }));
+    wireBox.dispose();
     edges.position.y = 2.15; g.add(edges);
     const rf = new T.LineSegments(new T.EdgesGeometry(G.roof), new T.LineBasicMaterial({ color: lin(open ? 0x6f9fe0 : 0xa7b2bd) }));
     rf.position.y = 5.4; rf.scale.set((Wd + 1) / Math.SQRT2, 2.5, (D + 1) / Math.SQRT2); g.add(rf);
@@ -222,7 +237,7 @@ export async function createWorld3D(host, after = null) {
     [[0, D / 2 + 0.2, Wd + 0.4, 0.06], [0, -D / 2 - 0.2, Wd + 0.4, 0.06]].forEach(([x, z, w, d]) => { g.add(box(w, 0.12, d, 0xffd54a, x, 0.95, z)); g.add(box(w, 0.12, d, 0x3b3b3b, x, 0.75, z)); });
     g.add(box(1.4, 0.7, 1.0, 0xd6a46b, -Wd / 2 + 1.2, 0.5, -D / 2 + 1), box(1.2, 0.5, 0.8, 0xe8c48e, -Wd / 2 + 1.3, 1.1, -D / 2 + 1));
     if (open) {
-      const beam = mesh(G.cyl, new T.MeshBasicMaterial({ color: lin(0xffe58a), transparent: true, opacity: 0.22, depthWrite: false }), 0, 7, 0, 0.9, 14, 0.9, false); g.add(beam);
+      const beam = mesh(G.cyl, new T.MeshBasicMaterial({ color: lin(0xffe58a), transparent: true, opacity: 0.12, depthWrite: false }), 0, 3.8, 0, 0.62, 7.5, 0.62, false); g.add(beam);
       const star = emojiSprite('✨', 2.2); star.position.set(0, 7.6, 0); g.add(star); bobbers.push(star);
     } else { const lock = emojiSprite('🔒', 1.4); lock.position.set(0, 3.0, 0); g.add(lock); }
     return g;
@@ -235,10 +250,15 @@ export async function createWorld3D(host, after = null) {
     const tex = canvasTex(N * P, N * P, (g) => {
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
         const water = worldWater(x, y, biome), road = !water && roadAt(x, y);
-        g.fillStyle = water ? '#7cc8da' : road ? b.road[(x + y) % 2] : b.ground[(x + y) % 2];
+        g.fillStyle = water ? '#7cc8da' : road ? b.road[(x + y) % 2] : b.ground[(Math.floor(x / 3) + Math.floor(y / 3)) % 2];
         g.fillRect(x * P, y * P, P, P);
         if (!water && !road) { g.fillStyle = 'rgba(70,120,60,0.07)'; for (let i = 0; i < 3; i++) g.fillRect(x * P + ((x * 7 + y * 3 + i * 5) % 13), y * P + ((x * 5 + y * 11 + i * 7) % 13), 2, 3); }
-        if (road) { g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(x * P + 2, y * P + 2, P - 4, P - 4); }
+        if (road) {
+          g.strokeStyle = 'rgba(143,108,88,0.15)';
+          g.lineWidth = .5; g.strokeRect(x * P + .5, y * P + .5, P - 1, P - 1);
+          g.fillStyle = 'rgba(255,255,255,0.21)';
+          g.fillRect(x * P + 1, y * P + 1, P - 2, 1);
+        }
       }
     });
     tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearMipmapLinearFilter;
@@ -267,6 +287,7 @@ export async function createWorld3D(host, after = null) {
     const flowers = [];
     for (let x = 0; x < worldSize.width; x++) for (let y = 0; y < worldSize.height; y++) if ((x * 71 + y * 13) % 83 === 0 && !worldWater(x, y, biome) && Math.abs(x - worldSpawn.x) >= 2) flowers.push([x + 0.2, y + 0.1]);
     world.add(ground(b, snap.rooms.map(x => x.room), biome, flowers));
+    addKingdomScenery(T,world,biome,{G,mesh,std,roundedBox});
     snap.rooms.forEach(({ room: r, built, status }, i) => {
       const g = built ? (special(r, b, world) || (r.id === 'barn' ? house(r, 0xd8564b, 0xf4efe6, world) : house(r, i === 0 ? hex(r.colour) : hex(WALLS[i % 4]), i === 0 ? hex(r.roof) : hex(ROOFS[i % 4]), world))) : lot(r, status, world);
       const icon = iconSprite(r.id, built ? 2.2 : 2.0); icon.position.set(0, built ? (r.id === 'wheel' ? 13 : r.id === 'lighthouse' ? 12.4 : 9.4) : 5.2, 0); g.add(icon); if (built) bobbers.push(icon);

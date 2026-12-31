@@ -16,7 +16,7 @@ import {sanitizeStoryState} from './story-state.js?v=world-tour1';
 import {createStoryRounds,roundsSummary} from './story-rounds.js?v=lantern1';
 import {characterSVG} from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 import {coverSVG} from './story-scenes.js?v=rounds-character-stickers-20261205-r2';
-import {createPrincessWorld} from './princess-world.js?v=lantern1';
+import {createPrincessWorld} from './princess-world.js?v=kingdom-tour1';
 import {createPrincessSalon} from './princess-salon.js';
 import {sanitizeSalonState} from './salon-game-state.js';
 import {sanitizeWorldState} from './world-map.js?v=world-expansion-20261201-r1';
