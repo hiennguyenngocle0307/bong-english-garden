@@ -89,7 +89,7 @@ export function openBay(arg,toast,study=false){
  if(i<0){
   root.innerHTML=`<div class="bb-shell"><header><a href="#bay">‹ Về phố</a><h2>Vịnh Bí Mật</h2>${badge()}</header>
    <div class="bb-sea"><div class="bb-map">
-   <img src="assets/bong-bay/harbour.png" alt="Vịnh của Bông" draggable="false">
+   <img src="assets/bong-bay/harbour-3d.webp" alt="Vịnh của Bông" draggable="false">
    ${rooms.slice(0,8).map(([name,x,y],k)=>`<a href="#bay/${k}" style="left:${x}%;top:${y}%">${data[k]?.won?'★ ':''}${name}</a>`).join('')}
    </div></div><div class="o-actions">${rooms.slice(8).map(([name],n)=>`<a href="#bay/${n+8}">${name}</a>`).join('')}</div><div class="bb-foot"><button aria-label="Sang trái">‹</button><b>${total()===12?'Đủ 12 quà rồi! Chạm lại để nghe từ.':'Chạm một nơi để tìm quà cho Sữa.'}</b><button aria-label="Sang phải">›</button></div>
    ${collected?'<a class="bb-photos" href="#bay/album">Túi ảnh · Ôn cùng Mẹ</a>':''}<a href="#play" class="bb-other">Xem các thế giới khác →</a></div>`;

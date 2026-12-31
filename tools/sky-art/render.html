@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><body style="margin:0;background:#7ec8f2"><script src="/city/three.min.js"></script><script src="/kit.js"></script><script src="/scenes.js"></script><script src="/land.js"></script><script>
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#7ec8f2"><script src="/city/three.min.js"></script><script src="/kit.js"></script><script src="/scenes.js"></script><script src="/land.js"></script><script src="/bay.js"></script><script>
 let R;
 window.names = () => Object.keys(S);
 window.shoot = (name, samples = 110) => {
@@ -8,7 +8,7 @@ window.shoot = (name, samples = 110) => {
   R.setSize(W, H, false);
   // landscapes use one fixed camera; P(x%, y%) finds the ground under a point of the picture, so art and tap spots agree
   let land = null, P = null;
-  if (o.land) { land = new T.PerspectiveCamera(30, W / H, .1, 500); land.position.set(0, Math.sin(o.pitch) * o.dist, Math.cos(o.pitch) * o.dist); land.lookAt(0, 0, 0); land.updateMatrixWorld(); land.updateProjectionMatrix(); P = (x, y) => { const v = new T.Vector3(x / 50 - 1, 1 - y / 50, .5).unproject(land).sub(land.position), k = -land.position.y / v.y; return [land.position.x + v.x * k, land.position.z + v.z * k]; }; }
+  if (o.land) { land = new T.PerspectiveCamera(30, W / H, .1, 500); land.position.set(0, Math.sin(o.pitch) * o.dist, Math.cos(o.pitch) * o.dist); if (o.look) land.position.y += o.look; land.lookAt(0, o.look || 0, 0); land.updateMatrixWorld(); land.updateProjectionMatrix(); P = (x, y) => { const v = new T.Vector3(x / 50 - 1, 1 - y / 50, .5).unproject(land).sub(land.position), k = -land.position.y / v.y; return [land.position.x + v.x * k, land.position.z + v.z * k]; }; }
   const sc = new T.Scene(), obj = S[name](P); sc.add(obj); obj.updateMatrixWorld(true);
   // tight framing from real vertices
   const dir = new T.Vector3(Math.sin(o.yaw) * Math.cos(o.pitch), Math.sin(o.pitch), Math.cos(o.yaw) * Math.cos(o.pitch));
@@ -28,7 +28,7 @@ window.shoot = (name, samples = 110) => {
   const px = new Float32Array(W * H * 4); R.readRenderTargetPixels(acc, 0, 0, W, H, px); R.setRenderTarget(null);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const im = new ImageData(W, H), f = (v) => { v *= 1.02; v = v > .7 ? .7 + .3 * (1 - Math.exp(-(v - .7) / .3)) : v; return 255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055); };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const s = ((H - 1 - y) * W + x) * 4, t = (y * W + x) * 4, a = Math.min(1, px[s + 3]); if (a > .002) { im.data[t] = f(px[s] / a); im.data[t + 1] = f(px[s + 1] / a); im.data[t + 2] = f(px[s + 2] / a); } im.data[t + 3] = 255 * a; }
-  cv.getContext('2d').putImageData(im, 0, 0); one.dispose(); acc.dispose(); sun.shadow.map?.dispose(); sky.shadow.map?.dispose();
+  const c2 = cv.getContext('2d'); c2.putImageData(im, 0, 0); if (o.sky) { const w = c2.createLinearGradient(0, 0, 0, H * .6); o.sky.forEach((k, i) => w.addColorStop(i / (o.sky.length - 1), k)); c2.globalCompositeOperation = 'destination-over'; c2.fillStyle = w; c2.fillRect(0, 0, W, H); } one.dispose(); acc.dispose(); sun.shadow.map?.dispose(); sky.shadow.map?.dispose();
   return cv.toDataURL('image/png');
 };
 </script>

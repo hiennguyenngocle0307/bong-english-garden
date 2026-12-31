@@ -1,5 +1,5 @@
 import {tenMinutes} from './ten-minutes.js?v=study-world1';
-import {openBay,bayLink} from './bong-bay.js?v=world-tour1';
+import {openBay,bayLink} from './bong-bay.js?v=bay3d';
 import {studyIsland} from './bay-study.js';
 import {guard,credit,progressLink,studyNote,unlocked,day} from './day-pass.js?v=term1';
 import {bootGardenLayout} from "./garden-layout.js?v=kids-levels-20261130-r1";

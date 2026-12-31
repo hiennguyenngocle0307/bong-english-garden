@@ -31,10 +31,22 @@ with sync_playwright() as p:
     page.on("pageerror", lambda m: print("ERROR", m))
     page.goto(f"http://127.0.0.1:{server.server_port}/render.html")
     names = [n for n in page.evaluate("names()") if not args or any(n.startswith(a) for a in args)]
+    streets = {}
     for n in names:
         t = time.time()
         data = page.evaluate("([n,s])=>shoot(n,s)", [n, samples])
         im = Image.open(io.BytesIO(base64.b64decode(data.split(",")[1])))
+        if n.startswith("bay_street"):  # the four streets share one picture, two by two
+            sheet = dist / "assets" / "bong-bay" / "streets.webp"
+            streets[int(n[-1])] = im.convert("RGB")
+            if len(streets) == 4:
+                full = Image.new("RGB", (im.width * 2, im.height * 2))
+                for k, part in streets.items(): full.paste(part, (k % 2 * im.width, k // 2 * im.height))
+                full.save(sheet, quality=84, method=6); print("streets.webp", sheet.stat().st_size // 1024, "KB")
+            print(n, round(time.time() - t, 1), "s", flush=True); continue
+        if n == "bay_map":
+            f = dist / "assets" / "bong-bay" / "harbour-3d.webp"
+            im.convert("RGB").save(f, quality=82, method=6); print(n, round(time.time() - t, 1), "s", f.stat().st_size // 1024, "KB", flush=True); continue
         im.save(out / f"{n}.webp", quality=80 if n.startswith("land") else 86, method=6, alpha_quality=90)
         print(n, round(time.time() - t, 1), "s", (out / f"{n}.webp").stat().st_size // 1024, "KB", flush=True)
     b.close()
