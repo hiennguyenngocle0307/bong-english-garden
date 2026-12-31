@@ -1,6 +1,6 @@
-import {islands} from './islands.js?v=passport1';
-import {school} from './seam-school.js?v=passport1';
-import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=world-tour1';
+import {islands} from './islands.js?v=lantern1';
+import {school} from './seam-school.js?v=lantern1';
+import {makeAvatar, animateAvatar, labelSprite} from './city-world.js?v=lantern1';
 
 // Each stop has a second encounter for another trip around town.
 const stops = [
@@ -183,7 +183,7 @@ export function startHop(w,{sayEn,stopSound,toast,chime}){
    }
    w.player.position.set(p.x,p.y,p.z);w.player.rotation.y=0;
    const waiting=grounded && running && p.z>=here.z+3.24;
-   animateAvatar(w.player,t,grounded&&!waiting&&!talking&&(speed!==0||!!side));
+   animateAvatar(w.player,t,grounded&&!waiting&&!talking&&(speed!==0||!!side),.85,!grounded);
    if(!grounded){
      const body=w.player.userData;
      body.body.rotation.z=0;

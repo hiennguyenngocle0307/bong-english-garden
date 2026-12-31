@@ -1,16 +1,17 @@
-import {island} from './island.js?v=passport1';
+import {skyCompanion} from '../pet-catalog.js';
+import {island} from './island.js?v=lantern1';
 import {academy} from './academy.js?v=joy1';
 import {explorer} from './explore.js?v=joy1';
 import {decorateCity} from "./city-icons.js";
-import {race} from './race.js?v=world-tour1';
-import {openCloset} from './closet.js?v=passport1';
+import {race} from './race.js?v=lantern1';
+import {openCloset} from './closet.js?v=lantern1';
 // Thành phố Tiếng Anh — app shell: HUD, profile (boy/girl), guide, shop, parent corner, controls.
 import { LEVELS, STEPS, SHOP, loadCurriculum, loadProfile, saveProfile, cleanName, loadState, saveState, today, unitStars, levelDone, levelUnlocked, dueWords, knownCount } from './city-data.js?v=passport1';
-import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=world-tour1';
+import { createWorld, SKINS, HAIRS, SHIRTS } from './city-world.js?v=lantern1';
 import { createLessons, stopSound, sayEn, chime } from './city-lessons.js';
 import { fairy, portalGo, callKid } from '../magic-guide.js?v=magic-20261205-r1';
 
-import {startHop} from './skyhop.js?v=world-tour1';
+import {startHop} from './skyhop.js?v=lantern1';
 function playHop(family=true,mission){
   if(world.hop || lessons.busy) return;
   fairy().hide();
@@ -22,7 +23,12 @@ const hex = n => '#' + n.toString(16).padStart(6, '0');
 
 let garden,school,outings,data, state = loadState(), profile = loadProfile(), world, lessons;
 const level = () => LEVELS.find(l => l.id === state.level);
-const look = () => ({ ...state.look, gender: profile.gender });
+const look = () => {
+  const companion = skyCompanion();
+  const picked = companion && state.look.pet === 'none';
+  return { ...state.look, gender: profile.gender,
+    ...(picked ? { pet: 'pet_' + companion.id, petName: companion.name } : {}) };
+};
 function save() { if (!saveState(state)) toast('Bộ nhớ trình duyệt đầy — mẹ xem Góc của mẹ nhé.'); }
 export function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600); }
 

@@ -165,3 +165,74 @@ body.sky-on .skip:not(:focus) { clip-path: inset(50%); }
   .sky-node .sky-tag { width: 120px; left: -60px; }
   .sky .sky-dock>a:not(.sky-go), .sky .sky-dock>button { font-size: .75rem; }
 }
+
+/* The illustrated story has one scene and one choice of action at a time. */
+.sky-lantern {
+  background: radial-gradient(ellipse at 28% 0,#876ec8,transparent 60%),linear-gradient(#29295b,#3c3377 60%,#725691);
+}
+.sky-lantern-entry {
+  display: block;
+  width: fit-content;
+  max-width: 92%;
+  margin: 14px auto 24px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #ffdf89;
+  color: #563626 !important;
+  text-align: center;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #9e6532;
+}
+.lantern-book {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 14px;
+  width: min(1060px,94vw);
+  margin: 16px auto 46px;
+  padding: clamp(12px,2.5vw,24px);
+  border-radius: 26px;
+  background: #fff9eb;
+}
+.lantern-book > header {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.lantern-book header small,.lantern-copy > small { font-weight: 850; color: #615184; }
+.lantern-book nav { display: flex; gap: 5px; }
+.lantern-book nav :is(a,span) {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-weight: 900;
+  background: #ebe1f4;
+}
+.lantern-book nav span { color: #655c76; }
+.lantern-book nav [aria-current] { background: #694bc6; color: white; }
+.lantern-picture { width: 100%; height: auto; border-radius: 18px; }
+.lantern-copy h2 { margin-bottom: 9px; }
+.lantern-copy p { margin: 6px 0; line-height: 1.46; }
+.lantern-copy p[lang] { font-weight: 800; }
+.lantern-copy > button,.lantern-choices button {
+  min-height: 44px;
+  padding: 8px;
+  background: #ece4fc;
+  border-radius: 12px;
+}
+.lantern-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.lantern-choices button { display: grid; place-items: center; gap: 2px; }
+.lantern-choices button > span { font-size: 1.35rem; }
+.lantern-choices button.correct { background: #c8f0d5; color: #224b34; }
+.lantern-feedback { min-height: 3em; }
+@media(max-width:720px) { .lantern-book { grid-template-columns: minmax(0,1fr); } }
+.sky-path > .sky-lantern-entry {
+  z-index: 3;
+  margin: 9px auto 3px;
+  padding: 7px 12px;
+  font-size: .9rem;
+}

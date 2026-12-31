@@ -3,8 +3,8 @@ import {tiltControl} from './tilt.js';
 import {pastScenery,eras} from './past.js?v=joy1';
 import {checkpoint,quizGate} from './checkpoint.js?v=passport1';
 import {outfit,followers} from './crew.js?v=joy1';
-import {islandStage,driveControls,makePet} from './race-islands.js?v=tower';
-import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=world-tour1';
+import {islandStage,driveControls,makePet} from './race-islands.js?v=lantern1';
+import {makeAvatar,animateAvatar,releaseAvatar,labelSprite} from './city-world.js?v=lantern1';
 
 // J hurdle, D duck, W wall, L/R/C lane, K spelling, P colour.
 export const courses=[
@@ -23,7 +23,9 @@ export const courses=[
  ['Bến thuyền rồng','RIVER','PWLCRWD'],['Cầu băng pha lê','CRYSTAL','LDWPCRW'],
  ['Đài thiên văn','COMET','RWCWDLJ'],['Rừng nấm phát sáng','FOREST','WDPJWRL'],
  ['Trạm nghiên cứu','SCIENCE','CWLDPWR'],['Lễ hội gia đình','TOGETHER','WJPWCLDR']
- ].map(([title,word,path],i)=>[title,[...word].map((_,j)=>'K'+path.slice(j,j+2)+'W').join('')+path.slice(0,3+Math.floor(i/2)),word])
+ ].map(([title,word,path],i)=>[title,[...word].map((_,j)=>'K'+path.slice(j,j+2)+'W').join('')+path.slice(0,3+Math.floor(i/2)),word]),
+ ['Suối đèn vàng','JKWLKDJWPWKRK','LAMP'],
+ ['Đường rùa về hội','WKLJWKDRKWPKJKWK','TURTLE']
 ];
 const colors=[0xff496a,0x338bff,0xffbb22], names=['Red','Blue','Yellow'];
 const worlds=['Thung lũng Slime','Phố Phím Đàn','Xứ Gạch Màu','Đảo Cầu Vồng','Thung lũng Ngọc','Miền Mây','Thiên Cung','Tháp Sao','Vườn Nhật','Bến Ngọc','Đảo Ánh Sáng'];
@@ -77,8 +79,8 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
  document.body.classList.add('hopping','racing');root.hidden=false;
  function load(i){
    tilt.stop();climb=null;charges=2;auto=false;doors=0;stopSound();track.clear();choosePet(petIndex);level=i;phase='ready';queued='';arc=null;stages=[];rescued=0;
-   const [title,path,word]=mission?[mission.title,'',mission.word]:courses[i],zone=mission?i%4:Math.floor(i/3);
-   const memoryLevel=mission?Math.min(21,i*3):level;
+   const [title,path,word]=mission?[mission.title,'',mission.word]:courses[i],zone=mission?i%4:Math.min(worlds.length-1,Math.floor(i/3));
+   const memoryLevel=mission?Math.min(21,i*3):Math.min(31,level);
    const route=mission?((mission.road||'JW')+[...word].map((_,k)=>'K'+(k<i?['J','W','D','P'][k%4]:'')).join('')+'W'):path+(i===0?'JJW':i<3?'JLWJ':'JWDCW');
    const routeParts=[...route];
    const gates=mission?(i<4?1:2):i<12?1:i<18?2:3;
@@ -91,6 +93,14 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
      Object.assign(r,{z:n>=3?-5:0,time:null,pace:speed*(.77+((n+i)%3)*.075+Math.random()*.07),wait:0,step:0});
      track.add(r.av);
    });
+   if(!mission && i>=32)for(let z=12;z<finish;z+=19){
+     for(const side of [-1,1]){
+       const x=-1.5+side*13.2;
+       block(x,1.24,z,.19,2.52,.19,0x785063);
+       block(x,2.85,z,.72,.61,.72,0xffc657,1);
+       block(x,3.43,z,.28,.18,.28,0x9c576a,2);
+     }
+   }
    if(dream)decor(block,sign,land,finish);
    if(mission?.past)pastScenery(block,sign,i,finish);
    const base=dream?lands[land][6]:mission?.past?[0xa25c31,0x18665e,0x156e97,0x975448,0x785046,0x302579,0x713864,0x32779b][i]:[0x146d78,0x433188,0x305aa9,0x733896,0x087268,0x3772bc,0x783061,0x24255e,0xb44872,0x227694,0x503080][zone];
@@ -325,7 +335,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    phase='quiz';stopSound();
    for(const id of ['powers','raceinfo','drive','pause'])$('#'+id).hidden=true;
    root.insertAdjacentHTML('beforeend','<section class="racecard gate"></section>');
-   quizGate($('.gate'),mission?level*3:level,++doors,sayEn,()=>{
+   quizGate($('.gate'),mission?level*3:Math.min(31,level),++doors,sayEn,()=>{
      o.door.visible=false;$('.gate').remove();chime();
      for(const id of ['powers','raceinfo','drive','pause'])$('#'+id).hidden=false;
      phase='play';notice='';
@@ -493,7 +503,7 @@ export function race(w,{sayEn,stopSound,chime,toast,mission,festival,pastLab,dre
    p.z=position-75;p.y=24+height;
    av.position.set(p.x,p.y,p.z);av.rotation.y=phase==='done'?Math.PI:0;
    av.scale.y=duck ? .42 : 1;
-   animateAvatar(av,t,run&&!waiting&&!hold&&!height);
+   animateAvatar(av,t,run&&!waiting&&!hold&&!height,1.15,height>.08);
    if(height)for(const arm of [av.userData.armL,av.userData.armR])arm.rotation.set(-1.65,0,0);
    const portrait=camera.aspect<1,dist=Math.max(13,19.5/camera.aspect);
    const cameraLift=climb||arc?.peak?height*.92:height*.4;

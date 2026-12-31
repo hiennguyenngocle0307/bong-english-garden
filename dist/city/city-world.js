@@ -459,8 +459,54 @@ function addHat(headG, hat, hex) {
   if (hat === 'hat_helmet') { g.position.y = -0.05; g.add(mesh(G.sphere, std(0xffffff, { transparent: true, opacity: 0.32, roughness: 0.1 }), 0, -0.1, 0, 0.82, 0.82, 0.82, false), mesh(G.torus, std(0xd6dde8, { metalness: 0.5, roughness: 0.3 }), 0, -0.62, 0, 0.62, 0.62, 0.9)); g.children[1].rotation.x = Math.PI / 2; }
   if (hat === 'hat_wizard') { const m = std(0x5b3fb8); g.add(mesh(G.cyl, m, 0, 0, 0, 0.75, 0.05, 0.75), mesh(G.cone, m, 0, 0.55, 0, 0.48, 1.1, 0.48)); g.add(emojiSprite('⭐', 0.35)); g.children[2].position.set(0, 0.6, 0.38); }
 }
+function makeSpecialPet(kind, G) {
+  const colors = {pet_capybara:0xc0855d, pet_turtle:0x58bc91, pet_owl:0xf5f0f2,
+    pet_axolotl:0xffa5c8, pet_penguin:0x36435d, pet_unicorn:0xffe8f6};
+  if (!Object.hasOwn(colors, kind)) return null;
+  const group = new THREE.Group(), coat = std(colors[kind]), eye = std(0x313047), cream = std(0xffead3);
+  function part(geometry, material, x, y, z, sx, sy, sz) {
+    const piece = mesh(geometry, material, x, y, z, sx, sy, sz, false);
+    group.add(piece);
+    return piece;
+  }
+  const swimmer = kind === 'pet_turtle' || kind === 'pet_axolotl';
+  const tall = kind === 'pet_owl' || kind === 'pet_penguin';
+  const height = swimmer ? .63 : tall ? 1.33 : 1.11;
+  part(G.sphere,coat,0,swimmer?.34:.61,-.13,.52,tall?.66:.48,.67);
+  part(G.sphere,coat,0,height,.39,.44,.38,.38);
+  if(kind==='pet_turtle') {
+    part(G.sphere,std(0xc69552),0,.51,-.14,.61,.41,.61);
+    part(G.sphere,std(0xe3b86b),0,.81,-.14,.36,.11,.36);
+  }
+  if(tall)part(G.sphere,cream,0,.59,.46,.37,.46,.16);
+  const muzzle = kind==='pet_capybara' || kind==='pet_unicorn';
+  if(muzzle)part(G.sphere,cream,0,height-.14,.67,.29,.18,.17);
+  part(tall ? G.cone : G.sphere, tall ? std(0xf6a14b) : eye,0,height-.09,.8,.085,.065,.08);
+  const gill=std(0xe668a7), fin=std(0xffc351);
+  for(const side of [-1,1]) {
+    const x=side*.19;
+    part(G.sphere,eye,x,height+.06,.739,.065,.079,.036);
+    part(G.sphere,std(0xffffff),x-.015,height+.09,.766,.021,.022,.015);
+    if(kind==='pet_axolotl')for(let i=0;i<3;i++){
+      part(G.sphere,gill,side*(.4+i*.03),height+.02+i*.15,.32,.24,.052,.085).rotation.z=side*(.28+i*.22);
+    }
+    if(muzzle || kind==='pet_owl')part(G.sphere,coat,side*.29,height+.31,.29,.13,.16,.12);
+    part(G.sphere,tall?fin:coat,side*.35,.16,.28,.17,.16,.25);
+    part(G.sphere,coat,side*.35,.15,-.43,.16,.14,.20);
+    if(tall)part(G.sphere,coat,side*.42,.67,.05,.16,.38,.26).rotation.z=side*.25;
+  }
+  if(kind==='pet_capybara')part(G.sphere,std(0x54cf9b),0,.7,.59,.35,.11,.15);
+  if(kind==='pet_owl')part(G.sphere,std(0x9a74e1),0,.96,.6,.36,.095,.19);
+  if(kind==='pet_unicorn'){
+    part(G.cone,fin,0,height+.44,.52,.085,.33,.085);
+    part(G.sphere,std(0xc78bf5),0,height+.26,.39,.29,.17,.3);
+  }
+  return group;
+}
 function makePet(kind) {
   const G = geos(), g = new THREE.Group();
+  const special = makeSpecialPet(kind, G);
+  if (special) return special;
   const col = { pet_fox:0xff883e,pet_panda:0xffffff,pet_dog: 0xd9a066, pet_cat: 0xf2b880, pet_bunny: 0xffffff, pet_dragon: 0x6fd38f }[kind] || 0xffffff;
   const m = std(col), dark = std(0x2b2233);
   g.add(mesh(G.sphere, m, 0, 0.55, 0, 0.5, 0.42, 0.62), mesh(G.sphere, m, 0, 1.0, 0.45, 0.4, 0.38, 0.38));
@@ -483,14 +529,26 @@ export function releaseAvatar(av){
     o.material?.dispose();
   });
 }
-export function animateAvatar(av, t, moving) {
+export function animateAvatar(av, t, moving, motion = 1, airborne = false) {
   const u = av.userData; if (!u.armL) return;
-  const ph = t * 9 + u.phase, sw = moving ? Math.sin(ph) * 0.75 : Math.sin(t * 1.6 + u.phase) * 0.05;
-  u.armL.rotation.x = sw; u.armR.rotation.x = -sw; u.legL.rotation.x = -sw * 0.9; u.legR.rotation.x = sw * 0.9;
-  u.body.position.y = moving ? Math.abs(Math.sin(ph)) * 0.12 : Math.sin(t * 2 + u.phase) * 0.03;
-  u.headG.rotation.z = moving ? 0 : Math.sin(t * 0.9 + u.phase) * 0.05;
-  u.armL.rotation.z=u.armR.rotation.z=u.body.rotation.z=0;
-  if(!moving){
+  const delta = u.lastPoseTime === undefined ? 1/30 : Math.max(1/240,Math.min(.05,t-u.lastPoseTime));
+  u.lastPoseTime = t;
+  const target = moving && !airborne ? Math.min(1.2, Math.max(.25, motion)) : 0;
+  const stride = u.stride = (u.stride || 0) + (target - (u.stride || 0)) * (1 - Math.exp(-delta * 12));
+  const ph = u.gaitPhase = (u.gaitPhase ?? u.phase) + delta * (4.5 + stride * 5.5);
+  const sw = Math.sin(ph) * .7 * stride + Math.sin(t * 1.6 + u.phase) * .05 * (1 - Math.min(1,stride));
+  u.armL.rotation.set(sw,0,-.035*stride); u.armR.rotation.set(-sw,0,.035*stride);
+  u.legL.rotation.x = -sw * .91; u.legR.rotation.x = sw * .91;
+  u.body.position.y = (.09 + .024 * Math.cos(ph * 2)) * stride + Math.sin(t*2+u.phase)*.022*(1-Math.min(1,stride));
+  u.body.rotation.set(.105*stride,0,.05*Math.sin(ph)*stride);
+  u.headG.rotation.x = -.062*stride + Math.sin(ph*2)*.028*stride;
+  u.headG.rotation.z = Math.sin(t*.9+u.phase)*.045*(1-Math.min(1,stride))-.035*Math.sin(ph)*stride;
+  if(airborne){
+    u.body.rotation.x=.12;
+    u.legL.rotation.x=-.27; u.legR.rotation.x=-.41;
+    u.armL.rotation.x=-.91; u.armR.rotation.x=-.91;
+  }
+  if(!moving && !airborne && stride<.19){
     if(u.pose===4){u.armL.rotation.set(-1.15,-.48,-.3);u.armR.rotation.set(-1.15,.48,.3);u.headG.rotation.z=.17}
     if(u.pose===5){u.headG.rotation.z=.24;u.armL.rotation.set(-1.3,-.35,-.4);u.body.rotation.z=.08}
     if(u.pose===1)u.armR.rotation.z=2.35+.38*Math.sin(t*7);
@@ -509,10 +567,16 @@ export function animateAvatar(av, t, moving) {
     // Small steps and a vertical heel lift keep shoes below ankle-length fabric.
     u.legL.rotation.x*=.07;
     u.legR.rotation.x*=.07;
-    const lift=moving?.06*Math.sin(ph):0;
+    const lift=.06*Math.sin(ph)*stride;
     u.legL.position.y=1.34+lift; u.legR.position.y=1.34-lift;
   }
-  if (u.pet) { u.pet.position.y = Math.abs(Math.sin(t * 7 + u.phase)) * (moving ? 0.25 : 0.06); }
+  if (u.pet) {
+    const beat = ph * 1.2 + 1.7;
+    u.pet.position.y = Math.abs(Math.sin(beat)) * .20 * stride + .024 * (1 + Math.sin(t * 2.7));
+    u.pet.rotation.x = -.09*Math.cos(beat)*stride;
+    u.pet.rotation.z = .06*Math.sin(beat)*stride;
+    u.pet.position.z = -1.2 - .42*stride + .10*Math.sin(beat)*stride;
+  }
 }
 
 // ---------- the world ----------
@@ -797,7 +861,7 @@ export function createWorld(canvas) {
     }
     W.ply.vy -= 30 * dt; W.ply.y = Math.max(0, W.ply.y + W.ply.vy * dt); if (W.ply.y === 0) W.ply.vy = 0;
     W.player.position.set(W.ply.x, W.ply.y, W.ply.z); W.player.rotation.y = W.ply.ry;
-    animateAvatar(W.player, t, moving);
+    animateAvatar(W.player,t,moving,mag,W.ply.y>.05);
     const outer=Math.hypot(W.ply.x,W.ply.z)>86;
     W.familyFollowers.forEach((sticker, i) => {
       sticker.userData.nameplate.visible=!outer;
@@ -806,10 +870,12 @@ export function createWorld(canvas) {
       const tz = W.ply.z - Math.cos(yaw) * back - Math.sin(yaw) * side * 2.7;
       sticker.position.x += (tx - sticker.position.x) * Math.min(1, dt * 4.2);
       sticker.position.z += (tz - sticker.position.z) * Math.min(1, dt * 4.2);
-      sticker.rotation.y=Math.atan2(tx-sticker.position.x,tz-sticker.position.z);
-      const walking=Math.hypot(tx-sticker.position.x,tz-sticker.position.z)>.12;
-      if(!walking)sticker.rotation.y=yaw;
-      animateAvatar(sticker,t,walking);
+      const distance = Math.hypot(tx-sticker.position.x,tz-sticker.position.z);
+      const walking = distance>.12;
+      const targetTurn = walking ? Math.atan2(tx-sticker.position.x,tz-sticker.position.z) : yaw;
+      const turn = targetTurn - sticker.rotation.y;
+      sticker.rotation.y += Math.atan2(Math.sin(turn),Math.cos(turn)) * (1-Math.exp(-dt*9));
+      animateAvatar(sticker,t,walking,Math.min(1,distance/1.7));
     });
     if (W.player.userData.cheer > 0) { W.player.userData.cheer -= dt; W.player.userData.armL.rotation.x = W.player.userData.armR.rotation.x = Math.PI * 0.9; W.player.userData.armL.rotation.z = -0.3; W.player.userData.armR.rotation.z = 0.3; }
     // camera

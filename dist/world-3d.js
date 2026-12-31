@@ -46,7 +46,7 @@ const shade = (c, k) => { const n = hex(c); const f = v => Math.max(0, Math.min(
 
 export async function createWorld3D(host, after = null) {
   await loadThree();
-  const C = await import('./city/city-world.js?v=world-tour1');
+  const C = await import('./city/city-world.js?v=lantern1');
   const T = window.THREE, { std, lin, mesh, geos, roundedBox, labelSprite, emojiSprite, canvasTex } = C;
   const G = geos();
 

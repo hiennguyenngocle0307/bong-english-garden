@@ -27,16 +27,7 @@ export const planets = [
   { id: 'trail', href: '#trail', route: 'trail', name: 'Đường đua vườn hoa', en: 'Flower Race', note: '8 trạm câu hỏi nhanh' },
   { id: 'future', href: '#future-world', route: 'future-world', name: 'Thế giới tương lai', en: 'Future City', note: 'Phiêu lưu luyện nói' },
 ];
-export const pets = [
-  { id: 'cat', name: 'Mèo Cam', en: 'Orange Cat', cost: 0 },
-  { id: 'bunny', name: 'Thỏ Bông Gòn', en: 'Cotton Bunny', cost: 30 },
-  { id: 'dog', name: 'Cún Đốm', en: 'Patch the Puppy', cost: 40 },
-  { id: 'panda', name: 'Gấu Trúc Tròn', en: 'Round Panda', cost: 60 },
-  { id: 'penguin', name: 'Cánh Cụt Khăn Đỏ', en: 'Scarf Penguin', cost: 80 },
-  { id: 'fox', name: 'Cáo Nhỏ', en: 'Little Fox', cost: 100 },
-  { id: 'dragon', name: 'Rồng Bạc Hà', en: 'Mint Dragon', cost: 140 },
-  { id: 'unicorn', name: 'Kỳ Lân Cầu Vồng', en: 'Rainbow Unicorn', cost: 180 },
-];
+export {pets} from './pet-catalog.js';
 
 const chunk = (list, n) => { const out = []; for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n)); return out; };
 const list = (v) => Array.isArray(v) ? v : [];

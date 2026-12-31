@@ -1,10 +1,11 @@
 // Bông's sky: the home screen (floating islands), the road of steps on each island,
 // the planets for play, the pets and the study streak. Learning itself stays in the existing pages.
-import {islands, planets, pets, stagesOf, LEVELS} from './sky-data.js?v=sky-20261231-r3';
+import {islands, planets, pets, stagesOf, LEVELS} from './sky-data.js?v=lantern1';
 import {day, today, ready, unlocked} from './day-pass.js?v=term1';
+import {lanternTitle, lanternScenes, lanternKey} from './lantern-story.js';
 import {MOM_PROGRAMS} from './mom-lessons-data.js?v=mom-20261207-r1';
 
-export const skyRoutes = ['home', 'island', 'planets', 'pets', 'streak', 'plan'];
+export const skyRoutes = ['home', 'island', 'planets', 'pets', 'streak', 'plan', 'lantern-story'];
 const tourArt = new Set([
   ...islands.filter(i => !LEVELS.includes(i.id)).map(i => 'isle_' + i.id),
   ...planets.map(p => 'planet_' + p.id),
@@ -33,7 +34,7 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
   const hk = (id) => { try { return JSON.parse(localStorage.getItem('bong-hk1-' + id)) || {}; } catch { return {}; } };
   const context = () => ({ state, units: units(), lessons: lessons(), programs: MOM_PROGRAMS, day: day(), hk });
   const key = (island, stage, step) => [island, stage.id, step.id].join('/');
-  let focus = '';
+  let focus = '', lanternSpeaking = false;
 
   // Progress is copied into the sky once, so a step stays done after the daily record starts again.
   function read(id) {
@@ -123,10 +124,12 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
     </nav>` : '';
     return frame('sky-path tint-' + i.tint, '#home', `
       <section class="sky-title"><a href="#home">${e(i.name)}</a>${coursePicker}<small>CHẶNG ${at + 1}/${s.stages.length}</small><h1>${e(stage.emoji)} ${e(stage.title)}</h1><p>${e(stage.sub)} <span class="sky-step-count">· ${completed}/${steps.length} bước đã xong</span></p></section>
+      ${id === 'movers' ? `<a class="sky-lantern-entry" href="#lantern-story">🏮 Truyện chơi mới · ${lanternTitle} →</a>` : ''}
       <section class="sky-map" aria-label="Các bước của chặng">${islandArt(id, 'sky-map-isle')}${roadSVG('wide', wide, here)}${roadSVG('tall', tall, here)}${steps.map(node).join('')}${chest}
       <div class="sky-here ${now < 0 || tall[here].x > 50 ? 'flip' : ''}" style="${pos(here)}" aria-hidden="true"><span>${now < 0 ? (stage.chest ? 'Xong chặng này!' : 'Mở rương nào!') : 'Bông đang ở đây!'}</span><div><img src="assets/family-stickers/bong.webp" alt="">${art('pet_' + buddy().id)}</div></div></section>
       ${link(at - 1, 'left', 'Chặng trước')}${link(at + 1, 'right', 'Chặng sau')}
-      <nav class="sky-stages" aria-label="Chọn chặng">${s.stages.map((x, k) => `<a href="#island/${id}~${k + 1}" class="${k === at ? 'on' : ''} ${x.finished ? 'done' : ''}" title="${e(x.title)}" aria-label="Chặng ${k + 1}: ${e(x.title)}" ${k === at ? 'aria-current="true"' : ''}>${x.finished ? '★' : k + 1}</a>`).join('')}</nav>`,
+      <nav class="sky-stages" aria-label="Chọn chặng">${s.stages.map((x, k) => `<a href="#island/${id}~${k + 1}" class="${k === at ? 'on' : ''} ${x.finished ? 'done' : ''}" title="${e(x.title)}" aria-label="Chặng ${k + 1}: ${e(x.title)}" ${k === at ? 'aria-current="true"' : ''}>${x.finished ? '★' : k + 1}</a>`).join('')}</nav>
+      `,
       dock('', now >= 0 ? `<a class="sky-go" href="${e(steps[now].href)}"><span aria-hidden="true">▶</span> Bước ${now + 1}</a>` : stage.chest && s.stages[at + 1] ? `<a class="sky-go" href="#island/${id}~${at + 2}">Chặng sau <span aria-hidden="true">→</span></a>` : ''));
   }
 
@@ -138,12 +141,39 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
       <section class="sky-planets ${open ? '' : 'locked'}">${planets.map((p, i) => `<a href="${p.href}" class="p${i}" data-planet="${p.id}">${art('planet_' + p.id)}<span><b>${open ? '' : '<i aria-hidden="true">🔒</i> '}${e(p.name)}</b><small lang="en">${e(p.en)}</small><small>${e(p.note)}</small></span>${state.worldHubLast && state.worldHubLast === p.route ? '<em>Lần trước con ở đây</em>' : ''}</a>`).join('')}</section>
       ${art('ship', 'sky-ship')}${art('ufo', 'sky-ufo')}`, dock('planets'));
   }
+  function lanternPage(arg = '') {
+    const done = new Set(sky().done);
+    const pending = lanternScenes.findIndex((_, i) => !done.has(lanternKey(i)));
+    const limit = pending < 0 ? lanternScenes.length - 1 : pending;
+    const asked = Number(arg) - 1;
+    const index = /^\d+$/.test(arg) && asked >= 0 ? Math.min(asked, limit) : limit;
+    const page = lanternScenes[index], cleared = done.has(lanternKey(index));
+    const dest = index + 1 < lanternScenes.length ? '#lantern-story/' + (index + 2) : '#pets';
+    const nav = lanternScenes.map((chapter, i) => i <= limit
+      ? `<a href="#lantern-story/${i+1}" aria-label="${e(chapter.title)}"${i === index ? ' aria-current="step"' : ''}>${done.has(lanternKey(i)) ? '✓' : i+1}</a>`
+      : `<span aria-label="Chưa mở cảnh ${i+1}">${i+1}</span>`).join('');
+    return frame('sky-lantern', '#island/movers', `
+      <section class="lantern-book">
+        <header><div><small>TRUYỆN TƯƠNG TÁC · MOVERS</small><h1>${lanternTitle}</h1></div><nav aria-label="Chọn cảnh">${nav}</nav></header>
+        <img class="lantern-picture" src="assets/lantern-story/scene-${index+1}.webp" alt="${e(page.vi)}" width="640" height="640">
+        <section class="lantern-copy">
+          <small>CẢNH ${index+1} / ${lanternScenes.length}</small>
+          <h2>${e(page.title)}</h2>
+          <p lang="en">${e(page.en)}</p><p>${e(page.vi)}</p>
+          <button data-action="sky-lantern-hear" data-index="${index}">🔊 Nghe tiếng Anh</button>
+          <h3 lang="en">${e(page.question)}</h3>
+          <div class="lantern-choices">${page.choices.map(([icon, en, vi], choice) => `<button data-action="sky-lantern-answer" data-index="${index}" data-choice="${choice}" ${cleared ? 'disabled' : ''} class="${cleared && choice===page.right ? 'correct' : ''}"><span aria-hidden="true">${icon}</span><b lang="en">${e(en)}</b><small>${e(vi)}</small></button>`).join('')}</div>
+          <p class="lantern-feedback" role="status">${cleared ? 'Đúng rồi! Con đã tìm được manh mối.' : 'Chạm vào đáp án con tìm thấy trong tranh.'}</p>
+          ${cleared ? `<a class="sky-lantern-entry" href="${dest}">${index+1 < lanternScenes.length ? 'Mở cảnh tiếp theo →' : 'Xong truyện · Về thăm bạn thú →'}</a>` : ''}
+        </section>
+      </section>`, dock('home'));
+  }
   function petPage() {
     sync();
     const s = sky(), g = gems(), b = buddy();
-    return frame('sky-pets', '#home', `<section class="sky-title light"><h1>Bạn thú của Bông</h1><p>Mỗi bước học tặng ${STEP_GEMS} kim cương, mỗi rương tặng ${CHEST_GEMS}.</p></section>
+    return frame('sky-pets', '#home', `<section class="sky-title light"><h1>Bạn thú của Bông</h1><p>Mỗi bước học tặng ${STEP_GEMS} kim cương, mỗi rương tặng ${CHEST_GEMS}. Bạn đã chọn có thể đi cùng Bông trong Thành phố 3D.</p></section>
       <section class="sky-pet-main">${art('pet_' + b.id, '', b.name)}<div><small>ĐANG ĐI CÙNG BÔNG</small><h2>${e(b.name)}</h2><p lang="en">Hello! I am ${e(b.en)}. Let's learn together!</p></div></section>
-      <section class="sky-shop" aria-label="Chọn bạn thú">${pets.map((p) => { const has = s.pets.includes(p.id), on = p.id === b.id; return `<button data-action="sky-pet" data-id="${p.id}" class="${on ? 'on' : has ? 'has' : g >= p.cost ? 'can' : 'later'}">${art('pet_' + p.id)}<b>${e(p.name)}</b><small lang="en">${e(p.en)}</small><span>${on ? 'Đang đi cùng' : has ? 'Chọn đi cùng' : art('gem') + p.cost}</span></button>`; }).join('')}</section>`, dock('pets'));
+      <section class="sky-shop" aria-label="Chọn bạn thú">${pets.map((p) => { const has = s.pets.includes(p.id), on = p.id === b.id; return `<button data-action="sky-pet" data-id="${p.id}" class="${on ? 'on' : has ? 'has' : g >= p.cost ? 'can' : 'later'}">${art('pet_' + p.id)}<b>${e(p.name)}</b><small lang="en">${e(p.en)}</small><span>${on ? 'Đang đi cùng' : has ? 'Chọn đi cùng' : p.cost === 0 ? 'Đón bạn miễn phí' : art('gem') + p.cost}</span></button>`; }).join('')}</section>`, dock('pets'));
   }
   function streakPage() {
     sync();
@@ -176,6 +206,30 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
       if (n < WEEK_GOAL) { toast(`Học thêm ${WEEK_GOAL - n} ngày nữa là mở được hộp quà.`); return; }
       s.weeks.push(start); save(); repaint(); toast(`Hộp quà tuần! +${WEEK_GEMS} kim cương`); return;
     }
+    if (a === 'sky-lantern-hear' || a === 'sky-lantern-answer') {
+      const index = Number(b.dataset.index);
+      const page = lanternScenes[index]; if (!page) return;
+      if (a === 'sky-lantern-hear') {
+        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { toast('Con đọc cùng mẹ nhé.'); return; }
+        window.speechSynthesis.cancel();
+        const line = new window.SpeechSynthesisUtterance(page.en);
+        line.lang = 'en-US'; line.rate = .85;
+        window.speechSynthesis.speak(line); lanternSpeaking = true; return;
+      }
+      const done = new Set(s.done), key = lanternKey(index);
+      if (done.has(key) || !lanternScenes.slice(0,index).every((_, i) => done.has(lanternKey(i)))) return;
+      if (Number(b.dataset.choice) !== page.right) {
+        const status = globalThis.document?.querySelector('.lantern-feedback');
+        if (status) status.textContent = page.hint;
+        return;
+      }
+      s.done.push(key); save();
+      // Keep the solved scene visible so Bông sees the result before choosing to move on.
+      globalThis.history?.replaceState(null, '', '#lantern-story/' + (index + 1));
+      repaint();
+      globalThis.document?.querySelector('.lantern-copy > a')?.focus({preventScroll:true});
+      toast('Tìm đúng manh mối! +2 kim cương'); return;
+    }
     if (a === 'sky-pet') {
       const p = pets.find((x) => x.id === b.dataset.id); if (!p) return;
       if (!s.pets.includes(p.id)) { if (gems() < p.cost) { toast(`Con cần thêm ${p.cost - gems()} kim cương để đón ${p.name}.`); return; } s.pets.push(p.id); toast(`${p.name} về nhà với Bông rồi!`); }
@@ -187,13 +241,14 @@ export function createSky({ state, save, units, lessons, escapeHTML: e, toast, m
   let road = '';
   const keep = (v) => { road = v; try { if (v) sessionStorage.setItem('bong-sky-road', v); else sessionStorage.removeItem('bong-sky-road'); } catch {} };
   function bridge(base) {
+    if (lanternSpeaking) { window.speechSynthesis?.cancel(); lanternSpeaking = false; }
     document.querySelector('#sky-return')?.remove();
     if (base === 'island') { keep(location.hash); return; }
     if (skyRoutes.includes(base)) { keep(''); return; }
     if (!road || !['lesson', 'quiz', 'shadow-unit', 'practice-lab', 'mom-lesson', 'everybody-lesson', 'coach', 'listening-result', 'reading-result', 'exam-result'].includes(base)) return;
     const a = document.createElement('a'); a.id = 'sky-return'; a.href = road; a.textContent = '🏝️ Về đảo'; document.body.appendChild(a);
   }
-  const pages = { home, island, planets: planetPage, pets: petPage, streak: streakPage, plan: planPage };
+  const pages = { home, island, planets: planetPage, pets: petPage, streak: streakPage, plan: planPage, 'lantern-story': lanternPage };
   function html(base, arg) { return (pages[base] || home)(arg); }
   function repaint() { const [base, arg] = location.hash.slice(1).split('/'); if (!skyRoutes.includes(base || 'home')) return; const y = window.scrollY || 0; document.querySelector('#main').innerHTML = html(base || 'home', arg); window.scrollTo?.(0, y); }
   function after() { const on = document.querySelector('.sky-stages .on'); if (on?.parentElement) on.parentElement.scrollLeft = on.offsetLeft - on.parentElement.clientWidth / 2 + 20; const spot = document.querySelector('.sky-here'); if (spot && globalThis.innerWidth <= 700) requestAnimationFrame?.(() => { const y = spot.getBoundingClientRect().top + window.scrollY - innerHeight * .55; if (y > 40) window.scrollTo({ top: y, behavior: 'smooth' }); }); }

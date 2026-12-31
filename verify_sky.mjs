@@ -30,7 +30,7 @@ assert.equal(LEVELS.reduce((n, l) => n + stagesOf(l, ctx()).length, 0), units.le
 assert.equal(stagesOf('everybody', ctx()).flatMap((s) => s.steps).length, lessons.length * 2);
 for (const p of planets) if (p.route) assert.ok(p.href === '#' + p.route, p.id); else assert.ok(fs.existsSync('dist/' + p.href + 'index.html'));
 const need = [...islands.map((i) => 'isle_' + i.id), ...planets.map((p) => 'planet_' + p.id), ...pets.map((p) => 'pet_' + p.id), ...[...src.matchAll(/art\('([a-z0-9_]+)'/g)].map((m) => m[1]).filter((n) => !n.endsWith('_')), 'chest', 'chest_open'];
-for (const n of new Set(need)) assert.ok(fs.existsSync(`dist/assets/sky/${n}.webp`), n);
+for (const n of new Set(need)) assert.ok(['sky','world-tour'].some(dir => fs.existsSync(`dist/assets/${dir}/${n}.webp`)), n);
 for (const i of islands) assert.ok(css.includes('.tint-' + i.tint), i.tint);
 
 // Week and streak arithmetic, including the change of year.
@@ -55,6 +55,22 @@ sky.action('sky-pet', { dataset: { id: 'bunny' } }); assert.match(said.at(-1), /
 sky.action('sky-week', { dataset: {} }); assert.match(said.at(-1), /4 ngày nữa/); state.sky.days = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01']; sky.action('sky-week', { dataset: {} }); sky.action('sky-week', { dataset: {} }); assert.equal(sky.gems(), 38);
 sky.action('sky-pet', { dataset: { id: 'bunny' } }); assert.equal(state.sky.buddy, 'bunny'); assert.equal(sky.gems(), 8);
 for (const r of skyRoutes) { const h = sky.html(r, r === 'island' ? 'exam' : ''); assert.ok(h.includes('sky-dock') && !/undefined|NaN|\[object/.test(h), r); }
+assert.match(sky.html('island', 'movers'), /#lantern-story/);
+assert.match(sky.html('lantern-story','4'), /Một ánh đèn nhỏ/);
+const lanternAnswer = (index, choice) => sky.action('sky-lantern-answer', {dataset:{index,choice}});
+const beforeLantern = sky.gems();
+lanternAnswer(1,0);
+assert.equal(sky.gems(),beforeLantern,'later scenes cannot be completed early');
+for (const [index,right] of [1,0,2,1].entries()) {
+  lanternAnswer(index,(right+1)%3);
+  assert.equal(sky.gems(),beforeLantern+index*2);
+  lanternAnswer(index,right);
+  lanternAnswer(index,right);
+  assert.equal(sky.gems(),beforeLantern+(index+1)*2,'each scene pays once');
+}
+assert.match(sky.html('lantern-story','4'), /Xong truyện/);
+sky.action('sky-pet',{dataset:{id:'capybara'}});
+assert.equal(state.sky.buddy,'capybara');
 assert.match(sky.html('home'), /id="phone-update"/, 'the home page keeps the update button');
 assert.ok(saves > 0);
 // The way back survives a page change and appears on school papers and in the exam room only for an island visit.

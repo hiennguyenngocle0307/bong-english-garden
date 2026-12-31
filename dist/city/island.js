@@ -3,7 +3,7 @@ import {book,scenes,chapters} from './island-lessons.js';
 import {lands,course} from './dream-routes.js';
 import {crew,available,followers} from './crew.js?v=joy1';
 import {letters} from './letter.js';
-import {studio} from './studio.js?v=passport1';
+import {studio} from './studio.js?v=lantern1';
 
 const key='bong-island-v1',awards=['⭐ Kiến thức','💗 Tử tế','🧠 Trí nhớ','🎨 Sáng tạo','🦁 Can đảm'];
 const seasons=['🌸 Xuân','🌻 Hạ','🍁 Thu','❄️ Đông'],times=['🌤 Sáng','🌇 Chiều','🌙 Tối'];

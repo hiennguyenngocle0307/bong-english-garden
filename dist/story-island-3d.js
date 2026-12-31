@@ -5,13 +5,13 @@ import {addSkyFill, meadow} from './scene-finish.js';
 // and the Princess Kingdom, so the three places read as one world.
 // createIsland(host, { worlds, look }, onPick) → { dispose }.
 // onPick({ kind: 'world', id }) or onPick({ kind: 'link', href }).
-import { loadThree } from './world-3d.js?v=princess3d-20261205-r1';
+import { loadThree } from './world-3d.js?v=lantern1';
 
 const KINDS = { woods: 'woods', farm: 'farm', animals: 'animals', castle: 'castle', sky: 'sky' };
 
 export async function createIsland(host, data, onPick) {
   await loadThree();
-  const C = await import('./city/city-world.js?v=world-tour1');
+  const C = await import('./city/city-world.js?v=lantern1');
   const T = window.THREE, { std, lin, mesh, geos, landmark, makeAvatar, animateAvatar, canvasTex, emojiSprite } = C;
   const G = geos();
 

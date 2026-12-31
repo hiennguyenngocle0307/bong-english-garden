@@ -34,7 +34,7 @@ function pass(course){
  $('#go-race').click();
 }
 const {stories}=await import('./dist/city/lanterns.js');
-for(let i=0;i<32;i++){
+for(let i=0;i<34;i++){
  assert.equal(items('[data-level]:not([disabled])').length,i+1);
  assert.equal(run.key(' '),false);
  pass(i);
@@ -66,11 +66,11 @@ for(let i=0;i<32;i++){
  assert.equal(gates,i<12?1:i<18?2:3);
  assert.match($('.racecard').textContent,/· 0 lần thử lại/);
  $('#again').click();assert.ok($('#start'));assert.ok(!$('#go-race'));
- if(i<31)items('[data-level]')[i+1].click();
+ if(i<33)items('[data-level]')[i+1].click();
 }
 run.exit();
 assert.equal(group.children.length,0);
-console.log('32 gated races passed with one-tap jumps, assisted steering, retries and unlocks');
+console.log('34 gated races passed with one-tap jumps, assisted steering, retries and unlocks');
 
 const {tiltControl}=await import('./dist/city/tilt.js');
 const moves=[],button=document.createElement('button');

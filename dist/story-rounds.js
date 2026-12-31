@@ -6,7 +6,7 @@ import { storyRounds, roundWorlds, levelNames } from './story-rounds-data.js?v=w
 import { characterSVG } from './story-rounds-art.js?v=rounds-character-stickers-20261205-r2';
 import { sceneSVG, pictureHTML, iconSVG } from './story-scenes.js?v=world-tour1';
 import { fairy, sparkleBurst, portalGo, magicSound, callKid } from './magic-guide.js?v=magic-20261205-r1';
-import { canUse3D } from './world-3d.js?v=princess3d-20261205-r1';
+import { canUse3D } from './world-3d.js?v=lantern1';
 
 const KEY = 'bong-rounds-v1';
 const illustratedRounds = new Set(['three-pigs','goldilocks','red-hood','gingerbread','lion-mouse','tortoise-hare','beanstalk','ugly-duckling','cinderella','elves-shoemaker','snow-white','princess-pea']);
@@ -80,6 +80,7 @@ export function createStoryRounds({ escapeHTML: e, toast }) {
   function hub() {
     const done = storyRounds.filter(r => state.done[r.id]?.correct >= 3).length, nextWorld = storyRounds.find((r, i) => unlocked(i) && !(state.done[r.id]?.correct >= 3))?.world;
     let html = `<section class="rc rc-hub"><header class="rc-top"><a class="rc-back" href="#home">← Khu vườn</a><div><small>STORY ISLAND · PICTURE STORY ROUNDS</small><h1>Đảo truyện tranh</h1></div><div class="rc-score">📚 ${done}/${storyRounds.length} vòng</div></header>
+      <a class="sky-lantern-entry" href="#lantern-story">🏮 Truyện chơi mới · Chiếc đèn bên suối →</a>
       <div class="rc-how"><b>Cách chơi:</b> 1) Xem <i>Từ mới có hình</i> · 2) Đọc truyện: chạm câu để nghe, chạm nhân vật để nói chuyện · 3) Trả lời <b>5 câu hỏi</b>. Đúng từ 3 câu là qua vòng mới!</div>
       <div class="rc-island" id="rc-island"><div class="rc-island-hint">🏝️ Chạm vào một vùng đất để chọn truyện · kéo để xoay đảo · cửa phép bên bờ dẫn sang Thành phố và Vương quốc</div><div class="rc-island-legend">${Object.entries(roundWorlds).map(([id, w]) => `<button data-r="world" data-world="${id}" class="${id === nextWorld ? 'next' : ''}">${id === nextWorld ? '✨ ' : ''}${w.emoji} ${e(w.name)}</button>`).join('')}</div></div>
       ${worldsBar('hub')}`;
@@ -278,7 +279,7 @@ export function createStoryRounds({ escapeHTML: e, toast }) {
     try { const city = JSON.parse(localStorage.getItem('bong-city-v1') || '{}').look || {}, prof = JSON.parse(localStorage.getItem('bong-garden-profile') || '{}'); const n = (v, m, d) => Number.isInteger(v) && v >= 0 && v <= m ? v : d; look = { skin: n(city.skin, 5, 0), hair: n(city.hair, 7, 0), shirt: n(city.shirt, 7, prof.gender === 'boy' ? 1 : 0), hat: typeof city.hat === 'string' ? city.hat : 'none', pet: 'none', gender: prof.gender === 'boy' ? 'boy' : 'girl' }; } catch {}
     host.classList.add('loading');
     const nx = storyRounds.find((r, i) => unlocked(i) && !(state.done[r.id]?.correct >= 3));
-    import('./story-island-3d.js?v=world-tour1').then(m => m.createIsland(host, { worlds, look, highlight: nx?.world }, pickIsland)).then(v => {
+    import('./story-island-3d.js?v=lantern1').then(m => m.createIsland(host, { worlds, look, highlight: nx?.world }, pickIsland)).then(v => {
       if (gen !== islandGen || !host.isConnected) { v.dispose(); return; }
       island = v; host.classList.remove('loading'); host.classList.add('ready'); window.__island = v;
     }).catch(err => { console.warn('Story island 3D unavailable', err); host.classList.remove('loading'); host.classList.add('flat'); });

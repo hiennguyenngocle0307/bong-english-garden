@@ -1,5 +1,5 @@
 import {addSkyFill} from '../scene-finish.js';
-import {makeAvatar,releaseAvatar,animateAvatar} from './city-world.js?v=world-tour1';
+import {makeAvatar,releaseAvatar,animateAvatar} from './city-world.js?v=lantern1';
 import {outfit,crew,followers,available} from './crew.js?v=joy1';
 import {lands} from './dream-routes.js';
 const furnishing=['🪴','🛏️','🪑','💡','🛋️','📺','🧸','🎹','🖼️','🛁','🪞','💐'];
