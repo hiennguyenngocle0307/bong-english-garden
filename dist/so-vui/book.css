@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{--ink:#29315c;--violet:#6344ca;--muted:#615e80;--line:#e6e1ef;--yellow:#ffda63;--mint:#a5edcf;--paper:#fffdf9}
-body{margin:0;background:radial-gradient(circle at 8px 8px,#d0c5e74d 1.2px,transparent 1.6px) 0 0/24px 24px,#fff9ef;color:var(--ink);font:17px/1.5 'Nunito','Trebuchet MS',system-ui,sans-serif}
+body{margin:0;background:radial-gradient(circle at 8px 8px,#d0c5e74d 1.2px,transparent 1.6px) 0 0/24px 24px,#fff9ef;color:var(--ink);font:17px/1.5 'Nunito','Be Vietnam Pro','Segoe UI',system-ui,sans-serif}
 button,select,.file{font:inherit;font-weight:800;color:inherit;cursor:pointer;min-height:46px;padding:10px 18px;background:white;border:2px solid var(--line);border-radius:19px;box-shadow:0 4px 0 var(--line);touch-action:manipulation;transition:transform .14s ease}
 button:hover,.file:hover{transform:translateY(-2px);border-color:#9575ec}
 button:active{transform:translateY(2px)}

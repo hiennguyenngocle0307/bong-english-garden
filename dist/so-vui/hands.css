@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{color:#302855;font:16px/1.4 "Nunito","Trebuchet MS",system-ui,sans-serif;--purple:#6540c6;--line:#e3dcf7}
+:root{color:#302855;font:16px/1.4 "Nunito","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--purple:#6540c6;--line:#e3dcf7}
 body{margin:0;background:radial-gradient(#e9dfea 1px,transparent 1px) 1px 1px/22px 22px,#fff9ee;padding-bottom:env(safe-area-inset-bottom)}
 a{color:#52339b;text-decoration:none;font-weight:800}
 button{font:inherit;font-size:.95rem;font-weight:800;color:inherit;cursor:pointer;min-height:44px;background:white;border-radius:16px;border:1.5px solid var(--line);padding:7px 15px;box-shadow:0 3px 0 var(--line);touch-action:manipulation}

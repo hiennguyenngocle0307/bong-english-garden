@@ -1,0 +1,118 @@
+/* The learning pages in the same toy-3D world as the sky home. Only existing painted pictures are used here. */
+@media screen{
+body:not(.sky-on){--g3-ink:#2f2a63;--g3-edge:#c9c3ee;
+ background:linear-gradient(180deg,#a9dcff 0,#d5ecff 300px,#eee9ff 760px,#fff3fa 1300px) no-repeat #fff3fa}
+body[data-theme=rose]:not(.sky-on){background:linear-gradient(180deg,#ffc4dc 0,#ffe3ee 300px,#fff3f8 760px) no-repeat #fff3f8;--g3-edge:#eec3d6}
+body[data-theme=ocean]:not(.sky-on){background:linear-gradient(180deg,#8fdcec 0,#cdf1f5 300px,#effbff 760px) no-repeat #effbff;--g3-edge:#b3d9e4}
+/* ---- side bar: a puffy panel with toy icons */
+.sidebar{inset:14px auto 14px 14px;width:226px;padding:20px 14px;border:0;border-radius:32px;overflow:auto;scrollbar-width:thin;
+ background:linear-gradient(170deg,#fff,#f1ecff);box-shadow:inset 0 3px 0 #fff,0 7px 0 #b9b0e6,0 18px 34px #4b3f9538}
+.sidebar nav{gap:6px}
+.nav-link{padding:7px 10px;gap:11px;border-radius:20px;color:#4d4678;font-weight:800;transition:transform .15s}
+.nav-link svg{display:none}
+.nav-link::before{content:"";flex:none;width:40px;height:40px;background:var(--pic) center/contain no-repeat;filter:drop-shadow(0 3px 3px #4b3f9540)}
+.nav-link[href="#home"]{--pic:url(assets/world-tour/dock_map.webp)}
+.nav-link[href="#learn"]{--pic:url(assets/world-tour/isle_school.webp)}
+.nav-link[href="#listen"]{--pic:url(assets/world-tour/planet_rounds.webp)}
+.nav-link[href="#shadow"]{--pic:url(assets/world-tour/pet_bunny.webp)}
+.nav-link[href="#exam"]{--pic:url(assets/world-tour/isle_exam.webp)}
+.nav-link[href="#library"]{--pic:url(assets/world-tour/dock_plan.webp)}
+.nav-link[href="#planets"]{--pic:url(assets/world-tour/dock_planet.webp)}
+.nav-link[href="#progress"]{--pic:url(assets/world-tour/planet_trail.webp)}
+.nav-link:hover{background:#ebe5ff;transform:translateY(-2px)}
+.nav-link.active{background:linear-gradient(#ffe48a,#ffc940);color:#55350a;box-shadow:inset 0 2px 0 #fff6cf,0 4px 0 #d9982a}
+.side-note{background:linear-gradient(160deg,#ffe9f5,#e8e0ff);box-shadow:inset 0 3px 0 #fff,0 4px 0 #d9c9ef;border-radius:24px;margin-top:18px}
+.side-note>span{display:block;width:104px;height:104px;margin:0 auto 4px;font-size:0;background:url(assets/sky/mom_fairy.webp?v=brush1) center/contain no-repeat}
+/* ---- top bar */
+.topbar{background:none;border:0}
+.breadcrumb{color:var(--g3-ink)}
+.topbar :is(.theme-button,.icon-button,.top-actions>button){border:0;background:linear-gradient(#fff,#f3efff);color:#4a3f86;font-weight:800;box-shadow:inset 0 2px 0 #fff,0 4px 0 #b9c6ea,0 8px 14px #4a5fa426}
+/* ---- page title: a sky banner with the page's own island */
+.page-title{position:relative;isolation:isolate;overflow:hidden;min-height:196px;display:flex;flex-direction:column;justify-content:center;
+ padding:26px clamp(210px,31%,330px) 30px clamp(22px,3vw,38px);border-radius:34px;color:#fff;
+ background:url(assets/sky/cloud.webp) 76% calc(100% + 92px)/250px no-repeat,url(assets/sky/cloud2.webp) 106% calc(100% + 66px)/300px no-repeat,linear-gradient(165deg,#3f7fea,#58abf6 55%,#9ad8ff);
+ box-shadow:inset 0 4px 0 #ffffff59,0 8px 0 #3567b8,0 20px 34px #2f58a840}
+.page-title::after{content:"";position:absolute;z-index:-1;right:clamp(10px,3vw,44px);top:50%;width:clamp(170px,23vw,250px);aspect-ratio:1;transform:translateY(-50%);
+ background:var(--isle,url(assets/learning-islands/starters.webp)) center/contain no-repeat;filter:drop-shadow(0 14px 12px #1d3f8155);animation:g3-float 6s ease-in-out infinite}
+.page-title h1{color:#fff;text-shadow:0 3px 0 #2b5cae;font-weight:900;overflow-wrap:break-word}
+.page-title p{color:#f4faff;font-weight:700;text-shadow:0 1px 2px #1d4a8f}
+.page-title .eyebrow{color:#fff3b8;text-shadow:0 1px 2px #1d4a8f}
+body[data-page^=shadow]{--isle:url(assets/world-tour/planet_rounds.webp)}
+body[data-page^=listen]{--isle:url(assets/learning-islands/flyers.webp)}
+body:is([data-page=exam],[data-page=skills],[data-page^=practice],[data-page^=reading]){--isle:url(assets/world-tour/isle_exam.webp)}
+body[data-page=library]{--isle:url(assets/world-tour/isle_everybody.webp)}
+body:is([data-page^=mom],[data-page=mobile],[data-page=phone-app]){--isle:url(assets/world-tour/isle_mom.webp)}
+body[data-page^=ppt]{--isle:url(assets/world-tour/isle_school.webp)}
+body[data-page^=everybody]{--isle:url(assets/world-tour/isle_everybody.webp)}
+body[data-page=play]{--isle:url(assets/world-tour/planet_town.webp)}
+body[data-page=progress]{--isle:url(assets/world-tour/planet_trail.webp)}
+body[data-page=learn][data-level=movers],body[data-page=shadow][data-level=movers]{--isle:url(assets/learning-islands/movers.webp)}
+body[data-page=learn][data-level=flyers],body[data-page=shadow][data-level=flyers]{--isle:url(assets/learning-islands/flyers.webp)}
+/* ---- puffy buttons */
+body:not(.sky-on) #main :is(.primary,.secondary,.tab){border:0;border-radius:17px;font-weight:850;transition:transform .12s,box-shadow .12s}
+body:not(.sky-on) #main :is(.primary,.tab.active){background:linear-gradient(var(--accent),var(--accent-dark));color:#fff;box-shadow:inset 0 2px 0 #ffffff61,0 5px 0 color-mix(in srgb,var(--accent-dark),#1b1040 38%),0 10px 16px #4a339633}
+body:not(.sky-on) #main :is(.secondary,.tab:not(.active)){background:linear-gradient(#fff,#f0ecff);color:#4d3b93;box-shadow:inset 0 2px 0 #fff,0 5px 0 var(--g3-edge),0 10px 16px #4a33961f}
+body:not(.sky-on) #main :is(.primary,.secondary,.tab):active{transform:translateY(4px);box-shadow:inset 0 2px 0 #ffffff61,0 1px 0 #4a3396}
+/* ---- raised cards */
+body:not(.sky-on) :is(.unit-card,.resource-card,.ppt-card,.stat-card,.word-card,.lesson-panel,.eu-lesson-card,.exam-card,.exam-map-card,.lab-entry,.ppt-entry,.picture-lesson-entry,.eu-learn-entry,.mom-entry,.mom-suggest,.trail-card,.ppt-reference-box,.playground,.skill-card){
+ border:0;border-radius:26px;box-shadow:inset 0 3px 0 #fff,0 7px 0 var(--g3-edge),0 16px 26px #4a5fa426}
+body:not(.sky-on) :is(.unit-card,.resource-card,.ppt-card,.stat-card,.word-card,.exam-map-card){background:linear-gradient(168deg,#fff,#f5f1ff)}
+:is(a.unit-card,.exam-skill-card,a.skill-card){transition:transform .16s}
+:is(a.unit-card,.exam-skill-card,a.skill-card):hover{transform:translateY(-5px)}
+body:not(.sky-on) .banner{border:0;border-radius:24px;background:linear-gradient(170deg,#fff8df,#ffeebb);color:#5e4512;box-shadow:inset 0 3px 0 #fff,0 6px 0 #e9cd84,0 14px 22px #a6802a24}
+/* ---- Storyverse and the fashion map */
+.topbar .icon-button{border-radius:50%}
+.story-app .story-hero h1,.fashion-top h1{font-weight:900}
+.story-resume-card{border-radius:28px;background:url(assets/sky/cloud.webp) 62% calc(100% + 70px)/230px no-repeat,linear-gradient(165deg,#3f7fea,#58abf6 60%,#9ad8ff);box-shadow:inset 0 4px 0 #ffffff59,0 8px 0 #3567b8,0 18px 28px #2f58a838}
+.story-resume-card :is(h2,p,span){text-shadow:0 1px 2px #1d4a8f}.story-resume-card p{color:#f4faff}.story-resume-card span{color:#fff3b8}
+.story-learning-launchers button{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;text-align:left;border:0;border-radius:26px;background:linear-gradient(168deg,#fff,#f0ecff);box-shadow:inset 0 3px 0 #fff,0 7px 0 var(--g3-edge),0 16px 24px #4a5fa426}
+.story-learning-launchers button::before{content:"";grid-row:1/3;width:68px;height:68px;background:var(--pic) center/contain no-repeat;filter:drop-shadow(0 5px 5px #3f356f3d)}
+.story-learning-launchers button>b{align-self:end}.story-learning-launchers button>span{align-self:start;text-align:left}
+[data-action=story-read-library]{--pic:url(assets/world-tour/isle_everybody.webp)}
+[data-action=story-picture]{--pic:url(assets/world-tour/planet_town.webp)}
+[data-action=story-opposites]{--pic:url(assets/world-tour/dock_plan.webp)}
+.fashion-map-title{grid-template-columns:minmax(200px,1fr) minmax(0,auto)}
+/* the four skills stand on their own islands */
+.exam-skill-card{border:0!important;border-radius:28px!important;box-shadow:inset 0 3px 0 #ffffffb3,0 8px 0 #0000001f,0 18px 26px #4a5fa42e}
+.exam-skill-card>span:first-child,.resource-icon{font-size:0!important;display:block;background:var(--pic) center/contain no-repeat;filter:drop-shadow(0 7px 6px #3f356f40)}
+.exam-skill-card>span:first-child{width:104px;height:104px}
+.exam-skill-card.listening{--pic:url(assets/world-tour/planet_rounds.webp)}
+.exam-skill-card.speaking{--pic:url(assets/world-tour/pet_owl.webp)}
+.exam-skill-card.reading{--pic:url(assets/world-tour/isle_everybody.webp)}
+.exam-skill-card.writing{--pic:url(assets/world-tour/isle_school.webp)}
+.resource-icon{--pic:url(assets/world-tour/dock_plan.webp);width:56px;height:56px}
+/* quick doors at the top of the lessons page */
+body[data-page=learn] #main>.bm-jump{display:inline-flex;align-items:center;gap:14px;width:calc(50% - 9px);min-height:92px;margin:0 14px 18px 0;padding:10px 18px;text-align:left;border:0;border-radius:26px;color:var(--g3-ink);font-weight:900;
+ background:linear-gradient(168deg,#fff,#e9f4ff);box-shadow:inset 0 3px 0 #fff,0 7px 0 #a9c6ea,0 16px 24px #4a5fa426;vertical-align:top}
+body[data-page=learn] #main>.bm-jump:nth-of-type(even){margin-right:0}
+body[data-page=learn] #main>.bm-jump::before{content:"";flex:none;width:72px;height:72px;background:var(--pic) center/contain no-repeat;filter:drop-shadow(0 5px 5px #3f356f3d)}
+.bm-jump[href="school.html"]{--pic:url(assets/world-tour/dock_plan.webp)}
+.bm-jump[href="term.html#weeks"]{--pic:url(assets/world-tour/isle_everybody.webp)}
+.bm-jump[href="term.html"]{--pic:url(assets/world-tour/isle_exam.webp)}
+.bm-jump[href="#today"]{--pic:url(assets/world-tour/dock_today.webp)}
+/* topic pictures sit in a glossy bubble */
+.unit-card .unit-emoji,.word-card>span:first-child{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 34% 24%,#fff 0 12%,#e6f3ff 34%,#b9d9ff);box-shadow:inset 0 -7px 10px #6fa1df59,0 6px 9px #4a5fa433}
+.word-card>span:first-child{margin-inline:auto}
+@keyframes g3-float{50%{transform:translateY(calc(-50% - 8px))}}
+@media(prefers-reduced-motion:reduce){.page-title::after{animation:none}}
+body:not(.sky-on) :is(.eyebrow,.section-heading small,.meta,.breadcrumb){color:#544e86}
+.page-title .eyebrow{color:#fff3b8!important}
+@media(min-width:601px) and (max-height:900px){.little-label,.side-note p,.side-note small{display:none}.nav-link{padding-block:4px}.side-note{padding:8px;flex:none}.side-note>span{width:92px;height:92px;margin-bottom:0}}
+@media(max-width:1100px){.sidebar{width:196px;padding:16px 9px}}
+@media(min-width:601px) and (max-width:850px){.sidebar{width:78px;padding:14px 6px;inset:10px auto 10px 7px}.nav-link{padding:8px;justify-content:center}}
+@media(max-width:600px){
+ .sidebar{width:auto;height:auto;min-height:74px;inset:auto 0 0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;overflow:visible;background:linear-gradient(#3f7fea,#2f63c4);box-shadow:inset 0 3px 0 #ffffff66,0 -8px 24px #1d3f8133}
+ .nav-link{padding:2px 1px 5px;color:#fff;border-radius:16px;gap:0}
+ .nav-link::before{width:34px;height:34px;margin-top:-6px}
+ .nav-link:hover{background:none}
+ .topbar{height:auto;min-height:65px;flex-wrap:wrap;padding-block:8px}
+}
+@media(max-width:700px){
+ .page-title{min-height:0;padding:20px 124px 24px 20px;border-radius:28px;background-size:150px,170px,auto}
+ .page-title{background-position:110% calc(100% + 34px),50% calc(100% + 52px),0 0}
+ .page-title::after{width:112px;right:8px}
+ .fashion-map-title{grid-template-columns:1fr}.fashion-map-title>small{text-align:left;max-width:none}
+ .hub-photo-setup{white-space:normal;height:auto;flex:none;padding:8px 12px}
+ body[data-page=learn] #main>.bm-jump{width:calc(50% - 6px);margin:0 12px 14px 0;padding:10px;flex-direction:column;gap:4px;text-align:center;font-size:.95rem;line-height:1.25}
+}
+}

@@ -1,0 +1,14 @@
+/* Number book, drawing room and today's page: the same sky as Bông's home, with painted islands. */
+@media screen{
+body{min-height:100dvh;background:url(../assets/sky/cloud.webp) -70px 74vh/300px no-repeat fixed,url(../assets/sky/cloud2.webp) calc(100% + 80px) 58vh/320px no-repeat fixed,linear-gradient(180deg,#8fcfff,#cfeaff 46%,#f2ebff) fixed}
+.brand,header>a{color:#26406f}
+article,details,.sheet{border:0!important;box-shadow:inset 0 4px 0 #fff,0 9px 0 #b9c8ee,0 22px 34px #3f63a52e!important}
+.hero{background:url(../assets/sky/cloud.webp) 88% calc(100% + 60px)/300px no-repeat,linear-gradient(120deg,#3f7fea,#5fb2f8 58%,#a4dfff);border:0;box-shadow:inset 0 4px 0 #ffffff66,0 9px 0 #3567b8,0 20px 32px #2f58a840}
+.hero:before,.hero:after{display:none}
+.hero h1{color:#fff;text-shadow:0 3px 0 #2b5cae}.hero p{color:#f4faff;text-shadow:0 1px 2px #1d4a8f}
+.primary,.go{box-shadow:inset 0 2px 0 #ffffff61,0 5px 0 #46278e,0 10px 16px #46278e33!important}
+.studio-links{max-width:1040px;margin:0 auto 14px;padding:0 20px;font-size:0;display:flex;gap:12px;flex-wrap:wrap}
+.studio-links a{font-size:1rem;padding:10px 16px;border-radius:18px;background:linear-gradient(#fff,#eef4ff);box-shadow:inset 0 2px 0 #fff,0 5px 0 #a9c6ea;text-decoration:none}
+nav a{padding:9px 14px;border-radius:16px;background:#ffffffd9;box-shadow:0 4px 0 #a9c6ea}
+footer{color:#3f4d78}
+}

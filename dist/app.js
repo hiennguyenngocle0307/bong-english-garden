@@ -155,7 +155,7 @@ $('#modal').addEventListener('close',()=>{coach.closeDialog();$('#modal').queryS
 
 async function route(){if(!content)return;parentReports.consumeSetup(location.hash);stopAudio();const [base='home',arg]=location.hash.slice(1).split('/');
 if((base==='play'||base==='bay'||worldRouteIds.includes(base))&&!guard())return;
-sky.bridge(base||'home');document.body.classList.toggle('sky-on',skyRoutes.includes(base||'home'));
+sky.bridge(base||'home');document.body.dataset.page=base||'home';document.body.dataset.level=(arg||'').split('~')[0];document.body.classList.toggle('sky-on',skyRoutes.includes(base||'home'));
 document.body.classList.toggle('sky-top',!base||base==='home');document.body.classList.toggle('bm-quiet',base==='today'||base==='bay'||base==='island-study');
 if(base!=='home'&&$('#bm-reminder')?.open)$('#bm-reminder').close();
 if(document.body.dataset.atBay==='true')window.speechSynthesis?.cancel();

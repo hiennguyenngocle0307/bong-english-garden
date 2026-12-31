@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-body{background:linear-gradient(155deg,#d8f7ff,#fffae9 56%,#ffeff8)}
+body{min-height:100dvh;background:url(assets/sky/cloud.webp) -60px 78vh/300px no-repeat fixed,url(assets/sky/cloud2.webp) calc(100% + 80px) 62vh/320px no-repeat fixed,linear-gradient(180deg,#8fcfff,#cfeaff 46%,#f2ebff) fixed}
 header{margin-bottom:12px}header strong{font-size:clamp(16px,4vw,24px)}
 .pick,select{border-radius:16px;background:#ffda68;border:2px solid #443358;position:relative;display:inline-block;padding:12px 18px;color:#31294a;font:inherit;cursor:pointer}
 .pick input{cursor:pointer;position:absolute;opacity:0;inset:0;width:100%;height:100%}.pick:focus-within{outline:3px solid #625780}
@@ -37,3 +37,6 @@ button:disabled{opacity:.45}
  .book .pair{width:100%}.pair a{flex:1}
  #number{font-size:15px}.pages{gap:6px}
 }
+#setup{position:relative;padding-right:min(38%,330px);min-height:300px}
+#setup::after{content:"";position:absolute;right:20px;top:50%;width:min(32%,280px);aspect-ratio:1;transform:translateY(-50%);background:url(assets/world-tour/isle_everybody.webp) center/contain no-repeat;filter:drop-shadow(0 12px 10px #2f58a840)}
+@media(max-width:620px){#setup{padding-right:18px;padding-top:190px}#setup::after{top:12px;right:50%;width:170px;transform:translateX(50%)}}
