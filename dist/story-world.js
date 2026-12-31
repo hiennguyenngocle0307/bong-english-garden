@@ -237,7 +237,7 @@ export function createStoryWorld(ctx) {
   }
   function header() {
     const t = storyTotals(state);
-    return `<header class="story-header"><a href="#play" class="story-back">Về khu vườn</a><button data-action="story-hub" class="story-logo"><span>✦ BÔNG’S STORYVERSE</span><b>Cánh cửa diệu kỳ</b></button><div class="story-currency"><span>Cấp ${t.level}</span><b>✦ ${t.coins} xu</b></div><button data-action="story-read-library">📖 Sách tranh</button><button data-action="story-picture">✦ Học qua tranh</button><button data-action="story-team">Đội của con</button><button data-action="story-wardrobe">Tủ đồ</button><button data-action="story-journal">Nhật ký</button>${ctx.music.controlsHTML()}</header>`;
+    return `<header class="story-header"><a href="#planets" class="story-back">Về khu vườn</a><button data-action="story-hub" class="story-logo"><span>✦ BÔNG’S STORYVERSE</span><b>Cánh cửa diệu kỳ</b></button><div class="story-currency"><span>Cấp ${t.level}</span><b>✦ ${t.coins} xu</b></div><button data-action="story-read-library">📖 Sách tranh</button><button data-action="story-picture">✦ Học qua tranh</button><button data-action="story-team">Đội của con</button><button data-action="story-wardrobe">Tủ đồ</button><button data-action="story-journal">Nhật ký</button>${ctx.music.controlsHTML()}</header>`;
   }
   function render(id) {
     leave();
